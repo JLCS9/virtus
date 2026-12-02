@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { NAVY, MUTED, LINE, GOLD_REF, GOLD_REF_DK, FONT_BODY, PAPER, SUCCESS_DK } from '../theme';
-import { tarjeta, eyebrow } from '../app/estilos';
+import { NAVY, MUTED, LINE, GOLD_REF, GOLD_REF_DK, FONT_BODY, PAPER, SUCCESS_DK, tarjeta, eyebrow, botonContorno } from '../app/tokens';
+import { tx, perezoso, idiomaActual } from '../i18n';
+import { TAM_BOTON_TARJETA } from './navPaso.jsx';
 import { notaAHtml } from './NotaTexto';
 
 function formatFecha(iso) {
   const d = new Date(iso);
-  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString({ en: 'en-GB', fr: 'fr-FR', ru: 'ru-RU' }[idiomaActual()] ?? 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 const IconoLupa = () => (
@@ -22,6 +23,101 @@ const IconoLapiz = () => (
 );
 
 const DRAFT_PREFIX = 'vl-nota-draft:';
+
+// «Guardar nota»: botón secundario con el contorno dorado.
+const BORDE_GUARDAR = { border: `1.5px solid ${GOLD_REF}`, color: GOLD_REF_DK, background: '#fff' };
+
+/**
+ * Lógica del editor de notas (la usan NotasLateral y BlocDeNotas).
+ * - Mientras se escribe, se guarda solo a los 3 s de pausa, y siempre en LA MISMA nota: la primera
+ *   pausa la crea y las siguientes la completan (antes cada pausa creaba otra: notas duplicadas y a
+ *   medias, 1-dic-2026).
+ * - «Guardar nota» (o ⌘/Ctrl+Enter) la cierra: guarda, vacía el editor y lo siguiente es una nota nueva.
+ * - Al cambiar de paso, lo pendiente se guarda en el paso donde se escribió y el editor empieza de cero.
+ */
+function useEditorNota({ editorRef, pasoActualId, onAgregar, onEditar }) {
+  const [guardado, setGuardado] = useState(false);
+  const notaActualRef = useRef(null); // id de la nota que se está escribiendo (null = aún no existe)
+  const ultimoRef = useRef(null); // último texto guardado de esa nota
+  const pendienteRef = useRef(null); // { timer, paso } del guardado automático en espera
+  const avisoRef = useRef(null);
+
+  const getTexto = () => (editorRef.current ? editorRef.current.innerHTML.replace(/<br\s*\/?>\s*$/i, '').trim() : '');
+  const getTextoPlano = () => (editorRef.current ? editorRef.current.innerText.trim() : '');
+
+  const guardar = (paso, cerrar) => {
+    const html = getTexto();
+    if (getTextoPlano() && paso) {
+      if (!notaActualRef.current) {
+        notaActualRef.current = onAgregar(paso, html);
+      } else if (html !== ultimoRef.current && onEditar) {
+        onEditar(paso, notaActualRef.current, html);
+      }
+      ultimoRef.current = html;
+      setGuardado(true);
+      clearTimeout(avisoRef.current);
+      avisoRef.current = setTimeout(() => setGuardado(false), 2500);
+      try { localStorage.removeItem(DRAFT_PREFIX + paso); } catch {}
+    }
+    if (cerrar) {
+      notaActualRef.current = null;
+      ultimoRef.current = null;
+      if (editorRef.current) editorRef.current.innerHTML = '';
+    }
+  };
+  const guardarRef = useRef(guardar);
+  guardarRef.current = guardar;
+
+  const cancelarPendiente = () => {
+    const p = pendienteRef.current;
+    pendienteRef.current = null;
+    if (p) clearTimeout(p.timer);
+    return p;
+  };
+
+  // Cambio de paso (y al salir): guardar lo pendiente donde se escribió y empezar de cero.
+  useEffect(() => {
+    notaActualRef.current = null;
+    ultimoRef.current = null;
+    if (editorRef.current) {
+      editorRef.current.innerHTML = '';
+      try {
+        const draft = localStorage.getItem(DRAFT_PREFIX + pasoActualId);
+        if (draft) editorRef.current.innerHTML = draft;
+      } catch {}
+    }
+    return () => {
+      const p = cancelarPendiente();
+      if (p) guardarRef.current(p.paso, false);
+    };
+  }, [pasoActualId]);
+
+  useEffect(() => () => clearTimeout(avisoRef.current), []);
+
+  function handleInput() {
+    const paso = pasoActualId;
+    try { localStorage.setItem(DRAFT_PREFIX + paso, getTexto()); } catch {}
+    cancelarPendiente();
+    pendienteRef.current = {
+      paso,
+      timer: setTimeout(() => { pendienteRef.current = null; guardarRef.current(paso, false); }, 3000),
+    };
+  }
+
+  function guardarYCerrar() {
+    cancelarPendiente();
+    guardar(pasoActualId, true);
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      guardarYCerrar();
+    }
+  }
+
+  return { guardado, handleInput, handleKeyDown, clickGuardar: guardarYCerrar };
+}
 
 function leccionesDesbloqueadas(videos, completados) {
   const result = [];
@@ -76,88 +172,24 @@ function BotonesFormato({ editorRef }) {
 
   return (
     <div style={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-      <button type="button" onClick={() => aplicar('bold')} onMouseEnter={hover} onMouseLeave={unhover} style={btnBase} title="Negrita (⌘B)"><IconoNegrita /></button>
-      <button type="button" onClick={() => aplicar('italic')} onMouseEnter={hover} onMouseLeave={unhover} style={btnBase} title="Cursiva (⌘I)"><IconoCursiva /></button>
-      <button type="button" onClick={() => aplicar('underline')} onMouseEnter={hover} onMouseLeave={unhover} style={btnBase} title="Subrayado (⌘U)"><IconoSubrayado /></button>
+      <button type="button" onClick={() => aplicar('bold')} onMouseEnter={hover} onMouseLeave={unhover} style={btnBase} title={tx('portal.ej.botonesformato.negrita_b')}><IconoNegrita /></button>
+      <button type="button" onClick={() => aplicar('italic')} onMouseEnter={hover} onMouseLeave={unhover} style={btnBase} title={tx('portal.ej.botonesformato.cursiva_i')}><IconoCursiva /></button>
+      <button type="button" onClick={() => aplicar('underline')} onMouseEnter={hover} onMouseLeave={unhover} style={btnBase} title={tx('portal.ej.botonesformato.subrayado_u')}><IconoSubrayado /></button>
     </div>
   );
 }
 
 export function NotasLateral({ pasoActualId, notas, onAgregar, onEliminar, onEditar }) {
   const editorRef = useRef(null);
-  const [guardado, setGuardado] = useState(false);
   const [verNotas, setVerNotas] = useState(false);
-  const notaActualRef = useRef(null);
-  const autoSaveTimer = useRef(null);
+  const { guardado, handleInput, handleKeyDown, clickGuardar } = useEditorNota({ editorRef, pasoActualId, onAgregar, onEditar });
 
   const notasDelPaso = (notas[pasoActualId] ?? []).slice().reverse();
-
-  useEffect(() => {
-    if (!editorRef.current) return;
-    try {
-      const draft = localStorage.getItem(DRAFT_PREFIX + pasoActualId);
-      if (draft) editorRef.current.innerHTML = draft;
-    } catch {}
-  }, [pasoActualId]);
-
-  useEffect(() => {
-    notaActualRef.current = null;
-    if (editorRef.current) editorRef.current.innerHTML = '';
-    try {
-      const draft = localStorage.getItem(DRAFT_PREFIX + pasoActualId);
-      if (draft && editorRef.current) editorRef.current.innerHTML = draft;
-    } catch {}
-  }, [pasoActualId]);
-
-  function getTexto() {
-    if (!editorRef.current) return '';
-    return editorRef.current.innerHTML.replace(/<br\s*\/?>\s*$/i, '').trim();
-  }
-  function getTextoPlano() {
-    if (!editorRef.current) return '';
-    return editorRef.current.innerText.trim();
-  }
-
-  const guardarNota = useCallback(() => {
-    const html = getTexto();
-    const plano = getTextoPlano();
-    if (!plano || !pasoActualId) return;
-    if (notaActualRef.current && onEditar) {
-      onEditar(pasoActualId, notaActualRef.current, html);
-    } else {
-      onAgregar(pasoActualId, html);
-      const lista = notas[pasoActualId] ?? [];
-      const nueva = lista[lista.length - 1];
-      if (nueva) notaActualRef.current = nueva.id;
-    }
-    setGuardado(true);
-    setTimeout(() => setGuardado(false), 2500);
-    try { localStorage.removeItem(DRAFT_PREFIX + pasoActualId); } catch {}
-  }, [pasoActualId, onAgregar, onEditar, notas]);
-
-  function handleInput() {
-    try { localStorage.setItem(DRAFT_PREFIX + pasoActualId, getTexto()); } catch {}
-    if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-    autoSaveTimer.current = setTimeout(() => { guardarNota(); }, 3000);
-  }
-
-  function handleKeyDown(e) {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-      guardarNota();
-    }
-  }
-
-  function clickGuardar() {
-    if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-    guardarNota();
-  }
 
   return (
     <div style={{ position: 'sticky', top: 60, alignSelf: 'start' }}>
       <div style={{ background: PAPER, border: `1px solid ${LINE}`, padding: 16 }}>
-        <div style={{ ...eyebrow, fontSize: 11, marginBottom: 10 }}>Mis notas</div>
+        <div style={{ ...eyebrow, fontSize: 11, marginBottom: 10 }}>{tx('portal.ej.notaslateral.mis_notas')}</div>
 
         <div style={{ background: '#fff', border: `1px solid ${LINE}`, boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.04)' }}>
           <div
@@ -165,7 +197,7 @@ export function NotasLateral({ pasoActualId, notas, onAgregar, onEliminar, onEdi
             contentEditable
             onInput={handleInput}
             onKeyDown={handleKeyDown}
-            data-placeholder="Escribe una reflexión…"
+            data-placeholder={tx('portal.ej.comun.escribe_una_reflexion')}
             className="vl-notas-lateral"
             style={{
               width: '100%', padding: '10px 12px',
@@ -183,16 +215,15 @@ export function NotasLateral({ pasoActualId, notas, onAgregar, onEliminar, onEdi
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <BotonesFormato editorRef={editorRef} />
             <span style={{ fontFamily: FONT_BODY, fontSize: 11, color: guardado ? SUCCESS_DK : MUTED, transition: 'color 300ms ease', marginLeft: 4 }}>
-              {guardado ? '✓ Guardado' : ''}
+              {guardado ? tx('portal.ej.comun.guardado') : ''}
             </span>
           </div>
           <button type="button" onClick={clickGuardar} style={{
             fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600,
-            color: PAPER, background: GOLD_REF,
-            border: 'none', borderRadius: 0, padding: '8px 16px',
+            ...BORDE_GUARDAR, borderRadius: 0, padding: '8px 16px',
             cursor: 'pointer', letterSpacing: '0.02em',
           }}>
-            Guardar
+            {tx('portal.ej.comun.guardar')}
           </button>
         </div>
 
@@ -204,7 +235,7 @@ export function NotasLateral({ pasoActualId, notas, onAgregar, onEliminar, onEdi
               color: GOLD_REF_DK, display: 'flex', alignItems: 'center', gap: 4,
             }}>
               <IconoLupa />
-              {verNotas ? 'Ocultar' : 'Ver notas'}
+              {verNotas ? tx('portal.ej.notaslateral.ocultar') : tx('portal.ej.notaslateral.ver_notas')}
             </button>
 
             {verNotas && (
@@ -225,7 +256,7 @@ export function NotasLateral({ pasoActualId, notas, onAgregar, onEliminar, onEdi
                       background: 'none', border: 'none', color: MUTED, cursor: 'pointer',
                       fontSize: 13, padding: '2px 4px', lineHeight: 1,
                       opacity: 0.3, transition: 'opacity 150ms ease',
-                    }} onMouseEnter={e => { e.currentTarget.style.opacity = '1'; }} onMouseLeave={e => { e.currentTarget.style.opacity = '0.3'; }} aria-label="Eliminar">✕</button>
+                    }} onMouseEnter={e => { e.currentTarget.style.opacity = '1'; }} onMouseLeave={e => { e.currentTarget.style.opacity = '0.3'; }} aria-label={tx('portal.ej.notaslateral.eliminar')}>✕</button>
                   </div>
                 ))}
               </div>
@@ -237,7 +268,7 @@ export function NotasLateral({ pasoActualId, notas, onAgregar, onEliminar, onEdi
   );
 }
 
-const ETIQUETA_TIPO = { video: 'Vídeo', quiz: 'Cuestionario', define: 'Definiciones', desliza: 'Identifica temperamentos', identifica: 'Diagrama', reflexion_piramide: 'Reflexión', test_profundo: 'Autoexamen', retos_temperamento: 'Retos', temperamento_magnanimidad: 'Temperamento', test_caracter: 'Test de carácter', test_corazon: 'Test del corazón', armonia_temperamento: 'Armonía', objetivos_corazon: 'Objetivos', proyecto_mision: 'Proyecto' };
+const ETIQUETA_TIPO = perezoso(() => ({ video: tx('portal.ej.comun.video'), quiz: tx('portal.ej.comun.cuestionario'), define: tx('portal.ej.comun.definiciones'), desliza: tx('portal.ej.comun.identifica_temperamentos'), identifica: tx('portal.ej.comun.diagrama'), reflexion_piramide: tx('portal.ej.comun.reflexion'), test_profundo: tx('portal.ej.comun.autoexamen'), retos_temperamento: tx('portal.ej.comun.retos'), temperamento_magnanimidad: tx('portal.ej.comun.temperamento'), test_caracter: tx('portal.ej.comun.test_de_caracter'), test_corazon: tx('portal.ej.comun.test_del_corazon'), armonia_temperamento: tx('portal.ej.comun.armonia'), objetivos_corazon: tx('portal.ej.comun.objetivos'), proyecto_mision: tx('portal.ej.comun.proyecto') }));
 
 export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgregar, onEliminar, onEditar, pasos }) {
   const desbloqueadas = leccionesDesbloqueadas(videos, completados);
@@ -271,11 +302,9 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
   const editorRef = useRef(null);
   const [verPasadas, setVerPasadas] = useState(false);
   const [filtro, setFiltro] = useState(headerVideos[0]?.id ?? pasoActualId);
-  const [guardado, setGuardado] = useState(false);
   const [editandoId, setEditandoId] = useState(null);
   const [textoEdicion, setTextoEdicion] = useState('');
-  const notaActualRef = useRef(null);
-  const autoSaveTimer = useRef(null);
+  const { guardado, handleInput, handleKeyDown, clickGuardar } = useEditorNota({ editorRef, pasoActualId, onAgregar, onEditar });
 
   const totalNotas = Object.values(notas).reduce((s, arr) => s + arr.length, 0);
   const filtroMV = (() => {
@@ -284,63 +313,6 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
   })();
   const idsDelModulo = moduloGrupos[filtroMV] ?? [filtro];
   const notasDelFiltro = idsDelModulo.flatMap(id => (notas[id] ?? []).map(n => ({ ...n, _pasoId: id }))).slice().reverse();
-
-  useEffect(() => {
-    if (!editorRef.current) return;
-    try {
-      const draft = localStorage.getItem(DRAFT_PREFIX + pasoActualId);
-      if (draft) editorRef.current.innerHTML = draft;
-    } catch {}
-  }, [pasoActualId]);
-
-  function getTexto() {
-    if (!editorRef.current) return '';
-    return editorRef.current.innerHTML.replace(/<br\s*\/?>\s*$/i, '').trim();
-  }
-
-  function getTextoPlano() {
-    if (!editorRef.current) return '';
-    return editorRef.current.innerText.trim();
-  }
-
-  const guardarNota = useCallback(() => {
-    const html = getTexto();
-    const plano = getTextoPlano();
-    if (!plano || !pasoActualId) return;
-
-    if (notaActualRef.current && onEditar) {
-      onEditar(pasoActualId, notaActualRef.current, html);
-    } else {
-      onAgregar(pasoActualId, html);
-      const lista = notas[pasoActualId] ?? [];
-      const nueva = lista[lista.length - 1];
-      if (nueva) notaActualRef.current = nueva.id;
-    }
-    setGuardado(true);
-    setTimeout(() => setGuardado(false), 2500);
-    try { localStorage.removeItem(DRAFT_PREFIX + pasoActualId); } catch {}
-  }, [pasoActualId, onAgregar, onEditar, notas]);
-
-  function handleInput() {
-    try { localStorage.setItem(DRAFT_PREFIX + pasoActualId, getTexto()); } catch {}
-    if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-    autoSaveTimer.current = setTimeout(() => {
-      guardarNota();
-    }, 3000);
-  }
-
-  function handleKeyDown(e) {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-      guardarNota();
-    }
-  }
-
-  function clickGuardar() {
-    if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
-    guardarNota();
-  }
 
   function iniciarEdicion(nota) {
     setEditandoId(nota.id);
@@ -360,7 +332,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
   return (
     <section className="vl-notas-editor" style={{ ...tarjeta, marginTop: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-        <div style={eyebrow}>Bloc de notas</div>
+        <div style={eyebrow}>{tx('portal.ej.comun.bloc_de_notas')}</div>
         {totalNotas > 0 && (
           <button
             type="button"
@@ -374,7 +346,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
             }}
           >
             <IconoLupa />
-            {verPasadas ? 'Ocultar notas pasadas' : 'Ver notas pasadas'}
+            {verPasadas ? tx('portal.ej.blocdenotas.ocultar_notas_pasadas') : tx('portal.ej.blocdenotas.ver_notas_pasadas')}
           </button>
         )}
       </div>
@@ -389,7 +361,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
           contentEditable
           onInput={handleInput}
           onKeyDown={handleKeyDown}
-          data-placeholder="Escribe una reflexión…"
+          data-placeholder={tx('portal.ej.comun.escribe_una_reflexion')}
           style={{
             width: '100%', padding: '14px 16px',
             border: 'none', outline: 'none',
@@ -407,23 +379,17 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <BotonesFormato editorRef={editorRef} />
           {guardado && (
-            <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: SUCCESS_DK }}>✓ Guardado</span>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 16, color: SUCCESS_DK }}>{tx('portal.ej.comun.guardado')}</span>
           )}
         </div>
         <button
           type="button"
           onClick={clickGuardar}
-          style={{
-            fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600,
-            color: PAPER,
-            background: GOLD_REF,
-            border: 'none', borderRadius: 0, padding: '10px 22px',
-            cursor: 'pointer',
-            transition: 'background 200ms ease, color 200ms ease',
-            letterSpacing: '0.02em',
-          }}
+          // Contorno dorado y fondo claro: no debe confundirse con Empezar/Siguiente (dorado relleno),
+          // que avanzan de paso (Álvaro, 1-dic-2026).
+          style={{ ...botonContorno, ...TAM_BOTON_TARJETA, ...BORDE_GUARDAR }}
         >
-          Guardar nota
+          {tx('portal.ej.blocdenotas.guardar_nota')}
         </button>
       </div>
 
@@ -446,14 +412,14 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
           >
             {headerVideos.map((v) => (
               <option key={v.id} value={v.id}>
-                Módulo {moduloVisual(v, videos)} — {v.titulo}
+                {tx('portal.ej.blocdenotas.modulo')} {moduloVisual(v, videos)} — {v.titulo}
               </option>
             ))}
           </select>
 
           {notasDelFiltro.length === 0 && (
             <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: MUTED, fontStyle: 'italic', margin: 0 }}>
-              Sin notas en esta lección.
+              {tx('portal.ej.blocdenotas.sin_notas_en_esta_leccion')}
             </p>
           )}
 
@@ -471,7 +437,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
                       fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: GOLD_REF_DK,
                       marginBottom: 4,
                     }}>
-                      {ETIQUETA_TIPO[pasosMap[nota._pasoId].tipo] ?? 'Ejercicio'}: {pasosMap[nota._pasoId].titulo}
+                      {ETIQUETA_TIPO[pasosMap[nota._pasoId].tipo] ?? tx('portal.ej.comun.ejercicio')}: {pasosMap[nota._pasoId].titulo}
                     </div>
                   )}
                   <div style={{
@@ -501,14 +467,14 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
                           color: PAPER, background: GOLD_REF, border: 'none',
                           padding: '6px 16px', cursor: 'pointer',
                         }}>
-                          Guardar
+                          {tx('portal.ej.comun.guardar')}
                         </button>
                         <button type="button" onClick={() => setEditandoId(null)} style={{
                           fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600,
                           color: MUTED, background: 'none', border: `1px solid ${LINE}`,
                           padding: '6px 16px', cursor: 'pointer',
                         }}>
-                          Cancelar
+                          {tx('portal.ej.comun.cancelar')}
                         </button>
                       </div>
                     </div>
@@ -535,7 +501,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
                         }}
                         onMouseEnter={e => { e.currentTarget.style.opacity = '1'; }}
                         onMouseLeave={e => { e.currentTarget.style.opacity = '0.4'; }}
-                        aria-label="Editar nota"
+                        aria-label={tx('portal.ej.blocdenotas.editar_nota')}
                       >
                         <IconoLapiz />
                       </button>
@@ -550,7 +516,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
                         }}
                         onMouseEnter={e => { e.currentTarget.style.opacity = '1'; }}
                         onMouseLeave={e => { e.currentTarget.style.opacity = '0.4'; }}
-                        aria-label="Eliminar nota"
+                        aria-label={tx('portal.ej.blocdenotas.eliminar_nota')}
                       >
                         ✕
                       </button>

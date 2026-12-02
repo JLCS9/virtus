@@ -1,0 +1,4338 @@
+{
+ "version": "2.0.0",
+ "fecha": "2026-11-23",
+ "idioma": "en",
+ "descripcion": "Virtus challenge library. Fully replaces the previous library (40 challenges per temperament).",
+ "virtudes": [
+  {
+   "codigo": "PRU",
+   "id": "prudencia",
+   "nombre": "Prudence",
+   "aspectos": [
+    "decision",
+    "deliberacion"
+   ]
+  },
+  {
+   "codigo": "FOR",
+   "id": "fortaleza",
+   "nombre": "Courage",
+   "aspectos": [
+    "audacia",
+    "resistencia"
+   ]
+  },
+  {
+   "codigo": "DOM",
+   "id": "dominio",
+   "nombre": "Self-mastery",
+   "aspectos": [
+    "estimulo",
+    "sometimiento"
+   ]
+  },
+  {
+   "codigo": "JUS",
+   "id": "justicia",
+   "nombre": "Justice",
+   "aspectos": [
+    "bien_comun",
+    "comunion"
+   ]
+  },
+  {
+   "codigo": "MAG",
+   "id": "magnanimidad",
+   "nombre": "Magnanimity",
+   "aspectos": [
+    "accion",
+    "contemplacion"
+   ]
+  },
+  {
+   "codigo": "HUM",
+   "id": "humildad",
+   "nombre": "Humility",
+   "aspectos": [
+    "conocimiento_de_si",
+    "servir"
+   ]
+  }
+ ],
+ "temperamentos": [
+  {
+   "codigo": "COL",
+   "id": "colerico",
+   "nombre": "Choleric"
+  },
+  {
+   "codigo": "MEL",
+   "id": "melancolico",
+   "nombre": "Melancholic"
+  },
+  {
+   "codigo": "SAN",
+   "id": "sanguineo",
+   "nombre": "Sanguine"
+  },
+  {
+   "codigo": "FLE",
+   "id": "flematico",
+   "nombre": "Phlegmatic"
+  }
+ ],
+ "ambitos": [
+  {
+   "id": "profesional",
+   "nombre": "Work or studies",
+   "requiere_ocupacion": [
+    "estudio",
+    "trabajo"
+   ]
+  },
+  {
+   "id": "familiar",
+   "nombre": "Family"
+  },
+  {
+   "id": "social",
+   "nombre": "Friends and community"
+  },
+  {
+   "id": "personal",
+   "nombre": "For me"
+  }
+ ],
+ "condiciones": [
+  "dirige_personas",
+  "tiene_hijos",
+  "vive_en_pareja"
+ ],
+ "aspectos": [
+  {
+   "id": "deliberacion",
+   "nombre": "Deliberation"
+  },
+  {
+   "id": "decision",
+   "nombre": "Decision"
+  },
+  {
+   "id": "resistencia",
+   "nombre": "Resistance"
+  },
+  {
+   "id": "audacia",
+   "nombre": "Audacity"
+  },
+  {
+   "id": "sometimiento",
+   "nombre": "Subjection of the lower passions"
+  },
+  {
+   "id": "estimulo",
+   "nombre": "Stimulation of the noble passions"
+  },
+  {
+   "id": "comunion",
+   "nombre": "Communion"
+  },
+  {
+   "id": "bien_comun",
+   "nombre": "Common good"
+  },
+  {
+   "id": "contemplacion",
+   "nombre": "Contemplation"
+  },
+  {
+   "id": "accion",
+   "nombre": "Action"
+  },
+  {
+   "id": "conocimiento_de_si",
+   "nombre": "Self-knowledge"
+  },
+  {
+   "id": "servir",
+   "nombre": "Serving others"
+  }
+ ],
+ "tipos": [
+  {
+   "dominante": "colerico",
+   "secundario": null,
+   "virtud_desafio": "Humility",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "colerico",
+   "secundario": "melancolico",
+   "virtud_desafio": "Fraternal humility",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": "servir"
+  },
+  {
+   "dominante": "colerico",
+   "secundario": "sanguineo",
+   "virtud_desafio": "Fundamental humility",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": "conocimiento_de_si"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": null,
+   "virtud_desafio": "Audacity",
+   "casilla": "FOR-MEL",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": "colerico",
+   "virtud_desafio": "Fraternal humility",
+   "casilla": "HUM-MEL",
+   "filtro_aspecto": "servir"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": "flematico",
+   "virtud_desafio": "Audacity",
+   "casilla": "FOR-MEL",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": null,
+   "virtud_desafio": "Resistance",
+   "casilla": "FOR-SAN",
+   "filtro_aspecto": "resistencia"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": "colerico",
+   "virtud_desafio": "Fundamental humility",
+   "casilla": "HUM-SAN",
+   "filtro_aspecto": "conocimiento_de_si"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": "flematico",
+   "virtud_desafio": "Magnanimity",
+   "casilla": "MAG-SAN",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "flematico",
+   "secundario": null,
+   "virtud_desafio": "Magnanimity",
+   "casilla": "MAG-FLE",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "flematico",
+   "secundario": "melancolico",
+   "virtud_desafio": "Audacity",
+   "casilla": "FOR-FLE",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "flematico",
+   "secundario": "sanguineo",
+   "virtud_desafio": "Magnanimity",
+   "casilla": "MAG-FLE",
+   "filtro_aspecto": null
+  }
+ ],
+ "casillas": [
+  {
+   "id": "PRU-COL",
+   "virtud": "prudencia",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Deliberate before deciding and ask for advice.",
+   "retos": [
+    {
+     "id": "PRU-COL-01",
+     "aspecto": "deliberacion",
+     "texto_base": "Before deciding something today, ask for advice from someone who knows the subject and listen to them to the end.",
+     "fuente": "DTC cap. 3: debe aprender a pedir consejo de forma habitual. Test P5",
+     "variantes": [
+      {
+       "id": "PRU-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Before making a decision at work or in your studies, ask a colleague who knows the subject for advice and listen to them to the end.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Before deciding something that affects your family, ask the person it affects for their view and listen to them to the end.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Before deciding on a plan with friends, ask what they prefer and take it into account.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-PER",
+       "ambito": "personal",
+       "texto": "Before making a personal decision today, tell someone you trust and ask for their opinion.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-02",
+     "aspecto": "deliberacion",
+     "texto_base": "When faced with a decision you would want to make on the spot today, wait an hour and review the facts before deciding.",
+     "fuente": "DTC cap. 3: «corre hacia la decisión»; debe moderar su impaciencia natural",
+     "variantes": [
+      {
+       "id": "PRU-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "When faced with a decision at work or in your studies that you would want to make on the spot, wait an hour and review the facts before deciding.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "If something comes up at home today that you would want to settle instantly, wait an hour and review the facts before deciding.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Faced with a purchase or personal decision you would want to make on the spot today, wait an hour and think it over again.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Before deciding something, write down what you know for certain and what you are only assuming.",
+     "fuente": "CCT: distinguir entre hechos y opiniones. Test P1",
+     "variantes": [
+      {
+       "id": "PRU-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Before deciding something at work or in your studies, write down what you know for certain and what you are only assuming.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Before reacting to something you are told about a family member, check with that person what really happened.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Before taking as true something you have been told about a friend, ask the friend.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-PER",
+       "ambito": "personal",
+       "texto": "About a personal matter you have on your hands, write down what you know for certain and what you are only assuming.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-04",
+     "aspecto": "deliberacion",
+     "texto_base": "Today, seek out someone who thinks differently from you about an issue and listen to their reasons without rebutting them.",
+     "fuente": "CCT: percibir las opiniones contrarias como información que enriquece la deliberación",
+     "variantes": [
+      {
+       "id": "PRU-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Today, seek out a colleague who thinks differently from you about a matter at work or in your studies and listen to their reasons without rebutting them.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member who sees things differently why they think that way, and listen without rebutting.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-04-SOC",
+       "ambito": "social",
+       "texto": "In a conversation with friends, ask the person who disagrees with you to explain their reasons, and don't rebut them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Acknowledge a decision you made too hastily and say what you should have asked beforehand.",
+     "fuente": "DTC cap. 3: «primero dispara y luego pregunta»",
+     "variantes": [
+      {
+       "id": "PRU-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Admit to a colleague a decision you made too hastily and say what you should have asked beforehand.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Admit to a family member a decision you made without involving them, and ask how they see it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-05-PER",
+       "ambito": "personal",
+       "texto": "Review a recent decision you made in haste and note what you would have seen if you had asked beforehand.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-06",
+     "aspecto": "decision",
+     "texto_base": "If something you decided goes wrong today, take responsibility yourself without blaming anyone.",
+     "fuente": "Test P8. CPG: asumir la responsabilidad personal de las decisiones",
+     "variantes": [
+      {
+       "id": "PRU-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "If something you decided at work or in your studies goes wrong today, take responsibility yourself without blaming anyone.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "If something goes wrong at home today because of a decision of yours, say so first and don't look for culprits.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-06-SOC",
+       "ambito": "social",
+       "texto": "If a plan you proposed to your friends goes wrong, take responsibility yourself with good humor.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-MEL",
+   "virtud": "prudencia",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Decide without waiting for absolute certainty.",
+   "retos": [
+    {
+     "id": "PRU-MEL-01",
+     "aspecto": "decision",
+     "texto_base": "Make a small decision today in under five minutes and don't revisit it.",
+     "fuente": "DTC cap. 4: tendencia a la indecisión. Test P6",
+     "variantes": [
+      {
+       "id": "PRU-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Make a small decision today at work or in your studies in under five minutes and don't revisit it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Decide something small at home today in under five minutes, and don't revisit it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "When it's time today to choose a plan with friends, propose one on the spot.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Make a small personal decision today in under five minutes and don't revisit it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-02",
+     "aspecto": "decision",
+     "texto_base": "Set a deadline for a pending decision and decide before that time.",
+     "fuente": "DTC cap. 4: a Hamlet siempre «le falta información»",
+     "variantes": [
+      {
+       "id": "PRU-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Set a deadline for a pending decision at work or in your studies and decide before that time.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Set a deadline for a pending family decision and tell the people it affects today.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-02-PER",
+       "ambito": "personal",
+       "texto": "Set a deadline for a personal decision you have been thinking about for a while and decide before that time.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Faced with a difficulty today, name three good aspects of the situation before judging it.",
+     "fuente": "DTC cap. 4: exagera las dificultades; necesita realismo y optimismo",
+     "variantes": [
+      {
+       "id": "PRU-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Faced with a difficulty today at work or in your studies, write down three good aspects of the situation before judging it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Faced with a problem at home, first say out loud what is working.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "When a friend suggests something, first say what you like about the idea before pointing out the drawbacks.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-PER",
+       "ambito": "personal",
+       "texto": "About something that worries you today, write down three good aspects of the situation.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-04",
+     "aspecto": "decision",
+     "texto_base": "Get something you have already decided underway today, even if the plan isn't perfect.",
+     "fuente": "DTC cap. 4 (cita de Drucker): cuanto mejor es un hombre, más errores comete. Test P7",
+     "variantes": [
+      {
+       "id": "PRU-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Get something you have already decided at work or in your studies underway today, even if the plan isn't perfect.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Get underway today something you already decided at home that still hasn't started.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Start today something personal you have already decided to do, without waiting for the ideal moment.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Ask a sensible, optimistic person how they see an issue that worries you.",
+     "fuente": "DTC cap. 4: tendencia al pesimismo. Test P5",
+     "variantes": [
+      {
+       "id": "PRU-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a sensible, optimistic colleague how they see a matter at work or in your studies that worries you.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member who tends to see the bright side how they see something that worries you.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Tell a sensible friend something that worries you and ask how they see it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-06",
+     "aspecto": "decision",
+     "texto_base": "Faced with a decision you fear, say “if I'm wrong, I'll fix it” and decide today.",
+     "fuente": "DTC cap. 4: debe vencer su miedo a lo desconocido y habituarse a asumir riesgos",
+     "variantes": [
+      {
+       "id": "PRU-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Faced with a decision at work or in your studies that you fear, say “if I'm wrong, I'll fix it” and decide today.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Faced with a family decision you fear, say “if we're wrong, we'll fix it” and decide today.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Faced with a personal decision you fear, say “if I'm wrong, I'll fix it” and decide today.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-SAN",
+   "virtud": "prudencia",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Overcome superficiality and face reality head-on.",
+   "retos": [
+    {
+     "id": "PRU-SAN-01",
+     "aspecto": "deliberacion",
+     "texto_base": "Before committing to something today, estimate how much time and effort it will demand of you.",
+     "fuente": "DTC cap. 5: tiende a subestimar las dificultades",
+     "variantes": [
+      {
+       "id": "PRU-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Before accepting an assignment today at work or in your studies, note down how much time and effort it will demand of you.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Before promising something at home today, think about exactly when you will do it, and say so.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-SOC",
+       "ambito": "social",
+       "texto": "Before saying “yes” to a plan, look at your calendar and check that you can follow through.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Before starting something new today, note down how much time and effort it will demand of you.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-02",
+     "aspecto": "deliberacion",
+     "texto_base": "Before saying “it'll turn out fine,” name two things that could go wrong and how you would handle them.",
+     "fuente": "DTC cap. 5: «¡Créeme, esto va a funcionar!», afirma sin pensar seriamente lo que dice",
+     "variantes": [
+      {
+       "id": "PRU-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Before assuming something at work or in your studies will turn out fine, name two things that could fail and how you would handle them.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Before a family plan, think of two things that could go awry and prepare for them.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-SOC",
+       "ambito": "social",
+       "texto": "Before organizing something with friends, think of two things that could fail and sort them out beforehand.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "About a personal project, name two things that could go wrong and how you would handle them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Get thoroughly informed about an issue before giving an opinion or deciding about it.",
+     "fuente": "DTC cap. 5: debe vencer la superficialidad en la deliberación",
+     "variantes": [
+      {
+       "id": "PRU-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Spend half an hour studying a matter at work or in your studies in depth before giving an opinion on it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Today, before giving an opinion on a topic in a conversation, simply say what you don't know about it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-03-PER",
+       "ambito": "personal",
+       "texto": "Spend half an hour getting thoroughly informed about a personal decision before making it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-04",
+     "aspecto": "deliberacion",
+     "texto_base": "Ask a prudent person to tell you what you are not seeing in an issue.",
+     "fuente": "Test P5. DTC cap. 5: superficialidad",
+     "variantes": [
+      {
+       "id": "PRU-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a prudent colleague to tell you what you are not seeing in a matter at work or in your studies.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member to tell you frankly what you are not seeing in a decision of yours.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Ask a candid friend to tell you what you are not seeing in something you are planning.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Today, name an uncomfortable truth you have been avoiding looking at.",
+     "fuente": "CCT: debe aprender a mirar la realidad a los ojos. Test P3",
+     "variantes": [
+      {
+       "id": "PRU-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Today, name a problem at work or in your studies that you have been avoiding looking at and take a first step to face it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Today, name an issue at home that you have been avoiding looking at and talk it over with the right person.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Write down today a truth about yourself that is hard for you to accept.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-06",
+     "aspecto": "decision",
+     "texto_base": "Follow through today on a decision you made, even if it has lost its novelty.",
+     "fuente": "Test P7. DTC cap. 5: inestabilidad",
+     "variantes": [
+      {
+       "id": "PRU-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Follow through today on a decision you made at work or in your studies, even if it has lost its novelty.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Stick today to a decision you made together at home, even if you no longer feel like it.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Follow through today on a personal resolution you made, even if it has lost its novelty.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-FLE",
+   "virtud": "prudencia",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Make up your mind despite the fear of making mistakes.",
+   "retos": [
+    {
+     "id": "PRU-FLE-01",
+     "aspecto": "decision",
+     "texto_base": "Decide something today that you have been analyzing for a long time.",
+     "fuente": "DTC cap. 6: piensa con eficacia, pero le cuesta decidirse",
+     "variantes": [
+      {
+       "id": "PRU-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Decide today something at work or in your studies that you have been analyzing for a long time.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Decide today something at home that you have been turning over for a long time.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Decide today a personal matter you have been analyzing for a long time.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-02",
+     "aspecto": "decision",
+     "texto_base": "Set a date for a pending decision and tell someone so you hold yourself to it.",
+     "fuente": "DTC cap. 6: la esencia de la prudencia no es la deliberación, sino la decisión",
+     "variantes": [
+      {
+       "id": "PRU-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Set a date for a pending decision at work or in your studies and tell a colleague.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Set a date for a pending family decision and tell the person it affects.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend which decision you have pending and by when you will make it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-03",
+     "aspecto": "decision",
+     "texto_base": "When someone asks what you prefer today, choose instead of saying “I don't mind.”",
+     "fuente": "DTC cap. 6: se adecúa a las exigencias de los que le rodean",
+     "variantes": [
+      {
+       "id": "PRU-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "When you are asked for your preference today at work or in your studies, state it clearly.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "When you are asked at home today what you prefer, choose instead of saying “I don't mind.”",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "When your friends ask today what to do, propose something yourself instead of saying “I don't mind.”",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-04",
+     "aspecto": "decision",
+     "texto_base": "Carry out a decision you have already made today without reviewing it again.",
+     "fuente": "CCT: la prudencia no es inacción cautelosa, sino acción inteligente",
+     "variantes": [
+      {
+       "id": "PRU-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Carry out a decision already made at work or in your studies today without reviewing it again.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Carry out today something you already decided at home, without discussing it again.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Carry out a personal decision already made today, without reviewing it again.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-05",
+     "aspecto": "decision",
+     "texto_base": "If you are asked for your opinion today, give a clear recommendation instead of “it depends.”",
+     "fuente": "DTC cap. 6: le aterra la idea de equivocarse",
+     "variantes": [
+      {
+       "id": "PRU-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "If you are asked for your opinion today at work or in your studies, give a clear recommendation instead of “it depends.”",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "If a family member asks you for advice, tell them clearly what you would do.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "If a friend asks you for advice, tell them clearly what you would do.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-06",
+     "aspecto": "decision",
+     "texto_base": "Between two options, choose today the one you think is better, even if it isn't the safest.",
+     "fuente": "DTC cap. 6: Schuman, tímido por temperamento, tomó decisiones arriesgadas",
+     "variantes": [
+      {
+       "id": "PRU-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Between two options at work or in your studies, choose today the one you think is better, even if it isn't the safest.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "In a decision at home, defend the option you think is better even if it isn't the most comfortable.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-06-PER",
+       "ambito": "personal",
+       "texto": "In a personal matter, choose today the option you think is better, even if it isn't the safest.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-COL",
+   "virtud": "fortaleza",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Make sure your ends and your means are just.",
+   "retos": [
+    {
+     "id": "FOR-COL-01",
+     "aspecto": "audacia",
+     "texto_base": "Before pushing an objective today, ask yourself whether the way you are achieving it respects the people involved.",
+     "fuente": "DTC cap. 3: solo debe asegurarse de que sus objetivos y sus medios sean justos",
+     "variantes": [
+      {
+       "id": "FOR-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Before pushing an objective today at work or in your studies, ask yourself whether the way you are achieving it respects the people involved.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Before imposing something at home today, ask yourself whether the way you do it respects your family.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Before carrying a plan through with friends, check that you aren't running over anyone.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-02",
+     "aspecto": "audacia",
+     "texto_base": "Achieve a result today without pressuring anyone or running over anyone.",
+     "fuente": "CCT: la fortaleza es expresión de una voluntad buena, que respeta la dignidad de las personas",
+     "variantes": [
+      {
+       "id": "FOR-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Achieve a result today at work or in your studies without pressuring anyone or running over anyone.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-02-PRO2",
+       "ambito": "profesional",
+       "texto": "Move a team objective forward today without raising your voice or rushing anyone.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "FOR-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Get something done at home today by asking nicely, without pressure.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-03",
+     "aspecto": "resistencia",
+     "texto_base": "Review a fight you are waging: if it is about winning and not about something just, give way today.",
+     "fuente": "DTC cap. 3: en Pablo, antes de su conversión, había tenacidad más que fortaleza",
+     "variantes": [
+      {
+       "id": "FOR-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Review an argument you are having at work or in your studies: if it is about winning and not about something just, give way today.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Review an argument you are having at home: if it is about being right and not about something just, give way today.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Review an argument with a friend: if it is about winning and not about something just, give way today.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-04",
+     "aspecto": "audacia",
+     "texto_base": "Defend something just today, even if it doesn't benefit you.",
+     "fuente": "Test C2, C3. DTC cap. 3: la fortaleza está orientada hacia el bien",
+     "variantes": [
+      {
+       "id": "FOR-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Defend something just today at work or in your studies, even if it doesn't benefit you.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Today at home, concede that the person who is right is right, even if it isn't you.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Today, defend before your friends someone who isn't present.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-05",
+     "aspecto": "resistencia",
+     "texto_base": "Today, patiently accept a pace slower than yours, without taking charge.",
+     "fuente": "DTC cap. 3: tiende a despreciar a los que son menos enérgicos que él",
+     "variantes": [
+      {
+       "id": "FOR-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Patiently accept today the pace of a colleague slower than you, without taking the task away from them.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Patiently accept today the pace of a family member, without doing it for them.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Let your friends set the pace of the plan today, without speeding it up.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-06",
+     "aspecto": "audacia",
+     "texto_base": "Tell the truth today in a situation where staying silent would suit you.",
+     "fuente": "Test C3, C4. CPG: tener claros los ideales que se defienden",
+     "variantes": [
+      {
+       "id": "FOR-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Tell the truth today at work or in your studies in a situation where staying silent would suit you.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Tell today at home a truth that makes you look bad.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend today what you really think, even if it doesn't suit you.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-PER",
+       "ambito": "personal",
+       "texto": "Write down today an objective you are pursuing and check whether the means you use are entirely just; change one.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-MEL",
+   "virtud": "fortaleza",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Take risks and move from dreaming to doing.",
+   "retos": [
+    {
+     "id": "FOR-MEL-01",
+     "aspecto": "audacia",
+     "texto_base": "Make a decision today that you have been putting off for a while and take the first step before the day ends.",
+     "fuente": "DTC cap. 7: no tardes en poner por obra tus decisiones",
+     "variantes": [
+      {
+       "id": "FOR-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Make a decision today at work or in your studies that you have been putting off for a while and take the first step before the day ends.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Make a family decision today that you have been putting off for a while and take the first step before the day ends.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Make a personal decision today that you have been putting off for a while and take the first step before the day ends.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-02",
+     "aspecto": "audacia",
+     "texto_base": "Share with someone an idea or project you have kept to yourself until now.",
+     "fuente": "DTC cap. 7: comparte con todo el mundo lo que tienes en tu interior",
+     "variantes": [
+      {
+       "id": "FOR-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Share with a colleague an idea you have kept to yourself until now.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member about a project or hope you have kept to yourself until now.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend about an idea or project you have kept to yourself until now.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-03",
+     "aspecto": "audacia",
+     "texto_base": "Hand in or show something you consider “not yet perfect.”",
+     "fuente": "DTC cap. 4: teme la acción, donde se manifiesta la imperfección. CCT: aprender a no ser perfecto",
+     "variantes": [
+      {
+       "id": "FOR-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Hand in or show today a piece of work you consider “not yet perfect.”",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Show a family member something you have made that you consider “not yet perfect.”",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Show a friend something you have made that you consider “not yet perfect.”",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-04",
+     "aspecto": "audacia",
+     "texto_base": "Start a conversation with someone you don't know or barely talk to.",
+     "fuente": "DTC cap. 7: no te aísles, ve al encuentro de la gente",
+     "variantes": [
+      {
+       "id": "FOR-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Start a conversation with a colleague you barely talk to.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Call or write to a relative you barely talk to.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Start a conversation with someone you don't know.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-05",
+     "aspecto": "audacia",
+     "texto_base": "Do something today that you have never done, even if it is small.",
+     "fuente": "DTC cap. 4: debe vencer su miedo a lo desconocido y habituarse a asumir riesgos",
+     "variantes": [
+      {
+       "id": "FOR-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Volunteer today at work or in your studies for a task you have never done.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Suggest at home doing something you have never done together.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Suggest to your friends a plan you have never done before.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-PER",
+       "ambito": "personal",
+       "texto": "Do something today that you have never done, even if it is small.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-06",
+     "aspecto": "audacia",
+     "texto_base": "Write your dream in one sentence and do one concrete thing today that brings it closer.",
+     "fuente": "DTC cap. 7: transforma tu sueño en misión y recuérdate esta misión cada día",
+     "variantes": [
+      {
+       "id": "FOR-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Write in one sentence what you would like to achieve with your work or studies and take a concrete step toward it today.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Write in one sentence what you dream for your family and do one concrete thing today that brings it closer.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Write your dream in one sentence and do one concrete thing today that brings it closer.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-SAN",
+   "virtud": "fortaleza",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Finish what you start; lay the last stone.",
+   "retos": [
+    {
+     "id": "FOR-SAN-01",
+     "aspecto": "resistencia",
+     "texto_base": "Finish a half-done task before starting another, taking care over the details.",
+     "fuente": "DTC cap. 7: termina el trabajo que te ocupa, cuidando los detalles. Test C9",
+     "variantes": [
+      {
+       "id": "FOR-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Finish a half-done task at work or in your studies before starting another, taking care over the details.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Finish a half-done task at home before starting another, taking care over the details.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Finish something personal you left half done before starting something else.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-02",
+     "aspecto": "resistencia",
+     "texto_base": "Do the most important thing of the day first; the enjoyable things afterwards.",
+     "fuente": "DTC cap. 7: haz primero lo que es importante y, lo que es agradable, hazlo después",
+     "variantes": [
+      {
+       "id": "FOR-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Start your working day today with the most important task, not the most enjoyable one.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Today at home, first do what needs doing and then what you feel like doing.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Do the most important thing on your personal list first today; the enjoyable things afterwards.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-03",
+     "aspecto": "resistencia",
+     "texto_base": "Fulfill a commitment you gave your word on and haven't yet kept.",
+     "fuente": "CCT: la resistencia es amor fiel que se manifiesta en obras y no solo en palabras",
+     "variantes": [
+      {
+       "id": "FOR-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Fulfill today something you promised a colleague and haven't yet done.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Fulfill today something you promised at home and haven't yet done.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-03-FAM2",
+       "ambito": "familiar",
+       "texto": "Fulfill today something you promised your children and haven't yet done.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "FOR-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Fulfill today something you promised a friend and haven't yet done.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-04",
+     "aspecto": "resistencia",
+     "texto_base": "Kindly say something you need to tell someone, even if it makes you uncomfortable.",
+     "fuente": "DTC cap. 7: corrige con caridad, incluso si te cuesta. Cap. 5: le incomodan los conflictos",
+     "variantes": [
+      {
+       "id": "FOR-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Kindly tell a colleague something you need to tell them, even if it makes you uncomfortable.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-04-PRO2",
+       "ambito": "profesional",
+       "texto": "Kindly correct someone on your team today on something you need to tell them, even if it's hard for you.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "FOR-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Kindly tell a family member something you need to tell them, even if it makes you uncomfortable.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Kindly tell a friend something you need to tell them, even if you fear they will take it badly.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-05",
+     "aspecto": "resistencia",
+     "texto_base": "Bear a setback today with good humor, without complaining to anyone.",
+     "fuente": "DTC cap. 7: soporta con buen humor las contrariedades, grandes y pequeñas",
+     "variantes": [
+      {
+       "id": "FOR-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Bear a setback today at work or in your studies with good humor, without complaining to anyone.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Bear a setback at home today with good humor, without complaining to anyone.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "If a plan with friends goes awry today, take it with good humor and without complaining.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Bear a nuisance today (tiredness, waiting, bad weather) with good humor, without complaining to anyone.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-06",
+     "aspecto": "resistencia",
+     "texto_base": "Keep to the routine you had set for yourself today, even if you don't feel like it.",
+     "fuente": "CCT: la rutina le paraliza; está llamado a practicar estabilidad y fidelidad",
+     "variantes": [
+      {
+       "id": "FOR-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Keep your work or study schedule today just as you planned it, even if something more tempting comes up.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Be faithful today to a family custom, even if you don't feel like it.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Play with your children today even if you are tired.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "FOR-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Keep to the personal routine you had set for yourself today (exercise, reading, a moment of silence), even if you don't feel like it.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-FLE",
+   "virtud": "fortaleza",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Break out of routine and the status quo; act despite the fear of making mistakes.",
+   "retos": [
+    {
+     "id": "FOR-FLE-01",
+     "aspecto": "audacia",
+     "texto_base": "Make a decision today without waiting to have all the information.",
+     "fuente": "DTC cap. 6: le aterra equivocarse; la esencia de la prudencia es decidir",
+     "variantes": [
+      {
+       "id": "FOR-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Make a decision today at work or in your studies without waiting to have all the information.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Make a decision at home today without waiting to have everything clear.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Make a personal decision today without waiting to have all the information.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-02",
+     "aspecto": "audacia",
+     "texto_base": "Give your opinion in a conversation where you would normally stay silent.",
+     "fuente": "DTC cap. 6: evita los conflictos a cualquier precio",
+     "variantes": [
+      {
+       "id": "FOR-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Give your opinion today in a meeting or in class, where you would normally stay silent.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Give your opinion in a conversation at home where you would normally stay silent.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Give your opinion among friends on a topic where you would normally stay silent.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-03",
+     "aspecto": "audacia",
+     "texto_base": "Propose a change or an improvement yourself, instead of waiting for someone else to propose it.",
+     "fuente": "CCT: debe mostrar iniciativa y creatividad. DTC cap. 6: le gusta el statu quo",
+     "variantes": [
+      {
+       "id": "FOR-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Propose a change or an improvement today at work or in your studies, instead of waiting for someone else to propose it.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Propose a change or an improvement at home today, instead of waiting for someone else to propose it.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Propose the plan to your friends yourself today, instead of waiting for someone else to propose it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-04",
+     "aspecto": "audacia",
+     "texto_base": "Change something in your routine today: do one thing in a new way.",
+     "fuente": "DTC cap. 6: se siente cómodo con la rutina y el statu quo",
+     "variantes": [
+      {
+       "id": "FOR-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Do a usual task at work or in your studies today in a new way.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Change a household habit today: suggest doing something in a new way.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Change something in your personal routine today: do one thing in a new way.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-05",
+     "aspecto": "audacia",
+     "texto_base": "Say “no” to something you don't agree with, calmly and without beating around the bush.",
+     "fuente": "DTC cap. 6: debe estar dispuesto a sacrificar la paz por un valor más elevado",
+     "variantes": [
+      {
+       "id": "FOR-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Say “no” at work or in your studies to something you don't agree with, calmly and without beating around the bush.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Say “no” at home to something you don't agree with, calmly and without beating around the bush.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Say “no” to a plan among friends that you don't agree with, calmly and without beating around the bush.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-06",
+     "aspecto": "audacia",
+     "texto_base": "Do something today in which you could be wrong and, if you are, keep going.",
+     "fuente": "CCT: vencer el miedo a equivocarse y entrenarse en asumir riesgos",
+     "variantes": [
+      {
+       "id": "FOR-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Do something today at work or in your studies in which you could be wrong and, if you are, keep going.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Try something today with friends that you haven't mastered, without fear of doing it badly.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-06-PER",
+       "ambito": "personal",
+       "texto": "Do something personal today in which you could be wrong and, if you are, keep going.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-COL",
+   "virtud": "dominio",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Master pride and anger; watch your tongue.",
+   "retos": [
+    {
+     "id": "DOM-COL-01",
+     "aspecto": "sometimiento",
+     "texto_base": "When you notice you are getting angry today, stay silent for ten seconds before answering.",
+     "fuente": "DTC cap. 3: inclinado a la ira; debe aprender a controlar su lengua. Test S4",
+     "variantes": [
+      {
+       "id": "DOM-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "When you notice today at work or in your studies that you are getting angry, stay silent for ten seconds before answering.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "When you notice today at home that you are getting angry, stay silent for ten seconds before answering.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-01-SOC",
+       "ambito": "social",
+       "texto": "When a friend contradicts you today and you feel yourself flaring up, stay silent for ten seconds before answering.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Don't raise your voice in any conversation today.",
+     "fuente": "Test S5. DTC cap. 3: la dulzura",
+     "variantes": [
+      {
+       "id": "DOM-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Don't raise your voice today in any conversation at work or in your studies.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Don't raise your voice at home today, whatever happens.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-02-FAM2",
+       "ambito": "familiar",
+       "texto": "Correct your children today without raising your voice.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "DOM-COL-02-SOC",
+       "ambito": "social",
+       "texto": "In an argument among friends, defend your position today without raising your voice.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-03",
+     "aspecto": "sometimiento",
+     "texto_base": "Faced with a delay or an obstacle today, respond calmly instead of in a rush.",
+     "fuente": "CCT: mostrar calma, serenidad y paciencia al remover los obstáculos",
+     "variantes": [
+      {
+       "id": "DOM-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Faced with a delay or an obstacle today at work or in your studies, respond calmly instead of in a rush.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "If something at home goes slower than you want today, wait calmly and without rushing anyone.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-03-PER",
+       "ambito": "personal",
+       "texto": "If something makes you wait today (a queue, a traffic jam, a reply), take it calmly.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-04",
+     "aspecto": "sometimiento",
+     "texto_base": "When you catch yourself comparing yourself with someone today, acknowledge something good about that person.",
+     "fuente": "CCT: el orgulloso se compara fácilmente con los demás",
+     "variantes": [
+      {
+       "id": "DOM-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "When you catch yourself comparing yourself with a colleague today, acknowledge something they do better than you.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "When you catch yourself judging a family member today for being slower than you, acknowledge something they do better than you.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-04-SOC",
+       "ambito": "social",
+       "texto": "When you catch yourself comparing yourself with a friend today, tell them something you admire about them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Let someone else have the last word today.",
+     "fuente": "Test H3. DTC cap. 3: no interpretar la opinión contraria como una declaración de guerra",
+     "variantes": [
+      {
+       "id": "DOM-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "In a conversation at work or in your studies, let someone else have the last word today.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "In a conversation at home, let someone else have the last word today.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-05-SOC",
+       "ambito": "social",
+       "texto": "In an argument among friends, let someone else have the last word today.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-06",
+     "aspecto": "estimulo",
+     "texto_base": "If you see someone treated unfairly today, come to their defense without losing your manners.",
+     "fuente": "CCT: no debe moderar su ira justa ante la injusticia. Test S9",
+     "variantes": [
+      {
+       "id": "DOM-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "If you see someone treated unfairly today at work or in your studies, come to their defense without losing your manners.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "If someone in your family is treated unfairly today, come to their defense without losing your manners.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-06-SOC",
+       "ambito": "social",
+       "texto": "If someone absent is spoken ill of among friends today, come to their defense without losing your manners.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-MEL",
+   "virtud": "dominio",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Master pessimism, anxiety, a critical spirit and touchiness.",
+   "retos": [
+    {
+     "id": "DOM-MEL-01",
+     "aspecto": "sometimiento",
+     "texto_base": "When a worry hits you today, write down the bare fact and ask yourself whether the problem is real or imagined.",
+     "fuente": "DTC cap. 4: «el 90 % de los problemas que me hacen sentir mal solo existen en mi imaginación»",
+     "variantes": [
+      {
+       "id": "DOM-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "When a worry about your work or studies hits you today, write down the bare fact and ask yourself whether the problem is real or imagined.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "When something about your family troubles you today, write down the bare fact and ask yourself whether the problem is real or imagined.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "When a worry hits you today, write down the bare fact and ask yourself whether the problem is real or imagined.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Don't criticize anyone today, neither aloud nor inwardly: when a criticism comes to mind, think something good about that person.",
+     "fuente": "DTC cap. 4: el espíritu crítico solo puede vencerse mediante el amor",
+     "variantes": [
+      {
+       "id": "DOM-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Don't criticize any colleague today, neither aloud nor inwardly: when a criticism comes to mind, think something good about them.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Don't criticize anyone in your family today, neither aloud nor inwardly: when a criticism comes to mind, think something good about that person.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Don't criticize any friend or acquaintance today: when a criticism comes to mind, think something good about that person.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-03",
+     "aspecto": "sometimiento",
+     "texto_base": "If a comment hurts you today, don't dwell on it: assume the best intention or ask what they meant.",
+     "fuente": "DTC cap. 4: susceptibilidad; le cuesta olvidar las ofensas sufridas",
+     "variantes": [
+      {
+       "id": "DOM-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "If a colleague's comment hurts you today, don't dwell on it: assume the best intention or ask what they meant.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "If a comment from a family member hurts you today, don't dwell on it: assume the best intention or ask what they meant.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "If a friend's comment hurts you today, don't dwell on it: assume the best intention or ask what they meant.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-04",
+     "aspecto": "sometimiento",
+     "texto_base": "At the end of the day, name three good things that happened to you today.",
+     "fuente": "DTC cap. 4: el pesimismo se vence con realismo. CCT: el diario de Etty Hillesum",
+     "variantes": [
+      {
+       "id": "DOM-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "At the end of your working day, note down three things that went well today at work or in your studies.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "At dinner, tell your family three good things that happened to you today.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "When you talk with a friend today, first tell them something good that happened to you.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Before going to bed, write down three good things that happened to you today.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Laugh today at a mistake of yours instead of dwelling on it.",
+     "fuente": "DTC cap. 4: la tristeza no es problema mientras no deje de tener sentido del humor",
+     "variantes": [
+      {
+       "id": "DOM-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "If you make a mistake today at work or in your studies, mention it with humor instead of dwelling on it.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Today at home, tell a mistake you made, laughing about it.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Today, tell a friend a mistake you made, laughing about it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-06",
+     "aspecto": "estimulo",
+     "texto_base": "Let something noble excite you today and share it with someone.",
+     "fuente": "DTC cap. 4: se deja estimular fácilmente por pasiones nobles",
+     "variantes": [
+      {
+       "id": "DOM-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague today what excites you about what you do together.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Share with a family member today something that has excited you.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Share with a friend today something that has excited you, without downplaying it afterwards.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-SAN",
+   "virtud": "dominio",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Control the external senses, especially sight.",
+   "retos": [
+    {
+     "id": "DOM-SAN-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Spend a stretch of the day today without looking at your phone.",
+     "fuente": "DTC cap. 5: debe aprender a controlar sus sentidos externos, especialmente la vista",
+     "variantes": [
+      {
+       "id": "DOM-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Work or study for an hour straight today with your phone out of sight.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "During today's meals, leave your phone in another room.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-SOC",
+       "ambito": "social",
+       "texto": "When you are with friends today, don't take out your phone.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Spend the first hour of the day today without looking at your phone.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Give up a whim today without compensating with another.",
+     "fuente": "DTC cap. 7: come lo que te sirvan, sin caprichos",
+     "variantes": [
+      {
+       "id": "DOM-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Eat whatever there is at home today, without asking for anything special.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-02-SOC",
+       "ambito": "social",
+       "texto": "If you go out with friends today, give up a whim without mentioning it.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Give up a whim today (a sweet, a purchase, some screen time) without compensating with another.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-03",
+     "aspecto": "sometimiento",
+     "texto_base": "Don't buy anything today that you don't need.",
+     "fuente": "DTC cap. 5: le atrae, como a la urraca, todo lo que brilla. Test S6",
+     "variantes": [
+      {
+       "id": "DOM-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Before buying something for the home today, ask yourself whether it is really needed.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Enjoy a simple plan with friends today, without spending.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-03-PER",
+       "ambito": "personal",
+       "texto": "Don't buy anything today that you don't need; if something tempts you, wait a week.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-04",
+     "aspecto": "sometimiento",
+     "texto_base": "When something eye-catching distracts you today, go straight back to what you were doing.",
+     "fuente": "DTC cap. 5: se siente atraído por todo lo nuevo",
+     "variantes": [
+      {
+       "id": "DOM-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "When something distracts you today at work or in your studies, go straight back to what you were doing.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "When you are with your family today and something distracts you, go straight back to the conversation.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-04-PER",
+       "ambito": "personal",
+       "texto": "Do just one thing at a time today: when something distracts you, go back to what you were doing.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Do what you must today before what you feel like doing.",
+     "fuente": "Test S1. DTC cap. 5: la diversión es un aspecto muy importante de su motivación",
+     "variantes": [
+      {
+       "id": "DOM-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Do what you must today at work or in your studies before what you feel like doing.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Do your share at home today before sitting down to rest.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Leave entertainment today until you have finished your obligations.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-06",
+     "aspecto": "sometimiento",
+     "texto_base": "Listen to someone to the end today, without interrupting or changing the subject.",
+     "fuente": "DTC cap. 5: superficialidad; necesita fijar su atención",
+     "variantes": [
+      {
+       "id": "DOM-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Listen to a colleague to the end today, without interrupting or changing the subject.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Listen to a family member to the end today, without interrupting or changing the subject.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Listen to a friend to the end today, without interrupting or steering the conversation to yourself.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-FLE",
+   "virtud": "dominio",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Awaken the noble passions; sacrifice peace for a greater good.",
+   "retos": [
+    {
+     "id": "DOM-FLE-01",
+     "aspecto": "estimulo",
+     "texto_base": "If you see something unjust today, say so: don't let it pass to avoid conflict.",
+     "fuente": "DTC cap. 6: debe superar su miedo a las situaciones conflictivas. Test S9",
+     "variantes": [
+      {
+       "id": "DOM-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "If you see something unjust today at work or in your studies, say so: don't let it pass to avoid conflict.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "If you see something unjust at home today, say so: don't let it pass for the sake of peace.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "If something unjust is said among friends today, say so: don't let it pass to avoid conflict.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-02",
+     "aspecto": "estimulo",
+     "texto_base": "Tell someone warmly today something you admire or are grateful for about them.",
+     "fuente": "DTC cap. 6: inclinado a la apatía; debe estimular sus pasiones nobles",
+     "variantes": [
+      {
+       "id": "DOM-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague warmly today something you admire or are grateful for about them.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member warmly today something you admire or are grateful for about them.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-02-FAM2",
+       "ambito": "familiar",
+       "texto": "Tell your partner warmly today something specific you admire about the way they are.",
+       "condiciones": [
+        "vive_en_pareja"
+       ]
+      },
+      {
+       "id": "DOM-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend warmly today something you admire or are grateful for about them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-03",
+     "aspecto": "estimulo",
+     "texto_base": "Choose something that truly matters to you and make one concrete gesture for it today.",
+     "fuente": "CCT (cita de Kierkegaard): se pierde más al perder la pasión que al perderse en ella",
+     "variantes": [
+      {
+       "id": "DOM-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Choose something at work or in your studies that truly matters to you and make one concrete gesture for it today.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Choose a cause that truly matters to you and make one concrete gesture for it today.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-03-PER",
+       "ambito": "personal",
+       "texto": "Choose an ideal that truly matters to you and make one concrete gesture for it today.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-04",
+     "aspecto": "estimulo",
+     "texto_base": "Express a feeling today that you normally keep to yourself.",
+     "fuente": "DTC cap. 6: su forma de abordar la realidad es desapasionada",
+     "variantes": [
+      {
+       "id": "DOM-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Express to a family member today a feeling you normally keep to yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Express to a friend today a feeling you normally keep to yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Write down today what you feel about something that matters to you, without analyzing it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-05",
+     "aspecto": "estimulo",
+     "texto_base": "Look today for something that fires you up (a piece of music, a story, an example) and let it move you to act.",
+     "fuente": "CCT: le cuesta entusiasmarse. DTC cap. 7: llena tu corazón de cosas bellas y nobles",
+     "variantes": [
+      {
+       "id": "DOM-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Tell your family today about something that has moved you lately.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Ask a passionate friend today to tell you what drives them.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-05-PER",
+       "ambito": "personal",
+       "texto": "Look today for something that fires you up (a piece of music, a story, an example) and do one thing inspired by it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-06",
+     "aspecto": "estimulo",
+     "texto_base": "Defend your opinion with conviction today, even if the calm is broken.",
+     "fuente": "DTC cap. 6: amar la paz, pero estar dispuesto a sacrificarla por un valor más elevado",
+     "variantes": [
+      {
+       "id": "DOM-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Defend your opinion today at work or in your studies with conviction, even if the calm is broken.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Defend your opinion at home today with conviction, even if the calm is broken.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Defend your opinion among friends today with conviction, even if the calm is broken.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-COL",
+   "virtud": "justicia",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Listen and don't humiliate: care for communion with people.",
+   "retos": [
+    {
+     "id": "JUS-COL-01",
+     "aspecto": "comunion",
+     "texto_base": "Listen to someone today without interrupting or offering solutions.",
+     "fuente": "DTC cap. 3: precisa humildad para escuchar a las personas y comprenderlas",
+     "variantes": [
+      {
+       "id": "JUS-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Listen to a colleague today without interrupting or offering solutions.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Listen to a family member today without interrupting or offering solutions.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-01-FAM2",
+       "ambito": "familiar",
+       "texto": "Listen today to each of your children for a few minutes, without correcting or offering solutions.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "JUS-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Listen to a friend today without interrupting or offering solutions.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-02",
+     "aspecto": "comunion",
+     "texto_base": "Ask forgiveness from someone you have treated harshly.",
+     "fuente": "DTC cap. 3: no humillar, no herir los sentimientos, no violar la dignidad de las personas",
+     "variantes": [
+      {
+       "id": "JUS-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Ask forgiveness from a colleague you have treated harshly.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Ask forgiveness from a family member you have treated harshly.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-02-SOC",
+       "ambito": "social",
+       "texto": "Ask forgiveness from a friend you have treated harshly.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-03",
+     "aspecto": "comunion",
+     "texto_base": "Ask someone how something you asked of them or decided affects them.",
+     "fuente": "DTC cap. 3: tiende a ser conflictivo y dictatorial",
+     "variantes": [
+      {
+       "id": "JUS-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a colleague how something you asked of them affects them, and listen without defending yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-03-PRO2",
+       "ambito": "profesional",
+       "texto": "Ask someone on your team how they are coping with what you assigned them, and listen without defending yourself.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "JUS-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member how something you decided affects them, and listen without defending yourself.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-04",
+     "aspecto": "comunion",
+     "texto_base": "When you have to correct someone or ask for something today, start with what that person does well.",
+     "fuente": "CCT: evitar pisotear los sentimientos de las personas",
+     "variantes": [
+      {
+       "id": "JUS-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "When you have to correct a colleague or ask them for something today, start with what they do well.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "When you have to correct someone or ask for something at home today, start with what that person does well.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-04-SOC",
+       "ambito": "social",
+       "texto": "If you have to tell a friend something today, start with what you value about them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-05",
+     "aspecto": "comunion",
+     "texto_base": "Spend some time today with a person with no goal at all: just to be with them.",
+     "fuente": "CCT: practicar la empatía, la amistad y el amor sin abandonar la acción. Test J4",
+     "variantes": [
+      {
+       "id": "JUS-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Have a coffee today with a colleague without talking about work or studies.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Spend some time today with a family member with no goal at all: just to be with them.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Spend some time today with a friend with no goal at all: just to be with them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-06",
+     "aspecto": "comunion",
+     "texto_base": "Forgive someone else's mistake today without reminding the person who made it.",
+     "fuente": "Test J9. CCT: la misericordia, virtud de la comunión interpersonal",
+     "variantes": [
+      {
+       "id": "JUS-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Forgive a colleague's mistake today without reminding them of it.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Forgive a family member's mistake today without reminding them of it.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Forgive a friend's mistake today without reminding them of it.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-MEL",
+   "virtud": "justicia",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Step out of yourself, forgive, and work with others.",
+   "retos": [
+    {
+     "id": "JUS-MEL-01",
+     "aspecto": "comunion",
+     "texto_base": "Take an interest today in someone else's project and support it without pointing out its flaws.",
+     "fuente": "DTC cap. 4: tiende a criticar a los demás y sus proyectos",
+     "variantes": [
+      {
+       "id": "JUS-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Take an interest today in a colleague's project and support it without pointing out its flaws.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Take an interest today in a family member's project and support it without pointing out its flaws.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Take an interest today in a friend's project and support it without pointing out its flaws.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-02",
+     "aspecto": "comunion",
+     "texto_base": "Collaborate today on something shared, accepting the way others do things.",
+     "fuente": "DTC cap. 4: debe aprender a trabajar en equipo; le encanta hacer las cosas a su manera",
+     "variantes": [
+      {
+       "id": "JUS-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Collaborate today on a shared task at work or in your studies, accepting the way others do things.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Collaborate today on a household task, accepting the way others do things.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Join a plan with friends today just as they have organized it, without changing it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-03",
+     "aspecto": "comunion",
+     "texto_base": "Take the first step today with someone you resent.",
+     "fuente": "DTC cap. 4: tiende a guardar rencores durante largo tiempo. Test J9",
+     "variantes": [
+      {
+       "id": "JUS-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Take the first step today with a colleague you resent: greet them and speak to them normally.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Take the first step today with a family member you resent.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Take the first step today with a friend you resent: write or call them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-04",
+     "aspecto": "comunion",
+     "texto_base": "Tell someone something personal today, so they get to know you as you are.",
+     "fuente": "Test J7. DTC cap. 4: reconcentramiento",
+     "variantes": [
+      {
+       "id": "JUS-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague something personal today, so they get to know you as you are.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member something about yourself today that they don't know.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend something personal today that you don't usually share.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Offer an idea of your own today to improve something that belongs to everyone.",
+     "fuente": "DTC cap. 4: no podrá contribuir al bien común si no desarrolla la audacia",
+     "variantes": [
+      {
+       "id": "JUS-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Offer an idea of your own today at work or in your studies to improve something that belongs to everyone.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Offer an idea of your own today at home to improve something that belongs to everyone.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Offer an idea of your own today to improve something in your community, your group, or your neighborhood.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-06",
+     "aspecto": "comunion",
+     "texto_base": "Be the first to greet and smile today.",
+     "fuente": "DTC cap. 4: vivir las virtudes de la comunión interpersonal (empatía, amistad, alegría)",
+     "variantes": [
+      {
+       "id": "JUS-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Be the first to greet every colleague you pass today, with a smile.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Welcome whoever comes home today with a smile.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Be the first to greet a neighbor or acquaintance today and ask how they are.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-SAN",
+   "virtud": "justicia",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Be steady in your commitments in order to build the common good.",
+   "retos": [
+    {
+     "id": "JUS-SAN-01",
+     "aspecto": "bien_comun",
+     "texto_base": "Fulfill on time today an obligation you usually leave for later.",
+     "fuente": "DTC cap. 5: para construir el bien común debe vencer su inestabilidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Fulfill on time today an obligation at work or in your studies that you usually leave for later.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Do on time today a household task that you usually leave for later.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Take care today of an errand you usually leave to the last minute.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-02",
+     "aspecto": "bien_comun",
+     "texto_base": "Do a routine task with care today, as if it were the most important one.",
+     "fuente": "Test J1. Texto del test: ejercítate en la laboriosidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Do a routine task at work or in your studies with care today, as if it were the most important one.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Do a routine household task with care today, as if it were the most important one.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-03",
+     "aspecto": "bien_comun",
+     "texto_base": "Keep a commitment today even if a better plan comes up.",
+     "fuente": "DTC cap. 5: ha de practicar las virtudes de la resistencia y la fidelidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Keep a commitment at work or in your studies today even if something more tempting comes up.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Keep a commitment to your family today even if a better plan comes up.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Keep a commitment to a friend today even if a better plan comes up.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-04",
+     "aspecto": "bien_comun",
+     "texto_base": "Finish something today that others are waiting on you for.",
+     "fuente": "CCT: no basta con empezar; hay que terminar, poner la última piedra",
+     "variantes": [
+      {
+       "id": "JUS-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Finish something at work or in your studies today that others are waiting on you for.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Finish something today that people at home are waiting on you for.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Finish something today that a friend or your group is waiting on you for.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Be on time for everything today.",
+     "fuente": "DTC cap. 5: inestabilidad; cumplimiento fiel de las responsabilidades",
+     "variantes": [
+      {
+       "id": "JUS-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Be on time for everything today at work or in your studies.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Get home today at the time you said you would.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Be on time today for your meeting with friends.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-06",
+     "aspecto": "comunion",
+     "texto_base": "Tell the truth gently today even if it isn't welcome, instead of saying what the other person wants to hear.",
+     "fuente": "Test J6. DTC cap. 5: quiere complacer y que todo el mundo le quiera",
+     "variantes": [
+      {
+       "id": "JUS-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague the truth gently today, instead of telling them what they want to hear.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member the truth gently today, instead of telling them what they want to hear.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend the truth gently today, instead of telling them what they want to hear.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-FLE",
+   "virtud": "justicia",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Overcome passivity: take the initiative for the common good.",
+   "retos": [
+    {
+     "id": "JUS-FLE-01",
+     "aspecto": "bien_comun",
+     "texto_base": "Do something today that needs doing and that no one is doing.",
+     "fuente": "DTC cap. 6: para construir el bien común debe aprender a vencer su apatía",
+     "variantes": [
+      {
+       "id": "JUS-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Do something today at work or in your studies that needs doing and that no one is doing.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Do something today at home that needs doing and that no one is doing.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Do something today in your group, community, or neighborhood that needs doing and that no one is doing.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-02",
+     "aspecto": "bien_comun",
+     "texto_base": "Propose a concrete improvement today for something that belongs to everyone.",
+     "fuente": "CCT: tendrá que mostrar iniciativa y creatividad",
+     "variantes": [
+      {
+       "id": "JUS-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Propose a concrete improvement today for something at work or in your studies that belongs to everyone.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Propose a concrete improvement today for something at home.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Propose a concrete improvement today for something in your group, community, or neighborhood.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-03",
+     "aspecto": "bien_comun",
+     "texto_base": "Volunteer today for a task, without waiting to be asked.",
+     "fuente": "DTC cap. 6: inclinado a la pasividad",
+     "variantes": [
+      {
+       "id": "JUS-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Volunteer today at work or in your studies for a task, without waiting to be asked.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Volunteer today at home for a task, without waiting to be asked.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Offer a friend or your group your help today with something they need, without waiting to be asked.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-04",
+     "aspecto": "bien_comun",
+     "texto_base": "Do something concrete today for your neighborhood, your community, or a common cause.",
+     "fuente": "Texto del test (justicia, bien común): fomenta tu ciudadanía",
+     "variantes": [
+      {
+       "id": "JUS-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Do something concrete today for your neighborhood, your community, or a common cause.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Find out today about a need in your neighborhood or city and decide how you will help.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Defend what is just today even if it means conflict.",
+     "fuente": "Test J8. DTC cap. 6: evita los conflictos a cualquier precio",
+     "variantes": [
+      {
+       "id": "JUS-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Defend what is just today at work or in your studies even if it means conflict.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Defend what is just at home today even if it means conflict.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Defend what is just among friends today even if it means conflict.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-06",
+     "aspecto": "bien_comun",
+     "texto_base": "In one of today's obligations, do a little more than what is strictly owed.",
+     "fuente": "CCT: se acomoda en su rutina",
+     "variantes": [
+      {
+       "id": "JUS-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "In one of today's obligations at work or in your studies, do a little more than what is strictly owed.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "In a household task today, do a little more than your share.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-COL",
+   "virtud": "magnanimidad",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Contemplate before acting; avoid activism.",
+   "retos": [
+    {
+     "id": "MAG-COL-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Set aside fifteen minutes of silence today before starting your activity.",
+     "fuente": "DTC cap. 3: necesita reforzar el lado contemplativo de su personalidad",
+     "variantes": [
+      {
+       "id": "MAG-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Before starting your day, set aside fifteen minutes of silence to think about what you want to achieve today and why.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-01-PER",
+       "ambito": "personal",
+       "texto": "Set aside fifteen minutes of silence today, doing nothing else, before starting your activity.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Before a task today, ask yourself why you are doing it and whom it serves.",
+     "fuente": "DTC cap. 3: su acción debe ser prolongación de su ser, no activismo",
+     "variantes": [
+      {
+       "id": "MAG-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Before today's main task at work or in your studies, ask yourself why you are doing it and whom it serves.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Before a task at home today, ask yourself why you are doing it and whom it serves.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Before a personal project today, ask yourself why you are doing it and whom it serves.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Leave undone today one thing you would do only to stay busy.",
+     "fuente": "DTC cap. 3: muchos coléricos actúan por el placer de actuar o para colmar un vacío interior",
+     "variantes": [
+      {
+       "id": "MAG-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Leave undone today at work or in your studies one thing you would do only to stay busy.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Put aside a non-urgent task today and spend that time with your family.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-03-PER",
+       "ambito": "personal",
+       "texto": "Leave a free gap in your day today and don't fill it with anything.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-04",
+     "aspecto": "contemplacion",
+     "texto_base": "Write your mission in one sentence and check whether what you do today serves it.",
+     "fuente": "DTC cap. 7: descubre tu misión y exprésala en unas pocas palabras",
+     "variantes": [
+      {
+       "id": "MAG-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Write in one sentence what you work or study for and check whether what you do today serves it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-04-PER",
+       "ambito": "personal",
+       "texto": "Write your mission in one sentence and check whether what you do today serves it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-05",
+     "aspecto": "contemplacion",
+     "texto_base": "Contemplate something beautiful today, unhurried and without doing anything else at the same time.",
+     "fuente": "DTC cap. 7: aprende a contemplar la belleza y a maravillarte",
+     "variantes": [
+      {
+       "id": "MAG-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Contemplate something beautiful today with a family member (a landscape, a piece of music), unhurried.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Share something beautiful with a friend today (a walk, a piece of music), unhurried and with no other goal.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-05-PER",
+       "ambito": "personal",
+       "texto": "Contemplate something beautiful today, unhurried and without doing anything else at the same time.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-06",
+     "aspecto": "accion",
+     "texto_base": "Don't compete today: rejoice aloud in someone else's success.",
+     "fuente": "DTC cap. 7: no te compares con nadie. Test M17, H8",
+     "variantes": [
+      {
+       "id": "MAG-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Don't compete today: congratulate a colleague on something that went well for them.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Rejoice aloud today in an achievement of a family member.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Rejoice aloud today in a friend's success.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-MEL",
+   "virtud": "magnanimidad",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Turn the dream into action.",
+   "retos": [
+    {
+     "id": "MAG-MEL-01",
+     "aspecto": "accion",
+     "texto_base": "Take a concrete step today toward a project you have only thought about until now.",
+     "fuente": "DTC cap. 4: debe aprender a ser audaz para vencer su temor al futuro",
+     "variantes": [
+      {
+       "id": "MAG-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Take a concrete step today toward a project at work or in your studies that you have only thought about until now.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Take a concrete step today toward a family project that you have only thought about until now.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Take a concrete step today toward a personal project that you have only thought about until now.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-02",
+     "aspecto": "accion",
+     "texto_base": "Don't let an opportunity to act pass today: do the good that is right in front of you.",
+     "fuente": "DTC cap. 7: no dejes pasar la ocasión de actuar. Test M14",
+     "variantes": [
+      {
+       "id": "MAG-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Don't let an opportunity to act pass today at work or in your studies: do the good that is right in front of you.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Don't let an opportunity to act pass today at home: do the good that is right in front of you.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "If you see today that a friend or acquaintance needs something, act without thinking twice.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-03",
+     "aspecto": "accion",
+     "texto_base": "Tell your dream to someone who can help you make it happen.",
+     "fuente": "DTC cap. 7: comparte lo que tienes en tu interior; transforma tu sueño en misión",
+     "variantes": [
+      {
+       "id": "MAG-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague or a superior about a project you would like to see through.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member your dream and ask for their help in making it happen.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend your dream and ask how they could help you.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-04",
+     "aspecto": "accion",
+     "texto_base": "Set a date for a first objective of your mission and write it down where you will see it.",
+     "fuente": "DTC cap. 7: descubre tu misión y ponla por obra",
+     "variantes": [
+      {
+       "id": "MAG-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Set a date for a first objective of a project at work or in your studies and write it down where you will see it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Set a date for a first objective of your mission and write it down where you will see it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-05",
+     "aspecto": "accion",
+     "texto_base": "Use one of your talents today in view of others.",
+     "fuente": "DTC cap. 7: desarrollar los puntos fuertes es más importante que luchar contra las debilidades. Test M6",
+     "variantes": [
+      {
+       "id": "MAG-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Use one of your talents today at work or in your studies in view of others.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Use one of your talents today for your family.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Use one of your talents today for a friend or for your group.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-06",
+     "aspecto": "accion",
+     "texto_base": "Faced with an obstacle today, write down one thing you can do with it and do it.",
+     "fuente": "Test M15. CPG: ver los obstáculos como cimas que conquistar",
+     "variantes": [
+      {
+       "id": "MAG-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Faced with an obstacle today at work or in your studies, write down one thing you can do with it and do it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Faced with a difficulty at home today, think of one thing you can do and do it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Faced with a personal obstacle today, write down one thing you can do with it and do it.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-SAN",
+   "virtud": "magnanimidad",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Gain depth and constancy; dare to dream something great.",
+   "retos": [
+    {
+     "id": "MAG-SAN-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Spend fifteen minutes reading or contemplating something great and beautiful, without getting distracted.",
+     "fuente": "DTC cap. 7: aprende a contemplar la belleza. CCT: desarrollar su lado contemplativo",
+     "variantes": [
+      {
+       "id": "MAG-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Share something beautiful with a family member today (a reading, a piece of music) and give it fifteen undistracted minutes together.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Spend fifteen minutes today reading or contemplating something great and beautiful, without getting distracted.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Write in one sentence what you would like to have done with your life ten years from now.",
+     "fuente": "DTC cap. 7: descubre tu misión y exprésala en pocas palabras",
+     "variantes": [
+      {
+       "id": "MAG-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Write in one sentence what you would like to have achieved with your work or studies ten years from now.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Write in one sentence what you would like your family to be like ten years from now.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Write in one sentence what you would like to have done with your life ten years from now.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Have a meaningful conversation with someone today: ask them about what truly matters to them.",
+     "fuente": "DTC cap. 5: tendencia a la superficialidad. CCT: crecer en profundidad",
+     "variantes": [
+      {
+       "id": "MAG-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Have a meaningful conversation with a colleague today: ask them about what truly matters to them.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Have a meaningful conversation with a family member today: ask them about what truly matters to them.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Have a meaningful conversation with a friend today: ask them about what truly matters to them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-04",
+     "aspecto": "contemplacion",
+     "texto_base": "Think of someone you admire for their greatness and do one thing today the way that person would.",
+     "fuente": "DTC cap. 7: identifica personas magnánimas, contémplalas y procura imitarlas",
+     "variantes": [
+      {
+       "id": "MAG-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Think of someone you admire for how they work and do one thing today the way that person would.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Think of a family member you admire and do one thing today the way that person would.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-04-PER",
+       "ambito": "personal",
+       "texto": "Think of someone you admire for their greatness and note what you would do today as that person.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-05",
+     "aspecto": "accion",
+     "texto_base": "Choose one single important thing for today and don't scatter yourself until you finish it.",
+     "fuente": "DTC cap. 7: no te disperses en múltiples direcciones. Test M9",
+     "variantes": [
+      {
+       "id": "MAG-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Choose one single important thing for today at work or in your studies and don't scatter yourself until you finish it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Choose one single important thing to do today for your family and don't scatter yourself until you finish it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Choose one single important thing for today and don't scatter yourself until you finish it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-06",
+     "aspecto": "accion",
+     "texto_base": "Give up a distraction today and devote that time to something that makes you grow.",
+     "fuente": "DTC cap. 7: sé selectivo; elabora un plan cotidiano de crecimiento",
+     "variantes": [
+      {
+       "id": "MAG-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Give up a distraction today at work or in your studies and use that time to learn something that makes you better at what you do.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Swap some screen time today for a conversation with a friend that makes you think.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Give up a distraction today and devote that time to something that makes you grow.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-FLE",
+   "virtud": "magnanimidad",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Learn to dream and to affirm your talents.",
+   "retos": [
+    {
+     "id": "MAG-FLE-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Write down a dream for your life without yet asking whether it is realistic.",
+     "fuente": "CCT: debe aprender a soñar; el sueño le parece una locura",
+     "variantes": [
+      {
+       "id": "MAG-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Write down what you would do at work or in your studies if you weren't afraid of failing.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Write down a dream for your family without yet asking whether it is realistic.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Write down a dream for your life without yet asking whether it is realistic.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Write down three of your talents and use one of them today for someone.",
+     "fuente": "DTC cap. 6: debe descubrir y afirmar sus talentos. Test M5",
+     "variantes": [
+      {
+       "id": "MAG-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Write down three of your talents and use one of them today for a colleague.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Write down three of your talents and use one of them today for a family member.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Write down three of your talents and use one of them today for a friend.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Seek out today the company or example of someone who aims high and notice how they do it.",
+     "fuente": "DTC cap. 7: busca la compañía de personas magnánimas. Test M3",
+     "variantes": [
+      {
+       "id": "MAG-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Seek out today, at work or in your studies, the company of someone who aims high and notice how they do it.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Meet up or talk today with a friend who aims high and ask what drives them.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-03-PER",
+       "ambito": "personal",
+       "texto": "Read or listen today to the story of someone who aimed high and note what attracts you about them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-04",
+     "aspecto": "accion",
+     "texto_base": "Don't let pass today an opportunity to do a good deed that you would normally let pass.",
+     "fuente": "DTC cap. 7: no dejes pasar la ocasión de actuar. Test M14",
+     "variantes": [
+      {
+       "id": "MAG-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Don't let pass today at work or in your studies an opportunity to do a good deed that you would normally let pass.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Don't let pass today at home an opportunity to do a good deed that you would normally let pass.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Don't let pass today an opportunity to help a friend or acquaintance.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-05",
+     "aspecto": "accion",
+     "texto_base": "In something you would do “as usual” today, ask yourself what it would be like to do it excellently, and do it that way.",
+     "fuente": "DTC cap. 7: busca la grandeza en la realidad inmediata y tangible",
+     "variantes": [
+      {
+       "id": "MAG-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "In a task at work or in your studies that you would do “as usual” today, ask yourself what it would be like to do it excellently, and do it that way.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "In something at home that you would do “as usual” today, ask yourself what it would be like to do it excellently, and do it that way.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-05-PER",
+       "ambito": "personal",
+       "texto": "In something personal that you would do “as usual” today, ask yourself what it would be like to do it excellently, and do it that way.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-06",
+     "aspecto": "accion",
+     "texto_base": "Tell someone a goal of yours that you hadn't yet said out loud.",
+     "fuente": "CCT: transformar el sueño en misión; tiende a amoldarse a las metas de quienes le rodean",
+     "variantes": [
+      {
+       "id": "MAG-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague a goal of yours that you hadn't yet said out loud.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member a goal of yours that you hadn't yet said out loud.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend a goal of yours that you hadn't yet said out loud.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-COL",
+   "virtud": "humildad",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Acknowledge gifts and mistakes; delegate and inspire instead of commanding.",
+   "retos": [
+    {
+     "id": "HUM-COL-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Acknowledge a mistake of yours today to the person it affected, without justifying yourself.",
+     "fuente": "DTC cap. 3: le cuesta reconocer sus errores. Test H6, H7",
+     "variantes": [
+      {
+       "id": "HUM-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Acknowledge a mistake of yours today to the colleague it affected, without justifying yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Acknowledge a mistake of yours today to the family member it affected, without justifying yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-01-FAM2",
+       "ambito": "familiar",
+       "texto": "If you make a mistake with your children today, ask their forgiveness without justifying yourself.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Acknowledge a mistake of yours today to the friend it affected, without justifying yourself.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Before deciding something important, ask someone for advice and listen to them to the end.",
+     "fuente": "DTC cap. 3: debe aprender a pedir consejo de forma habitual",
+     "variantes": [
+      {
+       "id": "HUM-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Before deciding something important at work or in your studies, ask a colleague for advice and listen to them to the end.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Before deciding something important for your family, ask one of them for advice and listen to them to the end.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Before deciding something important for yourself, ask someone you trust for advice and listen to them to the end.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-03",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "When someone holds the opposite opinion to yours, ask them why before responding.",
+     "fuente": "DTC cap. 3: no interpretar la opinión contraria como una declaración de guerra",
+     "variantes": [
+      {
+       "id": "HUM-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "When a colleague holds the opposite opinion to yours today, ask them why before responding.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "When a family member holds the opposite opinion to yours today, ask them why before responding.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-03-SOC",
+       "ambito": "social",
+       "texto": "When a friend holds the opposite opinion to yours today, ask them why before responding.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Think of one of your talents and be grateful for it as a gift: say whom you owe it to.",
+     "fuente": "DTC cap. 3: su fuerza no es resultado de su esfuerzo, sino un don. Test H5",
+     "variantes": [
+      {
+       "id": "HUM-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Thank today someone who taught you something you now do well.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Thank a family member today for something good in you that you owe to them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-04-PER",
+       "ambito": "personal",
+       "texto": "Think of one of your talents and be grateful for it as a gift: write down whom you owe it to.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-05",
+     "aspecto": "servir",
+     "texto_base": "Delegate a decision today, not just a task, and don't correct it afterwards.",
+     "fuente": "DTC cap. 7: delega el poder por principio, porque quieres que los demás crezcan",
+     "variantes": [
+      {
+       "id": "HUM-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Delegate a decision today to someone on your team, not just a task, and don't correct it afterwards.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "HUM-COL-05-PRO2",
+       "ambito": "profesional",
+       "texto": "Let a colleague decide today how to do something you share, and don't correct it afterwards.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Let a family member decide today something you usually decide yourself, and don't correct it afterwards.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Let a friend choose the plan today and follow it without correcting it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-06",
+     "aspecto": "servir",
+     "texto_base": "Teach someone how to do something that you would do faster alone.",
+     "fuente": "DTC cap. 7: enseña en lugar de ordenar. Test H14",
+     "variantes": [
+      {
+       "id": "HUM-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Teach a colleague today how to do something that you would do faster alone.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Teach a family member today how to do something that you would do faster alone.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Teach one of your children today how to do something that you would do faster alone.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Teach a friend today something you know how to do, patiently and at their pace.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-07",
+     "aspecto": "servir",
+     "texto_base": "Tell a person a specific talent you see in them.",
+     "fuente": "DTC cap. 7: ayúdales a descubrir sus talentos. Test H11",
+     "variantes": [
+      {
+       "id": "HUM-COL-07-PRO",
+       "ambito": "profesional",
+       "texto": "Tell a colleague today a specific talent you see in them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-07-FAM",
+       "ambito": "familiar",
+       "texto": "Tell a family member today a specific talent you see in them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-07-SOC",
+       "ambito": "social",
+       "texto": "Tell a friend today a specific talent you see in them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-08",
+     "aspecto": "servir",
+     "texto_base": "Ask someone for their honest opinion on something of yours, even if critical, and thank them.",
+     "fuente": "DTC cap. 7: anima a los demás a expresar sus opiniones, aunque sean críticas",
+     "variantes": [
+      {
+       "id": "HUM-COL-08-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a colleague today for their honest opinion of a piece of your work, even if critical, and thank them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-08-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member today for their honest opinion on how you treat them, and thank them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-08-SOC",
+       "ambito": "social",
+       "texto": "Ask a friend today for their honest opinion on something of yours, even if critical, and thank them.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-MEL",
+   "virtud": "humildad",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Come out of self-absorption in order to serve.",
+   "retos": [
+    {
+     "id": "HUM-MEL-01",
+     "aspecto": "servir",
+     "texto_base": "Ask someone how they are and listen without talking about yourself.",
+     "fuente": "DTC cap. 4: absorto en sus pensamientos, olvida fácilmente a los demás",
+     "variantes": [
+      {
+       "id": "HUM-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a colleague today how they are and listen without talking about yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member today how they are and listen without talking about yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Ask a friend today how they are and listen without talking about yourself.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-02",
+     "aspecto": "servir",
+     "texto_base": "Do a concrete favor for someone without being asked and without mentioning it.",
+     "fuente": "DTC cap. 4: le resulta difícil servir. Test H10",
+     "variantes": [
+      {
+       "id": "HUM-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Do a concrete favor for a colleague today without being asked and without mentioning it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Do a concrete favor for a family member today without being asked and without mentioning it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Do a favor today for a friend or neighbor without being asked and without mentioning it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-03",
+     "aspecto": "servir",
+     "texto_base": "Do something with another person today and do it their way, not yours.",
+     "fuente": "DTC cap. 4: trabaja mal en equipo; le gusta hacer las cosas a su manera",
+     "variantes": [
+      {
+       "id": "HUM-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Do a task with a colleague today and do it their way, not yours.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Do something with a family member today and do it their way, not yours.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Make a plan with a friend today and do it their way, not yours.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-04",
+     "aspecto": "servir",
+     "texto_base": "When a criticism of someone comes to mind, find a quality of theirs and tell them.",
+     "fuente": "DTC cap. 4: el espíritu crítico solo puede vencerse mediante el amor",
+     "variantes": [
+      {
+       "id": "HUM-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "When a criticism of a colleague comes to mind today, find a quality of theirs and tell them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "When a criticism of a family member comes to mind today, find a quality of theirs and tell them.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "When a criticism of a friend comes to mind today, find a quality of theirs and tell them.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-05",
+     "aspecto": "servir",
+     "texto_base": "Forgive a small offense today that you keep remembering: treat that person normally.",
+     "fuente": "DTC cap. 4: tiende a guardar rencores. CCT: perdonar rápido",
+     "variantes": [
+      {
+       "id": "HUM-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Forgive a small offense from a colleague today that you keep remembering: treat them normally.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Forgive a small offense from a family member today that you keep remembering: treat them normally.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Forgive a small offense from a friend today that you keep remembering: treat them normally.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-06",
+     "aspecto": "servir",
+     "texto_base": "Help someone see a talent of theirs and tell them how they could put it to use.",
+     "fuente": "DTC cap. 7: ayúdales a descubrir sus talentos y a hacerlos rendir",
+     "variantes": [
+      {
+       "id": "HUM-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Help a colleague see a talent of theirs today and tell them how they could put it to use.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Help a family member see a talent of theirs today and tell them how they could put it to use.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Help a friend see a talent of theirs today and tell them how they could put it to use.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-SAN",
+   "virtud": "humildad",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Get to know yourself; live also from your relationship with yourself.",
+   "retos": [
+    {
+     "id": "HUM-SAN-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Set aside ten minutes today alone and in silence, without screens.",
+     "fuente": "CCT: vivir no solo de su relación con los demás, también de su relación consigo mismo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Before starting your day, set aside ten minutes alone and in silence, without screens.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Set aside ten minutes today alone and in silence, without screens.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Write down three things you are truly good at and one you often fail at.",
+     "fuente": "CPG: «¿Sé qué es lo que yo sé hacer mejor?». LV: conocer cualidades y defectos",
+     "variantes": [
+      {
+       "id": "HUM-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Write down three things at work or in your studies that you are truly good at and one you often fail at.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Write down three things you do well for your family and one you often fail at.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Write down three things you are truly good at and one you often fail at.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-03",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Ask someone who knows you well what they see in you that you don't see.",
+     "fuente": "CPG: pedir a los amigos que nos ayuden a descubrirlo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a colleague who knows you well today what they see in you that you don't see.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member today what they see in you that you don't see.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Ask a friend who knows you well today what they see in you that you don't see.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Before saying “yes” to a plan or a request, ask yourself why you want to do it.",
+     "fuente": "DTC cap. 5: quiere complacer y que todo el mundo le quiera",
+     "variantes": [
+      {
+       "id": "HUM-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Before saying “yes” today to a request at work or in your studies, ask yourself why you want to do it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Before saying “yes” today to something at home, ask yourself whether you are doing it out of conviction or to look good.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Before saying “yes” today to a plan with friends, ask yourself why you want to do it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-05",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "At the end of the day, note a moment when you acted to please and not out of conviction.",
+     "fuente": "CCT, guía de los 12 tipos: debe dedicar tiempo al examen de conciencia",
+     "variantes": [
+      {
+       "id": "HUM-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "At the end of your working day, note a moment when you said something to look good and not because you thought it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "After being with friends today, note a moment when you acted to please and not out of conviction.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "At the end of the day, note a moment when you acted to please and not out of conviction.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-06",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Admit to someone a mistake of yours from today, without downplaying it with a joke.",
+     "fuente": "Test H7. El matiz de la broma es adaptación al sanguíneo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Admit to a colleague today a mistake of yours, without downplaying it with a joke.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Admit to a family member today a mistake of yours, without downplaying it with a joke.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Admit to a friend today a mistake of yours, without downplaying it with a joke.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-FLE",
+   "virtud": "humildad",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Discover your talents in order to serve better.",
+   "retos": [
+    {
+     "id": "HUM-FLE-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Ask someone what they think you do especially well.",
+     "fuente": "DTC cap. 6: subestima sus talentos. CPG: pedir a los amigos que nos ayuden a descubrirlos",
+     "variantes": [
+      {
+       "id": "HUM-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Ask a colleague today what they think you do especially well.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Ask a family member today what they think you do especially well.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Ask a friend today what they think you do especially well.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "If someone praises you today, say “thank you” without downplaying it.",
+     "fuente": "DTC cap. 6: subestima sus talentos; no reconocerlos no es humildad, sino pusilanimidad",
+     "variantes": [
+      {
+       "id": "HUM-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "If a colleague praises you today, say “thank you” without downplaying it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "If a family member praises you today, say “thank you” without downplaying it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "If a friend praises you today, say “thank you” without downplaying it.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-03",
+     "aspecto": "servir",
+     "texto_base": "Offer someone a concrete talent of yours today, not just your good will.",
+     "fuente": "CCT: sirve con sus talentos, y no solo con su buena voluntad",
+     "variantes": [
+      {
+       "id": "HUM-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Offer a colleague a concrete talent of yours today, not just your good will.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Offer a family member a concrete talent of yours today, not just your good will.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Offer a friend a concrete talent of yours today, not just your good will.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "At the end of the day, note something you did well and which talent you used.",
+     "fuente": "DTC cap. 6: debe aprender a descubrir sus talentos",
+     "variantes": [
+      {
+       "id": "HUM-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "At the end of your working day, note something you did well at work or in your studies and which talent you used.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "At the end of the day, note something you did well and which talent you used.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-05",
+     "aspecto": "servir",
+     "texto_base": "Accept a task today that matches your ability, not one below it.",
+     "fuente": "DTC cap. 6: no sabe reconocer las formas en que puede servir a los demás",
+     "variantes": [
+      {
+       "id": "HUM-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Accept a task today at work or in your studies that matches your ability, not one below it.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "If someone is needed at home today for something you are good at, do it yourself.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "If your friends need someone today to organize or sort out something you are good at, do it yourself.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-06",
+     "aspecto": "servir",
+     "texto_base": "Teach someone today something you know how to do well.",
+     "fuente": "DTC cap. 6: hacer rendir sus talentos para servir eficazmente. Test H14",
+     "variantes": [
+      {
+       "id": "HUM-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Teach a colleague today something you know how to do well.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Teach a family member today something you know how to do well.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Teach one of your children today something you know how to do well.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Teach a friend today something you know how to do well.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totales": {
+  "casillas": 24,
+  "retos_base": 146,
+  "variantes": 450
+ }
+}

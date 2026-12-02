@@ -14,7 +14,8 @@ export async function leerPerfil(userId) {
     tests: tests.data ?? [],
     personas: personas.data ?? [],
     camino: camino.data,
-    consents: consents.data ?? [],
+    // `consents` es un historial (cada cambio añade una fila): solo se enseña el último de cada finalidad.
+    consents: (consents.data ?? []).filter((c, i, todos) => todos.findIndex((x) => x.purpose === c.purpose) === i),
   };
 }
 
@@ -32,8 +33,30 @@ export async function actualizarPerfil(userId, campos) {
   if (error) throw error;
 }
 
-export async function borrarCuenta() {
-  const { error } = await supabase.rpc('delete_own_account');
+// Cuentas de prueba internas: las únicas que pueden vaciar sus datos para repetir el onboarding desde cero.
+// La demo de Luis nunca (es la que se enseña). La base de datos repite la misma comprobación.
+const CUENTAS_INTOCABLES = new Set(['luis.demo@virtuousleadership.com']);
+export const esCuentaDePrueba = (email) =>
+  typeof email === 'string' && email.toLowerCase().endsWith('@virtuousleadership.com') && !CUENTAS_INTOCABLES.has(email.toLowerCase());
+
+/** Borra los datos de la cuenta de prueba (tests, personas, Camino, horarios, Formación) y el onboarding. */
+export async function vaciarDatosCuentaPrueba() {
+  const { data, error } = await supabase.rpc('vaciar_datos_cuenta_prueba');
+  if (error) throw error;
+  return data;
+}
+
+/**
+ * Borra la cuenta (delete_own_account de Admin, 20261126_bajas_y_borrado.sql). Hay que confirmarlo expresamente
+ * (p_confirmado) y se puede decir por qué (motivo de la lista y detalle libre, ≤ 1000 caracteres): queda un registro
+ * ANÓNIMO de la baja. Los pedidos y pagos no se borran: quedan anonimizados. Después se cierra la sesión.
+ */
+export async function borrarCuenta({ motivo = null, detalle = null } = {}) {
+  const { error } = await supabase.rpc('delete_own_account', {
+    p_motivo: motivo || null,
+    p_detalle: detalle?.trim() ? detalle.trim().slice(0, 1000) : null,
+    p_confirmado: true,
+  });
   if (error) throw error;
   await supabase.auth.signOut({ scope: 'local' });
 }

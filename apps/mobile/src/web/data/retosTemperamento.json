@@ -1,0 +1,82 @@
+{
+  "id": "m1-13c",
+  "num": 13.6,
+  "tipo": "retos_temperamento",
+  "titulo": "Los retos de mi temperamento",
+  "visible": false,
+  "virtud_desafio_map": {
+    "COL": "Humildad",
+    "COL-MEL": "Humildad fraterna",
+    "COL-SAN": "Humildad fundamental",
+    "MEL": "Audacia",
+    "MEL-COL": "Humildad fraterna",
+    "MEL-FLE": "Audacia",
+    "SAN": "Resistencia y persistencia",
+    "SAN-COL": "Humildad fundamental",
+    "SAN-FLE": "Magnanimidad",
+    "FLE": "Magnanimidad",
+    "FLE-MEL": "Audacia",
+    "FLE-SAN": "Magnanimidad"
+  },
+  "facilita_dificulta": {
+    "COL": {
+      "facilita": "la audacia (fortaleza)",
+      "dificulta": "el servicio (humildad)"
+    },
+    "MEL": {
+      "facilita": "la deliberación (prudencia)",
+      "dificulta": "la decisión y la audacia (fortaleza)"
+    },
+    "SAN": {
+      "facilita": "la comunión (justicia)",
+      "dificulta": "la perseverancia (fortaleza)"
+    },
+    "FLE": {
+      "facilita": "el dominio propio",
+      "dificulta": "la magnanimidad y la iniciativa"
+    }
+  },
+  "secundario_compensa": {
+    "COL-MEL": "te será más fácil practicar la Deliberación (Prudencia) que si fueras 100% Colérico",
+    "COL-SAN": "te será más fácil practicar la Humildad que si fueras 100% Colérico",
+    "MEL-COL": "encontrarás más sencillo tomar decisiones (Prudencia) que si fueras 100% Melancólico",
+    "MEL-FLE": "te resultará más sencillo practicar el dominio propio que si fueras 100% Melancólico",
+    "SAN-FLE": "te será más fácil practicar la Perseverancia que si fueras 100% Sanguíneo",
+    "SAN-COL": "te será más fácil practicar la Perseverancia que si fueras 100% Sanguíneo",
+    "FLE-SAN": "será más fácil practicar la Magnanimidad que si fueras 100% Flemático",
+    "FLE-MEL": "será más fácil practicar la Magnanimidad que si fueras 100% Flemático"
+  },
+  "secundario_ayuda_virtud": {
+    "COL-SAN": true,
+    "COL-MEL": false,
+    "MEL-COL": true,
+    "MEL-FLE": false,
+    "SAN-FLE": true,
+    "SAN-COL": true,
+    "FLE-SAN": true,
+    "FLE-MEL": true
+  },
+  "ejemplos_facilita": {
+    "COL": "Por ejemplo, como colérico te resulta natural lanzarte a la acción, emprender proyectos ambiciosos y tomar decisiones rápidas. Eso es la audacia en acción: no te paraliza el miedo a equivocarte.",
+    "MEL": "Por ejemplo, como melancólico tiendes a reflexionar antes de actuar, a sopesar los pros y contras. Eso es la deliberación (prudencia) en acción: piensas bien las cosas antes de decidir.",
+    "SAN": "Por ejemplo, como sanguíneo conectas fácilmente con los demás, generas buen ambiente y eres generoso con tu tiempo. Eso es la comunión (justicia) en acción: sabes estar con la gente.",
+    "FLE": "Por ejemplo, como flemático mantienes la calma ante la presión, no te dejas arrastrar por los impulsos y piensas con la cabeza fría. Eso es el dominio propio en acción."
+  },
+  "ejemplos_dificulta": {
+    "COL": "Por ejemplo, como colérico puedes tender a usar a las personas como medios para tus fines, imponer tu criterio sin escuchar o pasar por encima de los sentimientos ajenos. Ahí falla la humildad: el servicio a los demás.",
+    "MEL": "Por ejemplo, como melancólico puedes quedarte paralizado analizando sin pasar nunca a la acción, o tener miedo a lanzarte por si algo sale mal. Ahí falla la audacia: atreverte a actuar pese a la incertidumbre.",
+    "SAN": "Por ejemplo, como sanguíneo puedes empezar muchas cosas y terminar pocas, aburrirte cuando un proyecto deja de ser nuevo o abandonar cuando aparecen dificultades. Ahí falla la perseverancia.",
+    "FLE": "Por ejemplo, como flemático puedes conformarte con una vida cómoda sin aspirar a más, evitar los riesgos y no proponerte metas ambiciosas. Ahí falla la magnanimidad: soñar en grande."
+  },
+  "ejemplos_defectos": {
+    "COL-MEL": "Por ejemplo, el melancólico aporta la reflexión que al colérico le falta: antes de lanzarte a actuar, tu lado melancólico te ayuda a pararte a pensar y considerar cómo afecta tu decisión a los demás.",
+    "COL-SAN": "Por ejemplo, el sanguíneo aporta la cercanía humana que al colérico le falta: tu lado sanguíneo te ayuda a conectar con las personas y a preocuparte genuinamente por ellas, suavizando la tendencia a imponerte.",
+    "MEL-COL": "Por ejemplo, el colérico aporta la decisión que al melancólico le falta: tu lado colérico te empuja a pasar de pensar a hacer, a no quedarte paralizado buscando la opción perfecta.",
+    "MEL-FLE": "Por ejemplo, el flemático aporta la calma que al melancólico le falta: tu lado flemático te ayuda a no dejarte arrastrar por la ansiedad y a mantener la serenidad cuando las cosas se complican.",
+    "SAN-FLE": "Por ejemplo, el flemático aporta la constancia que al sanguíneo le falta: tu lado flemático te ayuda a mantenerte firme en un proyecto cuando ya no es novedoso ni divertido.",
+    "SAN-COL": "Por ejemplo, el colérico aporta la determinación que al sanguíneo le falta: tu lado colérico te ayuda a no abandonar cuando aparecen obstáculos y a insistir hasta terminar.",
+    "FLE-SAN": "Por ejemplo, el sanguíneo aporta la iniciativa que al flemático le falta: tu lado sanguíneo te empuja a dar el primer paso, a proponer ideas y a no quedarte esperando a que otro decida.",
+    "FLE-MEL": "Por ejemplo, el melancólico aporta la profundidad que al flemático le falta: tu lado melancólico te empuja a preguntarte «¿para qué estoy aquí?» y a buscar un propósito más allá de la comodidad."
+  },
+  "modulo": 4
+}

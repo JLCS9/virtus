@@ -14,6 +14,12 @@ export const VIRTUDES = [
   { clave: 'justicia',     nombre: 'Justicia',     corta: 'Justicia',     codigo: 'J', color: '#6B7A90' },
 ];
 
+/** «la humildad», «el dominio de sí»: el nombre de una virtud en minúsculas y con su artículo. */
+export function virtudConArticulo(clave) {
+  const nombre = (VIRTUDES.find((v) => v.clave === clave)?.nombre ?? String(clave)).toLowerCase();
+  return `${clave === 'dominio' ? 'el' : 'la'} ${nombre}`;
+}
+
 // Umbrales del test de carácter (los mismos que characterScoring.js y la app): <40 bajo, <70 moderado.
 export function etapa(porcentaje) {
   if (porcentaje < 40) return { clave: 'bajo', texto: 'Por construir' };

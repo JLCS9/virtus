@@ -1,0 +1,4338 @@
+{
+ "version": "2.0.0",
+ "fecha": "2026-11-23",
+ "idioma": "fr",
+ "descripcion": "Bibliothèque de défis de Virtus. Remplace entièrement la bibliothèque précédente (40 défis par tempérament).",
+ "virtudes": [
+  {
+   "codigo": "PRU",
+   "id": "prudencia",
+   "nombre": "Prudence",
+   "aspectos": [
+    "decision",
+    "deliberacion"
+   ]
+  },
+  {
+   "codigo": "FOR",
+   "id": "fortaleza",
+   "nombre": "Courage",
+   "aspectos": [
+    "audacia",
+    "resistencia"
+   ]
+  },
+  {
+   "codigo": "DOM",
+   "id": "dominio",
+   "nombre": "Maîtrise de soi",
+   "aspectos": [
+    "estimulo",
+    "sometimiento"
+   ]
+  },
+  {
+   "codigo": "JUS",
+   "id": "justicia",
+   "nombre": "Justice",
+   "aspectos": [
+    "bien_comun",
+    "comunion"
+   ]
+  },
+  {
+   "codigo": "MAG",
+   "id": "magnanimidad",
+   "nombre": "Magnanimité",
+   "aspectos": [
+    "accion",
+    "contemplacion"
+   ]
+  },
+  {
+   "codigo": "HUM",
+   "id": "humildad",
+   "nombre": "Humilité",
+   "aspectos": [
+    "conocimiento_de_si",
+    "servir"
+   ]
+  }
+ ],
+ "temperamentos": [
+  {
+   "codigo": "COL",
+   "id": "colerico",
+   "nombre": "Colérique"
+  },
+  {
+   "codigo": "MEL",
+   "id": "melancolico",
+   "nombre": "Mélancolique"
+  },
+  {
+   "codigo": "SAN",
+   "id": "sanguineo",
+   "nombre": "Sanguin"
+  },
+  {
+   "codigo": "FLE",
+   "id": "flematico",
+   "nombre": "Flegmatique"
+  }
+ ],
+ "ambitos": [
+  {
+   "id": "profesional",
+   "nombre": "Travail ou études",
+   "requiere_ocupacion": [
+    "estudio",
+    "trabajo"
+   ]
+  },
+  {
+   "id": "familiar",
+   "nombre": "Famille"
+  },
+  {
+   "id": "social",
+   "nombre": "Amis et entourage"
+  },
+  {
+   "id": "personal",
+   "nombre": "Pour moi"
+  }
+ ],
+ "condiciones": [
+  "dirige_personas",
+  "tiene_hijos",
+  "vive_en_pareja"
+ ],
+ "aspectos": [
+  {
+   "id": "deliberacion",
+   "nombre": "Délibération"
+  },
+  {
+   "id": "decision",
+   "nombre": "Décision"
+  },
+  {
+   "id": "resistencia",
+   "nombre": "Résistance"
+  },
+  {
+   "id": "audacia",
+   "nombre": "Audace"
+  },
+  {
+   "id": "sometimiento",
+   "nombre": "Soumission des passions inférieures"
+  },
+  {
+   "id": "estimulo",
+   "nombre": "Stimulation des passions nobles"
+  },
+  {
+   "id": "comunion",
+   "nombre": "Communion"
+  },
+  {
+   "id": "bien_comun",
+   "nombre": "Bien commun"
+  },
+  {
+   "id": "contemplacion",
+   "nombre": "Contemplation"
+  },
+  {
+   "id": "accion",
+   "nombre": "Action"
+  },
+  {
+   "id": "conocimiento_de_si",
+   "nombre": "Connaissance de soi"
+  },
+  {
+   "id": "servir",
+   "nombre": "Servir les autres"
+  }
+ ],
+ "tipos": [
+  {
+   "dominante": "colerico",
+   "secundario": null,
+   "virtud_desafio": "Humilité",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "colerico",
+   "secundario": "melancolico",
+   "virtud_desafio": "Humilité fraternelle",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": "servir"
+  },
+  {
+   "dominante": "colerico",
+   "secundario": "sanguineo",
+   "virtud_desafio": "Humilité fondamentale",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": "conocimiento_de_si"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": null,
+   "virtud_desafio": "Audace",
+   "casilla": "FOR-MEL",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": "colerico",
+   "virtud_desafio": "Humilité fraternelle",
+   "casilla": "HUM-MEL",
+   "filtro_aspecto": "servir"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": "flematico",
+   "virtud_desafio": "Audace",
+   "casilla": "FOR-MEL",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": null,
+   "virtud_desafio": "Résistance",
+   "casilla": "FOR-SAN",
+   "filtro_aspecto": "resistencia"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": "colerico",
+   "virtud_desafio": "Humilité fondamentale",
+   "casilla": "HUM-SAN",
+   "filtro_aspecto": "conocimiento_de_si"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": "flematico",
+   "virtud_desafio": "Magnanimité",
+   "casilla": "MAG-SAN",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "flematico",
+   "secundario": null,
+   "virtud_desafio": "Magnanimité",
+   "casilla": "MAG-FLE",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "flematico",
+   "secundario": "melancolico",
+   "virtud_desafio": "Audace",
+   "casilla": "FOR-FLE",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "flematico",
+   "secundario": "sanguineo",
+   "virtud_desafio": "Magnanimité",
+   "casilla": "MAG-FLE",
+   "filtro_aspecto": null
+  }
+ ],
+ "casillas": [
+  {
+   "id": "PRU-COL",
+   "virtud": "prudencia",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Délibérer avant de décider et demander conseil.",
+   "retos": [
+    {
+     "id": "PRU-COL-01",
+     "aspecto": "deliberacion",
+     "texto_base": "Avant de décider quelque chose aujourd'hui, demande conseil à quelqu'un qui connaît le sujet et écoute-le jusqu'au bout.",
+     "fuente": "DTC cap. 3: debe aprender a pedir consejo de forma habitual. Test P5",
+     "variantes": [
+      {
+       "id": "PRU-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de prendre une décision dans ton travail ou tes études, demande conseil à un collègue qui connaît le sujet et écoute-le jusqu'au bout.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Avant de décider quelque chose qui touche ta famille, demande son avis à la personne concernée et écoute-la jusqu'au bout.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Avant de décider d'un programme avec des amis, demande ce qu'ils préfèrent et tiens-en compte.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-PER",
+       "ambito": "personal",
+       "texto": "Avant de prendre aujourd'hui une décision personnelle, parles-en à quelqu'un de confiance et demande-lui son avis.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-02",
+     "aspecto": "deliberacion",
+     "texto_base": "Face à une décision que tu voudrais prendre sur-le-champ aujourd'hui, attends une heure et passe les faits en revue avant de décider.",
+     "fuente": "DTC cap. 3: «corre hacia la decisión»; debe moderar su impaciencia natural",
+     "variantes": [
+      {
+       "id": "PRU-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Face à une décision de ton travail ou de tes études que tu voudrais prendre sur-le-champ, attends une heure et passe les faits en revue avant de décider.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Si quelque chose surgit aujourd'hui à la maison que tu voudrais régler à l'instant, attends une heure et passe les faits en revue avant de décider.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Face à un achat ou à une décision personnelle que tu voudrais prendre sur-le-champ aujourd'hui, attends une heure et réfléchis-y de nouveau.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Avant de décider quelque chose, écris ce que tu sais avec certitude et ce que tu supposes seulement.",
+     "fuente": "CCT: distinguir entre hechos y opiniones. Test P1",
+     "variantes": [
+      {
+       "id": "PRU-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de décider quelque chose dans ton travail ou tes études, écris ce que tu sais avec certitude et ce que tu supposes seulement.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Avant de réagir à ce qu'on te raconte sur un membre de ta famille, vérifie avec cette personne ce qui s'est vraiment passé.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Avant de tenir pour vrai ce qu'on t'a raconté sur un ami, demande-le-lui à lui.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-PER",
+       "ambito": "personal",
+       "texto": "À propos d'une affaire personnelle en cours, écris ce que tu sais avec certitude et ce que tu supposes seulement.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-04",
+     "aspecto": "deliberacion",
+     "texto_base": "Cherche aujourd'hui quelqu'un qui pense autrement que toi sur un sujet et écoute ses raisons sans les réfuter.",
+     "fuente": "CCT: percibir las opiniones contrarias como información que enriquece la deliberación",
+     "variantes": [
+      {
+       "id": "PRU-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Cherche aujourd'hui un collègue qui pense autrement que toi sur un sujet de ton travail ou de tes études et écoute ses raisons sans les réfuter.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Demande à un membre de ta famille qui voit les choses autrement pourquoi il pense ainsi, et écoute-le sans le contredire.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Dans une conversation entre amis, demande à celui qui n'est pas d'accord avec toi d'expliquer ses raisons, et ne les réfute pas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Reconnais une décision que tu as prise trop vite et dis ce que tu aurais dû demander auparavant.",
+     "fuente": "DTC cap. 3: «primero dispara y luego pregunta»",
+     "variantes": [
+      {
+       "id": "PRU-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Reconnais devant un collègue une décision que tu as prise trop vite et dis ce que tu aurais dû demander auparavant.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Reconnais devant un membre de ta famille une décision que tu as prise sans compter sur lui, et demande-lui comment il la voit.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-05-PER",
+       "ambito": "personal",
+       "texto": "Repasse une décision récente que tu as prise à la hâte et note ce que tu aurais vu si tu avais posé des questions avant.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-06",
+     "aspecto": "decision",
+     "texto_base": "Si quelque chose que tu as décidé tourne mal aujourd'hui, assume toi-même la responsabilité sans accuser personne.",
+     "fuente": "Test P8. CPG: asumir la responsabilidad personal de las decisiones",
+     "variantes": [
+      {
+       "id": "PRU-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Si quelque chose que tu as décidé dans ton travail ou tes études tourne mal aujourd'hui, assume toi-même la responsabilité sans accuser personne.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Si quelque chose tourne mal aujourd'hui à la maison à cause d'une décision de toi, dis-le le premier et ne cherche pas de coupable.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Si un programme que tu as proposé à tes amis tourne mal, assume toi-même la responsabilité avec bonne humeur.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-MEL",
+   "virtud": "prudencia",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Décider sans attendre la certitude absolue.",
+   "retos": [
+    {
+     "id": "PRU-MEL-01",
+     "aspecto": "decision",
+     "texto_base": "Prends aujourd'hui une petite décision en moins de cinq minutes et n'y reviens pas.",
+     "fuente": "DTC cap. 4: tendencia a la indecisión. Test P6",
+     "variantes": [
+      {
+       "id": "PRU-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Prends aujourd'hui une petite décision de ton travail ou de tes études en moins de cinq minutes et n'y reviens pas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Décide aujourd'hui en moins de cinq minutes une petite chose à la maison, et n'y reviens pas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Quand il faudra aujourd'hui choisir un programme entre amis, propose-en un sur-le-champ.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Prends aujourd'hui une petite décision personnelle en moins de cinq minutes et n'y reviens pas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-02",
+     "aspecto": "decision",
+     "texto_base": "Fixe une heure limite pour une décision en suspens et décide avant cette heure.",
+     "fuente": "DTC cap. 4: a Hamlet siempre «le falta información»",
+     "variantes": [
+      {
+       "id": "PRU-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Fixe une heure limite pour une décision en suspens dans ton travail ou tes études et décide avant cette heure.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Fixe une heure limite pour une décision familiale en suspens et communique-la aujourd'hui aux personnes concernées.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-02-PER",
+       "ambito": "personal",
+       "texto": "Fixe une heure limite pour une décision personnelle à laquelle tu penses depuis longtemps et décide avant cette heure.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Face à une difficulté aujourd'hui, nomme trois aspects positifs de la situation avant de la juger.",
+     "fuente": "DTC cap. 4: exagera las dificultades; necesita realismo y optimismo",
+     "variantes": [
+      {
+       "id": "PRU-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Face à une difficulté aujourd'hui dans ton travail ou tes études, écris trois aspects positifs de la situation avant de la juger.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Face à un problème à la maison, dis d'abord à voix haute ce qui fonctionne.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Quand un ami te propose quelque chose, dis d'abord ce que tu aimes dans l'idée avant d'en relever les inconvénients.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-PER",
+       "ambito": "personal",
+       "texto": "À propos de quelque chose qui t'inquiète aujourd'hui, écris trois aspects positifs de la situation.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-04",
+     "aspecto": "decision",
+     "texto_base": "Mets en route aujourd'hui quelque chose que tu as déjà décidé, même si le plan n'est pas parfait.",
+     "fuente": "DTC cap. 4 (cita de Drucker): cuanto mejor es un hombre, más errores comete. Test P7",
+     "variantes": [
+      {
+       "id": "PRU-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Mets en route aujourd'hui quelque chose que tu as déjà décidé dans ton travail ou tes études, même si le plan n'est pas parfait.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Mets en route aujourd'hui quelque chose que vous avez déjà décidé à la maison et qui n'a toujours pas commencé.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Commence aujourd'hui quelque chose de personnel que tu as déjà décidé de faire, sans attendre le moment idéal.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Demande à une personne sensée et optimiste comment elle voit un sujet qui t'inquiète.",
+     "fuente": "DTC cap. 4: tendencia al pesimismo. Test P5",
+     "variantes": [
+      {
+       "id": "PRU-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Demande à un collègue sensé et optimiste comment il voit un sujet de ton travail ou de tes études qui t'inquiète.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Demande à un membre de ta famille qui voit d'habitude le bon côté des choses comment il voit ce qui t'inquiète.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Raconte à un ami sensé quelque chose qui t'inquiète et demande-lui comment il le voit.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-06",
+     "aspecto": "decision",
+     "texto_base": "Face à une décision que tu redoutes, dis « si je me trompe, je corrigerai » et décide aujourd'hui.",
+     "fuente": "DTC cap. 4: debe vencer su miedo a lo desconocido y habituarse a asumir riesgos",
+     "variantes": [
+      {
+       "id": "PRU-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Face à une décision de ton travail ou de tes études que tu redoutes, dis « si je me trompe, je corrigerai » et décide aujourd'hui.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Face à une décision familiale que tu redoutes, dis « si nous nous trompons, nous corrigerons » et décide aujourd'hui.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Face à une décision personnelle que tu redoutes, dis « si je me trompe, je corrigerai » et décide aujourd'hui.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-SAN",
+   "virtud": "prudencia",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Vaincre la superficialité et regarder la réalité en face.",
+   "retos": [
+    {
+     "id": "PRU-SAN-01",
+     "aspecto": "deliberacion",
+     "texto_base": "Avant de t'engager aujourd'hui à quelque chose, évalue le temps et l'effort que cela va te demander.",
+     "fuente": "DTC cap. 5: tiende a subestimar las dificultades",
+     "variantes": [
+      {
+       "id": "PRU-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Avant d'accepter aujourd'hui une mission dans ton travail ou tes études, note le temps et l'effort qu'elle va te demander.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Avant de promettre quelque chose à la maison aujourd'hui, pense à quel moment précis tu vas le faire, et dis-le.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-SOC",
+       "ambito": "social",
+       "texto": "Avant de dire « oui » à un programme, regarde ton agenda et vérifie que tu peux tenir parole.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Avant de commencer aujourd'hui quelque chose de nouveau, note le temps et l'effort que cela va te demander.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-02",
+     "aspecto": "deliberacion",
+     "texto_base": "Avant de dire « ça ira », nomme deux choses qui pourraient mal tourner et comment tu y ferais face.",
+     "fuente": "DTC cap. 5: «¡Créeme, esto va a funcionar!», afirma sin pensar seriamente lo que dice",
+     "variantes": [
+      {
+       "id": "PRU-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de tenir pour acquis que quelque chose dans ton travail ou tes études ira bien, nomme deux choses qui pourraient échouer et comment tu y ferais face.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Avant un projet familial, pense à deux choses qui pourraient mal tourner et prépare-les.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-SOC",
+       "ambito": "social",
+       "texto": "Avant d'organiser quelque chose avec des amis, pense à deux choses qui pourraient échouer et règle-les à l'avance.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "À propos d'un projet personnel, nomme deux choses qui pourraient mal tourner et comment tu y ferais face.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Informe-toi à fond sur un sujet avant de donner ton avis ou de décider à son propos.",
+     "fuente": "DTC cap. 5: debe vencer la superficialidad en la deliberación",
+     "variantes": [
+      {
+       "id": "PRU-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Consacre une demi-heure à étudier à fond un sujet de ton travail ou de tes études avant de donner ton avis.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Aujourd'hui, avant de donner ton avis sur un sujet dans une conversation, dis simplement ce que tu n'en sais pas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-03-PER",
+       "ambito": "personal",
+       "texto": "Consacre une demi-heure à t'informer à fond sur une décision personnelle avant de la prendre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-04",
+     "aspecto": "deliberacion",
+     "texto_base": "Demande à une personne prudente de te dire ce que tu ne vois pas dans une affaire.",
+     "fuente": "Test P5. DTC cap. 5: superficialidad",
+     "variantes": [
+      {
+       "id": "PRU-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Demande à un collègue prudent de te dire ce que tu ne vois pas dans une affaire de ton travail ou de tes études.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Demande à un membre de ta famille de te dire franchement ce que tu ne vois pas dans une de tes décisions.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Demande à un ami sincère de te dire ce que tu ne vois pas dans ce que tu prévois.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Nomme aujourd'hui une vérité dérangeante que tu évites de regarder en face.",
+     "fuente": "CCT: debe aprender a mirar la realidad a los ojos. Test P3",
+     "variantes": [
+      {
+       "id": "PRU-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Nomme aujourd'hui un problème de ton travail ou de tes études que tu évites de regarder en face et fais un premier pas pour l'affronter.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Nomme aujourd'hui une question de la maison que tu évites de regarder en face et parles-en avec la personne concernée.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Écris aujourd'hui une vérité sur toi que tu as du mal à accepter.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-06",
+     "aspecto": "decision",
+     "texto_base": "Poursuis aujourd'hui une décision que tu as prise, même si elle a perdu son attrait de nouveauté.",
+     "fuente": "Test P7. DTC cap. 5: inestabilidad",
+     "variantes": [
+      {
+       "id": "PRU-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Poursuis aujourd'hui une décision que tu as prise dans ton travail ou tes études, même si elle a perdu son attrait de nouveauté.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Maintiens aujourd'hui une décision que vous avez prise à la maison, même si tu n'en as plus envie.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Poursuis aujourd'hui une résolution personnelle que tu as prise, même si elle a perdu son attrait de nouveauté.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-FLE",
+   "virtud": "prudencia",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Se décider malgré la peur de se tromper.",
+   "retos": [
+    {
+     "id": "PRU-FLE-01",
+     "aspecto": "decision",
+     "texto_base": "Décide aujourd'hui quelque chose que tu analyses depuis longtemps.",
+     "fuente": "DTC cap. 6: piensa con eficacia, pero le cuesta decidirse",
+     "variantes": [
+      {
+       "id": "PRU-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Décide aujourd'hui quelque chose dans ton travail ou tes études que tu analyses depuis longtemps.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Décide aujourd'hui quelque chose à la maison que tu retournes dans ta tête depuis longtemps.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Décide aujourd'hui une affaire personnelle que tu analyses depuis longtemps.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-02",
+     "aspecto": "decision",
+     "texto_base": "Fixe une date pour une décision en suspens et dis-le à quelqu'un pour t'engager.",
+     "fuente": "DTC cap. 6: la esencia de la prudencia no es la deliberación, sino la decisión",
+     "variantes": [
+      {
+       "id": "PRU-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Fixe une date pour une décision en suspens dans ton travail ou tes études et dis-le à un collègue.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Fixe une date pour une décision familiale en suspens et dis-le à la personne concernée.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Dis à un ami quelle décision tu as en suspens et pour quand tu vas la prendre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-03",
+     "aspecto": "decision",
+     "texto_base": "Quand on te demande aujourd'hui ce que tu préfères, choisis au lieu de dire « ça m'est égal ».",
+     "fuente": "DTC cap. 6: se adecúa a las exigencias de los que le rodean",
+     "variantes": [
+      {
+       "id": "PRU-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Quand on te demande aujourd'hui ta préférence dans ton travail ou tes études, exprime-la clairement.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Quand on te demande aujourd'hui à la maison ce que tu préfères, choisis au lieu de dire « ça m'est égal ».",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Quand tes amis demandent aujourd'hui ce qu'on fait, propose toi-même quelque chose au lieu de dire « ça m'est égal ».",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-04",
+     "aspecto": "decision",
+     "texto_base": "Mets en œuvre aujourd'hui une décision déjà prise sans la réexaminer.",
+     "fuente": "CCT: la prudencia no es inacción cautelosa, sino acción inteligente",
+     "variantes": [
+      {
+       "id": "PRU-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Mets en œuvre aujourd'hui une décision déjà prise dans ton travail ou tes études sans la réexaminer.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Mets en œuvre aujourd'hui quelque chose que vous avez déjà décidé à la maison, sans en rediscuter.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Mets en œuvre aujourd'hui une décision personnelle déjà prise, sans la réexaminer.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-05",
+     "aspecto": "decision",
+     "texto_base": "Si on te demande ton avis aujourd'hui, donne une recommandation claire au lieu de « ça dépend ».",
+     "fuente": "DTC cap. 6: le aterra la idea de equivocarse",
+     "variantes": [
+      {
+       "id": "PRU-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Si on te demande ton avis aujourd'hui dans ton travail ou tes études, donne une recommandation claire au lieu de « ça dépend ».",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Si un membre de ta famille te demande conseil, dis-lui clairement ce que tu ferais.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Si un ami te demande conseil, dis-lui clairement ce que tu ferais.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-06",
+     "aspecto": "decision",
+     "texto_base": "Entre deux options, choisis aujourd'hui celle que tu juges la meilleure, même si ce n'est pas la plus sûre.",
+     "fuente": "DTC cap. 6: Schuman, tímido por temperamento, tomó decisiones arriesgadas",
+     "variantes": [
+      {
+       "id": "PRU-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Entre deux options dans ton travail ou tes études, choisis aujourd'hui celle que tu juges la meilleure, même si ce n'est pas la plus sûre.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Dans une décision à la maison, défends l'option que tu juges la meilleure, même si ce n'est pas la plus confortable.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-06-PER",
+       "ambito": "personal",
+       "texto": "Dans une affaire personnelle, choisis aujourd'hui l'option que tu juges la meilleure, même si ce n'est pas la plus sûre.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-COL",
+   "virtud": "fortaleza",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "S'assurer que ses fins et ses moyens sont justes.",
+   "retos": [
+    {
+     "id": "FOR-COL-01",
+     "aspecto": "audacia",
+     "texto_base": "Avant de pousser un objectif aujourd'hui, demande-toi si la manière de l'atteindre respecte les personnes concernées.",
+     "fuente": "DTC cap. 3: solo debe asegurarse de que sus objetivos y sus medios sean justos",
+     "variantes": [
+      {
+       "id": "FOR-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de pousser un objectif aujourd'hui dans ton travail ou tes études, demande-toi si la manière de l'atteindre respecte les personnes concernées.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Avant d'imposer quelque chose à la maison aujourd'hui, demande-toi si la manière respecte ta famille.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Avant de mener à bien un projet avec des amis, vérifie que tu ne passes par-dessus personne.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-02",
+     "aspecto": "audacia",
+     "texto_base": "Obtiens aujourd'hui un résultat sans faire pression sur personne ni passer par-dessus qui que ce soit.",
+     "fuente": "CCT: la fortaleza es expresión de una voluntad buena, que respeta la dignidad de las personas",
+     "variantes": [
+      {
+       "id": "FOR-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Obtiens aujourd'hui un résultat dans ton travail ou tes études sans faire pression sur personne ni passer par-dessus qui que ce soit.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-02-PRO2",
+       "ambito": "profesional",
+       "texto": "Fais avancer aujourd'hui un objectif de ton équipe sans hausser la voix ni bousculer personne.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "FOR-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Fais en sorte aujourd'hui que quelque chose soit fait à la maison en le demandant gentiment, sans pression.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-03",
+     "aspecto": "resistencia",
+     "texto_base": "Passe en revue un combat que tu mènes : si c'est pour gagner et non pour une cause juste, cède aujourd'hui.",
+     "fuente": "DTC cap. 3: en Pablo, antes de su conversión, había tenacidad más que fortaleza",
+     "variantes": [
+      {
+       "id": "FOR-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Passe en revue une discussion que tu as dans ton travail ou tes études : si c'est pour gagner et non pour une cause juste, cède aujourd'hui.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Passe en revue une dispute que tu as à la maison : si c'est pour avoir raison et non pour une cause juste, cède aujourd'hui.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Passe en revue une discussion avec un ami : si c'est pour gagner et non pour une cause juste, cède aujourd'hui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-04",
+     "aspecto": "audacia",
+     "texto_base": "Défends aujourd'hui quelque chose de juste, même si cela ne te profite pas.",
+     "fuente": "Test C2, C3. DTC cap. 3: la fortaleza está orientada hacia el bien",
+     "variantes": [
+      {
+       "id": "FOR-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Défends aujourd'hui dans ton travail ou tes études quelque chose de juste, même si cela ne te profite pas.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Donne aujourd'hui raison à la maison à celui qui a raison, même si ce n'est pas toi.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Défends aujourd'hui devant tes amis quelqu'un qui n'est pas présent.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-05",
+     "aspecto": "resistencia",
+     "texto_base": "Accepte aujourd'hui avec patience un rythme plus lent que le tien, sans prendre les commandes.",
+     "fuente": "DTC cap. 3: tiende a despreciar a los que son menos enérgicos que él",
+     "variantes": [
+      {
+       "id": "FOR-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Accepte aujourd'hui avec patience le rythme d'un collègue plus lent que toi, sans lui retirer la tâche.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Accepte aujourd'hui avec patience le rythme d'un membre de ta famille, sans le faire à sa place.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Laisse aujourd'hui tes amis donner le rythme du programme, sans l'accélérer.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-06",
+     "aspecto": "audacia",
+     "texto_base": "Dis aujourd'hui la vérité dans une situation où te taire t'arrangerait.",
+     "fuente": "Test C3, C4. CPG: tener claros los ideales que se defienden",
+     "variantes": [
+      {
+       "id": "FOR-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Dis aujourd'hui la vérité dans ton travail ou tes études dans une situation où te taire t'arrangerait.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Dis aujourd'hui à la maison une vérité qui te met dans une position défavorable.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Dis aujourd'hui à un ami ce que tu penses vraiment, même si cela ne t'arrange pas.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-PER",
+       "ambito": "personal",
+       "texto": "Écris aujourd'hui un objectif que tu poursuis et vérifie si les moyens que tu emploies sont entièrement justes ; change-en un.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-MEL",
+   "virtud": "fortaleza",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Prendre des risques et passer du rêve à l'action.",
+   "retos": [
+    {
+     "id": "FOR-MEL-01",
+     "aspecto": "audacia",
+     "texto_base": "Prends aujourd'hui une décision que tu repousses depuis longtemps et fais le premier pas avant la fin de la journée.",
+     "fuente": "DTC cap. 7: no tardes en poner por obra tus decisiones",
+     "variantes": [
+      {
+       "id": "FOR-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Prends aujourd'hui une décision de ton travail ou de tes études que tu repousses depuis longtemps et fais le premier pas avant la fin de la journée.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Prends aujourd'hui une décision familiale que tu repousses depuis longtemps et fais le premier pas avant la fin de la journée.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Prends aujourd'hui une décision personnelle que tu repousses depuis longtemps et fais le premier pas avant la fin de la journée.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-02",
+     "aspecto": "audacia",
+     "texto_base": "Partage avec quelqu'un une idée ou un projet que tu gardais pour toi jusqu'à présent.",
+     "fuente": "DTC cap. 7: comparte con todo el mundo lo que tienes en tu interior",
+     "variantes": [
+      {
+       "id": "FOR-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Partage avec un collègue une idée que tu gardais pour toi jusqu'à présent.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Parle à un membre de ta famille d'un projet ou d'un espoir que tu gardais pour toi jusqu'à présent.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Parle à un ami d'une idée ou d'un projet que tu gardais pour toi jusqu'à présent.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-03",
+     "aspecto": "audacia",
+     "texto_base": "Remets ou montre quelque chose que tu juges « pas encore parfait ».",
+     "fuente": "DTC cap. 4: teme la acción, donde se manifiesta la imperfección. CCT: aprender a no ser perfecto",
+     "variantes": [
+      {
+       "id": "FOR-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Remets ou montre aujourd'hui un travail que tu juges « pas encore parfait ».",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Montre à un membre de ta famille quelque chose que tu as fait et que tu juges « pas encore parfait ».",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Montre à un ami quelque chose que tu as fait et que tu juges « pas encore parfait ».",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-04",
+     "aspecto": "audacia",
+     "texto_base": "Engage la conversation avec quelqu'un que tu ne connais pas ou à qui tu parles à peine.",
+     "fuente": "DTC cap. 7: no te aísles, ve al encuentro de la gente",
+     "variantes": [
+      {
+       "id": "FOR-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Engage la conversation avec un collègue à qui tu parles à peine.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Appelle ou écris à un proche à qui tu parles à peine.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Engage la conversation avec quelqu'un que tu ne connais pas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-05",
+     "aspecto": "audacia",
+     "texto_base": "Fais aujourd'hui quelque chose que tu n'as jamais fait, même si c'est petit.",
+     "fuente": "DTC cap. 4: debe vencer su miedo a lo desconocido y habituarse a asumir riesgos",
+     "variantes": [
+      {
+       "id": "FOR-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Porte-toi volontaire aujourd'hui dans ton travail ou tes études pour une tâche que tu n'as jamais faite.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Propose à la maison de faire quelque chose que vous n'avez jamais fait ensemble.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Propose à tes amis un programme que vous n'avez jamais fait.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-PER",
+       "ambito": "personal",
+       "texto": "Fais aujourd'hui quelque chose que tu n'as jamais fait, même si c'est petit.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-06",
+     "aspecto": "audacia",
+     "texto_base": "Écris ton rêve en une phrase et fais aujourd'hui une chose concrète qui t'en rapproche.",
+     "fuente": "DTC cap. 7: transforma tu sueño en misión y recuérdate esta misión cada día",
+     "variantes": [
+      {
+       "id": "FOR-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Écris en une phrase ce que tu aimerais accomplir avec ton travail ou tes études et fais aujourd'hui un pas concret dans cette direction.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Écris en une phrase ce dont tu rêves pour ta famille et fais aujourd'hui une chose concrète qui t'en rapproche.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Écris ton rêve en une phrase et fais aujourd'hui une chose concrète qui t'en rapproche.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-SAN",
+   "virtud": "fortaleza",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Terminer ce que l'on commence ; poser la dernière pierre.",
+   "retos": [
+    {
+     "id": "FOR-SAN-01",
+     "aspecto": "resistencia",
+     "texto_base": "Termine une tâche à moitié faite avant d'en commencer une autre, en soignant les détails.",
+     "fuente": "DTC cap. 7: termina el trabajo que te ocupa, cuidando los detalles. Test C9",
+     "variantes": [
+      {
+       "id": "FOR-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Termine une tâche de ton travail ou de tes études à moitié faite avant d'en commencer une autre, en soignant les détails.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Termine une tâche de la maison à moitié faite avant d'en commencer une autre, en soignant les détails.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Termine quelque chose de personnel que tu avais laissé à moitié fait avant d'en commencer une autre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-02",
+     "aspecto": "resistencia",
+     "texto_base": "Fais d'abord ce qui est le plus important de la journée ; ce qui est agréable, ensuite.",
+     "fuente": "DTC cap. 7: haz primero lo que es importante y, lo que es agradable, hazlo después",
+     "variantes": [
+      {
+       "id": "FOR-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Commence aujourd'hui ta journée par la tâche la plus importante, pas par la plus agréable.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Fais aujourd'hui à la maison d'abord ce qu'il faut faire, puis ce dont tu as envie.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Fais d'abord aujourd'hui ce qu'il y a de plus important sur ta liste personnelle ; ce qui est agréable, ensuite.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-03",
+     "aspecto": "resistencia",
+     "texto_base": "Tiens aujourd'hui un engagement que tu as pris de vive voix et que tu n'as pas encore tenu.",
+     "fuente": "CCT: la resistencia es amor fiel que se manifiesta en obras y no solo en palabras",
+     "variantes": [
+      {
+       "id": "FOR-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Tiens aujourd'hui quelque chose que tu as promis à un collègue et que tu n'as pas encore fait.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Tiens aujourd'hui quelque chose que tu as promis à la maison et que tu n'as pas encore fait.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-03-FAM2",
+       "ambito": "familiar",
+       "texto": "Tiens aujourd'hui quelque chose que tu as promis à tes enfants et que tu n'as pas encore fait.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "FOR-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Tiens aujourd'hui quelque chose que tu as promis à un ami et que tu n'as pas encore fait.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-04",
+     "aspecto": "resistencia",
+     "texto_base": "Dis avec gentillesse quelque chose que tu dois dire à quelqu'un, même si cela te met mal à l'aise.",
+     "fuente": "DTC cap. 7: corrige con caridad, incluso si te cuesta. Cap. 5: le incomodan los conflictos",
+     "variantes": [
+      {
+       "id": "FOR-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Dis avec gentillesse à un collègue quelque chose que tu dois lui dire, même si cela te met mal à l'aise.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-04-PRO2",
+       "ambito": "profesional",
+       "texto": "Corrige aujourd'hui avec gentillesse quelqu'un de ton équipe sur quelque chose que tu dois lui dire, même si c'est difficile pour toi.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "FOR-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Dis avec gentillesse à un membre de ta famille quelque chose que tu dois lui dire, même si cela te met mal à l'aise.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Dis avec gentillesse à un ami quelque chose que tu dois lui dire, même si tu crains qu'il le prenne mal.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-05",
+     "aspecto": "resistencia",
+     "texto_base": "Supporte avec bonne humeur un contretemps aujourd'hui, sans te plaindre à personne.",
+     "fuente": "DTC cap. 7: soporta con buen humor las contrariedades, grandes y pequeñas",
+     "variantes": [
+      {
+       "id": "FOR-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Supporte avec bonne humeur un contretemps d'aujourd'hui dans ton travail ou tes études, sans te plaindre à personne.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Supporte avec bonne humeur un contretemps d'aujourd'hui à la maison, sans te plaindre à personne.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Si un programme entre amis tourne mal aujourd'hui, prends-le avec bonne humeur et sans te plaindre.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Supporte avec bonne humeur un désagrément d'aujourd'hui (fatigue, attente, mauvais temps), sans te plaindre à personne.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-06",
+     "aspecto": "resistencia",
+     "texto_base": "Tiens aujourd'hui la routine que tu t'étais fixée, même si tu n'en as pas envie.",
+     "fuente": "CCT: la rutina le paraliza; está llamado a practicar estabilidad y fidelidad",
+     "variantes": [
+      {
+       "id": "FOR-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Tiens aujourd'hui ton horaire de travail ou d'étude tel que tu l'avais prévu, même si quelque chose de plus tentant se présente.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Sois fidèle aujourd'hui à une habitude de ta famille, même si tu n'en as pas envie.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Joue aujourd'hui avec tes enfants même si tu es fatigué.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "FOR-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Tiens aujourd'hui la routine personnelle que tu t'étais fixée (exercice, lecture, un moment de silence), même si tu n'en as pas envie.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-FLE",
+   "virtud": "fortaleza",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Sortir de la routine et du statu quo ; agir malgré la peur de se tromper.",
+   "retos": [
+    {
+     "id": "FOR-FLE-01",
+     "aspecto": "audacia",
+     "texto_base": "Prends aujourd'hui une décision sans attendre d'avoir toutes les informations.",
+     "fuente": "DTC cap. 6: le aterra equivocarse; la esencia de la prudencia es decidir",
+     "variantes": [
+      {
+       "id": "FOR-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Prends aujourd'hui une décision de ton travail ou de tes études sans attendre d'avoir toutes les informations.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Prends aujourd'hui une décision à la maison sans attendre d'avoir tout bien clair.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Prends aujourd'hui une décision personnelle sans attendre d'avoir toutes les informations.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-02",
+     "aspecto": "audacia",
+     "texto_base": "Donne ton avis dans une conversation où tu te tairais normalement.",
+     "fuente": "DTC cap. 6: evita los conflictos a cualquier precio",
+     "variantes": [
+      {
+       "id": "FOR-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Donne aujourd'hui ton avis en réunion ou en cours, là où tu te tairais normalement.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Donne ton avis dans une conversation à la maison où tu te tairais normalement.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Donne ton avis entre amis sur un sujet où tu te tairais normalement.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-03",
+     "aspecto": "audacia",
+     "texto_base": "Propose toi-même un changement ou une amélioration, au lieu d'attendre qu'un autre le propose.",
+     "fuente": "CCT: debe mostrar iniciativa y creatividad. DTC cap. 6: le gusta el statu quo",
+     "variantes": [
+      {
+       "id": "FOR-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Propose aujourd'hui dans ton travail ou tes études un changement ou une amélioration, au lieu d'attendre qu'un autre le propose.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Propose aujourd'hui à la maison un changement ou une amélioration, au lieu d'attendre qu'un autre le propose.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Propose toi-même aujourd'hui le programme à tes amis, au lieu d'attendre qu'un autre le propose.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-04",
+     "aspecto": "audacia",
+     "texto_base": "Change quelque chose à ta routine aujourd'hui : fais une chose d'une manière nouvelle.",
+     "fuente": "DTC cap. 6: se siente cómodo con la rutina y el statu quo",
+     "variantes": [
+      {
+       "id": "FOR-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui une tâche habituelle de ton travail ou de tes études d'une manière nouvelle.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Change aujourd'hui une habitude de la maison : propose de faire quelque chose d'une manière nouvelle.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Change aujourd'hui quelque chose dans ta routine personnelle : fais une chose d'une manière nouvelle.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-05",
+     "aspecto": "audacia",
+     "texto_base": "Dis « non » à quelque chose avec lequel tu n'es pas d'accord, calmement et sans détour.",
+     "fuente": "DTC cap. 6: debe estar dispuesto a sacrificar la paz por un valor más elevado",
+     "variantes": [
+      {
+       "id": "FOR-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Dis « non » dans ton travail ou tes études à quelque chose avec lequel tu n'es pas d'accord, calmement et sans détour.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Dis « non » à la maison à quelque chose avec lequel tu n'es pas d'accord, calmement et sans détour.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Dis « non » à un programme entre amis avec lequel tu n'es pas d'accord, calmement et sans détour.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-06",
+     "aspecto": "audacia",
+     "texto_base": "Fais aujourd'hui quelque chose où tu pourrais te tromper et, si tu te trompes, continue d'avancer.",
+     "fuente": "CCT: vencer el miedo a equivocarse y entrenarse en asumir riesgos",
+     "variantes": [
+      {
+       "id": "FOR-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui dans ton travail ou tes études quelque chose où tu pourrais te tromper et, si tu te trompes, continue d'avancer.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Essaie aujourd'hui avec des amis quelque chose que tu ne maîtrises pas, sans crainte de mal le faire.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-06-PER",
+       "ambito": "personal",
+       "texto": "Fais aujourd'hui quelque chose de personnel où tu pourrais te tromper et, si tu te trompes, continue d'avancer.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-COL",
+   "virtud": "dominio",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Maîtriser l'orgueil et la colère ; surveiller sa langue.",
+   "retos": [
+    {
+     "id": "DOM-COL-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Quand tu sens aujourd'hui que tu t'énerves, tais-toi dix secondes avant de répondre.",
+     "fuente": "DTC cap. 3: inclinado a la ira; debe aprender a controlar su lengua. Test S4",
+     "variantes": [
+      {
+       "id": "DOM-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Quand tu sens aujourd'hui dans ton travail ou tes études que tu t'énerves, tais-toi dix secondes avant de répondre.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Quand tu sens aujourd'hui à la maison que tu t'énerves, tais-toi dix secondes avant de répondre.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Quand un ami te contredit aujourd'hui et que tu sens la moutarde te monter au nez, tais-toi dix secondes avant de répondre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Ne hausse la voix dans aucune conversation aujourd'hui.",
+     "fuente": "Test S5. DTC cap. 3: la dulzura",
+     "variantes": [
+      {
+       "id": "DOM-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Ne hausse la voix aujourd'hui dans aucune conversation de ton travail ou de tes études.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Ne hausse pas la voix aujourd'hui à la maison, quoi qu'il arrive.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-02-FAM2",
+       "ambito": "familiar",
+       "texto": "Corrige aujourd'hui tes enfants sans hausser la voix.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "DOM-COL-02-SOC",
+       "ambito": "social",
+       "texto": "Dans une discussion entre amis, défends aujourd'hui ta position sans hausser la voix.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-03",
+     "aspecto": "sometimiento",
+     "texto_base": "Face à un retard ou à un obstacle aujourd'hui, réponds calmement plutôt qu'avec précipitation.",
+     "fuente": "CCT: mostrar calma, serenidad y paciencia al remover los obstáculos",
+     "variantes": [
+      {
+       "id": "DOM-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Face à un retard ou à un obstacle aujourd'hui dans ton travail ou tes études, réponds calmement plutôt qu'avec précipitation.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Si quelque chose va aujourd'hui plus lentement que tu ne le voudrais à la maison, attends calmement sans presser personne.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-03-PER",
+       "ambito": "personal",
+       "texto": "Si quelque chose te fait attendre aujourd'hui (une file, un embouteillage, une réponse), prends-le calmement.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-04",
+     "aspecto": "sometimiento",
+     "texto_base": "Quand tu te surprends aujourd'hui à te comparer à quelqu'un, reconnais une qualité de cette personne.",
+     "fuente": "CCT: el orgulloso se compara fácilmente con los demás",
+     "variantes": [
+      {
+       "id": "DOM-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Quand tu te surprends aujourd'hui à te comparer à un collègue, reconnais quelque chose qu'il fait mieux que toi.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Quand tu te surprends aujourd'hui à juger un membre de ta famille parce qu'il est plus lent que toi, reconnais quelque chose qu'il fait mieux que toi.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Quand tu te surprends aujourd'hui à te comparer à un ami, dis-lui quelque chose que tu admires chez lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Laisse aujourd'hui quelqu'un d'autre avoir le dernier mot.",
+     "fuente": "Test H3. DTC cap. 3: no interpretar la opinión contraria como una declaración de guerra",
+     "variantes": [
+      {
+       "id": "DOM-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Dans une conversation de ton travail ou de tes études, laisse aujourd'hui quelqu'un d'autre avoir le dernier mot.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Dans une conversation à la maison, laisse aujourd'hui quelqu'un d'autre avoir le dernier mot.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Dans une discussion entre amis, laisse aujourd'hui un autre avoir le dernier mot.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-06",
+     "aspecto": "estimulo",
+     "texto_base": "Si tu vois aujourd'hui quelqu'un traité injustement, prends sa défense sans perdre les formes.",
+     "fuente": "CCT: no debe moderar su ira justa ante la injusticia. Test S9",
+     "variantes": [
+      {
+       "id": "DOM-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Si tu vois aujourd'hui quelqu'un traité injustement dans ton travail ou tes études, prends sa défense sans perdre les formes.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Si quelqu'un de ta famille est aujourd'hui traité injustement, prends sa défense sans perdre les formes.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Si l'on dit aujourd'hui du mal d'un absent entre amis, prends sa défense sans perdre les formes.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-MEL",
+   "virtud": "dominio",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Maîtriser le pessimisme, l'anxiété, l'esprit critique et la susceptibilité.",
+   "retos": [
+    {
+     "id": "DOM-MEL-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Quand une inquiétude t'assaille aujourd'hui, écris le fait tel quel et demande-toi si le problème est réel ou imaginaire.",
+     "fuente": "DTC cap. 4: «el 90 % de los problemas que me hacen sentir mal solo existen en mi imaginación»",
+     "variantes": [
+      {
+       "id": "DOM-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Quand une inquiétude liée à ton travail ou à tes études t'assaille aujourd'hui, écris le fait tel quel et demande-toi si le problème est réel ou imaginaire.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Quand quelque chose concernant ta famille t'inquiète aujourd'hui, écris le fait tel quel et demande-toi si le problème est réel ou imaginaire.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Quand une inquiétude t'assaille aujourd'hui, écris le fait tel quel et demande-toi si le problème est réel ou imaginaire.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Ne critique personne aujourd'hui, ni en paroles ni intérieurement : quand une critique te vient, pense à quelque chose de bien chez cette personne.",
+     "fuente": "DTC cap. 4: el espíritu crítico solo puede vencerse mediante el amor",
+     "variantes": [
+      {
+       "id": "DOM-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Ne critique aucun collègue aujourd'hui, ni en paroles ni intérieurement : quand une critique te vient, pense à quelque chose de bien chez lui.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Ne critique personne de ta famille aujourd'hui, ni en paroles ni intérieurement : quand une critique te vient, pense à quelque chose de bien chez cette personne.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Ne critique aujourd'hui aucun ami ou connaissance : quand une critique te vient, pense à quelque chose de bien chez cette personne.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-03",
+     "aspecto": "sometimiento",
+     "texto_base": "Si un commentaire te blesse aujourd'hui, n'y ressasse pas : suppose la meilleure intention ou demande ce que la personne voulait dire.",
+     "fuente": "DTC cap. 4: susceptibilidad; le cuesta olvidar las ofensas sufridas",
+     "variantes": [
+      {
+       "id": "DOM-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Si le commentaire d'un collègue te blesse aujourd'hui, n'y ressasse pas : suppose la meilleure intention ou demande-lui ce qu'il voulait dire.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Si le commentaire d'un membre de ta famille te blesse aujourd'hui, n'y ressasse pas : suppose la meilleure intention ou demande-lui ce qu'il voulait dire.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Si le commentaire d'un ami te blesse aujourd'hui, n'y ressasse pas : suppose la meilleure intention ou demande-lui ce qu'il voulait dire.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-04",
+     "aspecto": "sometimiento",
+     "texto_base": "En fin de journée, nomme trois bonnes choses qui te sont arrivées aujourd'hui.",
+     "fuente": "DTC cap. 4: el pesimismo se vence con realismo. CCT: el diario de Etty Hillesum",
+     "variantes": [
+      {
+       "id": "DOM-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "À la fin de ta journée, note trois choses qui se sont bien passées aujourd'hui dans ton travail ou tes études.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Au dîner, raconte à ta famille trois bonnes choses qui te sont arrivées aujourd'hui.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Quand tu parleras aujourd'hui avec un ami, raconte-lui d'abord quelque chose de bien qui t'est arrivé.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Avant de te coucher, écris trois bonnes choses qui te sont arrivées aujourd'hui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Ris aujourd'hui d'une de tes erreurs au lieu de la ressasser.",
+     "fuente": "DTC cap. 4: la tristeza no es problema mientras no deje de tener sentido del humor",
+     "variantes": [
+      {
+       "id": "DOM-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Si tu fais une erreur aujourd'hui dans ton travail ou tes études, évoque-la avec humour au lieu de la ressasser.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Raconte aujourd'hui à la maison, en riant, une erreur que tu as faite.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Raconte aujourd'hui à un ami, en riant, une erreur que tu as faite.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-06",
+     "aspecto": "estimulo",
+     "texto_base": "Laisse aujourd'hui quelque chose de noble t'enthousiasmer et partage-le avec quelqu'un.",
+     "fuente": "DTC cap. 4: se deja estimular fácilmente por pasiones nobles",
+     "variantes": [
+      {
+       "id": "DOM-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Dis aujourd'hui à un collègue ce qui t'enthousiasme dans ce que vous faites.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Partage aujourd'hui avec un membre de ta famille quelque chose qui t'a enthousiasmé.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Partage aujourd'hui avec un ami quelque chose qui t'a enthousiasmé, sans le minimiser ensuite.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-SAN",
+   "virtud": "dominio",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Contrôler les sens extérieurs, surtout la vue.",
+   "retos": [
+    {
+     "id": "DOM-SAN-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Passe aujourd'hui un moment de la journée sans regarder ton téléphone.",
+     "fuente": "DTC cap. 5: debe aprender a controlar sus sentidos externos, especialmente la vista",
+     "variantes": [
+      {
+       "id": "DOM-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Travaille ou étudie aujourd'hui une heure d'affilée avec ton téléphone hors de vue.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Pendant les repas d'aujourd'hui, laisse ton téléphone dans une autre pièce.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-SOC",
+       "ambito": "social",
+       "texto": "Quand tu es aujourd'hui avec des amis, ne sors pas ton téléphone.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Passe aujourd'hui la première heure de la journée sans regarder ton téléphone.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Renonce aujourd'hui à un caprice sans le compenser par un autre.",
+     "fuente": "DTC cap. 7: come lo que te sirvan, sin caprichos",
+     "variantes": [
+      {
+       "id": "DOM-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Mange aujourd'hui ce qu'il y a à la maison, sans rien demander de spécial.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-02-SOC",
+       "ambito": "social",
+       "texto": "Si tu sors aujourd'hui avec des amis, renonce à un caprice sans en parler.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Renonce aujourd'hui à un caprice (une sucrerie, un achat, un moment d'écran) sans le compenser par un autre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-03",
+     "aspecto": "sometimiento",
+     "texto_base": "N'achète rien aujourd'hui dont tu n'as pas besoin.",
+     "fuente": "DTC cap. 5: le atrae, como a la urraca, todo lo que brilla. Test S6",
+     "variantes": [
+      {
+       "id": "DOM-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Avant d'acheter aujourd'hui quelque chose pour la maison, demande-toi si c'est vraiment nécessaire.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Profite aujourd'hui d'un programme simple entre amis, sans dépenser.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-03-PER",
+       "ambito": "personal",
+       "texto": "N'achète rien aujourd'hui dont tu n'as pas besoin ; si quelque chose te tente, attends une semaine.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-04",
+     "aspecto": "sometimiento",
+     "texto_base": "Quand quelque chose de tape-à-l'œil te distrait aujourd'hui, reviens aussitôt à ce que tu faisais.",
+     "fuente": "DTC cap. 5: se siente atraído por todo lo nuevo",
+     "variantes": [
+      {
+       "id": "DOM-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Quand quelque chose te distrait aujourd'hui dans ton travail ou tes études, reviens aussitôt à ce que tu faisais.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Quand tu es aujourd'hui avec ta famille et que quelque chose te distrait, reviens aussitôt à la conversation.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-04-PER",
+       "ambito": "personal",
+       "texto": "Ne fais aujourd'hui qu'une seule chose à la fois : quand quelque chose te distrait, reviens à ce que tu faisais.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Fais aujourd'hui ce que tu dois avant ce dont tu as envie.",
+     "fuente": "Test S1. DTC cap. 5: la diversión es un aspecto muy importante de su motivación",
+     "variantes": [
+      {
+       "id": "DOM-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui dans ton travail ou tes études ce que tu dois avant ce dont tu as envie.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Fais aujourd'hui à la maison ta part avant de t'asseoir pour te reposer.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Garde aujourd'hui le divertissement pour quand tu auras terminé tes obligations.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-06",
+     "aspecto": "sometimiento",
+     "texto_base": "Écoute aujourd'hui quelqu'un jusqu'au bout, sans l'interrompre ni changer de sujet.",
+     "fuente": "DTC cap. 5: superficialidad; necesita fijar su atención",
+     "variantes": [
+      {
+       "id": "DOM-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Écoute aujourd'hui un collègue jusqu'au bout, sans l'interrompre ni changer de sujet.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Écoute aujourd'hui un membre de ta famille jusqu'au bout, sans l'interrompre ni changer de sujet.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Écoute aujourd'hui un ami jusqu'au bout, sans l'interrompre ni ramener la conversation à toi.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-FLE",
+   "virtud": "dominio",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Éveiller les passions nobles ; sacrifier la paix à un bien plus grand.",
+   "retos": [
+    {
+     "id": "DOM-FLE-01",
+     "aspecto": "estimulo",
+     "texto_base": "Si tu vois aujourd'hui quelque chose d'injuste, dis-le : ne laisse pas passer pour éviter le conflit.",
+     "fuente": "DTC cap. 6: debe superar su miedo a las situaciones conflictivas. Test S9",
+     "variantes": [
+      {
+       "id": "DOM-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Si tu vois aujourd'hui quelque chose d'injuste dans ton travail ou tes études, dis-le : ne laisse pas passer pour éviter le conflit.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Si tu vois aujourd'hui quelque chose d'injuste à la maison, dis-le : ne laisse pas passer pour avoir la paix.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Si quelque chose d'injuste est dit aujourd'hui entre amis, dis-le : ne laisse pas passer pour éviter le conflit.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-02",
+     "aspecto": "estimulo",
+     "texto_base": "Dis aujourd'hui à quelqu'un, avec chaleur, quelque chose que tu admires ou dont tu lui es reconnaissant.",
+     "fuente": "DTC cap. 6: inclinado a la apatía; debe estimular sus pasiones nobles",
+     "variantes": [
+      {
+       "id": "DOM-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Dis aujourd'hui à un collègue, avec chaleur, quelque chose que tu admires ou dont tu lui es reconnaissant.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Dis aujourd'hui à un membre de ta famille, avec chaleur, quelque chose que tu admires ou dont tu lui es reconnaissant.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-02-FAM2",
+       "ambito": "familiar",
+       "texto": "Dis aujourd'hui à ton conjoint, avec chaleur, quelque chose de précis que tu admires dans sa façon d'être.",
+       "condiciones": [
+        "vive_en_pareja"
+       ]
+      },
+      {
+       "id": "DOM-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Dis aujourd'hui à un ami, avec chaleur, quelque chose que tu admires ou dont tu lui es reconnaissant.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-03",
+     "aspecto": "estimulo",
+     "texto_base": "Choisis quelque chose qui compte vraiment pour toi et fais aujourd'hui un geste concret pour cela.",
+     "fuente": "CCT (cita de Kierkegaard): se pierde más al perder la pasión que al perderse en ella",
+     "variantes": [
+      {
+       "id": "DOM-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Choisis quelque chose dans ton travail ou tes études qui compte vraiment pour toi et fais aujourd'hui un geste concret pour cela.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Choisis une cause qui compte vraiment pour toi et fais aujourd'hui un geste concret pour elle.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-03-PER",
+       "ambito": "personal",
+       "texto": "Choisis un idéal qui compte vraiment pour toi et fais aujourd'hui un geste concret pour lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-04",
+     "aspecto": "estimulo",
+     "texto_base": "Exprime aujourd'hui un sentiment que tu gardes d'ordinaire pour toi.",
+     "fuente": "DTC cap. 6: su forma de abordar la realidad es desapasionada",
+     "variantes": [
+      {
+       "id": "DOM-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Exprime aujourd'hui à un membre de ta famille un sentiment que tu gardes d'ordinaire pour toi.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Exprime aujourd'hui à un ami un sentiment que tu gardes d'ordinaire pour toi.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Écris aujourd'hui ce que tu ressens à propos de quelque chose qui compte pour toi, sans l'analyser.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-05",
+     "aspecto": "estimulo",
+     "texto_base": "Cherche aujourd'hui quelque chose qui t'enflamme (une musique, une histoire, un exemple) et laisse-le te pousser à agir.",
+     "fuente": "CCT: le cuesta entusiasmarse. DTC cap. 7: llena tu corazón de cosas bellas y nobles",
+     "variantes": [
+      {
+       "id": "DOM-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Raconte aujourd'hui à la maison quelque chose qui t'a ému dernièrement.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Demande aujourd'hui à un ami passionné de te raconter ce qui le motive.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-05-PER",
+       "ambito": "personal",
+       "texto": "Cherche aujourd'hui quelque chose qui t'enflamme (une musique, une histoire, un exemple) et fais une chose animé par cela.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-06",
+     "aspecto": "estimulo",
+     "texto_base": "Défends aujourd'hui ton opinion avec conviction, même si le calme est rompu.",
+     "fuente": "DTC cap. 6: amar la paz, pero estar dispuesto a sacrificarla por un valor más elevado",
+     "variantes": [
+      {
+       "id": "DOM-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Défends aujourd'hui ton opinion dans ton travail ou tes études avec conviction, même si le calme est rompu.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Défends aujourd'hui ton opinion à la maison avec conviction, même si le calme est rompu.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Défends aujourd'hui ton opinion entre amis avec conviction, même si le calme est rompu.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-COL",
+   "virtud": "justicia",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Écouter et ne pas humilier : prendre soin de la communion avec les personnes.",
+   "retos": [
+    {
+     "id": "JUS-COL-01",
+     "aspecto": "comunion",
+     "texto_base": "Écoute aujourd'hui quelqu'un sans l'interrompre ni lui proposer de solutions.",
+     "fuente": "DTC cap. 3: precisa humildad para escuchar a las personas y comprenderlas",
+     "variantes": [
+      {
+       "id": "JUS-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Écoute aujourd'hui un collègue sans l'interrompre ni lui proposer de solutions.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Écoute aujourd'hui un membre de ta famille sans l'interrompre ni lui proposer de solutions.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-01-FAM2",
+       "ambito": "familiar",
+       "texto": "Écoute aujourd'hui chacun de tes enfants quelques minutes, sans corriger ni proposer de solutions.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "JUS-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Écoute aujourd'hui un ami sans l'interrompre ni lui proposer de solutions.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-02",
+     "aspecto": "comunion",
+     "texto_base": "Demande pardon à quelqu'un que tu as traité durement.",
+     "fuente": "DTC cap. 3: no humillar, no herir los sentimientos, no violar la dignidad de las personas",
+     "variantes": [
+      {
+       "id": "JUS-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Demande pardon à un collègue que tu as traité durement.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Demande pardon à un membre de ta famille que tu as traité durement.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-02-SOC",
+       "ambito": "social",
+       "texto": "Demande pardon à un ami que tu as traité durement.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-03",
+     "aspecto": "comunion",
+     "texto_base": "Demande à quelqu'un comment l'affecte quelque chose que tu lui as demandé ou que tu as décidé.",
+     "fuente": "DTC cap. 3: tiende a ser conflictivo y dictatorial",
+     "variantes": [
+      {
+       "id": "JUS-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Demande à un collègue comment l'affecte quelque chose que tu lui as demandé, et écoute sans te défendre.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-03-PRO2",
+       "ambito": "profesional",
+       "texto": "Demande à quelqu'un de ton équipe comment il vit ce que tu lui as confié, et écoute sans te défendre.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "JUS-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Demande à un membre de ta famille comment l'affecte quelque chose que tu as décidé, et écoute sans te défendre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-04",
+     "aspecto": "comunion",
+     "texto_base": "Quand tu dois aujourd'hui corriger quelqu'un ou lui demander quelque chose, commence par ce que cette personne fait bien.",
+     "fuente": "CCT: evitar pisotear los sentimientos de las personas",
+     "variantes": [
+      {
+       "id": "JUS-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Quand tu dois aujourd'hui corriger un collègue ou lui demander quelque chose, commence par ce qu'il fait bien.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Quand tu dois aujourd'hui corriger quelqu'un ou demander quelque chose à la maison, commence par ce que cette personne fait bien.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Si tu dois aujourd'hui dire quelque chose à un ami, commence par ce que tu apprécies chez lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-05",
+     "aspecto": "comunion",
+     "texto_base": "Consacre aujourd'hui un moment à une personne sans aucun objectif : simplement pour être avec elle.",
+     "fuente": "CCT: practicar la empatía, la amistad y el amor sin abandonar la acción. Test J4",
+     "variantes": [
+      {
+       "id": "JUS-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Prends aujourd'hui un café avec un collègue sans parler de travail ni d'études.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Consacre aujourd'hui un moment à un membre de ta famille sans aucun objectif : simplement pour être avec lui.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Consacre aujourd'hui un moment à un ami sans aucun objectif : simplement pour être avec lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-06",
+     "aspecto": "comunion",
+     "texto_base": "Pardonne aujourd'hui une faute d'autrui sans la rappeler à celui qui l'a commise.",
+     "fuente": "Test J9. CCT: la misericordia, virtud de la comunión interpersonal",
+     "variantes": [
+      {
+       "id": "JUS-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Pardonne aujourd'hui une faute d'un collègue sans la lui rappeler.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Pardonne aujourd'hui une faute d'un membre de ta famille sans la lui rappeler.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Pardonne aujourd'hui une faute d'un ami sans la lui rappeler.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-MEL",
+   "virtud": "justicia",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Sortir de soi, pardonner et travailler avec les autres.",
+   "retos": [
+    {
+     "id": "JUS-MEL-01",
+     "aspecto": "comunion",
+     "texto_base": "Intéresse-toi aujourd'hui au projet de quelqu'un d'autre et soutiens-le sans en relever les défauts.",
+     "fuente": "DTC cap. 4: tiende a criticar a los demás y sus proyectos",
+     "variantes": [
+      {
+       "id": "JUS-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Intéresse-toi aujourd'hui au projet d'un collègue et soutiens-le sans en relever les défauts.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Intéresse-toi aujourd'hui au projet d'un membre de ta famille et soutiens-le sans en relever les défauts.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Intéresse-toi aujourd'hui au projet d'un ami et soutiens-le sans en relever les défauts.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-02",
+     "aspecto": "comunion",
+     "texto_base": "Collabore aujourd'hui à quelque chose de commun en acceptant la manière de faire des autres.",
+     "fuente": "DTC cap. 4: debe aprender a trabajar en equipo; le encanta hacer las cosas a su manera",
+     "variantes": [
+      {
+       "id": "JUS-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Collabore aujourd'hui à une tâche commune dans ton travail ou tes études en acceptant la manière de faire des autres.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Collabore aujourd'hui à une tâche de la maison en acceptant la manière de faire des autres.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Joins-toi aujourd'hui à un programme entre amis tel qu'ils l'ont organisé, sans le modifier.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-03",
+     "aspecto": "comunion",
+     "texto_base": "Fais aujourd'hui le premier pas envers quelqu'un à qui tu en veux.",
+     "fuente": "DTC cap. 4: tiende a guardar rencores durante largo tiempo. Test J9",
+     "variantes": [
+      {
+       "id": "JUS-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui le premier pas envers un collègue à qui tu en veux : salue-le et parle-lui normalement.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Fais aujourd'hui le premier pas envers un membre de ta famille à qui tu en veux.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Fais aujourd'hui le premier pas envers un ami à qui tu en veux : écris-lui ou appelle-le.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-04",
+     "aspecto": "comunion",
+     "texto_base": "Confie aujourd'hui à quelqu'un quelque chose de personnel, pour qu'il te connaisse tel que tu es.",
+     "fuente": "Test J7. DTC cap. 4: reconcentramiento",
+     "variantes": [
+      {
+       "id": "JUS-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Confie aujourd'hui à un collègue quelque chose de personnel, pour qu'il te connaisse tel que tu es.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Raconte aujourd'hui à un membre de ta famille quelque chose sur toi qu'il ignore.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Confie aujourd'hui à un ami quelque chose de personnel que tu ne racontes pas d'habitude.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Propose aujourd'hui une idée à toi pour améliorer quelque chose qui appartient à tous.",
+     "fuente": "DTC cap. 4: no podrá contribuir al bien común si no desarrolla la audacia",
+     "variantes": [
+      {
+       "id": "JUS-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Propose aujourd'hui dans ton travail ou tes études une idée à toi pour améliorer quelque chose qui appartient à tous.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Propose aujourd'hui à la maison une idée à toi pour améliorer quelque chose qui appartient à tous.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Propose aujourd'hui une idée à toi pour améliorer quelque chose dans ta communauté, ton groupe ou ton quartier.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-06",
+     "aspecto": "comunion",
+     "texto_base": "Sois aujourd'hui le premier à saluer et à sourire.",
+     "fuente": "DTC cap. 4: vivir las virtudes de la comunión interpersonal (empatía, amistad, alegría)",
+     "variantes": [
+      {
+       "id": "JUS-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Sois aujourd'hui le premier à saluer chaque collègue que tu croises, avec un sourire.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Accueille aujourd'hui avec un sourire celui qui rentre à la maison.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Sois aujourd'hui le premier à saluer un voisin ou une connaissance et demande-lui comment il va.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-SAN",
+   "virtud": "justicia",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Être constant dans ses engagements pour construire le bien commun.",
+   "retos": [
+    {
+     "id": "JUS-SAN-01",
+     "aspecto": "bien_comun",
+     "texto_base": "Remplis aujourd'hui, dans les délais, une obligation que tu remets d'habitude à plus tard.",
+     "fuente": "DTC cap. 5: para construir el bien común debe vencer su inestabilidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Remplis aujourd'hui, dans les délais, une obligation de ton travail ou de tes études que tu remets d'habitude à plus tard.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Accomplis aujourd'hui, dans les délais, une tâche de la maison que tu remets d'habitude à plus tard.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Fais aujourd'hui une démarche que tu laisses d'habitude au dernier moment.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-02",
+     "aspecto": "bien_comun",
+     "texto_base": "Accomplis aujourd'hui avec soin une tâche routinière, comme si c'était la plus importante.",
+     "fuente": "Test J1. Texto del test: ejercítate en la laboriosidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Accomplis aujourd'hui avec soin une tâche routinière de ton travail ou de tes études, comme si c'était la plus importante.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Accomplis aujourd'hui avec soin une tâche routinière de la maison, comme si c'était la plus importante.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-03",
+     "aspecto": "bien_comun",
+     "texto_base": "Tiens aujourd'hui un engagement même si un meilleur plan se présente.",
+     "fuente": "DTC cap. 5: ha de practicar las virtudes de la resistencia y la fidelidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Tiens aujourd'hui un engagement de ton travail ou de tes études même si quelque chose de plus tentant se présente.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Tiens aujourd'hui un engagement envers ta famille même si un meilleur plan se présente.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Tiens aujourd'hui un engagement envers un ami même si un meilleur plan se présente.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-04",
+     "aspecto": "bien_comun",
+     "texto_base": "Termine aujourd'hui quelque chose que d'autres attendent de toi.",
+     "fuente": "CCT: no basta con empezar; hay que terminar, poner la última piedra",
+     "variantes": [
+      {
+       "id": "JUS-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Termine aujourd'hui quelque chose dans ton travail ou tes études que d'autres attendent de toi.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Termine aujourd'hui quelque chose que l'on attend de toi à la maison.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Termine aujourd'hui quelque chose qu'un ami ou ton groupe attend de toi.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Sois aujourd'hui à l'heure partout.",
+     "fuente": "DTC cap. 5: inestabilidad; cumplimiento fiel de las responsabilidades",
+     "variantes": [
+      {
+       "id": "JUS-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Sois aujourd'hui à l'heure partout dans ton travail ou tes études.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Rentre aujourd'hui à la maison à l'heure que tu avais dite.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Sois aujourd'hui à l'heure à ton rendez-vous avec des amis.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-06",
+     "aspecto": "comunion",
+     "texto_base": "Dis aujourd'hui la vérité avec délicatesse même si elle déplaît, au lieu de dire ce que l'autre veut entendre.",
+     "fuente": "Test J6. DTC cap. 5: quiere complacer y que todo el mundo le quiera",
+     "variantes": [
+      {
+       "id": "JUS-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Dis aujourd'hui la vérité avec délicatesse à un collègue, au lieu de lui dire ce qu'il veut entendre.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Dis aujourd'hui la vérité avec délicatesse à un membre de ta famille, au lieu de lui dire ce qu'il veut entendre.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Dis aujourd'hui la vérité avec délicatesse à un ami, au lieu de lui dire ce qu'il veut entendre.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-FLE",
+   "virtud": "justicia",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Vaincre la passivité : prendre l'initiative pour le bien commun.",
+   "retos": [
+    {
+     "id": "JUS-FLE-01",
+     "aspecto": "bien_comun",
+     "texto_base": "Fais aujourd'hui quelque chose qu'il faut faire et que personne ne fait.",
+     "fuente": "DTC cap. 6: para construir el bien común debe aprender a vencer su apatía",
+     "variantes": [
+      {
+       "id": "JUS-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui dans ton travail ou tes études quelque chose qu'il faut faire et que personne ne fait.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Fais aujourd'hui à la maison quelque chose qu'il faut faire et que personne ne fait.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Fais aujourd'hui dans ton groupe, ta communauté ou ton quartier quelque chose qu'il faut faire et que personne ne fait.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-02",
+     "aspecto": "bien_comun",
+     "texto_base": "Propose aujourd'hui une amélioration concrète pour quelque chose qui appartient à tous.",
+     "fuente": "CCT: tendrá que mostrar iniciativa y creatividad",
+     "variantes": [
+      {
+       "id": "JUS-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Propose aujourd'hui une amélioration concrète pour quelque chose de ton travail ou de tes études qui appartient à tous.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Propose aujourd'hui une amélioration concrète pour quelque chose à la maison.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Propose aujourd'hui une amélioration concrète pour quelque chose dans ton groupe, ta communauté ou ton quartier.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-03",
+     "aspecto": "bien_comun",
+     "texto_base": "Porte-toi volontaire aujourd'hui pour une tâche, sans attendre qu'on te le demande.",
+     "fuente": "DTC cap. 6: inclinado a la pasividad",
+     "variantes": [
+      {
+       "id": "JUS-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Porte-toi volontaire aujourd'hui dans ton travail ou tes études pour une tâche, sans attendre qu'on te le demande.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Porte-toi volontaire aujourd'hui à la maison pour une tâche, sans attendre qu'on te le demande.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Propose aujourd'hui à un ami ou à ton groupe ton aide pour quelque chose dont ils ont besoin, sans attendre qu'on te le demande.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-04",
+     "aspecto": "bien_comun",
+     "texto_base": "Fais aujourd'hui quelque chose de concret pour ton quartier, ta communauté ou une cause commune.",
+     "fuente": "Texto del test (justicia, bien común): fomenta tu ciudadanía",
+     "variantes": [
+      {
+       "id": "JUS-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Fais aujourd'hui quelque chose de concret pour ton quartier, ta communauté ou une cause commune.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Informe-toi aujourd'hui d'un besoin de ton quartier ou de ta ville et décide comment tu vas aider.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Défends aujourd'hui ce qui est juste, même si cela entraîne un conflit.",
+     "fuente": "Test J8. DTC cap. 6: evita los conflictos a cualquier precio",
+     "variantes": [
+      {
+       "id": "JUS-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Défends aujourd'hui dans ton travail ou tes études ce qui est juste, même si cela entraîne un conflit.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Défends aujourd'hui à la maison ce qui est juste, même si cela entraîne un conflit.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Défends aujourd'hui entre amis ce qui est juste, même si cela entraîne un conflit.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-06",
+     "aspecto": "bien_comun",
+     "texto_base": "Dans une de tes obligations d'aujourd'hui, fais un peu plus que le strict nécessaire.",
+     "fuente": "CCT: se acomoda en su rutina",
+     "variantes": [
+      {
+       "id": "JUS-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Dans une de tes obligations d'aujourd'hui dans ton travail ou tes études, fais un peu plus que le strict nécessaire.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Dans une tâche de la maison aujourd'hui, fais un peu plus que ta part.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-COL",
+   "virtud": "magnanimidad",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Contempler avant d'agir ; éviter l'activisme.",
+   "retos": [
+    {
+     "id": "MAG-COL-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Réserve aujourd'hui quinze minutes de silence avant de commencer ton activité.",
+     "fuente": "DTC cap. 3: necesita reforzar el lado contemplativo de su personalidad",
+     "variantes": [
+      {
+       "id": "MAG-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de commencer ta journée, réserve quinze minutes de silence pour réfléchir à ce que tu veux accomplir aujourd'hui et pourquoi.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-01-PER",
+       "ambito": "personal",
+       "texto": "Réserve aujourd'hui quinze minutes de silence, sans rien faire d'autre, avant de commencer ton activité.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Avant une tâche aujourd'hui, demande-toi pourquoi tu la fais et qui elle sert.",
+     "fuente": "DTC cap. 3: su acción debe ser prolongación de su ser, no activismo",
+     "variantes": [
+      {
+       "id": "MAG-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Avant la tâche principale d'aujourd'hui dans ton travail ou tes études, demande-toi pourquoi tu la fais et qui elle sert.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Avant une tâche à la maison aujourd'hui, demande-toi pourquoi tu la fais et qui elle sert.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Avant un projet personnel aujourd'hui, demande-toi pourquoi tu le fais et qui il sert.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Laisse aujourd'hui de côté une chose que tu ne ferais que pour rester occupé.",
+     "fuente": "DTC cap. 3: muchos coléricos actúan por el placer de actuar o para colmar un vacío interior",
+     "variantes": [
+      {
+       "id": "MAG-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Laisse aujourd'hui de côté dans ton travail ou tes études une chose que tu ne ferais que pour rester occupé.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Laisse aujourd'hui de côté une tâche qui n'est pas urgente et consacre ce temps à ta famille.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-03-PER",
+       "ambito": "personal",
+       "texto": "Laisse aujourd'hui un créneau libre dans ta journée et ne le remplis avec rien.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-04",
+     "aspecto": "contemplacion",
+     "texto_base": "Écris ta mission en une phrase et vérifie si ce que tu fais aujourd'hui la sert.",
+     "fuente": "DTC cap. 7: descubre tu misión y exprésala en unas pocas palabras",
+     "variantes": [
+      {
+       "id": "MAG-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Écris en une phrase pourquoi tu travailles ou étudies et vérifie si ce que tu fais aujourd'hui y contribue.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-04-PER",
+       "ambito": "personal",
+       "texto": "Écris ta mission en une phrase et vérifie si ce que tu fais aujourd'hui la sert.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-05",
+     "aspecto": "contemplacion",
+     "texto_base": "Contemple aujourd'hui quelque chose de beau sans te presser et sans rien faire d'autre en même temps.",
+     "fuente": "DTC cap. 7: aprende a contemplar la belleza y a maravillarte",
+     "variantes": [
+      {
+       "id": "MAG-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Contemple aujourd'hui quelque chose de beau avec un membre de ta famille (un paysage, une musique), sans te presser.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Partage aujourd'hui avec un ami quelque chose de beau (une promenade, une musique), sans te presser et sans autre but.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-05-PER",
+       "ambito": "personal",
+       "texto": "Contemple aujourd'hui quelque chose de beau sans te presser et sans rien faire d'autre en même temps.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-06",
+     "aspecto": "accion",
+     "texto_base": "Ne rivalise pas aujourd'hui : réjouis-toi à voix haute du succès de quelqu'un d'autre.",
+     "fuente": "DTC cap. 7: no te compares con nadie. Test M17, H8",
+     "variantes": [
+      {
+       "id": "MAG-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Ne rivalise pas aujourd'hui : félicite un collègue pour quelque chose qui lui a bien réussi.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Réjouis-toi aujourd'hui à voix haute d'une réussite d'un membre de ta famille.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Réjouis-toi aujourd'hui à voix haute du succès d'un ami.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-MEL",
+   "virtud": "magnanimidad",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Transformer le rêve en action.",
+   "retos": [
+    {
+     "id": "MAG-MEL-01",
+     "aspecto": "accion",
+     "texto_base": "Fais aujourd'hui un pas concret vers un projet auquel tu n'as fait que penser jusqu'ici.",
+     "fuente": "DTC cap. 4: debe aprender a ser audaz para vencer su temor al futuro",
+     "variantes": [
+      {
+       "id": "MAG-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui un pas concret vers un projet de ton travail ou de tes études auquel tu n'as fait que penser jusqu'ici.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Fais aujourd'hui un pas concret vers un projet familial auquel tu n'as fait que penser jusqu'ici.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Fais aujourd'hui un pas concret vers un projet personnel auquel tu n'as fait que penser jusqu'ici.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-02",
+     "aspecto": "accion",
+     "texto_base": "Ne laisse pas passer aujourd'hui une occasion d'agir : fais le bien qui est devant toi.",
+     "fuente": "DTC cap. 7: no dejes pasar la ocasión de actuar. Test M14",
+     "variantes": [
+      {
+       "id": "MAG-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Ne laisse pas passer aujourd'hui dans ton travail ou tes études une occasion d'agir : fais le bien qui est devant toi.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Ne laisse pas passer aujourd'hui à la maison une occasion d'agir : fais le bien qui est devant toi.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Si tu vois aujourd'hui qu'un ami ou une connaissance a besoin de quelque chose, agis sans hésiter.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-03",
+     "aspecto": "accion",
+     "texto_base": "Raconte ton rêve à quelqu'un qui peut t'aider à le réaliser.",
+     "fuente": "DTC cap. 7: comparte lo que tienes en tu interior; transforma tu sueño en misión",
+     "variantes": [
+      {
+       "id": "MAG-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Parle à un collègue ou à un supérieur d'un projet que tu aimerais mener à bien.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Raconte ton rêve à un membre de ta famille et demande-lui son aide pour le réaliser.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Raconte ton rêve à un ami et demande-lui comment il pourrait t'aider.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-04",
+     "aspecto": "accion",
+     "texto_base": "Fixe une date pour un premier objectif de ta mission et note-la là où tu la verras.",
+     "fuente": "DTC cap. 7: descubre tu misión y ponla por obra",
+     "variantes": [
+      {
+       "id": "MAG-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Fixe une date pour un premier objectif d'un projet de ton travail ou de tes études et note-la là où tu la verras.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Fixe une date pour un premier objectif de ta mission et note-la là où tu la verras.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-05",
+     "aspecto": "accion",
+     "texto_base": "Utilise aujourd'hui un de tes talents sous les yeux des autres.",
+     "fuente": "DTC cap. 7: desarrollar los puntos fuertes es más importante que luchar contra las debilidades. Test M6",
+     "variantes": [
+      {
+       "id": "MAG-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Utilise aujourd'hui dans ton travail ou tes études un de tes talents sous les yeux des autres.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Utilise aujourd'hui un de tes talents pour ta famille.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Utilise aujourd'hui un de tes talents pour un ami ou pour ton groupe.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-06",
+     "aspecto": "accion",
+     "texto_base": "Face à un obstacle aujourd'hui, écris une chose que tu peux faire avec lui et fais-la.",
+     "fuente": "Test M15. CPG: ver los obstáculos como cimas que conquistar",
+     "variantes": [
+      {
+       "id": "MAG-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Face à un obstacle aujourd'hui dans ton travail ou tes études, écris une chose que tu peux faire avec lui et fais-la.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Face à une difficulté aujourd'hui à la maison, pense à une chose que tu peux faire et fais-la.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Face à un obstacle personnel aujourd'hui, écris une chose que tu peux faire avec lui et fais-la.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-SAN",
+   "virtud": "magnanimidad",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Gagner en profondeur et en constance ; oser rêver de quelque chose de grand.",
+   "retos": [
+    {
+     "id": "MAG-SAN-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Consacre quinze minutes à lire ou à contempler quelque chose de grand et de beau, sans te laisser distraire.",
+     "fuente": "DTC cap. 7: aprende a contemplar la belleza. CCT: desarrollar su lado contemplativo",
+     "variantes": [
+      {
+       "id": "MAG-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Partage aujourd'hui avec un membre de ta famille quelque chose de beau (une lecture, une musique) et consacrez-y quinze minutes sans distraction.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Consacre aujourd'hui quinze minutes à lire ou à contempler quelque chose de grand et de beau, sans te laisser distraire.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Écris en une phrase ce que tu aimerais avoir fait de ta vie d'ici dix ans.",
+     "fuente": "DTC cap. 7: descubre tu misión y exprésala en pocas palabras",
+     "variantes": [
+      {
+       "id": "MAG-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Écris en une phrase ce que tu aimerais avoir accompli avec ton travail ou tes études d'ici dix ans.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Écris en une phrase comment tu aimerais que soit ta famille d'ici dix ans.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Écris en une phrase ce que tu aimerais avoir fait de ta vie d'ici dix ans.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Aie aujourd'hui une conversation de fond avec quelqu'un : interroge-le sur ce qui compte vraiment pour lui.",
+     "fuente": "DTC cap. 5: tendencia a la superficialidad. CCT: crecer en profundidad",
+     "variantes": [
+      {
+       "id": "MAG-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Aie aujourd'hui une conversation de fond avec un collègue : interroge-le sur ce qui compte vraiment pour lui.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Aie aujourd'hui une conversation de fond avec un membre de ta famille : interroge-le sur ce qui compte vraiment pour lui.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Aie aujourd'hui une conversation de fond avec un ami : interroge-le sur ce qui compte vraiment pour lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-04",
+     "aspecto": "contemplacion",
+     "texto_base": "Pense à quelqu'un que tu admires pour sa grandeur et fais aujourd'hui une chose comme cette personne la ferait.",
+     "fuente": "DTC cap. 7: identifica personas magnánimas, contémplalas y procura imitarlas",
+     "variantes": [
+      {
+       "id": "MAG-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Pense à quelqu'un que tu admires pour sa façon de travailler et fais aujourd'hui une chose comme cette personne la ferait.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Pense à un membre de ta famille que tu admires et fais aujourd'hui une chose comme cette personne la ferait.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-04-PER",
+       "ambito": "personal",
+       "texto": "Pense à quelqu'un que tu admires pour sa grandeur et note ce que tu ferais aujourd'hui à sa place.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-05",
+     "aspecto": "accion",
+     "texto_base": "Choisis une seule chose importante pour aujourd'hui et ne te disperse pas avant de l'avoir terminée.",
+     "fuente": "DTC cap. 7: no te disperses en múltiples direcciones. Test M9",
+     "variantes": [
+      {
+       "id": "MAG-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Choisis une seule chose importante pour aujourd'hui dans ton travail ou tes études et ne te disperse pas avant de l'avoir terminée.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Choisis une seule chose importante à faire aujourd'hui pour ta famille et ne te disperse pas avant de l'avoir terminée.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Choisis une seule chose importante pour aujourd'hui et ne te disperse pas avant de l'avoir terminée.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-06",
+     "aspecto": "accion",
+     "texto_base": "Renonce aujourd'hui à une distraction et consacre ce temps à quelque chose qui te fait grandir.",
+     "fuente": "DTC cap. 7: sé selectivo; elabora un plan cotidiano de crecimiento",
+     "variantes": [
+      {
+       "id": "MAG-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Renonce aujourd'hui à une distraction dans ton travail ou tes études et consacre ce temps à apprendre quelque chose qui te rend meilleur dans ton domaine.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Remplace aujourd'hui un moment d'écran par une conversation avec un ami qui te fait réfléchir.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Renonce aujourd'hui à une distraction et consacre ce temps à quelque chose qui te fait grandir.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-FLE",
+   "virtud": "magnanimidad",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Apprendre à rêver et à affirmer ses talents.",
+   "retos": [
+    {
+     "id": "MAG-FLE-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Écris un rêve pour ta vie sans te demander encore s'il est réaliste.",
+     "fuente": "CCT: debe aprender a soñar; el sueño le parece una locura",
+     "variantes": [
+      {
+       "id": "MAG-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Écris ce que tu ferais dans ton travail ou tes études si tu n'avais pas peur d'échouer.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Écris un rêve pour ta famille sans te demander encore s'il est réaliste.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Écris un rêve pour ta vie sans te demander encore s'il est réaliste.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Note trois de tes talents et utilise-en un aujourd'hui pour quelqu'un.",
+     "fuente": "DTC cap. 6: debe descubrir y afirmar sus talentos. Test M5",
+     "variantes": [
+      {
+       "id": "MAG-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Note trois de tes talents et utilise-en un aujourd'hui pour un collègue.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Note trois de tes talents et utilise-en un aujourd'hui pour un membre de ta famille.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Note trois de tes talents et utilise-en un aujourd'hui pour un ami.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Recherche aujourd'hui la compagnie ou l'exemple de quelqu'un qui vise haut et observe comment il s'y prend.",
+     "fuente": "DTC cap. 7: busca la compañía de personas magnánimas. Test M3",
+     "variantes": [
+      {
+       "id": "MAG-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Recherche aujourd'hui, dans ton travail ou tes études, la compagnie de quelqu'un qui vise haut et observe comment il s'y prend.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Retrouve ou appelle aujourd'hui un ami qui vise haut et demande-lui ce qui le motive.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-03-PER",
+       "ambito": "personal",
+       "texto": "Lis ou écoute aujourd'hui l'histoire de quelqu'un qui a visé haut et note ce qui t'attire chez lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-04",
+     "aspecto": "accion",
+     "texto_base": "Ne laisse pas passer aujourd'hui une occasion de faire un bien que tu laisserais normalement passer.",
+     "fuente": "DTC cap. 7: no dejes pasar la ocasión de actuar. Test M14",
+     "variantes": [
+      {
+       "id": "MAG-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Ne laisse pas passer aujourd'hui dans ton travail ou tes études une occasion de faire un bien que tu laisserais normalement passer.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Ne laisse pas passer aujourd'hui à la maison une occasion de faire un bien que tu laisserais normalement passer.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Ne laisse pas passer aujourd'hui une occasion d'aider un ami ou une connaissance.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-05",
+     "aspecto": "accion",
+     "texto_base": "Dans quelque chose que tu ferais aujourd'hui « comme d'habitude », demande-toi ce que serait le faire de manière excellente, et fais-le ainsi.",
+     "fuente": "DTC cap. 7: busca la grandeza en la realidad inmediata y tangible",
+     "variantes": [
+      {
+       "id": "MAG-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Dans une tâche de ton travail ou de tes études que tu ferais aujourd'hui « comme d'habitude », demande-toi ce que serait la faire de manière excellente, et fais-la ainsi.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Dans quelque chose à la maison que tu ferais aujourd'hui « comme d'habitude », demande-toi ce que serait le faire de manière excellente, et fais-le ainsi.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-05-PER",
+       "ambito": "personal",
+       "texto": "Dans quelque chose de personnel que tu ferais aujourd'hui « comme d'habitude », demande-toi ce que serait le faire de manière excellente, et fais-le ainsi.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-06",
+     "aspecto": "accion",
+     "texto_base": "Confie à quelqu'un un objectif à toi que tu n'avais pas encore dit à voix haute.",
+     "fuente": "CCT: transformar el sueño en misión; tiende a amoldarse a las metas de quienes le rodean",
+     "variantes": [
+      {
+       "id": "MAG-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Confie à un collègue un objectif à toi que tu n'avais pas encore dit à voix haute.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Confie à un membre de ta famille un objectif à toi que tu n'avais pas encore dit à voix haute.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Confie à un ami un objectif à toi que tu n'avais pas encore dit à voix haute.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-COL",
+   "virtud": "humildad",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Reconnaître ses dons et ses erreurs ; déléguer et inspirer au lieu de commander.",
+   "retos": [
+    {
+     "id": "HUM-COL-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Reconnais aujourd'hui une erreur de ta part devant la personne qu'elle a touchée, sans te justifier.",
+     "fuente": "DTC cap. 3: le cuesta reconocer sus errores. Test H6, H7",
+     "variantes": [
+      {
+       "id": "HUM-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Reconnais aujourd'hui une erreur de ta part devant le collègue qu'elle a touché, sans te justifier.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Reconnais aujourd'hui une erreur de ta part devant le membre de ta famille qu'elle a touché, sans te justifier.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-01-FAM2",
+       "ambito": "familiar",
+       "texto": "Si tu te trompes aujourd'hui avec tes enfants, demande-leur pardon sans te justifier.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Reconnais aujourd'hui une erreur de ta part devant l'ami qu'elle a touché, sans te justifier.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Avant de décider quelque chose d'important, demande conseil à quelqu'un et écoute-le jusqu'au bout.",
+     "fuente": "DTC cap. 3: debe aprender a pedir consejo de forma habitual",
+     "variantes": [
+      {
+       "id": "HUM-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de décider quelque chose d'important dans ton travail ou tes études, demande conseil à un collègue et écoute-le jusqu'au bout.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Avant de décider quelque chose d'important pour ta famille, demande conseil à l'un des siens et écoute-le jusqu'au bout.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Avant de décider quelque chose d'important pour toi, demande conseil à quelqu'un de confiance et écoute-le jusqu'au bout.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-03",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Quand quelqu'un a une opinion contraire à la tienne, demande-lui pourquoi avant de répondre.",
+     "fuente": "DTC cap. 3: no interpretar la opinión contraria como una declaración de guerra",
+     "variantes": [
+      {
+       "id": "HUM-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Quand un collègue a aujourd'hui une opinion contraire à la tienne, demande-lui pourquoi avant de répondre.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Quand un membre de ta famille a aujourd'hui une opinion contraire à la tienne, demande-lui pourquoi avant de répondre.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Quand un ami a aujourd'hui une opinion contraire à la tienne, demande-lui pourquoi avant de répondre.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Pense à un de tes talents et remercie-en comme d'un don : dis à qui tu le dois.",
+     "fuente": "DTC cap. 3: su fuerza no es resultado de su esfuerzo, sino un don. Test H5",
+     "variantes": [
+      {
+       "id": "HUM-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Remercie aujourd'hui quelqu'un qui t'a appris quelque chose que tu sais bien faire aujourd'hui.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Remercie aujourd'hui un membre de ta famille pour quelque chose de bon en toi que tu lui dois.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-04-PER",
+       "ambito": "personal",
+       "texto": "Pense à un de tes talents et remercie-en comme d'un don : écris à qui tu le dois.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-05",
+     "aspecto": "servir",
+     "texto_base": "Délègue aujourd'hui une décision, pas seulement une tâche, et ne la corrige pas ensuite.",
+     "fuente": "DTC cap. 7: delega el poder por principio, porque quieres que los demás crezcan",
+     "variantes": [
+      {
+       "id": "HUM-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Délègue aujourd'hui à quelqu'un de ton équipe une décision, pas seulement une tâche, et ne la corrige pas ensuite.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "HUM-COL-05-PRO2",
+       "ambito": "profesional",
+       "texto": "Laisse aujourd'hui un collègue décider comment faire quelque chose que vous partagez, et ne le corrige pas ensuite.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Laisse aujourd'hui un membre de ta famille décider quelque chose que tu décides d'habitude toi-même, et ne le corrige pas ensuite.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Laisse aujourd'hui un ami choisir le programme et suis-le sans le corriger.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-06",
+     "aspecto": "servir",
+     "texto_base": "Apprends à quelqu'un à faire quelque chose que tu ferais plus vite tout seul.",
+     "fuente": "DTC cap. 7: enseña en lugar de ordenar. Test H14",
+     "variantes": [
+      {
+       "id": "HUM-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Apprends aujourd'hui à un collègue à faire quelque chose que tu ferais plus vite tout seul.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Apprends aujourd'hui à un membre de ta famille à faire quelque chose que tu ferais plus vite tout seul.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Apprends aujourd'hui à l'un de tes enfants à faire quelque chose que tu ferais plus vite tout seul.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Apprends aujourd'hui à un ami quelque chose que tu sais faire, avec patience et à son rythme.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-07",
+     "aspecto": "servir",
+     "texto_base": "Dis à une personne un talent précis que tu vois en elle.",
+     "fuente": "DTC cap. 7: ayúdales a descubrir sus talentos. Test H11",
+     "variantes": [
+      {
+       "id": "HUM-COL-07-PRO",
+       "ambito": "profesional",
+       "texto": "Dis aujourd'hui à un collègue un talent précis que tu vois en lui.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-07-FAM",
+       "ambito": "familiar",
+       "texto": "Dis aujourd'hui à un membre de ta famille un talent précis que tu vois en lui.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-07-SOC",
+       "ambito": "social",
+       "texto": "Dis aujourd'hui à un ami un talent précis que tu vois en lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-08",
+     "aspecto": "servir",
+     "texto_base": "Demande à quelqu'un son avis sincère sur quelque chose qui est à toi, même s'il est critique, et remercie-le.",
+     "fuente": "DTC cap. 7: anima a los demás a expresar sus opiniones, aunque sean críticas",
+     "variantes": [
+      {
+       "id": "HUM-COL-08-PRO",
+       "ambito": "profesional",
+       "texto": "Demande aujourd'hui à un collègue son avis sincère sur un de tes travaux, même s'il est critique, et remercie-le.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-08-FAM",
+       "ambito": "familiar",
+       "texto": "Demande aujourd'hui à un membre de ta famille son avis sincère sur la façon dont tu le traites, et remercie-le.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-08-SOC",
+       "ambito": "social",
+       "texto": "Demande aujourd'hui à un ami son avis sincère sur quelque chose qui est à toi, même s'il est critique, et remercie-le.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-MEL",
+   "virtud": "humildad",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Sortir du repli sur soi pour servir.",
+   "retos": [
+    {
+     "id": "HUM-MEL-01",
+     "aspecto": "servir",
+     "texto_base": "Demande à quelqu'un comment il va et écoute sans parler de toi.",
+     "fuente": "DTC cap. 4: absorto en sus pensamientos, olvida fácilmente a los demás",
+     "variantes": [
+      {
+       "id": "HUM-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Demande aujourd'hui à un collègue comment il va et écoute sans parler de toi.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Demande aujourd'hui à un membre de ta famille comment il va et écoute sans parler de toi.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Demande aujourd'hui à un ami comment il va et écoute sans parler de toi.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-02",
+     "aspecto": "servir",
+     "texto_base": "Rends un service concret à quelqu'un sans qu'il te le demande et sans en parler.",
+     "fuente": "DTC cap. 4: le resulta difícil servir. Test H10",
+     "variantes": [
+      {
+       "id": "HUM-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Rends aujourd'hui un service concret à un collègue sans qu'il te le demande et sans en parler.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Rends aujourd'hui un service concret à un membre de ta famille sans qu'il te le demande et sans en parler.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Rends aujourd'hui un service à un ami ou à un voisin sans qu'il te le demande et sans en parler.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-03",
+     "aspecto": "servir",
+     "texto_base": "Fais aujourd'hui quelque chose avec une autre personne et fais-le à sa manière, pas à la tienne.",
+     "fuente": "DTC cap. 4: trabaja mal en equipo; le gusta hacer las cosas a su manera",
+     "variantes": [
+      {
+       "id": "HUM-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Fais aujourd'hui une tâche avec un collègue et fais-la à sa manière, pas à la tienne.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Fais aujourd'hui quelque chose avec un membre de ta famille et fais-le à sa manière, pas à la tienne.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Fais aujourd'hui un programme avec un ami et fais-le à sa manière, pas à la tienne.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-04",
+     "aspecto": "servir",
+     "texto_base": "Quand une critique à l'égard de quelqu'un te vient, trouve une qualité chez lui et dis-la-lui.",
+     "fuente": "DTC cap. 4: el espíritu crítico solo puede vencerse mediante el amor",
+     "variantes": [
+      {
+       "id": "HUM-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Quand une critique à l'égard d'un collègue te vient aujourd'hui, trouve une qualité chez lui et dis-la-lui.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Quand une critique à l'égard d'un membre de ta famille te vient aujourd'hui, trouve une qualité chez lui et dis-la-lui.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Quand une critique à l'égard d'un ami te vient aujourd'hui, trouve une qualité chez lui et dis-la-lui.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-05",
+     "aspecto": "servir",
+     "texto_base": "Pardonne aujourd'hui une petite offense dont tu te souviens encore : traite cette personne normalement.",
+     "fuente": "DTC cap. 4: tiende a guardar rencores. CCT: perdonar rápido",
+     "variantes": [
+      {
+       "id": "HUM-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Pardonne aujourd'hui une petite offense d'un collègue dont tu te souviens encore : traite-le normalement.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Pardonne aujourd'hui une petite offense d'un membre de ta famille dont tu te souviens encore : traite-le normalement.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Pardonne aujourd'hui une petite offense d'un ami dont tu te souviens encore : traite-le normalement.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-06",
+     "aspecto": "servir",
+     "texto_base": "Aide quelqu'un à voir un de ses talents et dis-lui comment il pourrait en tirer parti.",
+     "fuente": "DTC cap. 7: ayúdales a descubrir sus talentos y a hacerlos rendir",
+     "variantes": [
+      {
+       "id": "HUM-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Aide aujourd'hui un collègue à voir un de ses talents et dis-lui comment il pourrait en tirer parti.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Aide aujourd'hui un membre de ta famille à voir un de ses talents et dis-lui comment il pourrait en tirer parti.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Aide aujourd'hui un ami à voir un de ses talents et dis-lui comment il pourrait en tirer parti.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-SAN",
+   "virtud": "humildad",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Se connaître ; vivre aussi de la relation avec soi-même.",
+   "retos": [
+    {
+     "id": "HUM-SAN-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Réserve aujourd'hui dix minutes seul et en silence, sans écrans.",
+     "fuente": "CCT: vivir no solo de su relación con los demás, también de su relación consigo mismo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de commencer ta journée, réserve dix minutes seul et en silence, sans écrans.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Réserve aujourd'hui dix minutes seul et en silence, sans écrans.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Écris trois choses dans lesquelles tu es vraiment bon et une dans laquelle tu échoues souvent.",
+     "fuente": "CPG: «¿Sé qué es lo que yo sé hacer mejor?». LV: conocer cualidades y defectos",
+     "variantes": [
+      {
+       "id": "HUM-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Écris trois choses de ton travail ou de tes études dans lesquelles tu es vraiment bon et une dans laquelle tu échoues souvent.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Écris trois choses que tu fais bien pour ta famille et une dans laquelle tu échoues souvent.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Écris trois choses dans lesquelles tu es vraiment bon et une dans laquelle tu échoues souvent.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-03",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Demande à quelqu'un qui te connaît bien ce qu'il voit en toi que tu ne vois pas.",
+     "fuente": "CPG: pedir a los amigos que nos ayuden a descubrirlo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Demande aujourd'hui à un collègue qui te connaît bien ce qu'il voit en toi que tu ne vois pas.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Demande aujourd'hui à un membre de ta famille ce qu'il voit en toi que tu ne vois pas.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Demande aujourd'hui à un ami qui te connaît bien ce qu'il voit en toi que tu ne vois pas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Avant de dire « oui » à un projet ou à une demande, demande-toi pourquoi tu veux le faire.",
+     "fuente": "DTC cap. 5: quiere complacer y que todo el mundo le quiera",
+     "variantes": [
+      {
+       "id": "HUM-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Avant de dire « oui » aujourd'hui à une demande dans ton travail ou tes études, demande-toi pourquoi tu veux le faire.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Avant de dire « oui » aujourd'hui à quelque chose à la maison, demande-toi si tu le fais par conviction ou pour faire bonne figure.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Avant de dire « oui » aujourd'hui à un programme entre amis, demande-toi pourquoi tu veux le faire.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-05",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "En fin de journée, note un moment où tu as agi pour plaire et non par conviction.",
+     "fuente": "CCT, guía de los 12 tipos: debe dedicar tiempo al examen de conciencia",
+     "variantes": [
+      {
+       "id": "HUM-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "À la fin de ta journée, note un moment où tu as dit quelque chose pour faire bonne figure et non parce que tu le pensais.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Après avoir été avec des amis aujourd'hui, note un moment où tu as agi pour plaire et non par conviction.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "En fin de journée, note un moment où tu as agi pour plaire et non par conviction.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-06",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Reconnais devant quelqu'un une erreur de ta part d'aujourd'hui, sans la minimiser par une plaisanterie.",
+     "fuente": "Test H7. El matiz de la broma es adaptación al sanguíneo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Reconnais aujourd'hui devant un collègue une erreur de ta part, sans la minimiser par une plaisanterie.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Reconnais aujourd'hui devant un membre de ta famille une erreur de ta part, sans la minimiser par une plaisanterie.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Reconnais aujourd'hui devant un ami une erreur de ta part, sans la minimiser par une plaisanterie.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-FLE",
+   "virtud": "humildad",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Découvrir ses talents pour mieux servir.",
+   "retos": [
+    {
+     "id": "HUM-FLE-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Demande à quelqu'un ce qu'il pense que tu fais particulièrement bien.",
+     "fuente": "DTC cap. 6: subestima sus talentos. CPG: pedir a los amigos que nos ayuden a descubrirlos",
+     "variantes": [
+      {
+       "id": "HUM-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Demande aujourd'hui à un collègue ce qu'il pense que tu fais particulièrement bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Demande aujourd'hui à un membre de ta famille ce qu'il pense que tu fais particulièrement bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Demande aujourd'hui à un ami ce qu'il pense que tu fais particulièrement bien.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Si quelqu'un te fait un compliment aujourd'hui, dis « merci » sans en minimiser la portée.",
+     "fuente": "DTC cap. 6: subestima sus talentos; no reconocerlos no es humildad, sino pusilanimidad",
+     "variantes": [
+      {
+       "id": "HUM-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Si un collègue te fait un compliment aujourd'hui, dis « merci » sans en minimiser la portée.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Si un membre de ta famille te fait un compliment aujourd'hui, dis « merci » sans en minimiser la portée.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Si un ami te fait un compliment aujourd'hui, dis « merci » sans en minimiser la portée.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-03",
+     "aspecto": "servir",
+     "texto_base": "Offre aujourd'hui à quelqu'un un talent concret à toi, pas seulement ta bonne volonté.",
+     "fuente": "CCT: sirve con sus talentos, y no solo con su buena voluntad",
+     "variantes": [
+      {
+       "id": "HUM-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Offre aujourd'hui à un collègue un talent concret à toi, pas seulement ta bonne volonté.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Offre aujourd'hui à un membre de ta famille un talent concret à toi, pas seulement ta bonne volonté.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Offre aujourd'hui à un ami un talent concret à toi, pas seulement ta bonne volonté.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "En fin de journée, note quelque chose que tu as bien fait et le talent que tu as utilisé.",
+     "fuente": "DTC cap. 6: debe aprender a descubrir sus talentos",
+     "variantes": [
+      {
+       "id": "HUM-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "À la fin de ta journée, note quelque chose que tu as bien fait dans ton travail ou tes études et le talent que tu as utilisé.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "En fin de journée, note quelque chose que tu as bien fait et le talent que tu as utilisé.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-05",
+     "aspecto": "servir",
+     "texto_base": "Accepte aujourd'hui une tâche à la mesure de tes capacités, pas en dessous.",
+     "fuente": "DTC cap. 6: no sabe reconocer las formas en que puede servir a los demás",
+     "variantes": [
+      {
+       "id": "HUM-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Accepte aujourd'hui dans ton travail ou tes études une tâche à la mesure de tes capacités, pas en dessous.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Si l'on a besoin de quelqu'un aujourd'hui à la maison pour quelque chose que tu sais bien faire, fais-le toi-même.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Si tes amis ont besoin aujourd'hui que quelqu'un organise ou règle quelque chose que tu sais bien faire, fais-le toi-même.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-06",
+     "aspecto": "servir",
+     "texto_base": "Apprends aujourd'hui à quelqu'un quelque chose que tu sais bien faire.",
+     "fuente": "DTC cap. 6: hacer rendir sus talentos para servir eficazmente. Test H14",
+     "variantes": [
+      {
+       "id": "HUM-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Apprends aujourd'hui à un collègue quelque chose que tu sais bien faire.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Apprends aujourd'hui à un membre de ta famille quelque chose que tu sais bien faire.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Apprends aujourd'hui à l'un de tes enfants quelque chose que tu sais bien faire.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Apprends aujourd'hui à un ami quelque chose que tu sais bien faire.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totales": {
+  "casillas": 24,
+  "retos_base": 146,
+  "variantes": 450
+ }
+}

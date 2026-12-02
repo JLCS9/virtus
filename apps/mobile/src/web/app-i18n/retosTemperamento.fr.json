@@ -1,0 +1,82 @@
+{
+  "id": "m1-13c",
+  "num": 13.6,
+  "tipo": "retos_temperamento",
+  "titulo": "Les défis de mon tempérament",
+  "visible": false,
+  "virtud_desafio_map": {
+    "COL": "Humilité",
+    "COL-MEL": "Humilité fraternelle",
+    "COL-SAN": "Humilité fondamentale",
+    "MEL": "Audace",
+    "MEL-COL": "Humilité fraternelle",
+    "MEL-FLE": "Audace",
+    "SAN": "Résistance et persévérance",
+    "SAN-COL": "Humilité fondamentale",
+    "SAN-FLE": "Magnanimité",
+    "FLE": "Magnanimité",
+    "FLE-MEL": "Audace",
+    "FLE-SAN": "Magnanimité"
+  },
+  "facilita_dificulta": {
+    "COL": {
+      "facilita": "l'audace (courage)",
+      "dificulta": "le service (humilité)"
+    },
+    "MEL": {
+      "facilita": "la délibération (prudence)",
+      "dificulta": "la décision et l'audace (courage)"
+    },
+    "SAN": {
+      "facilita": "la communion (justice)",
+      "dificulta": "la persévérance (courage)"
+    },
+    "FLE": {
+      "facilita": "la maîtrise de soi",
+      "dificulta": "la magnanimité et l'initiative"
+    }
+  },
+  "secundario_compensa": {
+    "COL-MEL": "il te sera plus facile de pratiquer la Délibération (Prudence) que si tu étais 100 % Colérique",
+    "COL-SAN": "il te sera plus facile de pratiquer l'Humilité que si tu étais 100 % Colérique",
+    "MEL-COL": "il te sera plus simple de prendre des décisions (Prudence) que si tu étais 100 % Mélancolique",
+    "MEL-FLE": "il te sera plus simple de pratiquer la maîtrise de soi que si tu étais 100 % Mélancolique",
+    "SAN-FLE": "il te sera plus facile de pratiquer la Persévérance que si tu étais 100 % Sanguin",
+    "SAN-COL": "il te sera plus facile de pratiquer la Persévérance que si tu étais 100 % Sanguin",
+    "FLE-SAN": "il sera plus facile de pratiquer la Magnanimité que si tu étais 100 % Flegmatique",
+    "FLE-MEL": "il sera plus facile de pratiquer la Magnanimité que si tu étais 100 % Flegmatique"
+  },
+  "secundario_ayuda_virtud": {
+    "COL-SAN": true,
+    "COL-MEL": false,
+    "MEL-COL": true,
+    "MEL-FLE": false,
+    "SAN-FLE": true,
+    "SAN-COL": true,
+    "FLE-SAN": true,
+    "FLE-MEL": true
+  },
+  "ejemplos_facilita": {
+    "COL": "Par exemple, en tant que colérique, il t'est naturel de te lancer dans l'action, d'entreprendre des projets ambitieux et de prendre des décisions rapides. C'est l'audace en action : la peur de te tromper ne te paralyse pas.",
+    "MEL": "Par exemple, en tant que mélancolique, tu as tendance à réfléchir avant d'agir et à peser le pour et le contre. C'est la délibération (prudence) en action : tu réfléchis bien avant de décider.",
+    "SAN": "Par exemple, en tant que sanguin, tu te lies facilement aux autres, tu crées une bonne ambiance et tu es généreux de ton temps. C'est la communion (justice) en action : tu sais être avec les gens.",
+    "FLE": "Par exemple, en tant que flegmatique, tu gardes ton calme sous la pression, tu ne te laisses pas emporter par tes impulsions et tu réfléchis la tête froide. C'est la maîtrise de soi en action."
+  },
+  "ejemplos_dificulta": {
+    "COL": "Par exemple, en tant que colérique, tu peux avoir tendance à utiliser les personnes comme des moyens pour tes fins, à imposer ton avis sans écouter ou à passer outre les sentiments des autres. C'est là que l'humilité fait défaut : le service des autres.",
+    "MEL": "Par exemple, en tant que mélancolique, tu peux rester paralysé à analyser sans jamais passer à l'action, ou avoir peur de te lancer au cas où quelque chose tournerait mal. C'est là que l'audace fait défaut : oser agir malgré l'incertitude.",
+    "SAN": "Par exemple, en tant que sanguin, tu peux commencer beaucoup de choses et en finir peu, t'ennuyer quand un projet n'est plus nouveau ou abandonner quand les difficultés apparaissent. C'est là que la persévérance fait défaut.",
+    "FLE": "Par exemple, en tant que flegmatique, tu peux te contenter d'une vie confortable sans aspirer à plus, éviter les risques et ne pas te fixer d'objectifs ambitieux. C'est là que la magnanimité fait défaut : rêver grand."
+  },
+  "ejemplos_defectos": {
+    "COL-MEL": "Par exemple, le mélancolique apporte la réflexion qui manque au colérique : avant de te lancer dans l'action, ton côté mélancolique t'aide à t'arrêter pour penser et considérer comment ta décision affecte les autres.",
+    "COL-SAN": "Par exemple, le sanguin apporte la proximité humaine qui manque au colérique : ton côté sanguin t'aide à te lier aux personnes et à te soucier sincèrement d'elles, en adoucissant ta tendance à t'imposer.",
+    "MEL-COL": "Par exemple, le colérique apporte la décision qui manque au mélancolique : ton côté colérique te pousse à passer de la pensée à l'action, sans rester paralysé à chercher l'option parfaite.",
+    "MEL-FLE": "Par exemple, le flegmatique apporte le calme qui manque au mélancolique : ton côté flegmatique t'aide à ne pas te laisser emporter par l'anxiété et à garder ta sérénité quand les choses se compliquent.",
+    "SAN-FLE": "Par exemple, le flegmatique apporte la constance qui manque au sanguin : ton côté flegmatique t'aide à tenir bon dans un projet quand il n'est plus nouveau ni amusant.",
+    "SAN-COL": "Par exemple, le colérique apporte la détermination qui manque au sanguin : ton côté colérique t'aide à ne pas abandonner quand des obstacles apparaissent et à insister jusqu'au bout.",
+    "FLE-SAN": "Par exemple, le sanguin apporte l'initiative qui manque au flegmatique : ton côté sanguin te pousse à faire le premier pas, à proposer des idées et à ne pas attendre qu'un autre décide.",
+    "FLE-MEL": "Par exemple, le mélancolique apporte la profondeur qui manque au flegmatique : ton côté mélancolique te pousse à te demander « Pourquoi suis-je ici ? » et à chercher un but au-delà du confort."
+  },
+  "modulo": 4
+}

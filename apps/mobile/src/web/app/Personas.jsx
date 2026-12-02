@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { LocalLink as Link, useLocalPath } from '../i18n';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { LocalLink as Link, useLocalPath, useT } from '../i18n';
 import { actualizarPersona, borrarPersona, leerPersona } from '../account/personas';
-import { AVATARES, GRUPOS, RELACIONES, TEXTO_GRUPO, TEXTO_SITUACION, textoSinResultado } from '../lib/personas.js';
-import { INK, LINE, MUTED, NAVY, PAPER, TEMP_COLORS, FONT_BODY, FONT_SLAB } from '../theme';
-import { botonContorno, botonSobreClaro, eyebrow, parrafo, tarjeta, titulo } from './estilos';
+import { AVATARES, GRUPOS, RELACIONES } from '../lib/personas.js';
+import { FONT_BODY, FONT_SLAB, INK, LINE, MUTED, NAVY, PAPER, botonContorno, botonSobreClaro, eyebrow, parrafo, tarjeta, titulo, LOCALES_FECHA } from './tokens';
 import { usePersonas } from './usePersonas';
 import { useTemperamento } from './camino/Juegos';
 import { useSession } from '../account/useSession';
@@ -20,6 +19,7 @@ const Lapiz = () => (
 );
 
 function ModalEditar({ persona, onGuardar, onEliminar, onCerrar }) {
+  const { t } = useT(); const e = (k, v) => t('portal.entorno.editar.' + k, v);
   const [d, setD] = useState({
     nombre: persona.nombre,
     grupo: persona.grupo,
@@ -42,7 +42,7 @@ function ModalEditar({ persona, onGuardar, onEliminar, onCerrar }) {
   }
 
   async function eliminar() {
-    if (!confirm(`¿Eliminar a ${persona.nombre}? Esta acción no se puede deshacer.`)) return;
+    if (!confirm(e('confirmar', { nombre: persona.nombre }))) return;
     setEliminando(true);
     try {
       await borrarPersona(persona.id);
@@ -63,29 +63,29 @@ function ModalEditar({ persona, onGuardar, onEliminar, onCerrar }) {
       onClick={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
       <div style={{ background: PAPER, maxWidth: 440, width: '90vw', maxHeight: '85vh', overflow: 'auto', padding: '28px 24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <div style={eyebrow}>Editar persona</div>
-          <button type="button" onClick={onCerrar} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 20, color: MUTED, padding: '4px 8px' }}>✕</button>
+          <div style={eyebrow}>{e('eyebrow')}</div>
+          <button type="button" onClick={onCerrar} aria-label={e('cerrar')} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 20, color: MUTED, padding: '4px 8px' }}>✕</button>
         </div>
 
-        <label htmlFor="edit-nombre" style={label}>Nombre o apodo</label>
+        <label htmlFor="edit-nombre" style={label}>{e('nombre')}</label>
         <input id="edit-nombre" value={d.nombre} maxLength={40} autoComplete="off" onChange={(e) => setD({ ...d, nombre: e.target.value })}
           style={{ width: '100%', fontFamily: FONT_BODY, fontSize: 17, padding: '12px 14px', border: `1px solid ${LINE}`, color: INK, background: '#fff' }} />
 
-        <span style={label}>Grupo</span>
+        <span style={label}>{e('grupo')}</span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {GRUPOS.map(([g, texto]) => (
-            <button key={g} type="button" style={chip(d.grupo === g)} onClick={() => setD({ ...d, grupo: g })}>{texto}</button>
+          {GRUPOS.map(([g]) => (
+            <button key={g} type="button" style={chip(d.grupo === g)} onClick={() => setD({ ...d, grupo: g })}>{t('portal.entorno.grupo.' + g)}</button>
           ))}
         </div>
 
-        <span style={label}>Relación <span style={{ fontWeight: 400, color: MUTED }}>(opcional)</span></span>
+        <span style={label}>{e('relacion')} <span style={{ fontWeight: 400, color: MUTED }}>{e('opcional')}</span></span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {RELACIONES.map((r) => (
-            <button key={r} type="button" style={chip(d.relacion === r)} onClick={() => setD({ ...d, relacion: d.relacion === r ? null : r })}>{r}</button>
+            <button key={r} type="button" style={chip(d.relacion === r)} onClick={() => setD({ ...d, relacion: d.relacion === r ? null : r })}>{t('portal.entorno.relacion.' + r)}</button>
           ))}
         </div>
 
-        <span style={label}>Avatar <span style={{ fontWeight: 400, color: MUTED }}>(opcional; si no, su inicial)</span></span>
+        <span style={label}>{e('avatar')} <span style={{ fontWeight: 400, color: MUTED }}>{e('avatar_nota')}</span></span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {AVATARES.map((a) => (
             <button key={a} type="button" aria-label={`Avatar ${a}`} style={{ ...chip(d.avatar === a), fontSize: 20, padding: '6px 10px' }}
@@ -96,13 +96,13 @@ function ModalEditar({ persona, onGuardar, onEliminar, onCerrar }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24, paddingTop: 16, borderTop: `1px solid ${LINE}` }}>
           <div style={{ display: 'flex', gap: 10 }}>
             <button type="button" disabled={!valido || guardando} onClick={guardar} style={{ ...botonSobreClaro, opacity: valido ? 1 : 0.5 }}>
-              {guardando ? 'Guardando…' : 'Guardar'}
+              {guardando ? e('guardando') : e('guardar')}
             </button>
-            <button type="button" onClick={onCerrar} style={{ ...botonContorno }}>Cancelar</button>
+            <button type="button" onClick={onCerrar} style={{ ...botonContorno }}>{e('cancelar')}</button>
           </div>
           <button type="button" disabled={eliminando} onClick={eliminar}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: '#C92A2A', padding: '8px 4px' }}>
-            {eliminando ? 'Eliminando…' : 'Eliminar'}
+            {eliminando ? e('eliminando') : e('eliminar')}
           </button>
         </div>
       </div>
@@ -111,25 +111,29 @@ function ModalEditar({ persona, onGuardar, onEliminar, onCerrar }) {
 }
 
 function PersonaDetalle({ personaId }) {
+  const { t, lang } = useT(); const d = (k, v) => t('portal.entorno.detalle.' + k, v);
+  const locale = LOCALES_FECHA[lang] ?? 'es-ES';
+  const relacionDe = (r) => { const x = t('portal.entorno.relacion.' + r); return x.startsWith('portal.') ? r : x; };
   const navigate = useNavigate();
   const lp = useLocalPath();
   const temp = useTemperamento();
   const session = useSession();
   const [estado, setEstado] = useState({ cargando: true });
   const [editando, setEditando] = useState(false);
+  const [haciendoTest, setHaciendoTest] = useState(false); // el test corto sobre esta persona
 
   const cargar = useCallback(() => {
     leerPersona(personaId).then((d) => setEstado({ ...d })).catch(() => setEstado({ error: true }));
   }, [personaId]);
   useEffect(cargar, [cargar]);
 
-  if (estado.cargando) return <section style={tarjeta}><p style={parrafo}>Cargando la ficha…</p></section>;
+  if (estado.cargando) return <section style={tarjeta}><p style={parrafo}>{d('cargando')}</p></section>;
   if (estado.error || !estado.persona) {
     return (
       <div style={{ maxWidth: 900 }}>
-        <Link to="/app/personas" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>← Personas</Link>
+        <Link to="/app/personas" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>{d('volver')}</Link>
         <section style={{ ...tarjeta, marginTop: 14 }}>
-          <p style={parrafo}>No he encontrado esta ficha.</p>
+          <p style={parrafo}>{d('no_encontrada')}</p>
         </section>
       </div>
     );
@@ -137,9 +141,23 @@ function PersonaDetalle({ personaId }) {
 
   const { persona: p, observaciones } = estado;
 
+  // El test corto sobre una ficha que ya existe (p. ej. una persona añadida desde un reto, aún sin temperamento):
+  // no vuelve a pedir sus datos; al terminar se guarda y debajo se ofrece compartirle el test para verificarlo.
+  if (haciendoTest && session?.user) {
+    return (
+      <div style={{ maxWidth: 680, margin: '0 auto' }}>
+        <CrearFicha
+          user={session.user} persona={p} corto compartir
+          onSalir={() => setHaciendoTest(false)}
+          onHecho={() => { setHaciendoTest(false); cargar(); }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div style={{ maxWidth: 900 }}>
-      <Link to="/app/personas" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>← Personas</Link>
+      <Link to="/app/personas" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>{d('volver')}</Link>
 
       <section style={{ ...tarjeta, marginTop: 14 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
@@ -147,11 +165,11 @@ function PersonaDetalle({ personaId }) {
           <div style={{ flex: 1 }}>
             <h1 style={{ ...titulo(28), margin: 0 }}>{p.nombre}</h1>
             <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: MUTED, margin: '2px 0' }}>
-              {TEXTO_GRUPO[p.grupo]}{p.relacion ? ` · ${p.relacion}` : ''}
+              {p.grupo && p.grupo !== 'pendiente' ? t('portal.entorno.grupo.' + p.grupo) : ''}{p.relacion ? ` · ${relacionDe(p.relacion)}` : ''}
             </div>
             <EtiquetaEstado persona={p} />
           </div>
-          <button type="button" onClick={() => setEditando(true)} aria-label={`Editar ${p.nombre}`}
+          <button type="button" onClick={() => setEditando(true)} aria-label={t('portal.entorno.lista.editar_aria', { nombre: p.nombre })}
             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px 8px', opacity: 0.5 }}>
             <Lapiz />
           </button>
@@ -159,8 +177,8 @@ function PersonaDetalle({ personaId }) {
 
         {estaVerificada(p) ? (
           <p style={{ ...parrafo, color: INK, fontSize: 16, borderTop: `1px solid ${LINE}`, padding: '14px 0', margin: 0 }}>
-            <Verificado tam={18} /> <strong>Temperamento verificado por {p.nombre}</strong>
-            {p.verificado_en ? ` · ${new Date(p.verificado_en).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
+            <Verificado tam={18} /> <strong>{d('verificado', { nombre: p.nombre })}</strong>
+            {p.verificado_en ? ` · ${new Date(p.verificado_en).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
           </p>
         ) : (
           session?.user && <CompartirTest user={session.user} persona={p} />
@@ -169,19 +187,29 @@ function PersonaDetalle({ personaId }) {
         {p.primario ? (
           <FichaContenido persona={p} miPrimario={temp?.primario} />
         ) : (
-          <p style={{ ...parrafo, color: INK, borderTop: `1px solid ${LINE}`, paddingTop: 14 }}>{textoSinResultado(p.nombre)}</p>
+          <div style={{ borderTop: `1px solid ${LINE}`, paddingTop: 14 }}>
+            <p style={{ ...parrafo, color: INK, margin: '0 0 12px' }}>{d('sin_temp', { nombre: p.nombre })}</p>
+            <button type="button" onClick={() => setHaciendoTest(true)} style={botonSobreClaro}>{d('descubrir')}</button>
+          </div>
+        )}
+        {p.primario && !estaVerificada(p) && (
+          <p style={{ ...parrafo, margin: '10px 0 0' }}>
+            <button type="button" onClick={() => setHaciendoTest(true)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 16, color: MUTED, textDecoration: 'underline' }}>
+              {d('rehacer', { nombre: p.nombre })}
+            </button>
+          </p>
         )}
 
         {observaciones.length > 0 && (
           <div style={{ borderTop: `1px solid ${LINE}`, padding: '14px 0 4px' }}>
-            <div style={{ ...eyebrow, color: MUTED, marginBottom: 8 }}>Lo que he visto de {p.nombre}</div>
+            <div style={{ ...eyebrow, color: MUTED, marginBottom: 8 }}>{d('visto', { nombre: p.nombre })}</div>
             {observaciones.map((o) => (
               <div key={o.id} style={{ display: 'flex', gap: 10, alignItems: 'baseline', padding: '8px 0', borderTop: `1px dashed ${LINE}` }}>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: MUTED, minWidth: 64 }}>
-                  {new Date(o.creado_en).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}
+                  {new Date(o.creado_en).toLocaleDateString(locale, { day: 'numeric', month: 'short' })}
                 </span>
                 <span style={{ flex: 1, fontFamily: FONT_BODY, fontSize: 14.5, color: INK }}>
-                  {o.palabra ? <>{TEXTO_SITUACION[o.situacion]}: <strong>{o.palabra.toLowerCase()}</strong></> : null}
+                  {o.palabra ? <>{t('portal.entorno.situacion.' + o.situacion)}: <strong>{o.palabra.toLowerCase()}</strong></> : null}
                   {o.linea && <span style={{ display: 'block', fontFamily: FONT_SLAB, fontStyle: 'italic', fontSize: 16, color: MUTED }}>«{o.linea}»</span>}
                 </span>
               </div>
@@ -204,6 +232,8 @@ function PersonaDetalle({ personaId }) {
 }
 
 function ListaPersonas() {
+  const { t } = useT(); const l = (k, v) => t('portal.entorno.lista.' + k, v);
+  const relacionDe = (r) => { const x = t('portal.entorno.relacion.' + r); return x.startsWith('portal.') ? r : x; };
   const lp = useLocalPath();
   const navigate = useNavigate();
   const { cargando, lista, recargar } = usePersonas();
@@ -212,16 +242,16 @@ function ListaPersonas() {
 
   const irANueva = () => navigate(lp('/app/personas/nueva'));
 
-  if (cargando) return <section style={tarjeta}><p style={parrafo}>Cargando…</p></section>;
+  if (cargando) return <section style={tarjeta}><p style={parrafo}>{l('cargando')}</p></section>;
 
   return (
     <div>
-      <Link to="/app" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>← Hoy</Link>
+      <Link to="/app" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>{l('volver')}</Link>
 
       <section style={{ ...tarjeta, marginTop: 14 }}>
-        <div style={eyebrow}>Tu entorno</div>
-        <h1 style={{ ...titulo(30), margin: '10px 0 6px' }}>{lista.length} {lista.length === 1 ? 'persona' : 'personas'}</h1>
-        <p style={{ ...parrafo, marginBottom: 16 }}>Las personas con las que practicas las virtudes. Solo tú ves estas fichas.</p>
+        <div style={eyebrow}>{l('eyebrow')}</div>
+        <h1 style={{ ...titulo(30), margin: '10px 0 6px' }}>{l(lista.length === 1 ? 'persona' : 'personas', { n: lista.length })}</h1>
+        <p style={{ ...parrafo, marginBottom: 16 }}>{l('intro')}</p>
 
         <style>{`
           .vl-personas-layout { display: flex; flex-direction: column; gap: 20px; }
@@ -244,7 +274,7 @@ function ListaPersonas() {
               if (!delGrupo.length) return null;
               return (
                 <div key={g} style={{ marginTop: 12 }}>
-                  <div style={{ ...eyebrow, color: MUTED, marginBottom: 6 }}>{TEXTO_GRUPO[g]}</div>
+                  <div style={{ ...eyebrow, color: MUTED, marginBottom: 6 }}>{t('portal.entorno.grupo.' + g)}</div>
                   <div style={{ display: 'grid', gap: 2 }}>
                     {delGrupo.map((p) => {
                       const activa = hoverId === p.id;
@@ -264,11 +294,11 @@ function ListaPersonas() {
                           <Avatar persona={p} tam={42} />
                           <span style={{ flex: 1, minWidth: 0 }}>
                             <span style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 15.5, fontWeight: 600, color: INK }}>
-                              {p.nombre}{p.relacion ? <span style={{ fontWeight: 400, color: MUTED }}> · {p.relacion}</span> : null}
+                              {p.nombre}{p.relacion ? <span style={{ fontWeight: 400, color: MUTED }}> · {relacionDe(p.relacion)}</span> : null}
                             </span>
                             <EtiquetaEstado persona={p} />
                           </span>
-                          <button type="button" onClick={(e) => { e.stopPropagation(); setEditando(p); }} aria-label={`Editar ${p.nombre}`}
+                          <button type="button" onClick={(e) => { e.stopPropagation(); setEditando(p); }} aria-label={l('editar_aria', { nombre: p.nombre })}
                             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px 8px', opacity: 0.5 }}>
                             <Lapiz />
                           </button>
@@ -281,7 +311,7 @@ function ListaPersonas() {
             })}
 
             <div style={{ marginTop: 22 }}>
-              <button type="button" onClick={irANueva} style={botonSobreClaro}>+ Añadir persona</button>
+              <button type="button" onClick={irANueva} style={botonSobreClaro}>{l('anadir')}</button>
             </div>
           </div>
         </div>
@@ -302,14 +332,18 @@ function ListaPersonas() {
 
 // Crear una ficha desde el portal (el Camino, donde vivía antes, está bloqueado).
 function NuevaPersona() {
+  const { t } = useT();
   const navigate = useNavigate();
   const lp = useLocalPath();
   const session = useSession();
   const { cargando, menor } = usePersonas();
-  if (!session?.user || cargando) return <section style={tarjeta}><p style={parrafo}>Cargando…</p></section>;
+  // `?grupo=familia`: se llega desde «+ Añadir» de un sector vacío del mapa, con ese grupo ya marcado.
+  const [params] = useSearchParams();
+  const grupo = GRUPOS.some(([g]) => g === params.get('grupo')) ? params.get('grupo') : null;
+  if (!session?.user || cargando) return <section style={tarjeta}><p style={parrafo}>{t('portal.entorno.lista.cargando')}</p></section>;
   return (
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
-      <CrearFicha user={session.user} todosLosGrupos menor={menor} corto compartir
+      <CrearFicha user={session.user} todosLosGrupos menor={menor} corto compartir grupo={grupo}
                   onSalir={() => navigate(lp('/app/personas'))}
                   onHecho={(p) => navigate(lp(`/app/personas/${p.id}`), { replace: true })} />
     </div>

@@ -7,6 +7,12 @@ export const IconoHoy = (p) => (
 export const IconoCamino = (p) => (
   <svg {...base} {...p}><circle cx="6" cy="18.5" r="2" /><circle cx="18" cy="5.5" r="2" /><path d="M7.6 17.2c3.4-1.6 1.4-5 4.4-6.3 2.4-1 3.6-1.9 4.4-3.9" /></svg>
 );
+export const IconoColaborador = (p) => (
+  <svg {...base} {...p}><circle cx="9" cy="8" r="3.2" /><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2" /><circle cx="17" cy="9" r="2.4" /><path d="M16.6 14.4c2.4.2 4 1.8 4.4 4.6" /></svg>
+);
+export const IconoOrganizacion = (p) => (
+  <svg {...base} {...p}><path d="M4 20V8.5L12 4l8 4.5V20" /><path d="M9 20v-5h6v5" /><path d="M3 20h18" /><path d="M8.5 10.5h1M14.5 10.5h1" /></svg>
+);
 export const IconoFormacion = (p) => (
   <svg {...base} {...p}><path d="M3 8.2 12 4l9 4.2-9 4.2-9-4.2Z" /><path d="M7 10.4v4.4c0 1.2 2.2 2.6 5 2.6s5-1.4 5-2.6v-4.4" /><path d="M21 8.2v5" /></svg>
 );

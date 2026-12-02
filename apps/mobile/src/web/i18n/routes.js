@@ -18,6 +18,9 @@ export const ROUTES = {
   programa_colegios:     { es: 'colegios',               en: 'schools',                 fr: 'ecoles',                   ru: 'shkoly' },
   colegios_gracias:      { es: 'colegios/gracias/:flow',  en: 'schools/thank-you/:flow', fr: 'ecoles/merci/:flow',       ru: 'shkoly/spasibo/:flow' },
   programa_empresas:     { es: 'empresas',               en: 'businesses',              fr: 'entreprises',              ru: 'kompanii' },
+  // Web nueva (solo la lista de vistaNueva): «¿Para quién es?» de la home → Empresa / Institución
+  para_empresas:         { es: 'para-empresas',          en: 'for-businesses',          fr: 'pour-entreprises',         ru: 'dlya-kompaniy' },
+  para_instituciones:    { es: 'para-instituciones',     en: 'for-institutions',        fr: 'pour-institutions',        ru: 'dlya-uchrezhdeniy' },
   universidades:         { es: 'universidades',          en: 'universities',            fr: 'universites',              ru: 'universitety' },
   edsup:                 { es: 'educacion-superior',     en: 'higher-education',        fr: 'enseignement-superieur',   ru: 'vysshee-obrazovanie' },
   tests:                 { es: 'tests',                  en: 'tests',                   fr: 'tests',                    ru: 'testy' },
@@ -40,9 +43,24 @@ export const ROUTES = {
   politica_privacidad:   { es: 'politica-de-privacidad',  en: 'privacy-policy',         fr: 'politique-de-confidentialite', ru: 'politika-konfidentsialnosti' },
   cookies:               { es: 'cookies',                  en: 'cookies',                fr: 'cookies',                       ru: 'cookies' },
   contacto:              { es: 'contacto',               en: 'contact',                 fr: 'contact',                  ru: 'kontakty' },
+  // Personas de VL: socios y colaboradores certificados.
+  equipo:                { es: 'personas',               en: 'people',                  fr: 'personnes',                ru: 'lyudi' },
+  // «Colabora»: Programa de Colaboradores (los tres niveles). Solo web nueva mientras se prueba.
+  colabora:              { es: 'colabora',               en: 'collaborate',             fr: 'collaborer',               ru: 'sotrudnichestvo' },
+  tienda:                { es: 'formacion',              en: 'training',                fr: 'formation',                ru: 'obuchenie' },
+  // Tienda: los 7 cursos sueltos, con carrito. Solo para suscriptores mientras se prueba.
+  tienda_cursos:         { es: 'tienda',                 en: 'shop',                    fr: 'boutique',                 ru: 'magazin' },
+  // Ficha de un curso suelto: /es/formacion/curso-3. Solo para suscriptores mientras se prueba.
+  curso_producto:        { es: 'formacion/:curso',       en: 'training/:curso',         fr: 'formation/:curso',         ru: 'obuchenie/:curso' },
+  tienda_formacion:      { es: 'tienda/formacion',       en: 'shop/training',           fr: 'boutique/formation',       ru: 'magazin/obuchenie' },
+  tienda_completo:       { es: 'tienda/formacion-y-app', en: 'shop/training-and-app',   fr: 'boutique/formation-et-app', ru: 'magazin/obuchenie-i-prilozhenie' },
+  tienda_carrito:        { es: 'tienda/carrito',         en: 'shop/cart',               fr: 'boutique/panier',          ru: 'magazin/korzina' },
+  tienda_pago:           { es: 'tienda/pago',            en: 'shop/checkout',           fr: 'boutique/paiement',        ru: 'magazin/oplata' },
+  tienda_confirmacion:   { es: 'tienda/confirmacion',    en: 'shop/confirmation',       fr: 'boutique/confirmation',    ru: 'magazin/podtverzhdenie' },
   // Portal privado — noindex, fuera del sitemap. /app es la ruta padre
   // (las pestañas Camino y Formación se montan como rutas hijas en App.jsx).
-  app:                   { es: 'app' },
+  // En/fr/ru (30-nov-2026): una cuenta, un idioma. PortalGuard lleva a cada cuenta al de su profiles.locale.
+  app:                   { es: 'app', en: 'app', fr: 'app', ru: 'app' },
   login:                 { es: 'login',                  en: 'login',                   fr: 'connexion',                ru: 'vkhod' },
   // Redirects legacy: las URLs antiguas /mi-panel/* redirigen a /app/*.
   mi_panel:              { es: 'mi-panel',               en: 'my-dashboard',            fr: 'mon-espace',               ru: 'kabinet' },

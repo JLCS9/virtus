@@ -1,6 +1,7 @@
 // Gráfica de las seis virtudes a partir del test de carácter: radar + barras. SVG, sin librerías.
-import { GOLD_DEEP, INK, LINE, MUTED, FONT_BODY } from '../theme';
+import { GOLD_DEEP, INK, LINE, MUTED, FONT_BODY } from './tokens';
 import { VIRTUDES, etapa, geometriaRadar } from '../lib/virtudes.js';
+import { useT } from '../i18n';
 
 const TAMANO = 400;
 
@@ -12,12 +13,14 @@ const TAMANO = 400;
  *  · `ancho`: ancho máximo en px. `letra`: tamaño de las etiquetas, en unidades del dibujo.
  * La gráfica entra creciendo desde el centro y la virtud destacada late; con «reducir movimiento», quieta.
  */
-export function VirtudesRadar({ valores, destacada = null, sinDatos = false, ancho = 400, letra = 13 }) {
+export function VirtudesRadar({ valores, destacada = null, sinDatos = false, ancho = 400, letra = 13, trabajandoLabel = '' }) {
+  const { t } = useT();
+  const nombreDe = (v) => t('portal.cuenta.virtud.' + v.clave);
   const g = geometriaRadar(valores ?? {}, { tamano: TAMANO, margen: 94 });
   const puntos = g.poligono.map((p) => p.join(',')).join(' ');
   const iD = destacada ? VIRTUDES.findIndex((v) => v.clave === destacada) : -1;
-  const resumen = sinDatos ? '' : VIRTUDES.map((v) => `${v.nombre} ${Math.round(valores[v.clave])} %`).join(', ');
-  const nombreD = iD >= 0 ? VIRTUDES[iD].nombre : '';
+  const resumen = sinDatos ? '' : VIRTUDES.map((v) => `${nombreDe(v)} ${Math.round(valores[v.clave])} %`).join(', ');
+  const nombreD = iD >= 0 ? nombreDe(VIRTUDES[iD]) : '';
 
   // El sector de la virtud destacada: del centro a la mitad de los dos lados que salen de su vértice.
   const cuna = (() => {
@@ -30,8 +33,8 @@ export function VirtudesRadar({ valores, destacada = null, sinDatos = false, anc
   const vertice = iD < 0 ? null : (sinDatos ? g.ejes[iD].fin : g.poligono[iD]);
 
   return (
-    <svg viewBox={`0 0 ${TAMANO} ${TAMANO}`} role="img"
-         aria-label={`Gráfica de tus virtudes${resumen ? `: ${resumen}` : ''}.${nombreD ? ` Estás trabajando ${nombreD}.` : ''}`}
+    <svg viewBox={`0 0 ${TAMANO} ${TAMANO}`} overflow="visible" role="img"
+         aria-label={`${t('portal.miperfil.caracter.grafica')}${resumen ? `: ${resumen}` : ''}.${nombreD ? ` ${t('portal.miperfil.caracter.trabajando', { virtud: nombreD })}` : ''}`}
          style={{ width: '100%', maxWidth: ancho, display: 'block', margin: '0 auto' }}>
       <style>{`
         .vl-radar-crece { transform-origin: ${g.centro}px ${g.centro}px; animation: vl-radar-crece 900ms cubic-bezier(.22,.61,.36,1) backwards; }
@@ -67,10 +70,14 @@ export function VirtudesRadar({ valores, destacada = null, sinDatos = false, anc
         const ancla = x < g.centro - 8 ? 'end' : x > g.centro + 8 ? 'start' : 'middle';
         const v = VIRTUDES[i];
         const esD = i === iD;
+        const badgeArriba = esD && trabajandoLabel && i !== 3;
+        const badgeAbajo = esD && trabajandoLabel && i === 3;
         return (
-          <text key={e.clave} x={x} y={y} textAnchor={ancla} fontFamily={FONT_BODY} fill={esD ? GOLD_DEEP : INK} opacity={iD >= 0 && !esD ? 0.55 : 1}>
-            <tspan x={x} dy="-0.2em" fontSize={esD ? letra + 2 : letra} fontWeight={esD ? 800 : 600}>{v.corta}</tspan>
-            {!sinDatos && <tspan x={x} dy="1.35em" fontSize={letra - 1} fill={esD ? GOLD_DEEP : MUTED}>{Math.round(valores[v.clave])} %</tspan>}
+          <text key={e.clave} x={x} y={y} textAnchor={ancla} fontFamily={FONT_BODY} fill={esD ? GOLD_DEEP : INK} opacity={iD >= 0 && !esD ? 0.82 : 1}>
+            {badgeArriba && <tspan x={x} dy="-1.6em" fontSize={letra - 4} fontWeight={700} letterSpacing="0.06em">{trabajandoLabel.toUpperCase()}</tspan>}
+            <tspan x={x} dy={badgeArriba ? '1.2em' : '-0.2em'} fontSize={esD ? letra + 2 : letra} fontWeight={esD ? 800 : 600}>{t('portal.cuenta.virtud_corta.' + v.clave)}</tspan>
+            {!sinDatos && <tspan x={x} dy="1.35em" fontSize={letra - 1} fill={esD ? GOLD_DEEP : INK}>{Math.round(valores[v.clave])} %</tspan>}
+            {badgeAbajo && <tspan x={x} dy="1.5em" fontSize={letra - 4} fontWeight={700} letterSpacing="0.06em">{trabajandoLabel.toUpperCase()}</tspan>}
           </text>
         );
       })}
@@ -79,6 +86,8 @@ export function VirtudesRadar({ valores, destacada = null, sinDatos = false, anc
 }
 
 export function VirtudesBarras({ valores }) {
+  const { t, lang } = useT();
+  const pct = lang === 'en' ? '%' : '\u00a0%'; // «12 %» en es/fr/ru, «12%» en inglés
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {VIRTUDES.map((v) => {
@@ -87,11 +96,11 @@ export function VirtudesBarras({ valores }) {
         return (
           <div key={v.clave}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontFamily: FONT_BODY, fontSize: 14, color: INK, marginBottom: 6 }}>
-              <span style={{ fontWeight: 600 }}>{v.nombre}</span>
-              <span style={{ color: MUTED, fontSize: 13 }}>{e.texto} · {valor} %</span>
+              <span style={{ fontWeight: 600 }}>{t('portal.cuenta.virtud.' + v.clave)}</span>
+              <span style={{ color: MUTED, fontSize: 13 }}>{t('portal.miperfil.caracter.etapa.' + e.clave)} · {valor}{pct}</span>
             </div>
-            <div style={{ height: 8, borderRadius: 0, background: 'rgba(27,42,74,0.09)', overflow: 'hidden' }} role="presentation">
-              <div style={{ width: `${valor}%`, height: '100%', borderRadius: 0, background: v.color, transition: 'width 600ms ease' }} />
+            <div style={{ height: 8, borderRadius: 999, background: 'rgba(27,42,74,0.09)', overflow: 'hidden' }} role="presentation">
+              <div style={{ width: `${valor}%`, height: '100%', borderRadius: 999, background: v.color, transition: 'width 600ms ease' }} />
             </div>
           </div>
         );

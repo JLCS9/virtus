@@ -4,7 +4,7 @@
 // Dentro va el portal de la web tal cual (src/portal/PortalWeb.tsx). Este lado nativo pone la sesión,
 // abre en el navegador lo que sale del portal, comparte y copia con el móvil, y programa las
 // notificaciones según los horarios del usuario.
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Linking, Share, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
@@ -12,13 +12,13 @@ import * as WebBrowser from 'expo-web-browser';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { olvidarAcceso, salir, useAcceso, useSession } from '@/nativo/cuenta';
+import { idiomaDeLaCuenta, olvidarIdioma, recordarIdioma } from '@/nativo/idioma';
 import { cancelarAvisos, programarAvisos, useAvisoTocado } from '@/nativo/notificaciones';
 import { BEIGE, NAVY } from '@/nativo/tema';
-import { RUTA_PORTAL } from '@/portal/constantes';
 import PortalWeb from '@/portal/PortalWeb';
 
 // Pantallas del portal donde se cambian los horarios: al salir de ellas se reprograman los avisos.
-const PANTALLAS_HORARIOS = [`${RUTA_PORTAL}/horarios`, `${RUTA_PORTAL}/bienvenida`, `${RUTA_PORTAL}/perfil`];
+const PANTALLAS_HORARIOS = /^\/(es|en|fr|ru)\/app\/(horarios|bienvenida|perfil)$/;
 
 function Cargando() {
   return (
@@ -47,16 +47,34 @@ export default function Portal() {
   // Notificación tocada → su pantalla del portal.
   const ir = useAvisoTocado();
 
-  const rutaAnterior = useRef<string>(RUTA_PORTAL);
+  // Idioma de la cuenta (profiles.locale) antes de abrir el portal, para que arranque ya en él.
+  // null: la cuenta no tiene (el portal pide elegirlo); si no se puede leer, se sigue sin esperar.
+  const userId = session?.user?.id;
+  const [idioma, setIdioma] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!userId || !acceso) return undefined;
+    let vivo = true;
+    idiomaDeLaCuenta(userId).then((v) => vivo && setIdioma(v ?? null)).catch(() => vivo && setIdioma(null));
+    return () => {
+      vivo = false;
+    };
+  }, [userId, acceso]);
+  const onIdioma = useCallback(async (nuevo: string) => {
+    await recordarIdioma(nuevo);
+    programarAvisos();
+  }, []);
+
+  const rutaAnterior = useRef<string>('');
   const onRuta = useCallback(async (ruta: string) => {
     const antes = rutaAnterior.current.split('?')[0];
     rutaAnterior.current = ruta;
-    if (PANTALLAS_HORARIOS.includes(antes) && antes !== ruta.split('?')[0]) programarAvisos();
+    if (PANTALLAS_HORARIOS.test(antes) && antes !== ruta.split('?')[0]) programarAvisos();
   }, []);
 
   const onSesionCerrada = useCallback(async () => {
     olvidarAcceso();
     await cancelarAvisos();
+    await olvidarIdioma();
     await salir().catch(() => {});
     router.replace('/login');
   }, []);
@@ -83,11 +101,14 @@ export default function Portal() {
   if (!session || !sesion) return <Redirect href="/login" />;
   if (acceso === undefined) return <Cargando />;
   if (!acceso) return <Redirect href="/sin-acceso" />;
+  if (idioma === undefined) return <Cargando />;
 
   return (
     <View style={{ flex: 1, backgroundColor: BEIGE, paddingTop: insets.top, paddingBottom: insets.bottom }}>
       <PortalWeb
         sesion={sesion}
+        idioma={idioma}
+        onIdioma={onIdioma}
         ir={ir}
         abrirWeb={abrirWeb}
         abrirExterno={abrirExterno}

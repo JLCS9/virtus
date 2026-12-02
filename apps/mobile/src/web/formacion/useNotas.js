@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '../account/supabase';
 
 // --- localStorage fallback (mismo comportamiento que antes) ---
@@ -41,6 +41,7 @@ function useNotasLS(userId, moduloId) {
     agregar(pasoId, texto) {
       const entrada = { id: Date.now().toString(36), texto, fecha: new Date().toISOString() };
       persistir({ ...notas, [pasoId]: [...(notas[pasoId] ?? []), entrada] });
+      return entrada.id;
     },
     eliminar(pasoId, notaId) {
       const lista = (notas[pasoId] ?? []).filter((n) => n.id !== notaId);
@@ -91,8 +92,17 @@ function useNotasBD(userId) {
     return () => { vivo = false; };
   }, [userId]);
 
+  // Una nota recién creada lleva un id provisional hasta que la BD devuelve el suyo. Quien la siga
+  // editando (el guardado automático del bloc) usa siempre el provisional: aquí se traduce al real,
+  // esperando al alta si aún no ha llegado. Así una nota que se escribe con pausas es UNA fila, no
+  // una por pausa (bug de notas duplicadas, 1-dic-2026).
+  const altas = useRef(new Map()); // id provisional → Promise<id real | null>
+  const colas = useRef(new Map()); // id → último guardado en curso de esa nota
+
+  const idReal = useCallback((notaId) => altas.current.get(notaId) ?? Promise.resolve(notaId), []);
+
   const agregar = useCallback((pasoId, texto) => {
-    const tempId = Date.now().toString(36);
+    const tempId = `tmp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
     const fecha = new Date().toISOString();
 
     setNotas((prev) => ({
@@ -100,22 +110,19 @@ function useNotasBD(userId) {
       [pasoId]: [...(prev[pasoId] ?? []), { id: tempId, texto, fecha }],
     }));
 
-    supabase.from('notas_formacion').insert({
+    const alta = supabase.from('notas_formacion').insert({
       user_id: userId,
       contenido_id: pasoId,
       texto,
-    }).select('id, created_at').single().then(({ data, error }) => {
+    }).select('id').single().then(({ data, error }) => {
       if (error) {
         console.warn('[formacion] Error guardando nota:', error.message);
-        return;
+        return null;
       }
-      setNotas((prev) => {
-        const lista = (prev[pasoId] ?? []).map((n) =>
-          n.id === tempId ? { id: data.id, texto, fecha: data.created_at } : n
-        );
-        return { ...prev, [pasoId]: lista };
-      });
+      return data.id;
     });
+    altas.current.set(tempId, alta);
+    return tempId;
   }, [userId]);
 
   const eliminar = useCallback((pasoId, notaId) => {
@@ -127,10 +134,13 @@ function useNotasBD(userId) {
       return nuevas;
     });
 
-    supabase.from('notas_formacion').delete().eq('id', notaId).then(({ error }) => {
-      if (error) console.warn('[formacion] Error eliminando nota:', error.message);
+    idReal(notaId).then((id) => {
+      if (!id) return;
+      supabase.from('notas_formacion').delete().eq('id', id).then(({ error }) => {
+        if (error) console.warn('[formacion] Error eliminando nota:', error.message);
+      });
     });
-  }, []);
+  }, [idReal]);
 
   const editar = useCallback((pasoId, notaId, nuevoTexto) => {
     setNotas((prev) => {
@@ -140,10 +150,15 @@ function useNotasBD(userId) {
       return { ...prev, [pasoId]: lista };
     });
 
-    supabase.from('notas_formacion').update({ texto: nuevoTexto }).eq('id', notaId).then(({ error }) => {
+    // En fila por nota: cada guardado espera al anterior, así el último texto es el que queda.
+    const previo = colas.current.get(notaId) ?? Promise.resolve();
+    const siguiente = previo.then(() => idReal(notaId)).then(async (id) => {
+      if (!id) return;
+      const { error } = await supabase.from('notas_formacion').update({ texto: nuevoTexto }).eq('id', id);
       if (error) console.warn('[formacion] Error editando nota:', error.message);
     });
-  }, []);
+    colas.current.set(notaId, siguiente);
+  }, [idReal]);
 
   return { notas, cargando, agregar, eliminar, editar };
 }

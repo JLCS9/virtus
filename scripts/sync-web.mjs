@@ -13,9 +13,13 @@
 //  2. Aplica unos pocos cambios mecánicos para que el código corra en la app (TRANSFORMACIONES).
 //  3. Pone encima los ficheros propios de la app (scripts/sync-web/overrides/), p. ej. el cliente
 //     de Supabase, que en la app recibe la sesión del lado nativo.
-//  4. Reduce las fotos grandes a 1600 px (macOS: sips) y anota la versión copiada en VERSION_WEB.
+//  4. Traducciones propias de la app (overrides/app-i18n/): completa los diccionarios de la web con lo que no
+//     traen en inglés y francés (Camino, examen), da los retos, las citas y los textos del onboarding en el idioma
+//     del portal, y envuelve con __tx() las frases que la web escribe en español dentro del código (frases.json).
+//  5. Reduce las fotos grandes a 1600 px (macOS: sips) y anota la versión copiada en VERSION_WEB.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,9 +32,16 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DESTINO = path.join(RAIZ, 'apps/mobile/src/web');
 const OVERRIDES = path.join(RAIZ, 'scripts/sync-web/overrides');
 
-// Pantallas del portal (las rutas hijas de /app en src/App.jsx de la web) y su armazón.
+// Pantallas del portal (las rutas hijas de /app en src/App.jsx de la web), su guardia y su armazón.
 const ENTRADAS = [
+  'src/app/PortalGuard.jsx',
   'src/app/AppShell.jsx',
+  'src/app/PerfilFormacion.jsx',
+  'src/app/colaboradores/Colaboradores.jsx',
+  'src/app/colaborar/Colaborar.jsx',
+  'src/app/organizaciones/Organizacion.jsx',
+  'src/formacion/compraEnApp.jsx',
+  'src/formacion/cursosBloqueados.jsx',
   'src/app/Bienvenida.jsx',
   'src/app/Hoy.jsx',
   'src/app/CaminoDiario.jsx',
@@ -53,7 +64,38 @@ const TRANSFORMACIONES = [
   // web fuera del portal (tests…) se abren en el navegador del móvil (ver PortalWeb.tsx).
   [/window\.location\.assign\(/g, 'window.__vlAbrirWeb('],
   [/window\.location\.pathname/g, 'window.__vlRuta()'],
+  // import(`…${x}…`) con ruta variable: Vite lo resuelve, Metro no. En la web solo se usa para leer contenido local
+  // en desarrollo (VITE_CONTENIDO_LOCAL), que en la app no existe: falla y el código sigue su camino normal.
+  [/import\(`[^`]*\$\{[^`]*`\)/g, "Promise.reject(new Error('import dinámico no disponible en la app'))"],
+  // import.meta.glob('<dir>/*.{webp,jpg}', { eager: true, import: 'default' }) de Vite → require.context de Metro,
+  // con las mismas claves ('<dir>/<fichero>').
+  [/import\.meta\.glob\(\s*'([^'*]+)\/\*\.\{([a-z,]+)\}'\s*,\s*\{\s*eager:\s*true,\s*import:\s*'default'\s*\}\s*\)/g,
+    (_, dir, exts) => `((c) => Object.fromEntries(c.keys().map((k) => ['${dir}/' + k.replace(/^\\.\\//, ''), c(k)])))(require.context('${dir}', false, /\\.(${exts.split(',').join('|')})$/))`],
 ];
+
+// Datos con texto que la app da en el idioma del portal (overrides/app-i18n/<nombre>.js).
+const DATOS_TRADUCIDOS = ['biblioteca-retos', 'camino-biblioteca', 'retosTemperamento'];
+TRANSFORMACIONES.push([
+  new RegExp(`(['"])((?:\\.\\.?/)+)data/(${DATOS_TRADUCIDOS.join('|')})\\.json\\1`, 'g'),
+  '$1$2app-i18n/$3.js$1',
+]);
+
+// Retoques puntuales en ficheros concretos (si la web cambia esas líneas, el script avisa y para).
+const PARCHES = [
+  {
+    // Día cerrado: en la app el examen guarda la contemplación en `reflexion` y la gratitud en `vivido`.
+    fichero: 'app/caminoDiario/DiaCerrado.jsx',
+    buscar: "    [t(`camino.noche.vivido.${dia.virtud ?? hoyState.ciclo.virtud}`), dia.vivido],\n",
+    poner: "    [t('app.examen.contemplacion_label'), dia.reflexion],\n    [t('app.examen.gratitud_label'), dia.vivido],\n",
+  },
+];
+
+// Diccionarios: lo que la app añade a cada idioma (solo rellena lo que falta; lo de la web manda).
+const EXTRAS_I18N = {
+  es: ['app.es.js'],
+  en: ['app.en.js', 'camino.en.js'],
+  fr: ['app.fr.js', 'camino.fr.js'],
+};
 
 const EXT = ['', '.js', '.jsx', '/index.js', '/index.jsx'];
 const IMPORT_RE = /(?:import|export)[^'"]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)|import\s+['"]([^'"]+)['"]/g;
@@ -66,6 +108,11 @@ function visitar(fichero) {
   vistos.add(fichero);
   if (!CODIGO.test(fichero)) return;
   const texto = fs.readFileSync(fichero, 'utf8');
+  // Ficheros que Vite carga con import.meta.glob (ver TRANSFORMACIONES): se copian todos los de esa carpeta.
+  for (const [, dir, exts] of texto.matchAll(/import\.meta\.glob\(\s*'([^'*]+)\/\*\.\{([a-z,]+)\}'/g)) {
+    const carpeta = path.resolve(path.dirname(fichero), dir);
+    for (const f of fs.readdirSync(carpeta)) if (exts.split(',').includes(path.extname(f).slice(1))) vistos.add(path.join(carpeta, f));
+  }
   for (const m of texto.matchAll(IMPORT_RE)) {
     const spec = m[1] || m[2] || m[3];
     if (!spec.startsWith('.')) {
@@ -107,6 +154,25 @@ for (const rel of overrides) {
   fs.copyFileSync(path.join(OVERRIDES, rel), path.join(DESTINO, rel));
 }
 
+for (const [idioma, extras] of Object.entries(EXTRAS_I18N)) {
+  const f = path.join(DESTINO, 'i18n', `${idioma}.js`);
+  let texto = fs.readFileSync(f, 'utf8');
+  if (!/^export default \{/m.test(texto)) throw new Error(`i18n/${idioma}.js ya no empieza por «export default {»`);
+  texto = texto.replace(/^export default \{/m, 'const DICCIONARIO = {');
+  const imports = extras.map((e, i) => `import extra${i} from '../app-i18n/${e}';`).join('\n');
+  texto += `\n// Añadido por scripts/sync-web.mjs: textos de la app (solo rellenan lo que falta).\n${imports}\nimport { rellenar } from '../app-i18n/rellenar.js';\nexport default rellenar(DICCIONARIO, ${extras.map((_, i) => `extra${i}.default ?? extra${i}`).join(', ')});\n`;
+  fs.writeFileSync(f, texto);
+}
+
+for (const { fichero, buscar, poner } of PARCHES) {
+  const f = path.join(DESTINO, fichero);
+  const texto = fs.readFileSync(f, 'utf8');
+  if (!texto.includes(buscar)) throw new Error(`Parche sin sitio en ${fichero}: la web ha cambiado esa parte; revisa PARCHES`);
+  fs.writeFileSync(f, texto.replace(buscar, poner));
+}
+
+envolverFrases();
+
 // Fotos a 1600 px como máximo (en el móvil se ven igual y la app pesa menos). sips viene con macOS.
 if (process.platform === 'darwin') {
   const grandes = [...vistos]
@@ -123,6 +189,16 @@ fs.writeFileSync(
     `Los cambios se hacen en la web y se vuelven a copiar. Ficheros propios de la app: scripts/sync-web/overrides/.\n`,
 );
 
+// Paquetes que usa lo copiado tal como queda (con los ficheros propios de la app ya encima).
+paquetes.clear();
+for (const f of fs.readdirSync(DESTINO, { recursive: true })) {
+  if (!CODIGO.test(f)) continue;
+  const texto = fs.readFileSync(path.join(DESTINO, f), 'utf8').replace(/\/\/.*$/gm, '');
+  for (const m of texto.matchAll(IMPORT_RE)) {
+    const spec = m[1] || m[2] || m[3];
+    if (!spec.startsWith('.')) paquetes.add(spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/'));
+  }
+}
 const app = JSON.parse(fs.readFileSync(path.join(RAIZ, 'apps/mobile/package.json'), 'utf8'));
 const faltan = [...paquetes].filter((p) => !app.dependencies?.[p] && !['react', 'react-dom'].includes(p));
 console.log(`Copiados ${copiados} ficheros (+${overrides.length} propios de la app) de virtuous-leadership-web@${version} a ${path.relative(RAIZ, DESTINO)}`);
@@ -130,4 +206,61 @@ console.log(`Paquetes que usa: ${[...paquetes].sort().join(', ')}`);
 if (faltan.length) {
   console.error(`Faltan en apps/mobile/package.json: ${faltan.join(', ')} (npx expo install …)`);
   process.exit(1);
+}
+
+// ── Frases fijas → __tx() ────────────────────────────────────────────────────
+// Para cada fichero de frases.json, cada literal o texto JSX que coincide EXACTAMENTE con una frase de la tabla se
+// envuelve con __tx('…') (con valores dentro, __txp('… {} …', [valores])). Lo demás no se toca.
+function envolverFrases() {
+  const ruta = path.join(OVERRIDES, 'app-i18n/frases.json');
+  if (!fs.existsSync(ruta)) { console.warn('Sin app-i18n/frases.json: las frases fijas quedan en español'); return; }
+  const tabla = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  const porFichero = {};
+  for (const [texto, { ficheros = [] }] of Object.entries(tabla)) for (const f of ficheros) (porFichero[f] ??= new Set()).add(texto);
+  const requerir = createRequire(path.join(RAIZ, 'package.json'));
+  const { parse } = requerir('@babel/parser');
+  const traverse = requerir('@babel/traverse').default;
+  const generate = requerir('@babel/generator').default;
+  const t = requerir('@babel/types');
+  let total = 0;
+  for (const [fichero, frases] of Object.entries(porFichero)) {
+    const f = path.join(DESTINO, fichero);
+    if (!fs.existsSync(f)) { console.warn(`frases.json: ${fichero} ya no está en el portal`); continue; }
+    const ast = parse(fs.readFileSync(f, 'utf8'), { sourceType: 'module', plugins: ['jsx'] });
+    let n = 0;
+    const llamada = (nombre, args) => t.callExpression(t.identifier(nombre), args);
+    traverse(ast, {
+      StringLiteral(p) {
+        if (!frases.has(p.node.value)) return;
+        const par = p.parent;
+        if (p.parentPath.isImportDeclaration() || (par.type === 'ObjectProperty' && par.key === p.node)) return;
+        const c = llamada('__tx', [t.stringLiteral(p.node.value)]);
+        p.replaceWith(par.type === 'JSXAttribute' ? t.jsxExpressionContainer(c) : c);
+        p.skip(); n++;
+      },
+      JSXText(p) {
+        const limpio = p.node.value.replace(/\s+/g, ' ').trim();
+        if (!frases.has(limpio)) return;
+        const [antes] = p.node.value.match(/^\s*/); const [despues] = p.node.value.match(/\s*$/);
+        const nodos = [];
+        if (antes && !antes.includes('\n')) nodos.push(t.jsxText(' '));
+        nodos.push(t.jsxExpressionContainer(llamada('__tx', [t.stringLiteral(limpio)])));
+        if (despues && !despues.includes('\n')) nodos.push(t.jsxText(' '));
+        p.replaceWithMultiple(nodos); p.skip(); n++;
+      },
+      TemplateLiteral(p) {
+        if (!p.node.expressions.length || p.parent.type === 'TaggedTemplateExpression') return;
+        const plantilla = p.node.quasis.map((q) => q.value.cooked).join('{}');
+        if (!frases.has(plantilla)) return;
+        p.replaceWith(llamada('__txp', [t.stringLiteral(plantilla), t.arrayExpression(p.node.expressions)]));
+        p.skip(); n++;
+      },
+    });
+    if (!n) { console.warn(`frases.json: ninguna frase encontrada en ${fichero}`); continue; }
+    const profundidad = path.relative(path.dirname(f), path.join(DESTINO, 'app-i18n/frases.js')).split(path.sep).join('/');
+    const codigo = generate(ast, { retainLines: true, jsescOption: { minimal: true } }).code;
+    fs.writeFileSync(f, `import { __tx, __txp } from '${profundidad.startsWith('.') ? profundidad : `./${profundidad}`}';\n${codigo}\n`);
+    total += n;
+  }
+  console.log(`Frases fijas traducibles: ${total} en ${Object.keys(porFichero).length} ficheros`);
 }

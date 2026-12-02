@@ -1,0 +1,1846 @@
+{
+  "Camino": {
+    "en": "Path",
+    "fr": "Chemin",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Hoy": {
+    "en": "Today",
+    "fr": "Aujourd'hui",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Formación": {
+    "en": "Training",
+    "fr": "Formation",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Colaborador": {
+    "en": "Collaborator",
+    "fr": "Collaborateur",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Organización": {
+    "en": "Organization",
+    "fr": "Organisation",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Mi perfil": {
+    "en": "My profile",
+    "fr": "Mon profil",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Próximamente": {
+    "en": "Coming soon",
+    "fr": "Bientôt disponible",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Colérico": {
+    "en": "Choleric",
+    "fr": "Colérique",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Melancólico": {
+    "en": "Melancholic",
+    "fr": "Mélancolique",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Sanguíneo": {
+    "en": "Sanguine",
+    "fr": "Sanguin",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Flemático": {
+    "en": "Phlegmatic",
+    "fr": "Flegmatique",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Tu temperamento te orienta a la acción. Te mueven los retos y los resultados, y tienes un don natural para organizar y dirigir.": {
+    "en": "Your temperament leans toward action. You are driven by challenges and results, and you have a natural gift for organizing and leading.",
+    "fr": "Ton tempérament t'oriente vers l'action. Les défis et les résultats te motivent, et tu as un don naturel pour organiser et diriger.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Unes la energía para actuar con una sensibilidad profunda. Te mueven los resultados, pero quieres alcanzarlos bien y con sentido.": {
+    "en": "You combine the energy to act with deep sensitivity. You are driven by results, but you want to achieve them well and with meaning.",
+    "fr": "Tu unis l'énergie d'agir à une sensibilité profonde. Les résultats te motivent, mais tu veux les atteindre bien et avec du sens.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Unes el impulso de la acción con el cariño por las personas. Consigues resultados y, a la vez, sabes cuidar las relaciones.": {
+    "en": "You combine the drive to act with care for people. You get results and, at the same time, you know how to look after relationships.",
+    "fr": "Tu unis l'élan de l'action à l'affection pour les personnes. Tu obtiens des résultats et, en même temps, tu sais prendre soin des relations.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu temperamento te orienta a las ideas. Tienes un mundo interior rico, un espíritu creativo y el deseo de hacer las cosas de forma perfecta.": {
+    "en": "Your temperament leans toward ideas. You have a rich inner world, a creative spirit and the desire to do things perfectly.",
+    "fr": "Ton tempérament t'oriente vers les idées. Tu as un monde intérieur riche, un esprit créatif et le désir de faire les choses parfaitement.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu sensibilidad te permite soñar en grande y tu energía te empuja a convertir esos sueños en realidad.": {
+    "en": "Your sensitivity lets you dream big, and your energy pushes you to turn those dreams into reality.",
+    "fr": "Ta sensibilité te permet de rêver grand et ton énergie te pousse à transformer ces rêves en réalité.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes sensibilidad, creatividad y deseo de perfección, y a la vez una mirada serena y práctica que te mantiene con los pies en la tierra.": {
+    "en": "You have sensitivity, creativity and a desire for perfection, and at the same time a calm, practical outlook that keeps your feet on the ground.",
+    "fr": "Tu as de la sensibilité, de la créativité et le désir de perfection, et en même temps un regard serein et pratique qui te garde les pieds sur terre.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu temperamento te orienta a las personas. Tienes facilidad para comunicarte y transmites calidez y alegría de vivir.": {
+    "en": "Your temperament leans toward people. You communicate easily and convey warmth and joy of living.",
+    "fr": "Ton tempérament t'oriente vers les personnes. Tu communiques facilement et tu transmets chaleur et joie de vivre.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te importan las personas y quieres hacerlas felices, y a la vez tienes empuje para actuar y lograr resultados.": {
+    "en": "You care about people and want to make them happy, and at the same time you have the drive to act and achieve results.",
+    "fr": "Les personnes comptent pour toi et tu veux les rendre heureuses, et en même temps tu as l'élan pour agir et obtenir des résultats.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te importan las personas y quieres hacerlas felices, y a la vez tienes una mirada serena y racional que da equilibrio a tu vida.": {
+    "en": "You care about people and want to make them happy, and at the same time you have a calm, rational outlook that brings balance to your life.",
+    "fr": "Les personnes comptent pour toi et tu veux les rendre heureuses, et en même temps tu as un regard serein et rationnel qui équilibre ta vie.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu temperamento te orienta a la paz. Tienes serenidad, sentido práctico y una mirada objetiva que te ayuda a resolver problemas y a unir a los demás.": {
+    "en": "Your temperament leans toward peace. You have serenity, practical sense and an objective outlook that helps you solve problems and bring others together.",
+    "fr": "Ton tempérament t'oriente vers la paix. Tu as de la sérénité, du sens pratique et un regard objectif qui t'aide à résoudre les problèmes et à unir les autres.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes serenidad y sentido práctico, y a la vez una sensibilidad profunda que te impulsa a soñar en grande.": {
+    "en": "You have serenity and practical sense, and at the same time a deep sensitivity that drives you to dream big.",
+    "fr": "Tu as de la sérénité et du sens pratique, et en même temps une sensibilité profonde qui te pousse à rêver grand.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes serenidad y sentido práctico, y a la vez un gran cariño por las personas que te ayuda a crear buenas relaciones.": {
+    "en": "You have serenity and practical sense, and at the same time a great affection for people that helps you build good relationships.",
+    "fr": "Tu as de la sérénité et du sens pratique, et en même temps une grande affection pour les personnes qui t'aide à créer de bonnes relations.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La ejecutora": {
+    "en": "The doer",
+    "fr": "L'exécutrice",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La ejecutora contemplativa": {
+    "en": "The contemplative doer",
+    "fr": "L'exécutrice contemplative",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La ejecutora amable": {
+    "en": "The likeable doer",
+    "fr": "L'exécutrice aimable",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La soñadora": {
+    "en": "The dreamer",
+    "fr": "La rêveuse",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La soñadora ejecutora": {
+    "en": "The executive dreamer",
+    "fr": "La rêveuse exécutrice",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La soñadora pragmática": {
+    "en": "The pragmatic dreamer",
+    "fr": "La rêveuse pragmatique",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La comunicadora": {
+    "en": "The communicator",
+    "fr": "La communicatrice",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La comunicadora atenta": {
+    "en": "The attentive communicator",
+    "fr": "La communicatrice attentive",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La comunicadora reservada": {
+    "en": "The reserved communicator",
+    "fr": "La communicatrice réservée",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La mediadora": {
+    "en": "The mediator",
+    "fr": "La médiatrice",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La mediadora contemplativa": {
+    "en": "The contemplative mediator",
+    "fr": "La médiatrice contemplative",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La mediadora amable": {
+    "en": "The likeable mediator",
+    "fr": "La médiatrice aimable",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes energía y entusiasmo, te mueven la acción y los logros, y se te da bien gestionar.": {
+    "en": "You have energy and enthusiasm, you are driven by action and achievement, and you are good at managing.",
+    "fr": "Tu as de l'énergie et de l'enthousiasme, l'action et les réussites te motivent, et tu sais bien gérer.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te centras tanto en la actividad y los resultados que descuidas a las personas y tu propio crecimiento.": {
+    "en": "You focus so much on activity and results that you neglect people and your own growth.",
+    "fr": "Tu te concentres tellement sur l'activité et les résultats que tu négliges les personnes et ta propre croissance.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Abordas las tareas con energía y, a la vez, con sensibilidad y una mente creativa.": {
+    "en": "You take on tasks with energy and, at the same time, with sensitivity and a creative mind.",
+    "fr": "Tu abordes les tâches avec énergie et, en même temps, avec sensibilité et un esprit créatif.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Puedes servirte de las personas en lugar de servirles, y tu lado introspectivo puede hacer que te olvides de ellas.": {
+    "en": "You may use people instead of serving them, and your introspective side can make you forget about them.",
+    "fr": "Tu peux te servir des personnes au lieu de les servir, et ton côté introspectif peut te les faire oublier.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Haces las cosas con eficacia y, a la vez, construyes buenas relaciones con los demás.": {
+    "en": "You get things done efficiently and, at the same time, build good relationships with others.",
+    "fr": "Tu fais les choses avec efficacité et, en même temps, tu construis de bonnes relations avec les autres.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu impulso puede llevarte al activismo sin rumbo, y te ocupas más de los demás que de conocerte.": {
+    "en": "Your drive can lead you to aimless activism, and you focus more on others than on knowing yourself.",
+    "fr": "Ton élan peut te mener à un activisme sans cap, et tu t'occupes plus des autres que de te connaître.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes un espíritu contemplativo, original y creativo, y buscas la perfección en todo.": {
+    "en": "You have a contemplative, original and creative spirit, and you seek perfection in everything.",
+    "fr": "Tu as un esprit contemplatif, original et créatif, et tu recherches la perfection en tout.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te dan miedo la acción, la incertidumbre y el riesgo.": {
+    "en": "You are afraid of action, uncertainty and risk.",
+    "fr": "L'action, l'incertitude et le risque te font peur.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Sueñas en grande y tienes la energía para convertir esos sueños en una misión.": {
+    "en": "You dream big and have the energy to turn those dreams into a mission.",
+    "fr": "Tu rêves grand et tu as l'énergie pour transformer ces rêves en mission.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tiendes a encerrarte en ti y a olvidarte de los demás, o a utilizarlos en lugar de servirles.": {
+    "en": "You tend to withdraw into yourself and forget about others, or to use them instead of serving them.",
+    "fr": "Tu as tendance à te replier sur toi et à oublier les autres, ou à te servir d'eux au lieu de les servir.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Unes sensibilidad, creatividad y deseo de perfección con sentido práctico.": {
+    "en": "You combine sensitivity, creativity and a desire for perfection with practical sense.",
+    "fr": "Tu unis sensibilité, créativité et désir de perfection avec le sens pratique.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te da miedo actuar y equivocarte, así que te cuesta tomar la iniciativa.": {
+    "en": "You are afraid of acting and getting it wrong, so you find it hard to take the initiative.",
+    "fr": "Tu as peur d'agir et de te tromper, alors tu as du mal à prendre l'initiative.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te comunicas con facilidad y transmites calidez y alegría de vivir.": {
+    "en": "You communicate easily and convey warmth and joy of living.",
+    "fr": "Tu communiques facilement et tu transmets chaleur et joie de vivre.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te importan las personas y sabes cuidar las relaciones, y además tienes empuje para lograr resultados.": {
+    "en": "You care about people and know how to look after relationships, and you also have the drive to achieve results.",
+    "fr": "Les personnes comptent pour toi et tu sais prendre soin des relations, et tu as aussi l'élan pour obtenir des résultats.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Conoces mejor a los demás que a ti, y tu impulso puede llevarte a un activismo ciego.": {
+    "en": "You know others better than yourself, and your drive can lead you to blind activism.",
+    "fr": "Tu connais mieux les autres que toi-même, et ton élan peut te mener à un activisme aveugle.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Creas buenas relaciones con facilidad, y tu lado sereno y racional da coherencia a tu vida.": {
+    "en": "You build good relationships easily, and your calm, rational side brings coherence to your life.",
+    "fr": "Tu crées facilement de bonnes relations, et ton côté serein et rationnel donne de la cohérence à ta vie.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Vives mucho en el presente y te cuesta soñar con posibilidades más grandes.": {
+    "en": "You live very much in the present and find it hard to dream of bigger possibilities.",
+    "fr": "Tu vis beaucoup dans le présent et tu as du mal à rêver de possibilités plus grandes.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Buscas la seguridad y nunca vas a contracorriente.": {
+    "en": "You seek security and never go against the current.",
+    "fr": "Tu recherches la sécurité et tu ne vas jamais à contre-courant.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes los pies en la tierra y, a la vez, una sensibilidad que te impulsa a soñar en grande.": {
+    "en": "You have your feet on the ground and, at the same time, a sensitivity that drives you to dream big.",
+    "fr": "Tu as les pieds sur terre et, en même temps, une sensibilité qui te pousse à rêver grand.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "El miedo a equivocarte y a la imperfección te frena a la hora de actuar.": {
+    "en": "The fear of getting it wrong and of imperfection holds you back when it comes to acting.",
+    "fr": "La peur de te tromper et de l'imperfection te freine au moment d'agir.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu serenidad da coherencia a tu vida y se te dan bien las relaciones con los demás.": {
+    "en": "Your serenity brings coherence to your life, and you are good at relationships with others.",
+    "fr": "Ta sérénité donne de la cohérence à ta vie et tu es doué pour les relations avec les autres.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te cuesta soñar y vives tanto en el presente que pierdes la visión a largo plazo.": {
+    "en": "You find it hard to dream, and you live so much in the present that you lose long-term vision.",
+    "fr": "Tu as du mal à rêver et tu vis tellement dans le présent que tu perds la vision à long terme.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Energía y entusiasmo": {
+    "en": "Energy and enthusiasm",
+    "fr": "Énergie et enthousiasme",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Orientación a la acción": {
+    "en": "Action-oriented",
+    "fr": "Orientation vers l'action",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Capacidad de gestión": {
+    "en": "Management skills",
+    "fr": "Capacité de gestion",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Activismo": {
+    "en": "Activism",
+    "fr": "Activisme",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Descuidar a las personas": {
+    "en": "Neglecting people",
+    "fr": "Négliger les personnes",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Descuidar tu crecimiento": {
+    "en": "Neglecting your growth",
+    "fr": "Négliger ta croissance",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Energía para actuar": {
+    "en": "Energy to act",
+    "fr": "Énergie pour agir",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Sensibilidad profunda": {
+    "en": "Deep sensitivity",
+    "fr": "Sensibilité profonde",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Mente creativa": {
+    "en": "Creative mind",
+    "fr": "Esprit créatif",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Servirte de las personas": {
+    "en": "Using people",
+    "fr": "Te servir des personnes",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Encerrarte en ti": {
+    "en": "Withdrawing into yourself",
+    "fr": "Te replier sur toi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Eficacia": {
+    "en": "Efficiency",
+    "fr": "Efficacité",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Cariño por las personas": {
+    "en": "Care for people",
+    "fr": "Affection pour les personnes",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Buenas relaciones": {
+    "en": "Good relationships",
+    "fr": "Bonnes relations",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Activismo sin rumbo": {
+    "en": "Aimless activism",
+    "fr": "Activisme sans cap",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Contemplación": {
+    "en": "Contemplation",
+    "fr": "Contemplation",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Creatividad": {
+    "en": "Creativity",
+    "fr": "Créativité",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Búsqueda de la perfección": {
+    "en": "Pursuit of perfection",
+    "fr": "Recherche de la perfection",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Miedo a la acción": {
+    "en": "Fear of action",
+    "fr": "Peur de l'action",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Miedo a la incertidumbre": {
+    "en": "Fear of uncertainty",
+    "fr": "Peur de l'incertitude",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Aversión al riesgo": {
+    "en": "Risk aversion",
+    "fr": "Aversion au risque",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Soñar en grande": {
+    "en": "Dreaming big",
+    "fr": "Rêver grand",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Sensibilidad": {
+    "en": "Sensitivity",
+    "fr": "Sensibilité",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Fuerza para lograrlo": {
+    "en": "Strength to achieve it",
+    "fr": "Force pour y parvenir",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Ensimismamiento": {
+    "en": "Self-absorption",
+    "fr": "Repli sur soi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Utilizar a los demás": {
+    "en": "Using others",
+    "fr": "Utiliser les autres",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Sentido práctico": {
+    "en": "Practical sense",
+    "fr": "Sens pratique",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Falta de iniciativa": {
+    "en": "Lack of initiative",
+    "fr": "Manque d'initiative",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Comunicación": {
+    "en": "Communication",
+    "fr": "Communication",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Calidez": {
+    "en": "Warmth",
+    "fr": "Chaleur",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Alegría de vivir": {
+    "en": "Joy of living",
+    "fr": "Joie de vivre",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Poca constancia": {
+    "en": "Little perseverance",
+    "fr": "Peu de constance",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Dejar las cosas a medias": {
+    "en": "Leaving things half-done",
+    "fr": "Laisser les choses à moitié",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Amor por las personas": {
+    "en": "Love for people",
+    "fr": "Amour des personnes",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Empuje para actuar": {
+    "en": "Drive to act",
+    "fr": "Élan pour agir",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Activismo ciego": {
+    "en": "Blind activism",
+    "fr": "Activisme aveugle",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Serenidad": {
+    "en": "Serenity",
+    "fr": "Sérénité",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Coherencia": {
+    "en": "Coherence",
+    "fr": "Cohérence",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Vivir solo el presente": {
+    "en": "Living only in the present",
+    "fr": "Vivre seulement le présent",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Miedo a soñar": {
+    "en": "Fear of dreaming",
+    "fr": "Peur de rêver",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Mediación": {
+    "en": "Mediation",
+    "fr": "Médiation",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Buscar la seguridad": {
+    "en": "Seeking security",
+    "fr": "Rechercher la sécurité",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "No arriesgar": {
+    "en": "Not taking risks",
+    "fr": "Ne pas prendre de risques",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Realismo": {
+    "en": "Realism",
+    "fr": "Réalisme",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Precisión": {
+    "en": "Precision",
+    "fr": "Précision",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Miedo a equivocarte": {
+    "en": "Fear of getting it wrong",
+    "fr": "Peur de te tromper",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Miedo a la imperfección": {
+    "en": "Fear of imperfection",
+    "fr": "Peur de l'imperfection",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Poca visión a largo plazo": {
+    "en": "Little long-term vision",
+    "fr": "Peu de vision à long terme",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Alguien de tu trabajo": {
+    "en": "Someone from your work",
+    "fr": "Quelqu'un de ton travail",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Alguien de tu familia": {
+    "en": "Someone from your family",
+    "fr": "Quelqu'un de ta famille",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Un amigo": {
+    "en": "A friend",
+    "fr": "Un ami",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Orientado a": {
+    "en": "Oriented toward",
+    "fr": "Orienté vers",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te resulta fácil": {
+    "en": "Easy for you",
+    "fr": "Facile pour toi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Te cuesta": {
+    "en": "Hard for you",
+    "fr": "Difficile pour toi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "El día": {
+    "en": "Day",
+    "fr": "Jour",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "app/Horarios.jsx"
+    ]
+  },
+  "A las": {
+    "en": "Time",
+    "fr": "Heure",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "app/Horarios.jsx"
+    ]
+  },
+  "O elige otra hora": {
+    "en": "Or choose another time",
+    "fr": "Ou choisis une autre heure",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "app/Horarios.jsx"
+    ]
+  },
+  "Hora de": {
+    "en": "Time in",
+    "fr": "Heure de",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "app/Horarios.jsx"
+    ]
+  },
+  "Tu desafío": {
+    "en": "Your challenge",
+    "fr": "Ton défi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Ya tienes a": {
+    "en": "You've added",
+    "fr": "Tu as ajouté",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Continuar": {
+    "en": "Continue",
+    "fr": "Continuer",
+    "ficheros": [
+      "app/Bienvenida.jsx",
+      "app/Horarios.jsx"
+    ]
+  },
+  "Elegir a otra persona": {
+    "en": "Choose someone else",
+    "fr": "Choisir une autre personne",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Bienvenida": {
+    "en": "Welcome",
+    "fr": "Bienvenue",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Al hacer el test diste el primer paso.": {
+    "en": "By taking the test, you took the first step.",
+    "fr": "En faisant le test, tu as fait le premier pas.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Ahora vas a entender lo que dice de ti y lo que puedes llegar a ser.": {
+    "en": "Now you'll understand what it says about you and who you can become.",
+    "fr": "Maintenant, tu vas comprendre ce qu'il dit de toi et ce que tu peux devenir.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu resultado": {
+    "en": "Your result",
+    "fr": "Ton résultat",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Hacer el test de temperamento": {
+    "en": "Take the temperament test",
+    "fr": "Faire le test de tempérament",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Primero, descubre tu temperamento": {
+    "en": "First, discover your temperament",
+    "fr": "D'abord, découvre ton tempérament",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Todo empieza conociéndote a ti. Haz el test de temperamento y vuelve aquí para seguir.": {
+    "en": "It all starts with knowing yourself. Take the temperament test and come back here to continue.",
+    "fr": "Tout commence par te connaître toi-même. Fais le test de tempérament et reviens ici pour continuer.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Eres": {
+    "en": "You are",
+    "fr": "Tu es",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Temperamento principal": {
+    "en": "Main temperament",
+    "fr": "Tempérament principal",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Temperamento secundario": {
+    "en": "Secondary temperament",
+    "fr": "Tempérament secondaire",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu virtud-desafío es la": {
+    "en": "Your challenge virtue is",
+    "fr": "Ta vertu-défi :",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu punto fuerte": {
+    "en": "Your strong point",
+    "fr": "Ton point fort",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu punto débil": {
+    "en": "Your weak point",
+    "fr": "Ton point faible",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La virtud-desafío": {
+    "en": "The challenge virtue",
+    "fr": "La vertu-défi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Cada temperamento tiene su virtud-desafío": {
+    "en": "Every temperament has its challenge virtue",
+    "fr": "Chaque tempérament a sa vertu-défi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Es la virtud que más te cuesta por tu forma de ser.": {
+    "en": "It's the virtue you find hardest because of the way you are.",
+    "fr": "C'est la vertu qui te coûte le plus à cause de ta manière d'être.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu temperamento secundario puede ayudarte o no. Por eso tu virtud-desafío depende de tu combinación.": {
+    "en": "Your secondary temperament may or may not help you. That's why your challenge virtue depends on your combination.",
+    "fr": "Ton tempérament secondaire peut t'aider ou non. C'est pourquoi ta vertu-défi dépend de ta combinaison.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu virtud-desafío": {
+    "en": "Your challenge virtue",
+    "fr": "Ta vertu-défi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Liderazgo virtuoso": {
+    "en": "Virtuous leadership",
+    "fr": "Leadership vertueux",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Liderar es una cuestión de carácter": {
+    "en": "Leading is a matter of character",
+    "fr": "Diriger est une question de caractère",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "No depende de tu temperamento, sino de tus virtudes. Y las virtudes se aprenden.": {
+    "en": "It doesn't depend on your temperament, but on your virtues. And virtues can be learned.",
+    "fr": "Cela ne dépend pas de ton tempérament, mais de tes vertus. Et les vertus s'apprennent.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu temperamento es tu punto de partida. Tu carácter decide hasta dónde llegas.": {
+    "en": "Your temperament is your starting point. Your character decides how far you go.",
+    "fr": "Ton tempérament est ton point de départ. Ton caractère décide jusqu'où tu iras.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu carácter": {
+    "en": "Your character",
+    "fr": "Ton caractère",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Crea tu plan de crecimiento personal": {
+    "en": "Create your personal growth plan",
+    "fr": "Crée ton plan de croissance personnelle",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "El test de carácter mide cuánto has desarrollado cada virtud. Con él, tu plan empieza por la que más lo necesita.": {
+    "en": "The character test measures how far you have developed each virtue. With it, your plan starts with the one that needs it most.",
+    "fr": "Le test de caractère mesure à quel point tu as développé chaque vertu. Grâce à lui, ton plan commence par celle qui en a le plus besoin.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Si lo dejas para más adelante, empezarás por tu virtud-desafío.": {
+    "en": "If you leave it for later, you'll start with your challenge virtue.",
+    "fr": "Si tu le remets à plus tard, tu commenceras par ta vertu-défi.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Así está hoy tu carácter": {
+    "en": "This is your character today",
+    "fr": "Voici ton caractère aujourd'hui",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu meta": {
+    "en": "Your goal",
+    "fr": "Ton objectif",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu virtud-desafío,": {
+    "en": "Your challenge virtue,",
+    "fr": "Ta vertu-défi,",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  ", está al": {
+    "en": ", is at",
+    "fr": ", est à",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Hoy tu virtud menos desarrollada es": {
+    "en": "Today your least developed virtue is",
+    "fr": "Aujourd'hui, ta vertu la moins développée est",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu camino": {
+    "en": "Your path",
+    "fr": "Ton chemin",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Ahora, vamos a trabajarlo": {
+    "en": "Now, let's work on it",
+    "fr": "Maintenant, travaillons-la",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu primer ciclo será": {
+    "en": "Your first cycle will be",
+    "fr": "Ton premier cycle sera",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Por qué": {
+    "en": "Why",
+    "fr": "Pourquoi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Es tu virtud-desafío, la que más te cuesta por tu temperamento": {
+    "en": "It's your challenge virtue, the one you find hardest because of your temperament",
+    "fr": "C'est ta vertu-défi, celle qui te coûte le plus à cause de ton tempérament",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  ", y en tu test de carácter está al": {
+    "en": ", and in your character test it is at",
+    "fr": ", et dans ton test de caractère elle est à",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Cómo": {
+    "en": "How",
+    "fr": "Comment",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Un reto cada mañana, un examen cada noche y tus propios hábitos.": {
+    "en": "A challenge every morning, an examination every evening and your own habits.",
+    "fr": "Un défi chaque matin, un examen chaque soir et tes propres habitudes.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Día a día, tu carácter crece.": {
+    "en": "Day by day, your character grows.",
+    "fr": "Jour après jour, ton caractère grandit.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Lo que vas a encontrar aquí": {
+    "en": "What you'll find here",
+    "fr": "Ce que tu vas trouver ici",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Un camino para forjar tu carácter": {
+    "en": "A path to forge your character",
+    "fr": "Un chemin pour forger ton caractère",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Entender": {
+    "en": "Understand",
+    "fr": "Comprendre",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Conoce tu temperamento y tus virtudes.": {
+    "en": "Get to know your temperament and your virtues.",
+    "fr": "Connais ton tempérament et tes vertus.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Contemplar": {
+    "en": "Contemplate",
+    "fr": "Contempler",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Mírate con verdad y descubre qué te falta.": {
+    "en": "Look at yourself truthfully and discover what you lack.",
+    "fr": "Regarde-toi en vérité et découvre ce qui te manque.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Practicar": {
+    "en": "Practice",
+    "fr": "Pratiquer",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Retos diarios en tu vida real.": {
+    "en": "Daily challenges in your real life.",
+    "fr": "Des défis quotidiens dans ta vraie vie.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Convertirlo en hábito": {
+    "en": "Make it a habit",
+    "fr": "En faire une habitude",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "La virtud crece con la repetición.": {
+    "en": "Virtue grows through repetition.",
+    "fr": "La vertu grandit par la répétition.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu temperamento no cambia. Tu carácter, sí.": {
+    "en": "Your temperament doesn't change. Your character does.",
+    "fr": "Ton tempérament ne change pas. Ton caractère, si.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu día a día": {
+    "en": "Your day-to-day",
+    "fr": "Ton quotidien",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu vida ahora": {
+    "en": "Your life now",
+    "fr": "Ta vie aujourd'hui",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu entorno": {
+    "en": "Your circle",
+    "fr": "Ton entourage",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Mapea tu entorno": {
+    "en": "Map your circle",
+    "fr": "Cartographie ton entourage",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tu entorno · {} de {}": {
+    "en": "Your circle · {} of {}",
+    "fr": "Ton entourage · {} sur {}",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Todo listo": {
+    "en": "All set",
+    "fr": "Tout est prêt",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "a tu camino": {
+    "en": "to your path",
+    "fr": "sur ton chemin",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Hoy tienes tu primer reto. Vamos a prepararlo.": {
+    "en": "Today you have your first challenge. Let's get it ready.",
+    "fr": "Aujourd'hui, tu as ton premier défi. Préparons-le.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Hacerlo ahora": {
+    "en": "Do it now",
+    "fr": "Le faire maintenant",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Aprox. 10-15 minutos": {
+    "en": "About 10-15 minutes",
+    "fr": "Environ 10-15 minutes",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Más adelante": {
+    "en": "Later",
+    "fr": "Plus tard",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Preparar mi primer reto": {
+    "en": "Prepare my first challenge",
+    "fr": "Préparer mon premier défi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Empezar camino": {
+    "en": "Start the path",
+    "fr": "Commencer le chemin",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "No he podido guardar tus respuestas. Inténtalo de nuevo.": {
+    "en": "I couldn't save your answers. Please try again.",
+    "fr": "Je n'ai pas pu enregistrer tes réponses. Réessaie.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "← Anterior": {
+    "en": "← Previous",
+    "fr": "← Précédent",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Cerrar el asistente": {
+    "en": "Close the assistant",
+    "fr": "Fermer l'assistant",
+    "ficheros": [
+      "app/ChatVL.jsx"
+    ]
+  },
+  "¿Tienes una duda? Abre el asistente": {
+    "en": "Got a question? Open the assistant",
+    "fr": "Une question ? Ouvre l'assistant",
+    "ficheros": [
+      "app/ChatVL.jsx"
+    ]
+  },
+  "¿Tienes una duda?": {
+    "en": "Got a question?",
+    "fr": "Une question ?",
+    "ficheros": [
+      "app/ChatVL.jsx"
+    ]
+  },
+  "Asistente de Virtuous Leadership": {
+    "en": "Virtuous Leadership assistant",
+    "fr": "Assistant Virtuous Leadership",
+    "ficheros": [
+      "app/ChatVL.jsx"
+    ]
+  },
+  "¿Tienes una duda? Escríbenos": {
+    "en": "Got a question? Write to us",
+    "fr": "Une question ? Écris-nous",
+    "ficheros": [
+      "app/ChatVL.jsx"
+    ]
+  },
+  "Chat en vivo": {
+    "en": "Live chat",
+    "fr": "Chat en direct",
+    "ficheros": [
+      "app/ChatVL.jsx"
+    ]
+  },
+  "Cargando": {
+    "en": "Loading",
+    "fr": "Chargement",
+    "ficheros": [
+      "app/Esqueleto.jsx"
+    ]
+  },
+  "¿A qué hora quieres recibir tu reto de cada día?": {
+    "en": "What time do you want to receive your daily challenge?",
+    "fr": "À quelle heure veux-tu recevoir ton défi du jour ?",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Te lo enviaremos a esa hora, todos los días.": {
+    "en": "We'll send it to you at that time, every day.",
+    "fr": "Nous te l'enverrons à cette heure-là, tous les jours.",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Unos minutos para repasar cómo ha ido el reto. Te avisaremos a esa hora.": {
+    "en": "A few minutes to review how the challenge went. We'll remind you at that time.",
+    "fr": "Quelques minutes pour revoir comment s'est passé le défi. Nous te le rappellerons à cette heure-là.",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "¿Cuándo quieres hacer tu formación de la semana?": {
+    "en": "When do you want to do your weekly training?",
+    "fr": "Quand veux-tu faire ta formation de la semaine ?",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Entre 10 y 20 minutos, una vez por semana.": {
+    "en": "Between 10 and 20 minutes, once a week.",
+    "fr": "Entre 10 et 20 minutes, une fois par semaine.",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "No he podido guardar tus horarios. Inténtalo de nuevo.": {
+    "en": "I couldn't save your schedule. Please try again.",
+    "fr": "Je n'ai pas pu enregistrer tes horaires. Réessaie.",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "← Atrás": {
+    "en": "← Back",
+    "fr": "← Retour",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Guardar": {
+    "en": "Save",
+    "fr": "Enregistrer",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Tu día a día · {} de {}": {
+    "en": "Your day-to-day · {} of {}",
+    "fr": "Ton quotidien · {} sur {}",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Avisarme por correo a estas horas": {
+    "en": "Email me reminders at these times",
+    "fr": "M'envoyer un rappel par e-mail à ces heures",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "No he podido cargar tus horarios. Inténtalo de nuevo en unos minutos.": {
+    "en": "I couldn't load your schedule. Please try again in a few minutes.",
+    "fr": "Je n'ai pas pu charger tes horaires. Réessaie dans quelques minutes.",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Volver": {
+    "en": "Back",
+    "fr": "Retour",
+    "ficheros": [
+      "app/Horarios.jsx"
+    ]
+  },
+  "Resultado guardado": {
+    "en": "Result saved",
+    "fr": "Résultat enregistré",
+    "ficheros": [
+      "app/Hoy.jsx"
+    ]
+  },
+  "Tu test de temperamento se ha registrado. Esta es una versión interna del portal.": {
+    "en": "Your temperament test has been recorded. This is an internal version of the portal.",
+    "fr": "Ton test de tempérament a été enregistré. Ceci est une version interne du portail.",
+    "ficheros": [
+      "app/Hoy.jsx"
+    ]
+  },
+  "Cerrar": {
+    "en": "Close",
+    "fr": "Fermer",
+    "ficheros": [
+      "app/Hoy.jsx",
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Has acertado": {
+    "en": "You got",
+    "fr": "Tu as trouvé",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Desliza la tarjeta hacia su temperamento, o toca el color.": {
+    "en": "Swipe the card toward its temperament, or tap the color.",
+    "fr": "Fais glisser la carte vers son tempérament, ou touche la couleur.",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Desliza a la izquierda o a la derecha, o toca un lado.": {
+    "en": "Swipe left or right, or tap a side.",
+    "fr": "Fais glisser vers la gauche ou la droite, ou touche un côté.",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "¡Bien!": {
+    "en": "Well done!",
+    "fr": "Bravo !",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Siguiente": {
+    "en": "Next",
+    "fr": "Suivant",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Ver resultado": {
+    "en": "See result",
+    "fr": "Voir le résultat",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Día {} · Los cuatro temperamentos": {
+    "en": "Day {} · The four temperaments",
+    "fr": "Jour {} · Les quatre tempéraments",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Temperamento": {
+    "en": "Temperament",
+    "fr": "Tempérament",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Carácter": {
+    "en": "Character",
+    "fr": "Caractère",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Día {} · ¿Temperamento o carácter?": {
+    "en": "Day {} · Temperament or character?",
+    "fr": "Jour {} · Tempérament ou caractère ?",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Día {} · Elige tu reacción": {
+    "en": "Day {} · Choose your reaction",
+    "fr": "Jour {} · Choisis ta réaction",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "¿Qué te sale primero?": {
+    "en": "What comes to you first?",
+    "fr": "Qu'est-ce qui te vient en premier ?",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Un momento…": {
+    "en": "One moment…",
+    "fr": "Un instant…",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Lo que había detrás de cada reacción": {
+    "en": "What lay behind each reaction",
+    "fr": "Ce qu'il y avait derrière chaque réaction",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Día {} · Temperamento frente a carácter": {
+    "en": "Day {} · Temperament versus character",
+    "fr": "Jour {} · Tempérament face au caractère",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "¿Qué te sale?": {
+    "en": "What comes to you?",
+    "fr": "Qu'est-ce qui te vient ?",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "¿Y qué respondería la virtud?": {
+    "en": "And what would virtue answer?",
+    "fr": "Et que répondrait la vertu ?",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "La virtud respondería lo que está marcado.": {
+    "en": "Virtue would answer what is marked.",
+    "fr": "La vertu répondrait ce qui est marqué.",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Siguiente escena": {
+    "en": "Next scene",
+    "fr": "Scène suivante",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Terminar": {
+    "en": "Finish",
+    "fr": "Terminer",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Día {} · No lo elegí / lo he construido": {
+    "en": "Day {} · I didn't choose it / I built it",
+    "fr": "Jour {} · Je ne l'ai pas choisi / je l'ai construit",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Lo has construido": {
+    "en": "You built it",
+    "fr": "Tu l'as construit",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "No has puesto ningún rasgo en «Lo he construido».": {
+    "en": "You haven't put any trait under “I built it”.",
+    "fr": "Tu n'as mis aucun trait dans « Je l'ai construit ».",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Ver lo que has construido": {
+    "en": "See what you've built",
+    "fr": "Voir ce que tu as construit",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Pon cada rasgo en su sitio. Si no te describe, déjalo fuera.": {
+    "en": "Put each trait in its place. If it doesn't describe you, leave it out.",
+    "fr": "Mets chaque trait à sa place. S'il ne te décrit pas, laisse-le de côté.",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "No hay respuesta correcta.": {
+    "en": "There's no right answer.",
+    "fr": "Il n'y a pas de bonne réponse.",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "No lo elegí": {
+    "en": "I didn't choose it",
+    "fr": "Je ne l'ai pas choisi",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "Lo he construido": {
+    "en": "I built it",
+    "fr": "Je l'ai construit",
+    "ficheros": [
+      "app/camino/Juegos.jsx"
+    ]
+  },
+  "{} – {} de {}": {
+    "en": "{} – {} {}",
+    "fr": "{} – {} {}",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Semana anterior": {
+    "en": "Previous week",
+    "fr": "Semaine précédente",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Semana siguiente": {
+    "en": "Next week",
+    "fr": "Semaine suivante",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Esta semana": {
+    "en": "This week",
+    "fr": "Cette semaine",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Sem. {}": {
+    "en": "Wk. {}",
+    "fr": "Sem. {}",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Sin retos esta semana.": {
+    "en": "No challenges this week.",
+    "fr": "Aucun défi cette semaine.",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "con datos": {
+    "en": "with data",
+    "fr": "avec des données",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Examen ·": {
+    "en": "Examination ·",
+    "fr": "Examen ·",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Ver todos los retos →": {
+    "en": "See all challenges →",
+    "fr": "Voir tous les défis →",
+    "ficheros": [
+      "app/caminoDiario/Historial.jsx"
+    ]
+  },
+  "Ejemplo {}": {
+    "en": "Example {}",
+    "fr": "Exemple {}",
+    "ficheros": [
+      "formacion/Actividad.jsx"
+    ]
+  },
+  "la audacia (fortaleza)": {
+    "en": "audacity (courage)",
+    "fr": "l'audace (courage)",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "el servicio (humildad)": {
+    "en": "service (humility)",
+    "fr": "le service (humilité)",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "la deliberación (prudencia)": {
+    "en": "deliberation (prudence)",
+    "fr": "la délibération (prudence)",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "la decisión y la audacia (fortaleza)": {
+    "en": "decisiveness and audacity (courage)",
+    "fr": "la décision et l'audace (courage)",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "la comunión (justicia)": {
+    "en": "communion (justice)",
+    "fr": "la communion (justice)",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "la perseverancia (fortaleza)": {
+    "en": "perseverance (courage)",
+    "fr": "la persévérance (courage)",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "el dominio propio": {
+    "en": "self-mastery",
+    "fr": "la maîtrise de soi",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "la magnanimidad y la iniciativa": {
+    "en": "magnanimity and initiative",
+    "fr": "la magnanimité et l'initiative",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Test profundo — {}": {
+    "en": "In-depth test — {}",
+    "fr": "Test approfondi — {}",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Test profundo": {
+    "en": "In-depth test",
+    "fr": "Test approfondi",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Tus respuestas del curso": {
+    "en": "Your answers from the course",
+    "fr": "Tes réponses du cours",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Tus notas del curso": {
+    "en": "Your notes from the course",
+    "fr": "Tes notes du cours",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Liderazgo Virtuoso® 2026 · alexhavard.com · virtuousleadership.com": {
+    "en": "Virtuous Leadership® 2026 · alexhavard.com · virtuousleadership.com",
+    "fr": "Leadership Vertueux® 2026 · alexhavard.com · virtuousleadership.com",
+    "ficheros": [
+      "formacion/CuadernoPersonal.jsx"
+    ]
+  },
+  "Tipo desconocido:": {
+    "en": "Unknown type:",
+    "fr": "Type inconnu :",
+    "ficheros": [
+      "formacion/Modulo.jsx"
+    ]
+  },
+  "{} de {} aciertos": {
+    "en": "{} of {} correct",
+    "fr": "{} sur {} bonnes réponses",
+    "ficheros": [
+      "formacion/Modulo.jsx"
+    ]
+  },
+  "{} respuesta{}": {
+    "en": "{} answer{}",
+    "fr": "{} réponse{}",
+    "ficheros": [
+      "formacion/Modulo.jsx"
+    ]
+  },
+  "Apartados": {
+    "en": "Sections",
+    "fr": "Rubriques",
+    "ficheros": [
+      "formacion/Pildoras.jsx"
+    ]
+  }
+}

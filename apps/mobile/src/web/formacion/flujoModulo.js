@@ -61,12 +61,32 @@ export function continuarModulo(pasos, completados) {
 
 // Si el primer vídeo es la introducción (`es_introduccion`), no cuenta como módulo:
 // la introducción tiene numero 0 y el siguiente bloque es el Módulo 1.
+// Si el vídeo que abre el módulo trae `numero_modulo`, ese es su número: el que dice Havard en la
+// portada del vídeo (p. ej. en el Curso 1 un vídeo es el «Módulo 3» y lleva dentro el 4, así que
+// el siguiente es el 5). Puede ser un número o un texto como «3 y 4».
 export function moduloDelPaso(pasos, pasoId) {
   const r = moduloDelPasoBase(pasos, pasoId);
   if (!r) return r;
   const conIntro = pasos.find((x) => x.tipo === 'video' && !x.continua_modulo)?.es_introduccion;
-  if (!conIntro) return r;
-  return { numero: r.numero - 1, total: r.total - 1, introduccion: r.numero === 1 };
+  const base = conIntro ? { numero: r.numero - 1, total: r.total - 1, introduccion: r.numero === 1 } : r;
+  const cabecera = videoQueAbreModulo(pasos, pasoId);
+  if (cabecera?.numero_modulo == null || base.introduccion) return base;
+  return { ...base, numero: cabecera.numero_modulo };
+}
+
+/** «Módulo 5» o, si el número abarca varios (texto con «y»), «Módulos 3 y 4». */
+// `t` (de useT) da el texto en el idioma de la cuenta; sin él, en español.
+export function etiquetaModulo(numero, t) {
+  const varios = /\sy\s/.test(String(numero));
+  if (t) return t(varios ? 'portal.curso.modulos_n' : 'portal.curso.modulo_n', { n: numero });
+  return varios ? `Módulos ${numero}` : `Módulo ${numero}`;
+}
+
+function videoQueAbreModulo(pasos, pasoId) {
+  const videos = pasos.filter((x) => x.tipo === 'video');
+  let i = videos.findIndex((x) => x.id === pasoId);
+  while (i > 0 && videos[i].continua_modulo) i -= 1;
+  return i >= 0 ? videos[i] : null;
 }
 
 function moduloDelPasoBase(pasos, pasoId) {

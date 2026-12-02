@@ -32,7 +32,12 @@ export const WARNING_BG = '#fef7ed';
 export const WARNING    = '#f59e0b';
 export const WARNING_DK = '#92400e';
 
+// Ancho del contenido en escritorio. Las páginas nuevas (home, formación…) usan una caja de
+// ANCHO_CAJA = 1200 + 96, con 48 px de margen a cada lado.
+// MAX_WIDTH es el de producción (lo usan las páginas de siempre). La web nueva mide 1200 de contenido.
 export const MAX_WIDTH = 1100;
+export const MAX_WIDTH_NUEVO = 1200;
+export const ANCHO_CAJA = MAX_WIDTH_NUEVO + 96;
 
 // Etiquetas de los 4 temperamentos (compartidas con el test).
 export const TEMP_COLORS = {

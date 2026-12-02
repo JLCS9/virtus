@@ -1,8 +1,10 @@
+import { __tx, __txp } from '../app-i18n/frases.js';
 import { useState } from 'react';
-import { MUTED, GOLD_REF, GOLD_REF_DK, LINE, FONT_BODY } from '../theme';
+import { MUTED, GOLD_REF, GOLD_REF_DK, LINE, FONT_BODY } from '../app/tokens';
 import { notaATexto } from './NotaTexto';
+import { tx, idiomaActual } from '../i18n';
 
-const TEMP_NOMBRE = { COL: 'Colérico', MEL: 'Melancólico', SAN: 'Sanguíneo', FLE: 'Flemático' };
+const TEMP_NOMBRE = { COL: __tx("Colérico"), MEL: __tx("Melancólico"), SAN: __tx("Sanguíneo"), FLE: __tx("Flemático") };
 
 const DEFINE_IDS = ['m1-02', 'm1-06'];
 const IDENTIFICA_ID = 'm1-08';
@@ -14,14 +16,14 @@ const VIRTUD_DESAFIO_MAP = {
   COL: 'Humildad', 'COL-MEL': 'Humildad fraterna', 'COL-SAN': 'Humildad fundamental',
   MEL: 'Audacia', 'MEL-COL': 'Humildad fraterna', 'MEL-FLE': 'Audacia',
   SAN: 'Resistencia y persistencia', 'SAN-COL': 'Humildad fundamental', 'SAN-FLE': 'Magnanimidad',
-  FLE: 'Magnanimidad', 'FLE-MEL': 'Audacia', 'FLE-SAN': 'Magnanimidad',
+  FLE: 'Magnanimidad', 'FLE-MEL': 'Audacia', 'FLE-SAN': 'Magnanimidad'
 };
 
 const FACILITA_DIFICULTA = {
-  COL: { facilita: 'la audacia (fortaleza)', dificulta: 'el servicio (humildad)' },
-  MEL: { facilita: 'la deliberación (prudencia)', dificulta: 'la decisión y la audacia (fortaleza)' },
-  SAN: { facilita: 'la comunión (justicia)', dificulta: 'la perseverancia (fortaleza)' },
-  FLE: { facilita: 'el dominio propio', dificulta: 'la magnanimidad y la iniciativa' },
+  COL: { facilita: __tx("la audacia (fortaleza)"), dificulta: __tx("el servicio (humildad)") },
+  MEL: { facilita: __tx("la deliberación (prudencia)"), dificulta: __tx("la decisión y la audacia (fortaleza)") },
+  SAN: { facilita: __tx("la comunión (justicia)"), dificulta: __tx("la perseverancia (fortaleza)") },
+  FLE: { facilita: __tx("el dominio propio"), dificulta: __tx("la magnanimidad y la iniciativa") }
 };
 
 const RENAME_MAP = { curso1: 'modulo1', curso2: 'modulo2', curso3: 'modulo3', curso4: 'modulo4', curso5: 'modulo5', curso7: 'modulo7' };
@@ -44,7 +46,7 @@ function leerProgreso(userId, cursoId = 'curso1') {
   try {
     const raw = localStorage.getItem(`vl-modulo:${userId}:${cursoId}`);
     return raw ? JSON.parse(raw).completados ?? {} : {};
-  } catch { return {}; }
+  } catch {return {};}
 }
 
 function leerNotas(userId, cursoId = 'curso1') {
@@ -52,7 +54,7 @@ function leerNotas(userId, cursoId = 'curso1') {
   try {
     const raw = localStorage.getItem(`vl-notas:${userId}:${cursoId}`);
     return raw ? JSON.parse(raw) : {};
-  } catch { return {}; }
+  } catch {return {};}
 }
 
 function splitText(text, font, fontSize, maxWidth) {
@@ -74,7 +76,7 @@ function splitText(text, font, fontSize, maxWidth) {
 }
 
 function formatFecha(iso) {
-  return new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(iso).toLocaleDateString({ en: 'en-GB', fr: 'fr-FR', ru: 'ru-RU' }[idiomaActual()] ?? 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 const CUADERNO_PDF = { curso1: '/cuadernos/cuaderno-1.pdf', curso2: '/cuadernos/cuaderno-2.pdf', curso3: '/cuadernos/cuaderno-3.pdf', curso4: '/cuadernos/cuaderno-4.pdf' };
@@ -89,7 +91,7 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
   const perfil = s ? `${p}-${s}` : p;
 
   const pdfPath = CUADERNO_PDF[moduloId] ?? CUADERNO_PDF.curso1;
-  const pdfBytes = await fetch(pdfPath).then(r => r.arrayBuffer());
+  const pdfBytes = await fetch(pdfPath).then((r) => r.arrayBuffer());
   const doc = await PDFDocument.load(pdfBytes);
 
   const font = await doc.embedFont(StandardFonts.Helvetica);
@@ -131,9 +133,9 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
   // ━━━ MODULO 1: page-specific fills ━━━
   if (moduloId === 'curso1') {
     // PAGE 4 (index 3): Conceptos básicos
-    const definePasos = pasos.filter(pp => DEFINE_IDS.includes(pp.id));
-    const allConceptos = definePasos.flatMap(pp => pp.conceptos ?? []);
-    const defineComplete = DEFINE_IDS.some(id => comp[id]);
+    const definePasos = pasos.filter((pp) => DEFINE_IDS.includes(pp.id));
+    const allConceptos = definePasos.flatMap((pp) => pp.conceptos ?? []);
+    const defineComplete = DEFINE_IDS.some((id) => comp[id]);
 
     if (defineComplete && allConceptos.length > 0) {
       const pg = pages[3];
@@ -141,7 +143,7 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
         'Temperamento': 200, 'Temperamento colérico': 245, 'Temperamento melancólico': 288,
         'Temperamento sanguíneo': 332, 'Temperamento flemático': 375,
         'Carácter': 430, 'Prudencia': 473, 'Fortaleza': 517,
-        'Dominio de sí': 560, 'Justicia': 605, 'Humildad': 647, 'Magnanimidad': 690,
+        'Dominio de sí': 560, 'Justicia': 605, 'Humildad': 647, 'Magnanimidad': 690
       };
       for (const c of allConceptos) {
         const yTop = conceptoPos[c.concepto];
@@ -162,11 +164,11 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
     // PAGES 7-8 (index 6-7): Mi carácter
     const ident = comp[IDENTIFICA_ID];
     if (ident?.respuestas?.length) {
-      const virtudes = pasos.find(pp => pp.id === IDENTIFICA_ID)?.virtudes ?? [];
+      const virtudes = pasos.find((pp) => pp.id === IDENTIFICA_ID)?.virtudes ?? [];
       const layout = [
-        { pi: 6, idx: [0, 1, 2], bases: [70, 275, 480] },
-        { pi: 7, idx: [3, 4, 5], bases: [60, 265, 470] },
-      ];
+      { pi: 6, idx: [0, 1, 2], bases: [70, 275, 480] },
+      { pi: 7, idx: [3, 4, 5], bases: [60, 265, 470] }];
+
       for (const l of layout) {
         const pg = pages[l.pi];
         for (let vi = 0; vi < l.idx.length; vi++) {
@@ -194,10 +196,10 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
 
       const vd = VIRTUD_DESAFIO_MAP[perfil] ?? VIRTUD_DESAFIO_MAP[p];
       const vdX = { Humildad: 227, Audacia: 310, Perseverancia: 397, Magnanimidad: 490 };
-      const simple = vd?.includes('Humildad') ? 'Humildad'
-        : vd?.includes('Audacia') ? 'Audacia'
-        : (vd?.includes('esistencia') || vd?.includes('erseverancia')) ? 'Perseverancia'
-        : vd?.includes('Magnanimidad') ? 'Magnanimidad' : null;
+      const simple = vd?.includes('Humildad') ? 'Humildad' :
+      vd?.includes('Audacia') ? 'Audacia' :
+      vd?.includes('esistencia') || vd?.includes('erseverancia') ? 'Perseverancia' :
+      vd?.includes('Magnanimidad') ? 'Magnanimidad' : null;
       if (simple && vdX[simple]) check(pg, vdX[simple], 530);
     }
 
@@ -227,36 +229,36 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
   }
 
   // ━━━ APPENDIX: Test profundo answers (generic for all courses) ━━━
-  const testProfundoPasos = moduloId === 'curso1'
-    ? TEST_PROFUNDO_IDS
-    : pasos.filter(pp => pp.tipo === 'test_profundo').map(pp => pp.id);
+  const testProfundoPasos = moduloId === 'curso1' ?
+  TEST_PROFUNDO_IDS :
+  pasos.filter((pp) => pp.tipo === 'test_profundo').map((pp) => pp.id);
 
   let hayTest = false;
   for (const id of testProfundoPasos) {
-    if (comp[id]?.respuestas?.some(r => r)) { hayTest = true; break; }
+    if (comp[id]?.respuestas?.some((r) => r)) {hayTest = true;break;}
   }
 
   if (hayTest) {
     for (const stepId of testProfundoPasos) {
       const resultado = comp[stepId];
-      if (!resultado?.respuestas?.some(r => r)) continue;
-      const paso = pasos.find(pp => pp.id === stepId);
+      if (!resultado?.respuestas?.some((r) => r)) continue;
+      const paso = pasos.find((pp) => pp.id === stepId);
       if (!paso) continue;
 
       let curPage = doc.addPage(PageSizes.A4);
       let y = 60;
 
-      const titulo = paso.temperamento
-        ? `Test profundo — ${TEMP_NOMBRE[paso.temperamento] ?? paso.temperamento}`
-        : paso.titulo ?? 'Test profundo';
+      const titulo = paso.temperamento ? __txp("Test profundo — {}", [
+      TEMP_NOMBRE[paso.temperamento] ?? paso.temperamento]) :
+      paso.titulo ?? __tx("Test profundo");
       curPage.drawText(titulo, {
-        x: ML, y: PH - y, size: 18, font: fontBold, color: INK,
+        x: ML, y: PH - y, size: 18, font: fontBold, color: INK
       });
       y += 8;
       curPage.drawLine({ start: { x: ML, y: PH - y }, end: { x: ML + 80, y: PH - y }, thickness: 1.2, color: GOLD });
       y += 16;
-      curPage.drawText('Tus respuestas del curso', {
-        x: ML, y: PH - y, size: 10, font: fontItalic, color: MUTED_C,
+      curPage.drawText(__tx("Tus respuestas del curso"), {
+        x: ML, y: PH - y, size: 10, font: fontItalic, color: MUTED_C
       });
       y += 18;
 
@@ -286,12 +288,12 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
         } else {
           curPage.drawLine({
             start: { x: ML + 5, y: PH - y }, end: { x: ML + TW - 5, y: PH - y },
-            thickness: 0.3, color: rgb(200 / 255, 200 / 255, 210 / 255),
+            thickness: 0.3, color: rgb(200 / 255, 200 / 255, 210 / 255)
           });
           y += 8;
           curPage.drawLine({
             start: { x: ML + 5, y: PH - y }, end: { x: ML + TW - 5, y: PH - y },
-            thickness: 0.3, color: rgb(200 / 255, 200 / 255, 210 / 255),
+            thickness: 0.3, color: rgb(200 / 255, 200 / 255, 210 / 255)
           });
           y += 8;
         }
@@ -304,7 +306,7 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
   const allNotas = [];
   for (const [stepId, arr] of Object.entries(notas)) {
     for (const n of arr) {
-      const paso = pasos.find(pp => pp.id === stepId);
+      const paso = pasos.find((pp) => pp.id === stepId);
       allNotas.push({ ...n, pasoTitulo: paso?.titulo ?? stepId });
     }
   }
@@ -314,8 +316,8 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
     const pg = doc.addPage(PageSizes.A4);
     let y = 60;
 
-    pg.drawText('Tus notas del curso', {
-      x: ML, y: PH - y, size: 18, font: fontBold, color: INK,
+    pg.drawText(__tx("Tus notas del curso"), {
+      x: ML, y: PH - y, size: 18, font: fontBold, color: INK
     });
     y += 8;
     pg.drawLine({ start: { x: ML, y: PH - y }, end: { x: ML + 80, y: PH - y }, thickness: 1.2, color: GOLD });
@@ -326,7 +328,7 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
         break; // simplified: don't overflow for now
       }
       pg.drawText(`${formatFecha(n.fecha)} · ${n.pasoTitulo}`, {
-        x: ML, y: PH - y, size: 8, font: fontBold, color: MUTED_C,
+        x: ML, y: PH - y, size: 8, font: fontBold, color: MUTED_C
       });
       y += 12;
       const nLines = splitText(notaATexto(n.texto), font, 9, TW - 10);
@@ -344,11 +346,11 @@ async function generarPDF(userId, pasos, temperamento, moduloId = 'curso1') {
   const totalPages = doc.getPageCount();
   for (let i = originalPageCount; i < totalPages; i++) {
     const pg = doc.getPages()[i];
-    pg.drawText('Liderazgo Virtuoso® 2026 · alexhavard.com · virtuousleadership.com', {
-      x: ML, y: 22, size: 7, font, color: MUTED_C,
+    pg.drawText(__tx("Liderazgo Virtuoso® 2026 · alexhavard.com · virtuousleadership.com"), {
+      x: ML, y: 22, size: 7, font, color: MUTED_C
     });
     pg.drawText(String(i + 1), {
-      x: 595 - ML, y: 22, size: 7, font, color: MUTED_C,
+      x: 595 - ML, y: 22, size: 7, font, color: MUTED_C
     });
   }
 
@@ -389,17 +391,17 @@ export function CuadernoPersonal({ userId, pasos, temperamento, moduloId = 'curs
           background: 'none', border: `1.5px solid ${LINE}`,
           borderRadius: 0, padding: '10px 20px',
           cursor: 'default', opacity: 0.55,
-          letterSpacing: '0.02em', width: '100%', justifyContent: 'center',
-        }}
-      >
+          letterSpacing: '0.02em', width: '100%', justifyContent: 'center'
+        }}>
+        
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
-        Descargar cuaderno personal
+        {tx('portal.formacion.descargar_cuaderno')}
       </button>
-      <span style={{ fontFamily: FONT_BODY, fontSize: 11, color: MUTED }}>Disponible próximamente</span>
-    </div>
-  );
+      <span style={{ fontFamily: FONT_BODY, fontSize: 11, color: MUTED }}>{tx('portal.formacion.disponible_proximamente')}</span>
+    </div>);
+
 }

@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { LocalLink as Link } from '../i18n';
+import { LocalLink as Link, useT } from '../i18n';
 import { fetchLatestCharacter, fetchLatestTemperament } from '../account/account';
 import { claveTemperamento, extremos, resultadoCaracter, VIRTUDES, etapa } from '../lib/virtudes.js';
-import { INK, LINE, MUTED, NAVY, FONT_BODY, FONT_SLAB, GOLD_REF } from '../theme';
-import { botonSobreClaro, eyebrow, parrafo, tarjeta, titulo } from './estilos';
+import { INK, LINE, MUTED, NAVY, FONT_BODY, FONT_SLAB, GOLD_REF, botonSobreClaro, eyebrow, parrafo, tarjeta, titulo, LOCALES_FECHA } from './tokens';
 import { VirtudesRadar, VirtudesBarras } from './Radar';
 import { TEXTO_VIRTUD, notaTemperamento } from './MapaCaracter';
 
 const DEMO = { self: { magnanimidad: 72, humildad: 55, prudencia: 63, fortaleza: 48, dominio: 60, justicia: 70 } };
 
 export default function ResultadoCaracter() {
+  const { t, lang } = useT();
+  const c = (k, v) => t('portal.miperfil.caracter.' + k, v);
+  const d = (k) => c('detalle.' + k);
+  const pct = lang === 'en' ? '%' : '\u00a0%';
   const [params] = useSearchParams();
   const [fila, setFila] = useState(undefined);
   const [tempClave, setTempClave] = useState(null);
@@ -30,12 +33,12 @@ export default function ResultadoCaracter() {
   if (!resultado) {
     return (
       <div style={{ maxWidth: 900 }}>
-        <Link to="/app" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>← Hoy</Link>
+        <Link to="/app/mi-perfil" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>{d('volver')}</Link>
         <section style={{ ...tarjeta, marginTop: 14 }}>
-          <div style={eyebrow}>Tu mapa de carácter</div>
-          <h1 style={{ ...titulo(28), margin: '10px 0 8px' }}>Aún no tienes resultados</h1>
-          <p style={{ ...parrafo, marginBottom: 18 }}>El test de carácter mide las seis virtudes y dibuja tu punto de partida. Son 68 preguntas y se hace una sola vez.</p>
-          <Link to="/tests/caracter" style={botonSobreClaro}>Hacer el test de carácter</Link>
+          <div style={eyebrow}>{c('mapa')}</div>
+          <h1 style={{ ...titulo(28), margin: '10px 0 8px' }}>{d('vacio_titulo')}</h1>
+          <p style={{ ...parrafo, marginBottom: 18 }}>{d('vacio_texto')}</p>
+          <Link to="/tests/caracter?desde=portal" style={botonSobreClaro}>{c('hacer')}</Link>
         </section>
       </div>
     );
@@ -43,7 +46,7 @@ export default function ResultadoCaracter() {
 
   const { valores } = resultado;
   const { mayor, menor } = extremos(valores);
-  const fecha = fila?.taken_at ? new Date(fila.taken_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) : null;
+  const fecha = fila?.taken_at ? new Date(fila.taken_at).toLocaleDateString(LOCALES_FECHA[lang] ?? 'es-ES', { day: 'numeric', month: 'long' }) : null;
   const textoMayor = TEXTO_VIRTUD[mayor.clave];
   const textoMenor = TEXTO_VIRTUD[menor.clave];
   const notaMayor = notaTemperamento(tempClave, mayor.clave, 'mayor');
@@ -51,11 +54,11 @@ export default function ResultadoCaracter() {
 
   return (
     <div style={{ maxWidth: 900 }}>
-      <Link to="/app" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>← Hoy</Link>
+      <Link to="/app/mi-perfil" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, textDecoration: 'none' }}>{d('volver')}</Link>
 
       <section style={{ ...tarjeta, marginTop: 14 }}>
-        <div style={eyebrow}>Tu mapa de carácter{fecha ? ` · ${fecha}` : ''}</div>
-        <h1 style={{ ...titulo(30), margin: '10px 0 16px' }}>Tus seis virtudes</h1>
+        <div style={eyebrow}>{c('mapa')}{fecha ? ` · ${fecha}` : ''}</div>
+        <h1 style={{ ...titulo(30), margin: '10px 0 16px' }}>{d('titulo')}</h1>
 
         <div className="vl-caracter-detalle-grid">
           <style>{`
@@ -76,11 +79,11 @@ export default function ResultadoCaracter() {
       </section>
 
       <section style={{ ...tarjeta, marginTop: 18 }}>
-        <div style={eyebrow}>Resumen</div>
+        <div style={eyebrow}>{d('resumen')}</div>
 
         <div style={{ marginTop: 14, borderLeft: `3px solid ${GOLD_REF}`, paddingLeft: 14 }}>
           <p style={{ fontFamily: FONT_BODY, fontSize: 15, color: INK, margin: '0 0 4px', lineHeight: 1.5 }}>
-            Tu virtud más fuerte es <strong style={{ color: NAVY }}>{mayor.nombre}</strong> ({Math.round(mayor.valor)}%)
+            {c('mas_fuerte')} <strong style={{ color: NAVY }}>{t('portal.cuenta.virtud.' + mayor.clave)}</strong> ({Math.round(mayor.valor)}{pct})
           </p>
           <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: MUTED, margin: 0, lineHeight: 1.5 }}>
             {notaMayor || textoMayor?.bien}
@@ -89,7 +92,7 @@ export default function ResultadoCaracter() {
 
         <div style={{ marginTop: 18, borderLeft: `3px solid ${LINE}`, paddingLeft: 14 }}>
           <p style={{ fontFamily: FONT_BODY, fontSize: 15, color: INK, margin: '0 0 4px', lineHeight: 1.5 }}>
-            Lo que más puedes cultivar ahora es <strong style={{ color: NAVY }}>{menor.nombre}</strong> ({Math.round(menor.valor)}%)
+            {c('cultivar')} <strong style={{ color: NAVY }}>{t('portal.cuenta.virtud.' + menor.clave)}</strong> ({Math.round(menor.valor)}{pct})
           </p>
           <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: MUTED, margin: 0, lineHeight: 1.5 }}>
             {notaMenor || textoMenor?.cultivar}
@@ -98,7 +101,7 @@ export default function ResultadoCaracter() {
       </section>
 
       <section style={{ ...tarjeta, marginTop: 18 }}>
-        <div style={eyebrow}>Las seis virtudes en detalle</div>
+        <div style={eyebrow}>{d('en_detalle')}</div>
 
         {VIRTUDES.map((v) => {
           const valor = Math.round(valores[v.clave]);
@@ -111,14 +114,14 @@ export default function ResultadoCaracter() {
             <div key={v.clave} style={{ borderTop: `1px solid ${LINE}`, padding: '18px 0 4px', marginTop: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 6 }}>
                 <h3 style={{ fontFamily: FONT_SLAB, fontSize: 20, fontWeight: 700, color: NAVY, margin: 0, display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-                  {v.nombre}
-                  {esMayor && <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: GOLD_REF, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Tu punto fuerte</span>}
-                  {esMenor && <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Para cultivar</span>}
+                  {t('portal.cuenta.virtud.' + v.clave)}
+                  {esMayor && <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: GOLD_REF, textTransform: 'uppercase', letterSpacing: '0.08em' }}>{d('punto_fuerte')}</span>}
+                  {esMenor && <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.08em' }}>{d('para_cultivar')}</span>}
                 </h3>
-                <span style={{ fontFamily: FONT_BODY, fontSize: 14, color: MUTED }}>{e.texto} · {valor} %</span>
+                <span style={{ fontFamily: FONT_BODY, fontSize: 14, color: MUTED }}>{c('etapa.' + e.clave)} · {valor}{pct}</span>
               </div>
 
-              <div style={{ height: 6, borderRadius: 0, background: 'rgba(27,42,74,0.09)', overflow: 'hidden', marginTop: 10 }}>
+              <div style={{ height: 6, borderRadius: 999, background: 'rgba(27,42,74,0.09)', overflow: 'hidden', marginTop: 10 }}>
                 <div style={{ width: `${valor}%`, height: '100%', background: v.color, transition: 'width 600ms ease' }} />
               </div>
 

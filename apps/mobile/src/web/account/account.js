@@ -51,7 +51,7 @@ export async function signIn(email, password) {
 
 // Registra en el servidor lo que el usuario ha aceptado en el formulario del
 // test (cuenta + boletín sí/no). Requiere sesión. No rompe el flujo si falla.
-export async function recordFormConsents({ newsletter, language }) {
+export async function recordFormConsents({ newsletter, language, origen }) {
   try {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
@@ -59,7 +59,7 @@ export async function recordFormConsents({ newsletter, language }) {
     const res = await fetch(`${API_BASE}/consents`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ newsletter, language }),
+      body: JSON.stringify({ newsletter, language, origen }),
     });
     return res.ok;
   } catch {
@@ -143,6 +143,32 @@ export async function fetchLatestCharacter() {
     .maybeSingle();
   if (error) throw new AccountError('failed');
   return data;
+}
+
+// Los últimos resultados del test de carácter, del más reciente al más antiguo. Los del mini-test de fin
+// de ciclo llevan `result.parcial` (lib/miniTest.js).
+export async function fetchCharacterRows(limite = 40) {
+  const { data, error } = await supabase
+    .from('test_results')
+    .select('result, taken_at')
+    .eq('kind', 'character')
+    .order('taken_at', { ascending: false })
+    .limit(limite);
+  if (error) throw new AccountError('failed');
+  return data ?? [];
+}
+
+// Guarda el resultado de un mini-test de fin de ciclo (`resultadoParcial()` en lib/miniTest.js): una fila
+// nueva con la misma forma que un test completo más la marca `parcial`. A diferencia del test público, si
+// falla se avisa: la pantalla tiene que saberlo.
+export async function saveCharacterPartial(result) {
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user || !result?.parcial) throw new AccountError('failed');
+  const { error } = await supabase.from('test_results').insert({
+    user_id: user.id, test_id: 'vl-caracter', test_version: '1.0.0', kind: 'character', source: 'self', result,
+  });
+  if (error) throw new AccountError('failed');
 }
 
 // Guarda el resultado del test de carácter si hay sesión, con la misma forma que la app móvil

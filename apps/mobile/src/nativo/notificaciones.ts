@@ -18,9 +18,9 @@ import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
-import { RUTA_PORTAL } from '@/portal/constantes';
 import { normalizar, zonaDelDispositivo } from '@/web/lib/preferencias.js';
 import { aHoraDelMovil, diaExpo } from './horas';
+import { idiomaActual } from './idioma';
 
 type Preferencias = {
   hora_reto: string;
@@ -35,12 +35,34 @@ const CAMPOS = 'hora_reto, hora_reflexion, dia_formacion, hora_formacion, zona_h
 const CANAL = 'avisos';
 const CLAVE_FIRMA = 'vl-avisos-programados';
 
-// Textos de los avisos (mismo tono que «Tu día a día» en la web).
-export const AVISOS = {
-  reto: { title: 'Tu reto de hoy', body: 'Descubre tu reto de hoy y acepta tu compromiso.', ruta: RUTA_PORTAL },
-  reflexion: { title: 'Tu reflexión del día', body: 'Unos minutos para repasar cómo ha ido el reto.', ruta: RUTA_PORTAL },
-  formacion: { title: 'Tu formación de la semana', body: 'Entre 10 y 20 minutos para avanzar en tu formación.', ruta: `${RUTA_PORTAL}/formacion` },
-} as const;
+// Textos de los avisos, en el idioma de la cuenta (mismo tono que «Tu día a día» en la web).
+type Aviso = { title: string; body: string; ruta: string };
+const TEXTOS: Record<string, Record<'reto' | 'reflexion' | 'formacion', { title: string; body: string }>> = {
+  es: {
+    reto: { title: 'Tu reto de hoy', body: 'Descubre tu reto de hoy y acepta tu compromiso.' },
+    reflexion: { title: 'Tu examen de la noche', body: 'Unos minutos para contemplar tu día y dar gracias.' },
+    formacion: { title: 'Tu formación de la semana', body: 'Entre 10 y 20 minutos para avanzar en tu formación.' },
+  },
+  en: {
+    reto: { title: "Today's challenge", body: "Discover today's challenge and make your commitment." },
+    reflexion: { title: 'Your evening examination', body: 'A few minutes to contemplate your day and give thanks.' },
+    formacion: { title: "This week's training", body: '10 to 20 minutes to move forward in your training.' },
+  },
+  fr: {
+    reto: { title: "Ton défi d'aujourd'hui", body: "Découvre ton défi d'aujourd'hui et prends ton engagement." },
+    reflexion: { title: 'Ton examen du soir', body: 'Quelques minutes pour contempler ta journée et rendre grâce.' },
+    formacion: { title: 'Ta formation de la semaine', body: 'Entre 10 et 20 minutes pour avancer dans ta formation.' },
+  },
+};
+function avisos(idioma: string): Record<'reto' | 'reflexion' | 'formacion', Aviso> {
+  const t = TEXTOS[idioma] ?? TEXTOS.es;
+  const base = `/${idioma}/app`;
+  return {
+    reto: { ...t.reto, ruta: base },
+    reflexion: { ...t.reflexion, ruta: base },
+    formacion: { ...t.formacion, ruta: `${base}/formacion` },
+  };
+}
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -67,7 +89,7 @@ async function permiso(): Promise<boolean> {
   return (await Notifications.requestPermissionsAsync()).granted;
 }
 
-function contenido(aviso: (typeof AVISOS)[keyof typeof AVISOS]): Notifications.NotificationContentInput {
+function contenido(aviso: Aviso): Notifications.NotificationContentInput {
   return { title: aviso.title, body: aviso.body, data: { ruta: aviso.ruta }, sound: 'default' };
 }
 
@@ -93,7 +115,9 @@ async function programar() {
   const formacion = aHoraDelMovil(p.hora_formacion, p.zona_horaria, p.dia_formacion);
 
   // Si nada ha cambiado desde la última vez y los avisos siguen ahí, no se toca nada.
-  const firma = JSON.stringify({ avisos: p.avisos_push, reto, reflexion, formacion });
+  const idioma = idiomaActual();
+  const AVISOS = avisos(idioma);
+  const firma = JSON.stringify({ avisos: p.avisos_push, idioma, reto, reflexion, formacion });
   const programados = await Notifications.getAllScheduledNotificationsAsync();
   const esperados = p.avisos_push ? 3 : 0;
   if ((await AsyncStorage.getItem(CLAVE_FIRMA)) === firma && programados.length === esperados) return;
@@ -148,7 +172,7 @@ export async function cancelarAvisos() {
 /** Pantalla del portal que abre la notificación tocada (o null). */
 function rutaDeAviso(respuesta: Notifications.NotificationResponse | null | undefined): string | null {
   const ruta = respuesta?.notification.request.content.data?.ruta;
-  return typeof ruta === 'string' && ruta.startsWith(RUTA_PORTAL) ? ruta : null;
+  return typeof ruta === 'string' && /^\/(es|en|fr|ru)\/app(\/|$)/.test(ruta) ? ruta : null;
 }
 
 /**
