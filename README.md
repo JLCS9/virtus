@@ -23,6 +23,14 @@ La app es el portal de virtuousleadership.com/es/app: mismos bloques, textos, es
 node scripts/sync-web.mjs ../virtuous-leadership-web
 ```
 
+**Idiomas** (es, en, fr; ru donde la web lo tenga): la app va en el idioma de la cuenta (`profiles.locale`, el del alta). Lo que la web aún no trae traducido lo pone la app en `scripts/sync-web/overrides/app-i18n/` (textos del Camino y del examen, frases fijas de la bienvenida, citas y retos). Los retos en inglés y francés salen del Excel:
+
+```bash
+python3 scripts/retos-idiomas.py docs/biblioteca-retos_ES-EN-FR.xlsx
+```
+
+**Examen de la noche** (propio de la app, `overrides/app/caminoDiario/CierreNoche.jsx`): a pantalla completa, una página cada vez: ¿has logrado tu desafío? → repaso de hábitos → contemplación y reflexión (`camino_dia.reflexion`) → gratitud, con al menos 10 s (`camino_dia.vivido`).
+
 Los avisos (reto, reflexión y formación semanal) los programa el móvil a las horas de `preferencias_notificaciones` (lo que el usuario elige en «Tu día a día»), en su zona horaria. Se reprograman al abrir la app, al volver a ella y al salir de Horarios, Bienvenida o Perfil.
 
 ```bash

@@ -1,0 +1,82 @@
+{
+  "id": "m1-13c",
+  "num": 13.6,
+  "tipo": "retos_temperamento",
+  "titulo": "The challenges of my temperament",
+  "visible": false,
+  "virtud_desafio_map": {
+    "COL": "Humility",
+    "COL-MEL": "Fraternal humility",
+    "COL-SAN": "Fundamental humility",
+    "MEL": "Audacity",
+    "MEL-COL": "Fraternal humility",
+    "MEL-FLE": "Audacity",
+    "SAN": "Resistance and persistence",
+    "SAN-COL": "Fundamental humility",
+    "SAN-FLE": "Magnanimity",
+    "FLE": "Magnanimity",
+    "FLE-MEL": "Audacity",
+    "FLE-SAN": "Magnanimity"
+  },
+  "facilita_dificulta": {
+    "COL": {
+      "facilita": "audacity (courage)",
+      "dificulta": "service (humility)"
+    },
+    "MEL": {
+      "facilita": "deliberation (prudence)",
+      "dificulta": "decisiveness and audacity (courage)"
+    },
+    "SAN": {
+      "facilita": "communion (justice)",
+      "dificulta": "perseverance (courage)"
+    },
+    "FLE": {
+      "facilita": "self-mastery",
+      "dificulta": "magnanimity and initiative"
+    }
+  },
+  "secundario_compensa": {
+    "COL-MEL": "you will find it easier to practice Deliberation (Prudence) than if you were 100% Choleric",
+    "COL-SAN": "you will find it easier to practice Humility than if you were 100% Choleric",
+    "MEL-COL": "you will find it easier to make decisions (Prudence) than if you were 100% Melancholic",
+    "MEL-FLE": "you will find it easier to practice self-mastery than if you were 100% Melancholic",
+    "SAN-FLE": "you will find it easier to practice Perseverance than if you were 100% Sanguine",
+    "SAN-COL": "you will find it easier to practice Perseverance than if you were 100% Sanguine",
+    "FLE-SAN": "it will be easier to practice Magnanimity than if you were 100% Phlegmatic",
+    "FLE-MEL": "it will be easier to practice Magnanimity than if you were 100% Phlegmatic"
+  },
+  "secundario_ayuda_virtud": {
+    "COL-SAN": true,
+    "COL-MEL": false,
+    "MEL-COL": true,
+    "MEL-FLE": false,
+    "SAN-FLE": true,
+    "SAN-COL": true,
+    "FLE-SAN": true,
+    "FLE-MEL": true
+  },
+  "ejemplos_facilita": {
+    "COL": "For example, as a choleric it comes naturally to you to jump into action, take on ambitious projects and make quick decisions. That is audacity in action: the fear of getting it wrong doesn't paralyze you.",
+    "MEL": "For example, as a melancholic you tend to reflect before acting and to weigh the pros and cons. That is deliberation (prudence) in action: you think things through before deciding.",
+    "SAN": "For example, as a sanguine you connect easily with others, create a good atmosphere and are generous with your time. That is communion (justice) in action: you know how to be with people.",
+    "FLE": "For example, as a phlegmatic you stay calm under pressure, don't let yourself be carried away by impulses and think with a cool head. That is self-mastery in action."
+  },
+  "ejemplos_dificulta": {
+    "COL": "For example, as a choleric you may tend to use people as means to your ends, impose your view without listening or ride roughshod over other people's feelings. That is where humility fails: serving others.",
+    "MEL": "For example, as a melancholic you may get stuck analyzing without ever taking action, or be afraid to take the plunge in case something goes wrong. That is where audacity fails: daring to act despite uncertainty.",
+    "SAN": "For example, as a sanguine you may start many things and finish few, get bored when a project is no longer new, or give up when difficulties arise. That is where perseverance fails.",
+    "FLE": "For example, as a phlegmatic you may settle for a comfortable life without aspiring to more, avoid risks and not set yourself ambitious goals. That is where magnanimity fails: dreaming big."
+  },
+  "ejemplos_defectos": {
+    "COL-MEL": "For example, the melancholic brings the reflection the choleric lacks: before you jump into action, your melancholic side helps you stop and think about how your decision affects others.",
+    "COL-SAN": "For example, the sanguine brings the human warmth the choleric lacks: your sanguine side helps you connect with people and genuinely care about them, softening your tendency to impose yourself.",
+    "MEL-COL": "For example, the choleric brings the decisiveness the melancholic lacks: your choleric side pushes you to move from thinking to doing, instead of getting stuck looking for the perfect option.",
+    "MEL-FLE": "For example, the phlegmatic brings the calm the melancholic lacks: your phlegmatic side helps you not to be carried away by anxiety and to stay serene when things get complicated.",
+    "SAN-FLE": "For example, the phlegmatic brings the constancy the sanguine lacks: your phlegmatic side helps you stay committed to a project when it is no longer new or fun.",
+    "SAN-COL": "For example, the choleric brings the determination the sanguine lacks: your choleric side helps you not to give up when obstacles appear and to keep going until you finish.",
+    "FLE-SAN": "For example, the sanguine brings the initiative the phlegmatic lacks: your sanguine side pushes you to take the first step, to propose ideas and not to wait for someone else to decide.",
+    "FLE-MEL": "For example, the melancholic brings the depth the phlegmatic lacks: your melancholic side pushes you to ask yourself “What am I here for?” and to look for a purpose beyond comfort."
+  },
+  "modulo": 4
+}

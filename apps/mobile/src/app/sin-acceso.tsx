@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { olvidarAcceso, salir } from '@/nativo/cuenta';
 import { PAGINA_WEB, abrirWeb } from '@/nativo/navegacion';
+import { olvidarIdioma } from '@/nativo/idioma';
+import { tApp } from '@/nativo/t';
 import { BEIGE } from '@/nativo/tema';
 import { Boton, Eyebrow, Parrafo, Tarjeta, Titulo } from '@/nativo/ui';
 
@@ -16,24 +18,25 @@ export default function SinAcceso() {
       style={{ backgroundColor: BEIGE }}
       contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingTop: insets.top + 48, paddingBottom: insets.bottom + 48, paddingHorizontal: 18 }}>
       <Tarjeta>
-        <Eyebrow>Tu cuenta</Eyebrow>
+        <Eyebrow>{tApp('sin_acceso.eyebrow')}</Eyebrow>
         <Titulo tam={26} style={{ marginTop: 10, marginBottom: 10 }}>
-          Tu acceso a la app aún no está activo
+          {tApp('sin_acceso.titulo')}
         </Titulo>
-        <Parrafo style={{ marginBottom: 22 }}>Mientras tanto, puedes ver tu resultado del test de temperamento en la web.</Parrafo>
+        <Parrafo style={{ marginBottom: 22 }}>{tApp('sin_acceso.texto')}</Parrafo>
         <View style={{ gap: 12 }}>
           <Boton variante="sobreClaro" flecha ancho onPress={() => abrirWeb(PAGINA_WEB.resultadoTemperamento)}>
-            Ver mi resultado
+            {tApp('sin_acceso.ver')}
           </Boton>
           <Boton
             variante="contorno"
             ancho
             onPress={async () => {
               olvidarAcceso();
+              await olvidarIdioma();
               await salir().catch(() => {});
               router.replace('/login');
             }}>
-            Salir
+            {tApp('sin_acceso.salir')}
           </Boton>
         </View>
       </Tarjeta>

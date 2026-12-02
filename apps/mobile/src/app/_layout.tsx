@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -13,6 +13,7 @@ import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-gara
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 
+import { cargarIdioma } from '@/nativo/idioma';
 import { BEIGE } from '@/nativo/tema';
 
 SplashScreen.preventAutoHideAsync();
@@ -31,7 +32,12 @@ export default function RootLayout() {
     Inter_400Regular,
     Inter_600SemiBold,
   });
-  const ready = fontsLoaded || !!fontError;
+  // Idioma de la cuenta recordado (login y avisos arrancan ya en él).
+  const [idiomaListo, setIdiomaListo] = useState(false);
+  useEffect(() => {
+    cargarIdioma().finally(() => setIdiomaListo(true));
+  }, []);
+  const ready = (fontsLoaded || !!fontError) && idiomaListo;
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();

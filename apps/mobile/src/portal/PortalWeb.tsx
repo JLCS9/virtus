@@ -14,16 +14,28 @@
 //  - Enlaces externos, WhatsApp, correo, «copiar» y «compartir» van a las funciones nativas.
 //  - Avisa al lado nativo de cada cambio de pantalla (para reprogramar las notificaciones) y de
 //    cuando se cierra la sesión.
+//  - Idioma: el de la cuenta (profiles.locale), que decide el guardia de la web (PortalGuard) con la ruta
+//    /<idioma>/app. Si cambia, se recarga una vez para que los datos calculados al cargar (retos, citas…)
+//    nazcan en ese idioma, y se avisa al lado nativo (notificaciones y pantallas nativas).
+// Este import va primero: deja la ruta lista antes de que se cargue el código de la web.
+import { idiomaAlCargar, ponerRuta, recordarRuta, rutaAlCargar } from './puente';
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { IS_DOM } from 'expo/dom';
 import type { DOMProps } from 'expo/dom';
 
-import { RUTA_PORTAL, SITIO, type SesionPortal } from './constantes';
+import { SITIO, type SesionPortal } from './constantes';
 import { I18nProvider } from '../web/i18n';
 import { supabase } from '../web/account/supabase';
-import { useSession } from '../web/account/useSession';
-import AppShell, { Cargando } from '../web/app/AppShell';
+import { recordarIdioma } from '../web/app-i18n/idioma.js';
+import PortalGuard from '../web/app/PortalGuard';
+import { Cargando } from '../web/app/AppShell';
+import PerfilFormacion from '../web/app/PerfilFormacion';
+import Colaboradores from '../web/app/colaboradores/Colaboradores';
+import Colaborar from '../web/app/colaborar/Colaborar';
+import Organizacion from '../web/app/organizaciones/Organizacion';
+import { PagoApp } from '../web/formacion/compraEnApp';
+import { ConAccesoAlCurso } from '../web/formacion/cursosBloqueados';
 import Bienvenida from '../web/app/Bienvenida';
 import Hoy from '../web/app/Hoy';
 import CaminoDiario from '../web/app/CaminoDiario';
@@ -38,6 +50,8 @@ import Horarios from '../web/app/Horarios';
 type Props = {
   /** Tokens de la sesión nativa (cambian cuando el lado nativo la renueva). */
   sesion: SesionPortal;
+  /** Idioma de la cuenta, si el lado nativo ya lo sabe: el portal arranca directamente en él. */
+  idioma?: string | null;
   /** Petición de ir a una pantalla (p. ej. al tocar una notificación); `n` distingue peticiones iguales. */
   ir?: { ruta: string; n: number } | null;
   abrirWeb: (url: string) => Promise<void>;
@@ -46,15 +60,11 @@ type Props = {
   compartir: (texto: string) => Promise<void>;
   onRuta: (ruta: string) => Promise<void>;
   onSesionCerrada: () => Promise<void>;
+  onIdioma: (idioma: string) => Promise<void>;
   dom?: DOMProps;
 };
 
-declare global {
-  interface Window {
-    __vlRuta?: () => string;
-    __vlAbrirWeb?: (url: string) => void;
-  }
-}
+const IDIOMAS = ['es', 'en', 'fr', 'ru'] as const;
 
 const absoluta = (url: string) => (/^https?:/i.test(url) ? url : `${SITIO}${url.startsWith('/') ? '' : '/'}${url}`);
 const EXTERNO = /^(https?:|mailto:|tel:|whatsapp:|sms:)/i;
@@ -125,8 +135,11 @@ export default function PortalWeb(props: Props) {
 
   if (!lista) return <Cargando />;
 
+  // Primera pantalla: la del aviso tocado, la de antes de recargar o la portada en el idioma de la cuenta.
+  const idioma = IDIOMAS.find((i) => i === props.idioma) ?? idiomaAlCargar;
+  const inicio = props.ir?.ruta ?? (rutaAlCargar.startsWith(`/${idioma}/`) ? rutaAlCargar : `/${idioma}/app`);
   return (
-    <MemoryRouter initialEntries={[props.ir?.ruta ?? RUTA_PORTAL]}>
+    <MemoryRouter initialEntries={[inicio]}>
       <I18nProvider>
         <Rutas ir={props.ir ?? null} acciones={acciones} />
       </I18nProvider>
@@ -138,9 +151,18 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
 
+  ponerRuta(pathname); // antes de pintar: el código de la web lee de aquí el idioma
   useEffect(() => {
-    window.__vlRuta = () => pathname;
     acciones.current.onRuta(pathname + search);
+    recordarRuta(pathname + search);
+    const idioma = pathname.split('/')[1];
+    if (!IDIOMAS.includes(idioma as (typeof IDIOMAS)[number])) return;
+    acciones.current.onIdioma(idioma);
+    if (idioma !== idiomaAlCargar) {
+      // Otro idioma que el del código cargado: se recarga una vez, ya en ese idioma y en la misma pantalla.
+      recordarIdioma(idioma);
+      window.location.reload();
+    }
   }, [pathname, search, acciones]);
 
   const ultima = useRef(ir?.n);
@@ -152,28 +174,29 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
 
   return (
     <Routes>
-      {/* Igual que el bloque «Portal /app» de src/App.jsx en la web. */}
-      <Route path={RUTA_PORTAL} element={<Armazon />}>
-        <Route path="bienvenida" element={<Bienvenida />} />
-        <Route index element={<Hoy />} />
-        <Route path="camino" element={<CaminoDiario />} />
-        <Route path="formacion" element={<Formacion />} />
-        <Route path="formacion/:cursoId" element={<Modulo />} />
-        <Route path="caracter" element={<ResultadoCaracter />} />
-        <Route path="personas" element={<Personas />} />
-        <Route path="personas/:personaId" element={<Personas />} />
-        <Route path="perfil" element={<Perfil />} />
-        <Route path="horarios" element={<Horarios />} />
-      </Route>
+      {/* Igual que el bloque «Portal /app» de src/App.jsx en la web, en los cuatro idiomas. */}
+      {IDIOMAS.map((idioma) => (
+        <Route key={idioma} path={`/${idioma}/app`} element={<PortalGuard />}>
+          <Route path="bienvenida" element={<Bienvenida />} />
+          <Route index element={<Hoy />} />
+          <Route path="camino" element={<CaminoDiario />} />
+          <Route path="formacion" element={<Formacion />} />
+          <Route path="formacion/:cursoId" element={<ConAccesoAlCurso><Modulo /></ConAccesoAlCurso>} />
+          <Route path="caracter" element={<ResultadoCaracter />} />
+          <Route path="personas" element={<Personas />} />
+          <Route path="personas/:personaId" element={<Personas />} />
+          <Route path="perfil" element={<Perfil />} />
+          <Route path="horarios" element={<Horarios />} />
+          <Route path="mi-perfil" element={<PerfilFormacion />} />
+          <Route path="colaboradores" element={<Colaboradores />} />
+          <Route path="colaborar" element={<Colaborar />} />
+          <Route path="organizacion" element={<Organizacion />} />
+          <Route path="pago" element={<PagoApp />} />
+        </Route>
+      ))}
       <Route path="*" element={<FueraDelPortal acciones={acciones} />} />
     </Routes>
   );
-}
-
-function Armazon() {
-  const session = useSession() as { user: unknown } | null | undefined;
-  if (!session) return <Cargando />;
-  return <AppShell user={session.user} />;
 }
 
 // Enlaces del portal a páginas públicas de la web (tests, resultados…): se abren en el navegador
@@ -183,7 +206,7 @@ function FueraDelPortal({ acciones }: { acciones: MutableRefObject<Props> }) {
   const navigate = useNavigate();
   useEffect(() => {
     acciones.current.abrirWeb(absoluta(pathname + search + hash));
-    if (key === 'default') navigate(RUTA_PORTAL, { replace: true });
+    if (key === 'default') navigate(`/${idiomaAlCargar}/app`, { replace: true });
     else navigate(-1);
   }, [pathname, search, hash, key, navigate, acciones]);
   return <Cargando />;

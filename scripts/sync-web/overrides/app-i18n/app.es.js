@@ -1,0 +1,33 @@
+// PROPIO DE LA APP: textos de lo que solo existe en la app (examen de la noche a pantalla completa).
+export default {
+  app: {
+    examen: {
+      eyebrow: 'Examen de la noche',
+      cerrar: 'Cerrar',
+      empezar_titulo: 'Es el momento de tu examen',
+      empezar: 'Empezar',
+      seguir_titulo: 'Tu examen está a medias',
+      seguir: 'Seguir',
+      tu_desafio: 'Tu desafío de hoy',
+      logrado_pregunta: '¿Has logrado tu desafío?',
+      logrado: { si: 'Sí, lo he logrado', a_medias: 'A medias', no: 'No lo he logrado' },
+      habito_progreso: 'Hábito {n} de {total}',
+      habito_pregunta: '¿Lo has cumplido hoy?',
+      habito_si: 'Sí',
+      habito_no: 'Hoy no',
+      contemplacion_titulo: 'Contempla tu día',
+      contemplacion_ayuda: 'Repasa en calma lo que has vivido hoy. Escribe lo que quieras: lo que has visto, lo que has aprendido, lo que quieres mejorar.',
+      contemplacion_placeholder: 'Escribe aquí…',
+      contemplacion_label: 'Contemplación y reflexión',
+      gratitud_titulo: 'Da gracias',
+      gratitud_ayuda: 'Detente un momento. ¿Por qué das gracias hoy? Si quieres, escríbelo.',
+      gratitud_placeholder: 'Hoy doy gracias por…',
+      gratitud_label: 'Gratitud',
+      continuar: 'Continuar',
+      terminar: 'Terminar el examen',
+      guardando: 'Guardando…',
+      final_titulo: 'Día cerrado',
+      listo: 'Listo',
+    },
+  },
+};

@@ -1,16 +1,21 @@
-// Rutas del portal en la app y enlaces a las páginas públicas de la web (tests, resultados…).
+// Enlaces a las páginas públicas de la web (tests, resultados…), en el idioma en curso y con los slugs de cada
+// idioma (los de la web, src/i18n/routes.js). En la app se abren en el navegador.
 import * as WebBrowser from 'expo-web-browser';
 
-export const WEB = 'https://virtuousleadership.com/es';
+import { pathForLang } from '@/web/i18n/routes.js';
 
-/** Rutas de la web (/tests/temperamento…) que en la app se abren en el navegador. */
+import { idiomaActual } from './idioma';
+
+const SITIO = 'https://virtuousleadership.com';
+const web = (ruta: string) => `${SITIO}${pathForLang(ruta, idiomaActual())}`;
+
 export const PAGINA_WEB = {
-  testTemperamento: `${WEB}/tests/temperamento`,
-  testCaracter: `${WEB}/tests/caracter`,
-  testCorazon: `${WEB}/tests/corazon-libre`,
-  resultadoTemperamento: `${WEB}/tests/temperamento/gracias`,
-  restablecer: `${WEB}/restablecer`,
-  privacidad: `${WEB}/politica-de-privacidad`,
-} as const;
+  get testTemperamento() { return web('/tests/temperamento'); },
+  get testCaracter() { return web('/tests/caracter'); },
+  get testCorazon() { return web('/tests/corazon-libre'); },
+  get resultadoTemperamento() { return web('/tests/temperamento/gracias'); },
+  get restablecer() { return web('/restablecer'); },
+  get privacidad() { return web('/politica-de-privacidad'); },
+};
 
 export const abrirWeb = (url: string) => WebBrowser.openBrowserAsync(url);

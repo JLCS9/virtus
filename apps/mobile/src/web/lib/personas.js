@@ -128,9 +128,10 @@ export function puntuarCorto(respuestas, desempate = null) {
 // ───────────── Invitación: «comparte el test con X y valida su temperamento» ─────────────
 
 /** Enlace al test de temperamento con el token de la invitación (y UTM para medir el canal). */
-export function enlaceInvitacion(origen, token, canal = 'enlace') {
+// `ruta`: el test en el idioma de quien invita (lp('/tests/temperamento') → /en/tests/temperament).
+export function enlaceInvitacion(origen, token, canal = 'enlace', ruta = '/es/tests/temperamento') {
   const q = new URLSearchParams({ inv: token, utm_source: 'invitacion', utm_medium: canal, utm_campaign: 'tu-entorno' });
-  return `${String(origen).replace(/\/+$/, '')}/es/tests/temperamento?${q}`;
+  return `${String(origen).replace(/\/+$/, '')}${ruta}?${q}`;
 }
 
 export const mensajeInvitacion = (nombre, url) =>
@@ -140,6 +141,9 @@ export const TEXTO_CONFIANZA ={ alta: 'Confianza alta', media: 'Confianza media'
 
 // «parece de temperamento colérico» y no «parece colérico»: la ficha no guarda el sexo y así concuerda
 // con cualquier nombre. Es el único cambio sobre el texto de la especificación.
+// «una persona sanguínea»: concuerda con «persona», sea cual sea el nombre (la ficha no guarda el sexo).
+export const TEMP_FEMENINO = { COL: 'colérica', MEL: 'melancólica', SAN: 'sanguínea', FLE: 'flemática' };
+
 export const textoResultado = (nombre, temperamento, lema) =>
   `Por lo que nos has contado, ${nombre} parece de temperamento ${temperamento}: ${lema}. Es una estimación; solo ${nombre} puede confirmarla haciendo el test.`;
 export const textoSinResultado = (nombre) =>
@@ -168,8 +172,10 @@ const COMBINACIONES = {
 };
 export function combinacion(a, b) {
   if (!a || !b) return null;
-  return COMBINACIONES[[a, b].sort().join('-')] ?? null;
+  return COMBINACIONES[claveCombinacion(a, b)] ?? null;
 }
+/** Clave de la pareja de temperamentos («COL-MEL»), la misma en los textos traducidos (portal.entorno.combo). */
+export const claveCombinacion = (a, b) => (a && b ? [a, b].sort().join('-') : null);
 
 // ───────────── Observaciones ─────────────
 
@@ -244,4 +250,72 @@ export function sugerenciaDelDia(personas, porDia, dia) {
   const persona = orden[0];
   const consejos = FICHA[persona.primario]?.tratar;
   return { persona, consejo: consejos ? consejos[dia % consejos.length] : null };
+}
+
+// ───────────── El mapa de «Tu entorno» ─────────────
+
+/** Los cuatro sectores del mapa, siempre los mismos y en este orden (aunque alguno esté vacío). */
+export const SECTORES_MAPA = [['familia', 'Familia'], ['amigos', 'Amigos'], ['trabajo', 'Trabajo'], ['comunidad', 'Comunidad']];
+
+const sinAcentosMin = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const palabras = (nombre) => String(nombre ?? '').trim().split(/\s+/).filter(Boolean);
+
+/**
+ * Cómo se rotula cada persona en el mapa: { [id]: { nombre, inicial } }. Lo normal es el nombre de pila y su
+ * inicial. Si varias comparten nombre de pila, se distinguen con la inicial del apellido («Álvaro G.», «AG»);
+ * si no hay apellido, con su relación («Álvaro · jefe») cuando la tienen.
+ */
+export function etiquetasMapa(personas) {
+  const veces = {};
+  for (const p of personas) { const k = sinAcentosMin(palabras(p.nombre)[0]); veces[k] = (veces[k] ?? 0) + 1; }
+  return Object.fromEntries(personas.map((p) => {
+    const [pila = '', apellido = ''] = palabras(p.nombre);
+    const inicial = pila.charAt(0).toUpperCase();
+    if (veces[sinAcentosMin(pila)] < 2) return [p.id, { nombre: pila, inicial }];
+    if (apellido) return [p.id, { nombre: `${pila} ${apellido.charAt(0).toUpperCase()}.`, inicial: inicial + apellido.charAt(0).toUpperCase() }];
+    return [p.id, { nombre: p.relacion ? `${pila} · ${p.relacion}` : pila, inicial }];
+  }));
+}
+
+const PLURAL_TEMP = { COL: 'coléricos', MEL: 'melancólicos', SAN: 'sanguíneos', FLE: 'flemáticos' };
+const EN_GRUPO = { familia: 'en tu familia', amigos: 'entre tus amigos', trabajo: 'en tu trabajo', comunidad: 'en tu comunidad' };
+
+/** El temperamento que más se repite en una lista (al menos dos personas y sin empate), o null. */
+function predominante(lista) {
+  const n = {};
+  for (const p of lista) if (PLURAL_TEMP[p.primario]) n[p.primario] = (n[p.primario] ?? 0) + 1;
+  const orden = Object.entries(n).sort((a, b) => b[1] - a[1]);
+  if (!orden.length || orden[0][1] < 2 || orden[0][1] === orden[1]?.[1]) return null;
+  return orden[0][0];
+}
+
+/**
+ * Una frase que resume el mapa: «En tu trabajo predominan los coléricos; en tu familia, los flemáticos.».
+ * Solo habla de los grupos donde un temperamento destaca de verdad (dos personas o más, sin empate), como
+ * mucho dos, empezando por el grupo con más gente. Si en ningún grupo destaca uno, mira el entorno entero.
+ * null si no hay nada que decir (pocas personas con temperamento).
+ */
+/** Lo que dice el resumen, sin redactar: { grupos: [{ g, temp }] } (hasta dos) o { global: temp }, o null. */
+export function resumenEntornoClaves(personas) {
+  const grupos = SECTORES_MAPA
+    .map(([g]) => ({ g, lista: personas.filter((p) => p.grupo === g) }))
+    .map((x) => ({ ...x, temp: predominante(x.lista) }))
+    .filter((x) => x.temp)
+    .sort((a, b) => b.lista.length - a.lista.length)
+    .slice(0, 2)
+    .map(({ g, temp }) => ({ g, temp }));
+  if (grupos.length) return { grupos };
+  const global = predominante(personas);
+  return global ? { global } : null;
+}
+
+export function resumenEntorno(personas) {
+  const r = resumenEntornoClaves(personas);
+  if (!r) return null;
+  const mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  if (r.grupos) {
+    const [a, b] = r.grupos;
+    return `${mayus(EN_GRUPO[a.g])} predominan los ${PLURAL_TEMP[a.temp]}${b ? `; ${EN_GRUPO[b.g]}, los ${PLURAL_TEMP[b.temp]}` : ''}.`;
+  }
+  return `En tu entorno predominan los ${PLURAL_TEMP[r.global]}.`;
 }

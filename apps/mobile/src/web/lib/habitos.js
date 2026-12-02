@@ -30,10 +30,19 @@ export const puedeAnadir = (habitos, config) => habitos.filter(tieneCasilla).len
 
 // ───────────── Alta desde un reto ─────────────
 
-/** «Hoy, antes de cada decisión…» → «Antes de cada decisión…»: la opción B escrita como acto repetible. */
+/**
+ * El texto de un reto escrito como acto repetible: sin «hoy».
+ * «Hoy, antes de cada decisión…» → «Antes de cada decisión…» · «Enseña hoy a alguien…» → «Enseña a alguien…».
+ */
+export const MAX_TEXTO_HABITO = 200; // CHECK de habitos.texto en la BD
+
 export function textoDeHabito(texto) {
-  const sin = texto.replace(/^hoy[,\s]+/i, '').trim();
-  return sin.charAt(0).toUpperCase() + sin.slice(1);
+  const sin = texto.replace(/^hoy[,\s]+/i, '').replace(/\s+hoy\b,?(?=\s)/gi, '').trim();
+  const t = sin.charAt(0).toUpperCase() + sin.slice(1);
+  if (t.length <= MAX_TEXTO_HABITO) return t;
+  // Con variables largas puede pasarse del máximo de la BD y no se podría guardar: se corta en una palabra.
+  const corte = t.slice(0, MAX_TEXTO_HABITO - 1);
+  return `${corte.slice(0, Math.max(corte.lastIndexOf(' '), MAX_TEXTO_HABITO / 2)).trimEnd()}…`;
 }
 
 /**
@@ -45,6 +54,42 @@ export function ofrecerAlta({ dia, reto, habitos, config }) {
   if (!dia || dia.opcion !== 'habito' || !dia.examen_en || !['si', 'a_medias'].includes(dia.cumplido)) return false;
   if (habitos.some((h) => h.reto_id === reto.id && h.estado !== 'retirado')) return false;
   return puedeAnadir(habitos, config);
+}
+
+// ───────────── Repaso de la noche ─────────────
+
+/**
+ * Los hábitos por los que se pregunta en el examen de la noche, de uno en uno: los que tienen casilla
+ * (en prueba, activos o en revisión) y aún no están marcados hoy. `marcas` son filas de habito_marcas.
+ */
+export const habitosPorRepasar = (habitos, marcas, hoy) =>
+  habitos.filter(tieneCasilla).filter((h) => !marcas.some((m) => m.habito_id === h.id && m.fecha === hoy));
+
+// ───────────── Los días del ciclo, de un vistazo ─────────────
+
+/**
+ * Los días de un ciclo, uno por uno, para pintarlos como una tira: [{ fecha, estado }].
+ *   ciclo   { inicio, dias } (camino_ciclos).
+ *   desde   primer día que cuenta (p. ej. el alta de un hábito creado a mitad de ciclo); null = todo el ciclo.
+ *   valor   función fecha → 'si' | 'medias' | 'no' | 'sin': qué pasó ese día ('sin' = nada apuntado).
+ * Estados: 'si' · 'medias' · 'no' (también un día pasado sin nada apuntado) · 'pendiente' (hoy, aún sin
+ * nada apuntado: no cuenta como fallo) ·
+ * 'fuera' (todavía no ha llegado, o es anterior a `desde`: no cuenta).
+ */
+export function diasDelCiclo({ ciclo, hoy, desde = null, valor }) {
+  if (!ciclo) return [];
+  return Array.from({ length: ciclo.dias }, (_, i) => {
+    const fecha = sumarDias(ciclo.inicio, i);
+    if (fecha > hoy || (desde && fecha < desde)) return { fecha, estado: 'fuera' };
+    const v = valor(fecha);
+    return { fecha, estado: v === 'sin' ? (fecha === hoy ? 'pendiente' : 'no') : v };
+  });
+}
+
+/** Cuántos días se cumplió (sí o a medias) de los que cuentan: { hechos, total }. */
+export function resumenDelCiclo(tira) {
+  const cuentan = tira.filter((d) => ['si', 'medias', 'no'].includes(d.estado));
+  return { hechos: cuentan.filter((d) => d.estado !== 'no').length, total: cuentan.length };
 }
 
 // ───────────── Marcas y avance ─────────────
@@ -121,4 +166,24 @@ export function decision(accion, hoy, texto) {
     case 'recuperar': return { estado: 'en_prueba', alta_en: hoy, estado_desde: hoy };
     default: throw new Error(`decisión desconocida: ${accion}`);
   }
+}
+
+// ───────────── La semana en curso, de un vistazo ─────────────
+
+/**
+ * Los siete días de la semana en curso (lunes a domingo), para la pestaña Camino: [{ fecha, estado }].
+ *   desde   primer día que cuenta (el alta de un hábito, el inicio del ciclo); null = todos.
+ *   valor   función fecha → 'si' | 'medias' | 'no' | 'sin' (la misma de diasDelCiclo).
+ * Solo tres estados que se enseñan: 'hecho' (sí o a medias) · 'no' · 'hoy' (hoy, aún sin nada apuntado).
+ * 'fuera' es un día que no cuenta (todavía no ha llegado, o es anterior a `desde`): se pinta vacío.
+ */
+export function semanaEnCurso({ hoy, desde = null, valor }) {
+  const lunes = inicioSemana(hoy);
+  return Array.from({ length: 7 }, (_, i) => {
+    const fecha = sumarDias(lunes, i);
+    if (fecha > hoy || (desde && fecha < desde)) return { fecha, estado: 'fuera' };
+    const v = valor(fecha);
+    if (v === 'si' || v === 'medias') return { fecha, estado: 'hecho' };
+    return { fecha, estado: v === 'sin' && fecha === hoy ? 'hoy' : 'no' };
+  });
 }

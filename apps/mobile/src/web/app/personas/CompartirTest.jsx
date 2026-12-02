@@ -4,8 +4,9 @@
 // el test con el enlace y acepta compartirlo, su ficha pasa a «verificada» (lo hace el servidor).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { invitacionDe } from '../../account/personas';
-import { enlaceInvitacion, mensajeInvitacion } from '../../lib/personas.js';
-import { INK, LINE, MUTED, NAVY, PAPER, FONT_BODY, FONT_SLAB, GOLD_REF } from '../../theme';
+import { enlaceInvitacion } from '../../lib/personas.js';
+import { useT, useLocalPath } from '../../i18n';
+import { INK, LINE, MUTED, NAVY, PAPER, FONT_BODY, FONT_SLAB, GOLD_REF } from '../tokens';
 
 // El enlace que se comparte es siempre el del sitio real, también al probar el portal en local:
 // quien lo recibe tiene que poder abrirlo. (VITE_SITE_URL solo para apuntarlo a otro dominio.)
@@ -14,10 +15,12 @@ const SITIO = (process.env.EXPO_PUBLIC_SITE_URL || 'https://virtuousleadership.c
 const boton = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48,
   fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, textDecoration: 'none', cursor: 'pointer',
-  color: NAVY, background: PAPER, border: `1.5px solid ${NAVY}`, borderRadius: 0, padding: '11px 16px',
+  color: NAVY, background: PAPER, border: `1.5px solid ${NAVY}`, borderRadius: 999, padding: '11px 16px',
 };
 
 export default function CompartirTest({ user, persona }) {
+  const { t } = useT(); const lp = useLocalPath(); const k = (x, v) => t('portal.entorno.compartir.' + x, v);
+  const mensajeInvitacion = (n, u) => k('mensaje', { nombre: n, url: u });
   const [estado, setEstado] = useState({ cargando: true });
   const [copiado, setCopiado] = useState(false);
 
@@ -38,31 +41,30 @@ export default function CompartirTest({ user, persona }) {
   const cabecera = (
     <>
       <div style={{ fontFamily: FONT_SLAB, fontSize: 22, fontWeight: 700, color: NAVY, lineHeight: 1.25 }}>
-        Comparte el test con {nombre} y verifica su temperamento
+        {k('titulo', { nombre })}
       </div>
       <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.5, color: INK, margin: '8px 0 14px' }}>
-        Esto es lo que tú ves de {nombre}. Solo {nombre} puede confirmarlo: envíale el enlace y, cuando haga
-        el test, su ficha se actualizará con su resultado.
+        {k('texto', { nombre })}
       </p>
     </>
   );
 
-  if (estado.cargando) return <div style={caja}>{cabecera}<p style={{ fontFamily: FONT_BODY, fontSize: 16, color: MUTED, margin: 0 }}>Preparando el enlace…</p></div>;
+  if (estado.cargando) return <div style={caja}>{cabecera}<p style={{ fontFamily: FONT_BODY, fontSize: 16, color: MUTED, margin: 0 }}>{k('preparando')}</p></div>;
   if (estado.error) {
     return (
       <div style={caja}>
         {cabecera}
-        <p role="alert" style={{ fontFamily: FONT_BODY, fontSize: 16, color: '#9C3A3A', margin: '0 0 10px' }}>No he podido preparar el enlace.</p>
-        <button type="button" onClick={cargar} style={boton}>Reintentar</button>
+        <p role="alert" style={{ fontFamily: FONT_BODY, fontSize: 16, color: '#9C3A3A', margin: '0 0 10px' }}>{k('error')}</p>
+        <button type="button" onClick={cargar} style={boton}>{k('reintentar')}</button>
       </div>
     );
   }
 
-  const url = (canal) => enlaceInvitacion(SITIO, estado.token, canal);
+  const url = (canal) => enlaceInvitacion(SITIO, estado.token, canal, lp('/tests/temperamento'));
   // Solo en desarrollo: el mismo enlace contra este servidor, para probar el lado del invitado.
-  const urlLocal = (process.env.NODE_ENV !== 'production') && window.location.origin !== SITIO ? enlaceInvitacion(window.location.origin, estado.token, 'enlace') : null;
+  const urlLocal = (process.env.NODE_ENV !== 'production') && window.location.origin !== SITIO ? enlaceInvitacion(window.location.origin, estado.token, 'enlace', lp('/tests/temperamento')) : null;
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(mensajeInvitacion(nombre, url('whatsapp')))}`;
-  const correo = `mailto:?subject=${encodeURIComponent('¿Cuál es tu temperamento?')}&body=${encodeURIComponent(mensajeInvitacion(nombre, url('email')))}`;
+  const correo = `mailto:?subject=${encodeURIComponent(k('asunto'))}&body=${encodeURIComponent(mensajeInvitacion(nombre, url('email')))}`;
   const puedeCompartir = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   async function copiar() {
@@ -81,19 +83,19 @@ export default function CompartirTest({ user, persona }) {
       {cabecera}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
         <a href={whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...boton, color: PAPER, background: NAVY }}>WhatsApp</a>
-        <a href={correo} style={boton}>Correo</a>
-        {puedeCompartir && <button type="button" onClick={compartir} style={boton}>Compartir…</button>}
-        <button type="button" onClick={copiar} style={{ ...boton, borderColor: copiado ? GOLD_REF : NAVY }}>{copiado ? 'Enlace copiado ✓' : 'Copiar enlace'}</button>
+        <a href={correo} style={boton}>{k('correo')}</a>
+        {puedeCompartir && <button type="button" onClick={compartir} style={boton}>{k('compartir')}</button>}
+        <button type="button" onClick={copiar} style={{ ...boton, borderColor: copiado ? GOLD_REF : NAVY }}>{copiado ? k('copiado') : k('copiar')}</button>
       </div>
-      <input readOnly value={url('enlace')} aria-label={`Enlace del test para ${nombre}`} onFocus={(e) => e.target.select()}
-             style={{ width: '100%', marginTop: 12, fontFamily: FONT_BODY, fontSize: 18, color: MUTED, background: '#fff', border: `1px solid ${LINE}`, borderRadius: 0, padding: '10px 12px' }} />
+      <input readOnly value={url('enlace')} aria-label={k('enlace_aria', { nombre })} onFocus={(e) => e.target.select()}
+             style={{ width: '100%', marginTop: 12, fontFamily: FONT_BODY, fontSize: 18, color: MUTED, background: '#fff', border: `1px solid ${LINE}`, borderRadius: 12, padding: '10px 12px' }} />
       {urlLocal && (
         <p style={{ fontFamily: FONT_BODY, fontSize: 16, color: MUTED, margin: '8px 0 0' }}>
-          Solo en desarrollo: <a href={urlLocal} style={{ color: NAVY }}>abrir el enlace en este servidor local</a>
+          {k('dev')} <a href={urlLocal} style={{ color: NAVY }}>{k('dev_enlace')}</a>
         </p>
       )}
       <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.45, color: MUTED, margin: '10px 0 0' }}>
-        {nombre} decide si comparte su resultado contigo. Solo verás su temperamento, nunca sus respuestas.
+        {k('decide', { nombre })}
       </p>
     </div>
   );

@@ -1,23 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
-import { LocalLink as Link } from '../i18n';
+import { LocalLink as Link, useT } from '../i18n';
 import {
   UMBRAL_VISTA, buscarLeccion, continuar, duracionCurso, formatoDuracion, progresoCurso, resumenGlobal, urlVimeo,
 } from './cursos.js';
 import { pasosDelUsuario, modulosCompletados } from './flujoModulo';
 import { useModuloProgreso } from './useModulo';
-import curso1Data from '../data/curso1.json';
-import curso2Data from '../data/curso2.json';
-import curso3Data from '../data/curso3.json';
-import curso4Data from '../data/curso4.json';
-import curso5Data from '../data/curso5.json';
-import curso6Data from '../data/curso6.json';
-import curso7Data from '../data/curso7.json';
-import { INK, LINE, MUTED, NAVY, PAPER, FONT_SLAB, FONT_BODY, GOLD_REF, GOLD_REF_DK, GOLD_REF_LT } from '../theme';
-import { barraFondo, botonContorno, botonPrimario, botonSobreClaro, eyebrow, heroFondo, parrafo, tarjeta, titulo } from '../app/estilos';
+// Los 7 cursos vienen de la base de datos, solo con su estructura (formacion/contenidoCursos.js).
+import { useIndiceCursos } from './contenidoCursos';
+import { INK, LINE, MUTED, NAVY, PAPER, FONT_SLAB, FONT_BODY, GOLD_REF, GOLD_REF_DK, GOLD_REF_LT, barraFondo, botonContorno, botonPrimario, botonSobreClaro, eyebrow, heroFondo, parrafo, tarjeta, titulo } from '../app/tokens';
 import { IconoCheck, IconoChevron, IconoFlecha, IconoPlay } from '../app/Iconos';
 import { useCatalogo, useProgreso } from './useFormacion';
 import PlanPersonal from './PlanPersonal';
+import { useCursosBloqueados, CursoBloqueadoCard } from './cursosBloqueados';
+import { useLlaves } from '../account/useLlaves';
+import { esColaborador } from '../app/colaboradores/acceso';
+import InvitacionColaborar from '../app/colaborar/InvitacionColaborar';
 
 
 import img01 from '../assets/formacion/escultura-01-atleta.webp';
@@ -54,12 +52,13 @@ function progresoModuloCards(pasos, completados) {
 }
 
 function Anillo({ valor, tam = 84 }) {
+  const { t } = useT();
   const r = (tam - 10) / 2;
   const c = 2 * Math.PI * r;
   const sw = tam < 60 ? 3.5 : 5;
   const fs = tam < 60 ? 12 : 22;
   return (
-    <svg width={tam} height={tam} viewBox={`0 0 ${tam} ${tam}`} role="img" aria-label={`${valor} % completado`}>
+    <svg width={tam} height={tam} viewBox={`0 0 ${tam} ${tam}`} role="img" aria-label={t('portal.formacion.completado_pct', { n: valor })}>
       <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke="rgba(27,42,74,0.10)" strokeWidth={sw} />
       <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke={GOLD_REF_DK} strokeWidth={sw} strokeLinecap="round"
               strokeDasharray={`${(c * valor) / 100} ${c}`} transform={`rotate(-90 ${tam / 2} ${tam / 2})`} style={{ transition: 'stroke-dasharray 600ms ease' }} />
@@ -110,6 +109,7 @@ export function Reproductor({ leccion, onProgreso }) {
 }
 
 function VistaLeccion({ cursos, encontrada, progreso, volver, ir }) {
+  const { t } = useT();
   const { curso, leccion } = encontrada;
   const vista = Boolean(progreso.vistas[leccion.id]);
   useEffect(() => { progreso.abrir(leccion.id); }, [leccion.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -129,23 +129,23 @@ function VistaLeccion({ cursos, encontrada, progreso, volver, ir }) {
   return (
     <div className="vl-leccion" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <style>{`@media (min-width: 1100px) { .vl-leccion { display: grid !important; grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); gap: 24px !important; align-items: start; } .vl-leccion > button { grid-column: 1 / -1; } }`}</style>
-      <button type="button" onClick={volver} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: NAVY, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600 }}>← Formación</button>
+      <button type="button" onClick={volver} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: NAVY, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600 }}>{t('portal.formacion.volver')}</button>
       <Reproductor leccion={leccion} onProgreso={(f) => { if (f >= UMBRAL_VISTA) progreso.marcarVista(leccion.id); }} />
       <section style={tarjeta}>
-        <div style={eyebrow}>Curso {curso.numero} · {curso.titulo}</div>
+        <div style={eyebrow}>{t('portal.formacion.curso_n', { n: curso.numero })} · {curso.titulo}</div>
         <h1 style={{ ...titulo(28), margin: '10px 0 6px' }}>{leccion.titulo}</h1>
         <p style={{ ...parrafo, fontSize: 14 }}>{formatoDuracion(leccion.duracion)}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
           {anterior && (
-            <button type="button" onClick={() => ir(anterior.id)} style={botonSobreClaro}>← Anterior</button>
+            <button type="button" onClick={() => ir(anterior.id)} style={botonSobreClaro}>{t('portal.formacion.anterior')}</button>
           )}
           {siguiente ? (
             <button type="button" onClick={avanzar} style={botonPrimario}>
-              {vista ? 'Siguiente módulo' : 'Marcar como vista y seguir'} <IconoFlecha width={18} height={18} />
+              {vista ? t('portal.formacion.siguiente_modulo') : t('portal.formacion.marcar_y_seguir')} <IconoFlecha width={18} height={18} />
             </button>
           ) : (
             <button type="button" onClick={() => { if (!vista) progreso.marcarVista(leccion.id); }} style={vista ? botonContorno : botonPrimario}>
-              {vista ? 'Completada ✓' : 'Marcar como vista'}
+              {vista ? t('portal.formacion.completada') : t('portal.formacion.marcar_vista')}
             </button>
           )}
         </div>
@@ -155,22 +155,23 @@ function VistaLeccion({ cursos, encontrada, progreso, volver, ir }) {
 }
 
 function VistaCurso({ curso, progreso, volver, irALeccion }) {
+  const { t } = useT();
   const p = progresoCurso(curso, progreso.vistas);
   const sig = curso.lecciones.find((l) => !progreso.vistas[l.id]) ?? curso.lecciones[0];
 
   return (
     <div style={{ maxWidth: 680, margin: '0 auto' }}>
-      <button type="button" onClick={volver} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: NAVY, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, marginBottom: 14 }}>← Formación</button>
-      <div style={eyebrow}>Curso {curso.numero}</div>
+      <button type="button" onClick={volver} style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: NAVY, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, marginBottom: 14 }}>{t('portal.formacion.volver')}</button>
+      <div style={eyebrow}>{t('portal.formacion.curso_n', { n: curso.numero })}</div>
       <h1 style={{ ...titulo(30), margin: '8px 0 6px' }}>{curso.titulo}</h1>
-      <p style={{ ...parrafo, marginBottom: 20 }}>{curso.lecciones.length} módulos · {formatoDuracion(duracionCurso(curso))}</p>
+      <p style={{ ...parrafo, marginBottom: 20 }}>{t('portal.formacion.modulos_n', { n: curso.lecciones.length })} · {formatoDuracion(duracionCurso(curso))}</p>
 
-      <section style={{ ...tarjeta, display: 'flex', alignItems: 'center', gap: 18, marginBottom: 18 }} aria-label="Progreso">
+      <section style={{ ...tarjeta, display: 'flex', alignItems: 'center', gap: 18, marginBottom: 18 }} aria-label={t('portal.formacion.tu_progreso')}>
         <Anillo valor={p.porcentaje} />
         <div>
-          <div style={{ fontFamily: FONT_SLAB, fontSize: 20, fontWeight: 700, color: NAVY }}>{p.hechas} de {p.total} vistas</div>
+          <div style={{ fontFamily: FONT_SLAB, fontSize: 20, fontWeight: 700, color: NAVY }}>{t('portal.formacion.vistas_de', { hechas: p.hechas, total: p.total })}</div>
           <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: MUTED, marginTop: 2 }}>
-            {p.completo ? 'Curso completado' : 'En progreso'}
+            {p.completo ? t('portal.formacion.curso_completado') : t('portal.formacion.en_progreso')}
           </div>
         </div>
       </section>
@@ -178,7 +179,7 @@ function VistaCurso({ curso, progreso, volver, irALeccion }) {
       {sig && (
         <section style={{ background: heroFondo, color: PAPER, borderRadius: 0, padding: 18, marginBottom: 18, boxShadow: '0 8px 24px rgba(15,29,56,0.22)' }}>
           <div style={{ ...eyebrow, color: GOLD_REF_LT, marginBottom: 8 }}>
-            {p.hechas > 0 ? 'Continúa donde lo dejaste' : 'Empieza aquí'}
+            {p.hechas > 0 ? t('portal.formacion.cta.continua') : t('portal.formacion.empieza_aqui')}
           </div>
           <button type="button" onClick={() => irALeccion(sig.id)} style={{
             all: 'unset', boxSizing: 'border-box', width: '100%', cursor: 'pointer',
@@ -240,6 +241,7 @@ function Portada({ src, alt = '', alto = 260, pos = 'center', brillo = false, es
 }
 
 function CursoCard({ curso, vistas, portadas, brillo, posiciones, escalas, noBrillo, brilloMap }) {
+  const { t } = useT();
   const p = progresoCurso(curso, vistas);
   const imgs = portadas || PORTADAS;
   const img = imgs[curso.numero] ?? img01;
@@ -262,31 +264,57 @@ function CursoCard({ curso, vistas, portadas, brillo, posiciones, escalas, noBri
             </span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: FONT_SLAB, fontSize: 19, fontWeight: 700, color: NAVY, lineHeight: 1.2 }}>{curso.titulo}</div>
-              <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: MUTED, marginTop: 3 }}>{curso.lecciones.length} módulos · {formatoDuracion(duracionCurso(curso))}</div>
+              <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: MUTED, marginTop: 3 }}>{t('portal.formacion.modulos_n', { n: curso.lecciones.length })} · {formatoDuracion(duracionCurso(curso))}</div>
             </div>
             <IconoFlecha style={{ color: MUTED, flex: '0 0 24px' }} />
           </div>
           <div style={{ ...barraFondo, marginTop: 14 }} aria-hidden><div style={{ width: `${p.porcentaje}%`, height: '100%', background: GOLD_REF_DK, borderRadius: 0, transition: 'width 500ms ease' }} /></div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: MUTED, marginTop: 6 }}>{p.hechas} de {p.total} vistas</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: MUTED, marginTop: 6 }}>{t('portal.formacion.vistas_de', { hechas: p.hechas, total: p.total })}</div>
         </div>
       </Link>
     </section>
   );
 }
 
-const CURSO_TITULOS = {
-  1: 'Del temperamento al carácter', 2: 'Practicando la Magnanimidad', 3: 'Practicar la humildad',
-  4: 'Practicar las 4 virtudes fundamentales', 5: 'Corazón, intelecto y voluntad',
-  6: 'Descubre tu misión', 7: 'La educación del corazón',
-};
+// Títulos de los 7 cursos en el idioma del portal (i18n portal.formacion.cursos).
+const tituloCurso = (t, n) => t(`portal.formacion.cursos.${n}`);
 
-function CtaFormacion({ prog, cursoNum = 1, todosCompletos = false, ultimoCompletoNum = 0, siguienteCursoNum = 0 }) {
+function CtaFormacion({ prog, cursoNum = 1, todosCompletos = false, ultimoCompletoNum = 0, siguienteCursoNum = 0, soloSueltos = false, cursosHechos = 0, sinCursos = false, camino = null }) {
+  const { t } = useT();
+  // Sin ningún curso comprado (solo la app): a ver la introducción del primero.
+  if (sinCursos) {
+    return (
+      <Link to="/app/formacion/curso-1" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, minWidth: 0 }}>
+        <section style={{ background: heroFondo, borderRadius: 0, padding: '28px 24px 26px', display: 'flex', flexDirection: 'column', gap: 12, height: '100%', boxSizing: 'border-box', justifyContent: 'center' }}>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: GOLD_REF_LT }}>{t('portal.formacion.eyebrow')}</div>
+          <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>{t('portal.formacion.cta.descubre_titulo')}</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 16, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>{t('portal.formacion.cta.descubre_texto')}</div>
+        {camino && <CaminoCursos hechos={camino} abajo />}
+        </section>
+      </Link>
+    );
+  }
+  // Con cursos sueltos, haber terminado los suyos NO es haber completado la formación: se dice cuántos de 7.
+  if (todosCompletos && soloSueltos) {
+    const faltan = 7 - cursosHechos;
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, minWidth: 0 }}>
+        <section style={{ background: heroFondo, borderRadius: 0, padding: '28px 24px 26px', display: 'flex', flexDirection: 'column', gap: 12, height: '100%', boxSizing: 'border-box', justifyContent: 'center' }}>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: GOLD_REF_LT }}>{t('portal.formacion.cta.tu_formacion')}</div>
+          <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>{t('portal.formacion.cta.completados_de', { n: cursosHechos })}</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 16, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>{faltan === 1 ? t('portal.formacion.cta.falta_uno') : t('portal.formacion.cta.faltan', { n: faltan })} {t('portal.formacion.cta.entra_cualquiera')}</div>
+        {camino && <CaminoCursos hechos={camino} abajo />}
+        </section>
+      </div>
+    );
+  }
   if (todosCompletos) {
     return (
       <div style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, minWidth: 0 }}>
         <section style={{ background: heroFondo, borderRadius: 0, padding: '28px 24px 26px', display: 'flex', flexDirection: 'column', gap: 12, height: '100%', boxSizing: 'border-box', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>Formación completada</div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>Has completado los 7 cursos. Repasa cualquiera cuando quieras.</div>
+          <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>{t('portal.formacion.cta.completada')}</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>{soloSueltos ? t('portal.formacion.cta.completada_sueltos') : t('portal.formacion.cta.completada_todos')}</div>
+        {camino && <CaminoCursos hechos={camino} abajo />}
         </section>
       </div>
     );
@@ -296,11 +324,12 @@ function CtaFormacion({ prog, cursoNum = 1, todosCompletos = false, ultimoComple
     return (
       <Link to={`/app/formacion/curso-${siguienteCursoNum || cursoNum}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, minWidth: 0 }}>
         <section style={{ background: heroFondo, borderRadius: 0, padding: '28px 24px 26px', display: 'flex', flexDirection: 'column', gap: 12, height: '100%', boxSizing: 'border-box', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: GOLD_REF_LT }}>Curso {ultimoCompletoNum}</div>
-          <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>Curso {ultimoCompletoNum} completado</div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>Has completado el Curso {ultimoCompletoNum}. Continúa con el siguiente curso de la formación.</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: GOLD_REF_LT }}>{t('portal.formacion.curso_n', { n: ultimoCompletoNum })}</div>
+          <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>{t('portal.formacion.cta.curso_completado', { n: ultimoCompletoNum })}</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>{t('portal.formacion.cta.curso_completado_texto', { n: ultimoCompletoNum })}</div>
+        {camino && <CaminoCursos hechos={camino} abajo />}
           <span style={{ alignSelf: 'flex-start', marginTop: 4, fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: PAPER, background: GOLD_REF, padding: '16px 28px', borderRadius: 0, display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            Siguiente curso →
+            {t('portal.formacion.cta.siguiente_curso')} →
           </span>
         </section>
       </Link>
@@ -308,23 +337,20 @@ function CtaFormacion({ prog, cursoNum = 1, todosCompletos = false, ultimoComple
   }
 
   const empezado = prog.hechos > 0;
-  const ctaTitulo = empezado ? 'Continúa donde lo dejaste' : 'Comienza tu formación';
+  const ctaTitulo = empezado ? t('portal.formacion.cta.continua') : t('portal.formacion.cta.comienza');
   const ctaTexto = empezado
-    ? `Llevas ${prog.hechos} de ${prog.total} módulos completados. Sigue avanzando.`
-    : 'Descubre tu temperamento, trabaja tus virtudes y construye tu carácter.';
-  const ctaBoton = empezado ? 'Continuar' : 'Empezar ahora';
+    ? t('portal.formacion.cta.llevas', { hechos: prog.hechos, total: prog.total })
+    : t('portal.formacion.cta.comienza_texto');
+  const ctaBoton = empezado ? t('portal.formacion.cta.continuar') : t('portal.formacion.cta.empezar');
 
   return (
     <Link to={`/app/formacion/curso-${cursoNum}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, minWidth: 0 }}>
       <section style={{ background: heroFondo, borderRadius: 0, padding: '28px 24px 26px', display: 'flex', flexDirection: 'column', gap: 12, height: '100%', boxSizing: 'border-box', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: GOLD_REF_LT }}>Curso {cursoNum}</div>
+        <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: GOLD_REF_LT }}>{t('portal.formacion.curso_n', { n: cursoNum })}</div>
         <div style={{ fontFamily: FONT_SLAB, fontSize: 26, fontWeight: 600, color: PAPER, lineHeight: 1.22 }}>{ctaTitulo}</div>
         <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: 'rgba(255,255,255,0.80)', lineHeight: 1.5 }}>{ctaTexto}</div>
-        {empezado && (
-          <div style={{ background: 'rgba(255,255,255,0.15)', borderRadius: 0, height: 6, marginTop: 2 }}>
-            <div style={{ width: `${prog.porcentaje}%`, height: '100%', background: GOLD_REF, borderRadius: 0, transition: 'width 500ms ease' }} />
-          </div>
-        )}
+        {/* La barra del curso se quitó (Álvaro, 30-nov): el progreso lo dan las bolitas de los 7 cursos. */}
+        {camino && <CaminoCursos hechos={camino} abajo />}
         <span style={{ alignSelf: 'flex-start', marginTop: 4, fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: PAPER, background: GOLD_REF, padding: '16px 28px', borderRadius: 0, display: 'inline-flex', alignItems: 'center', gap: 9 }}>
           {ctaBoton} →
         </span>
@@ -333,7 +359,43 @@ function CtaFormacion({ prog, cursoNum = 1, todosCompletos = false, ultimoComple
   );
 }
 
-function ModuloCursoCard({ cursoNum, titulo, completados, jsonData, portadas, brillo, posiciones, escalas }) {
+/**
+ * El camino de la formación (Álvaro, 26/27-nov): una bolita por curso unidas por una línea. Los cursos hechos, bolita
+ * llena y línea entera; los que faltan, bolita vacía y línea apagada, para que se vea lo que queda. Para TODAS las
+ * cuentas (transversal). hechos: [true, true, false, …] (los 7 cursos).
+ *   · abajo: debajo del botón de la tarjeta azul («Empezar ahora» / «Continuar»).
+ *   · claro: sobre la tarjeta blanca del progreso («N de M módulos»).
+ */
+// Vuelve (Álvaro, 30-nov tarde): encima del botón de la tarjeta azul (al final si la variante no tiene botón), en todas sus variantes y en los 4 idiomas.
+function CaminoCursos({ hechos, abajo = false, claro = false }) {
+  const { t } = useT();
+  const n = hechos.filter(Boolean).length;
+  const vacia = claro ? 'rgba(27,42,74,0.28)' : 'rgba(255,255,255,0.45)';
+  const numVacia = claro ? MUTED : 'rgba(255,255,255,0.75)';
+  const linea = claro ? '2px dashed rgba(27,42,74,0.18)' : '2px dashed rgba(255,255,255,0.35)';
+  return (
+    <div role="img" aria-label={t('portal.formacion.cta.completados_de', { n })} style={{ display: 'flex', alignItems: 'center', margin: abajo ? '10px 0 0' : 0, width: '100%' }}>
+      {hechos.map((hecho, i) => (
+        <div key={i} style={{ display: 'flex', alignItems: 'center', flex: i === hechos.length - 1 ? '0 0 auto' : '1 1 0', minWidth: 0 }}>
+          <span title={t('portal.formacion.curso_n', { n: i + 1 })} style={{
+            flex: '0 0 auto', width: 22, height: 22, borderRadius: '50%', boxSizing: 'border-box', display: 'grid', placeItems: 'center',
+            background: hecho ? GOLD_REF : 'transparent', border: `2px solid ${hecho ? GOLD_REF : vacia}`,
+            color: hecho ? (claro ? '#fff' : NAVY) : numVacia, fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700,
+          }}>{i + 1}</span>
+          {i < hechos.length - 1 && (
+            <span aria-hidden style={{ flex: 1, height: 0, margin: '0 4px', borderTop: hecho && hechos[i + 1] ? `2px solid ${GOLD_REF}` : linea }} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ModuloCursoCard({ cursoNum, titulo, completados, jsonData, portadas, brillo, posiciones, escalas, bloqueo }) {
+  const { t } = useT();
+  if (bloqueo?.motivo) {
+    return <CursoBloqueadoCard cursoNum={cursoNum} titulo={titulo} img={(portadas || PORTADAS)[cursoNum] ?? img01} pos={(posiciones || PORTADA_POS)[cursoNum]} estado={bloqueo} />;
+  }
   const pasos = pasosDelUsuario(jsonData, null);
   const prog = progresoModuloCards(pasos, completados);
   const imgs = portadas || PORTADAS;
@@ -361,7 +423,7 @@ function ModuloCursoCard({ cursoNum, titulo, completados, jsonData, portadas, br
             </span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: FONT_SLAB, fontSize: 19, fontWeight: 700, color: NAVY, lineHeight: 1.2 }}>{titulo}</div>
-              <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: MUTED, marginTop: 3 }}>{prog.hechos} de {prog.total} módulos</div>
+              <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: MUTED, marginTop: 3 }}>{t('portal.formacion.modulos_de', { hechos: prog.hechos, total: prog.total })}</div>
             </div>
             <IconoFlecha style={{ color: MUTED, flex: '0 0 24px' }} />
           </div>
@@ -373,6 +435,7 @@ function ModuloCursoCard({ cursoNum, titulo, completados, jsonData, portadas, br
 }
 
 function Listado({ cursos: todosLosCursos, progreso, userId, abrirPlan }) {
+  const { t } = useT();
   const cursos = todosLosCursos.filter((c) => c.numero !== 1 && c.numero !== 2 && c.numero !== 3 && c.numero !== 4 && c.numero !== 5 && c.numero !== 6 && c.numero !== 7);
 
   const c1Hook = useModuloProgreso(userId, 'curso1', 1);
@@ -383,6 +446,9 @@ function Listado({ cursos: todosLosCursos, progreso, userId, abrirPlan }) {
   const c6Hook = useModuloProgreso(userId, 'curso6', 6);
   const c7Hook = useModuloProgreso(userId, 'curso7', 7);
 
+  // Estructura de los 7 cursos (la de la base de datos; vacía mientras carga).
+  const { cursos: indice } = useIndiceCursos();
+  const [curso1Data, curso2Data, curso3Data, curso4Data, curso5Data, curso6Data, curso7Data] = indice;
   const c1Pasos = pasosDelUsuario(curso1Data, null);
   const c2Pasos = pasosDelUsuario(curso2Data, null);
   const c3Pasos = pasosDelUsuario(curso3Data, null);
@@ -407,13 +473,23 @@ function Listado({ cursos: todosLosCursos, progreso, userId, abrirPlan }) {
     { num: 6, prog: c6Prog, hook: c6Hook, data: curso6Data },
     { num: 7, prog: c7Prog, hook: c7Hook, data: curso7Data },
   ];
-  const activoCurso = allProgs.find(c => !c.prog.completo) ?? allProgs[0];
-  const ultimoCompleto = [...allProgs].reverse().find(c => c.prog.completo);
-  const todosCompletos = allProgs.every(c => c.prog.completo);
+  // Cursos que la cuenta no puede abrir (no comprados, o aún cerrados por el calendario de su
+  // organización): se pintan bloqueados y no cuentan para el progreso ni para «Continúa con…».
+  const { bloqueado, estado: bloqueo } = useCursosBloqueados();
+  // «¿Te gustaría colaborar con nosotros?» (Álvaro, 30-nov): debajo de los cursos, para quien aún no es colaborador.
+  const { productos, listo: llavesListas } = useLlaves(userId);
+  const verColabora = llavesListas && Array.isArray(productos) && !esColaborador(productos);
+  const progsAbiertos = allProgs.filter(c => !bloqueado(c.num));
+  const abiertos = progsAbiertos.length ? progsAbiertos : allProgs;
+  // Solo la app, sin ningún curso: no hay «continúa con…», hay «descubre los cursos».
+  const sinCursos = progsAbiertos.length === 0 && allProgs.every((c) => bloqueado(c.num) && bloqueo(c.num)?.motivo === 'compra');
+  const activoCurso = abiertos.find(c => !c.prog.completo) ?? abiertos[0];
+  const ultimoCompleto = [...abiertos].reverse().find(c => c.prog.completo);
+  const todosCompletos = abiertos.every(c => c.prog.completo);
 
   const resumenCursos = resumenGlobal(cursos, progreso.vistas);
-  const totalLecciones = resumenCursos.total + c1Prog.total + c2Prog.total + c3Prog.total + c4Prog.total + c5Prog.total + c6Prog.total + c7Prog.total;
-  const hechasLecciones = resumenCursos.hechas + c1Prog.hechos + c2Prog.hechos + c3Prog.hechos + c4Prog.hechos + c5Prog.hechos + c6Prog.hechos + c7Prog.hechos;
+  const totalLecciones = resumenCursos.total + abiertos.reduce((n, c) => n + c.prog.total, 0);
+  const hechasLecciones = resumenCursos.hechas + abiertos.reduce((n, c) => n + c.prog.hechos, 0);
   const porcentaje = totalLecciones ? Math.round((hechasLecciones / totalLecciones) * 100) : 0;
 
   return (
@@ -427,51 +503,61 @@ function Listado({ cursos: todosLosCursos, progreso, userId, abrirPlan }) {
         @media (prefers-reduced-motion: reduce) { .vl-curso-card, .vl-curso-card:hover { transition: none; transform: none; } }
       `}</style>
       <div className="vl-ancho">
-        <div style={eyebrow}>Formación</div>
-        <h1 style={{ ...titulo(32), margin: '8px 0 4px' }}>Liderazgo virtuoso</h1>
-        <p style={{ ...parrafo, color: MUTED }}>Conócete, crece y lidera desde tus virtudes.</p>
+        <div style={eyebrow}>{t('portal.formacion.eyebrow')}</div>
+        <h1 style={{ ...titulo(32), margin: '8px 0 4px' }}>{t('portal.formacion.titulo')}</h1>
+        <p style={{ ...parrafo, color: MUTED }}>{t('portal.formacion.subtitulo')}</p>
       </div>
 
-      <section className="vl-ancho" style={{ ...tarjeta }} aria-label="Tu progreso">
+      <section className="vl-ancho" style={{ ...tarjeta }} aria-label={t('portal.formacion.tu_progreso')}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
             <Anillo valor={porcentaje} />
             <div>
-              <div style={{ fontFamily: FONT_SLAB, fontSize: 24, fontWeight: 700, color: NAVY, lineHeight: 1.15 }}>{hechasLecciones} de {totalLecciones} módulos</div>
+              <div style={{ fontFamily: FONT_SLAB, fontSize: 24, fontWeight: 700, color: NAVY, lineHeight: 1.15 }}>{t('portal.formacion.modulos_de', { hechos: hechasLecciones, total: totalLecciones })}</div>
             </div>
           </div>
-          <button type="button" onClick={abrirPlan} style={{
-            fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600,
-            color: GOLD_REF_DK, background: 'none',
-            border: `1.5px solid ${GOLD_REF}`, borderRadius: 0,
-            padding: '10px 20px', cursor: 'pointer',
-            whiteSpace: 'nowrap', letterSpacing: '0.02em',
-            transition: 'border-color 200ms ease, color 200ms ease',
-          }}>
-            Plan de crecimiento personal
-          </button>
+          {/* «Tus cuadernos» (los ejercicios de cada curso) y el «Plan de crecimiento personal» (los tests en los que te
+              examinas; formacion/planCrecimiento.js). */}
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            {[['cuadernos', t('portal.formacion.cuadernos')], ['crecimiento', t('portal.formacion.plan_crecimiento')]].map(([modo, texto]) => (
+              <button key={modo} type="button" onClick={() => abrirPlan(modo)} style={{
+                fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600,
+                color: GOLD_REF_DK, background: 'none',
+                border: `1.5px solid ${GOLD_REF}`, borderRadius: 0,
+                padding: '10px 20px', cursor: 'pointer',
+                whiteSpace: 'nowrap', letterSpacing: '0.02em',
+                transition: 'border-color 200ms ease, color 200ms ease',
+              }}>
+                {texto}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       <div className="vl-ancho" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }}>
-        <CtaFormacion prog={activoCurso.prog} cursoNum={activoCurso.num} todosCompletos={todosCompletos} ultimoCompletoNum={ultimoCompleto ? ultimoCompleto.num : 0} siguienteCursoNum={activoCurso.num} />
-        <ModuloCursoCard cursoNum={1} titulo={CURSO_TITULOS[1]} completados={c1Hook.completados} jsonData={curso1Data}
-          portadas={PORTADAS_B} brillo posiciones={PORTADA_POS_B} escalas={PORTADA_ESCALA_B} />
+        <CtaFormacion prog={activoCurso.prog} cursoNum={activoCurso.num} todosCompletos={todosCompletos} ultimoCompletoNum={ultimoCompleto ? ultimoCompleto.num : 0} siguienteCursoNum={activoCurso.num} soloSueltos={abiertos.length < allProgs.length || sinCursos} cursosHechos={progsAbiertos.filter((c) => c.prog.completo).length} sinCursos={sinCursos} camino={allProgs.map((c) => c.prog.completo)} />
+        <ModuloCursoCard cursoNum={1} titulo={tituloCurso(t, 1)} completados={c1Hook.completados} jsonData={curso1Data}
+          portadas={PORTADAS_B} brillo posiciones={PORTADA_POS_B} escalas={PORTADA_ESCALA_B} bloqueo={bloqueo(1)} />
       </div>
       {allProgs.filter(c => c.num !== 1).map(c => (
-        <ModuloCursoCard key={c.num} cursoNum={c.num} titulo={CURSO_TITULOS[c.num]} completados={c.hook.completados} jsonData={c.data}
-          portadas={PORTADAS_B} brillo posiciones={PORTADA_POS_B} escalas={PORTADA_ESCALA_B} />
+        <ModuloCursoCard key={c.num} cursoNum={c.num} titulo={tituloCurso(t, c.num)} completados={c.hook.completados} jsonData={c.data}
+          portadas={PORTADAS_B} brillo posiciones={PORTADA_POS_B} escalas={PORTADA_ESCALA_B} bloqueo={bloqueo(c.num)} />
       ))}
       {cursos.map((c) => (
         <CursoCard key={`b-${c.id}`} curso={c} vistas={progreso.vistas}
                    portadas={PORTADAS_B} brillo posiciones={PORTADA_POS_B} escalas={PORTADA_ESCALA_B} noBrillo={PORTADA_NOBRILLO_B} brilloMap={PORTADA_BRILLO_B} />
       ))}
 
+      {/* «¿Te gustaría colaborar con nosotros?» debajo de los cursos (Álvaro, 30-nov tarde). */}
+      {verColabora && <InvitacionColaborar />}
+
     </div>
   );
 }
 
 export default function Formacion() {
+  const { t } = useT();
   const { user } = useOutletContext();
   const cat = useCatalogo();
   const progreso = useProgreso(user.id);
@@ -481,24 +567,25 @@ export default function Formacion() {
   const verPlan = params.get('plan');
   const abrirLeccion = (id) => setParams({ leccion: id });
   const abrirCurso = (id) => setParams({ curso: id });
-  const abrirPlan = () => setParams({ plan: '1' });
+  // ?plan=cuadernos → «Tus cuadernos»; ?plan=crecimiento → «Plan de crecimiento personal» (?plan=1, enlaces viejos: cuadernos).
+  const abrirPlan = (modo = 'cuadernos') => setParams({ plan: modo });
   const volver = () => setParams({});
   const volverACurso = (cursoId) => setParams({ curso: cursoId });
 
   if (cat.cargando) {
-    return <section style={tarjeta}><div style={eyebrow}>Formación</div><p style={{ ...parrafo, marginTop: 10 }}>Cargando tu formación…</p></section>;
+    return <section style={tarjeta}><div style={eyebrow}>{t('portal.formacion.eyebrow')}</div><p style={{ ...parrafo, marginTop: 10 }}>{t('portal.formacion.cargando')}</p></section>;
   }
   if (cat.error) {
     return (
       <section style={tarjeta}>
-        <div style={eyebrow}>Formación</div>
-        <h1 style={{ ...titulo(26), margin: '10px 0 8px' }}>No he podido cargar la formación</h1>
-        <p style={{ ...parrafo, marginBottom: 16 }}>Inténtalo de nuevo en unos minutos.{cat.error?.detalle ? ` [${cat.error.detalle}]` : ''}</p>
-        <button type="button" style={botonSobreClaro} onClick={cat.reintentar}>Reintentar</button>
+        <div style={eyebrow}>{t('portal.formacion.eyebrow')}</div>
+        <h1 style={{ ...titulo(26), margin: '10px 0 8px' }}>{t('portal.formacion.error_titulo')}</h1>
+        <p style={{ ...parrafo, marginBottom: 16 }}>{t('portal.formacion.error_texto')}{cat.error?.detalle ? ` [${cat.error.detalle}]` : ''}</p>
+        <button type="button" style={botonSobreClaro} onClick={cat.reintentar}>{t('portal.formacion.reintentar')}</button>
       </section>
     );
   }
-  if (verPlan) return <PlanPersonal userId={user.id} onVolver={volver} />;
+  if (verPlan) return <PlanPersonal key={verPlan} userId={user.id} onVolver={volver} modo={verPlan === 'crecimiento' ? 'crecimiento' : 'cuadernos'} />;
   const encontrada = idLeccion ? buscarLeccion(cat.cursos, idLeccion) : null;
   if (encontrada) return <VistaLeccion cursos={cat.cursos} encontrada={encontrada} progreso={progreso} volver={() => volverACurso(encontrada.curso.id)} ir={abrirLeccion} />;
   if (idCurso) {

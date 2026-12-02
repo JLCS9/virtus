@@ -1,0 +1,33 @@
+// PROPIO DE LA APP: texts for what only exists in the app (full-screen evening examination).
+export default {
+  app: {
+    examen: {
+      eyebrow: 'Evening examination',
+      cerrar: 'Close',
+      empezar_titulo: 'It is time for your examination',
+      empezar: 'Start',
+      seguir_titulo: 'Your examination is half done',
+      seguir: 'Continue',
+      tu_desafio: "Today's challenge",
+      logrado_pregunta: 'Did you meet your challenge?',
+      logrado: { si: 'Yes, I did', a_medias: 'Partly', no: "No, I didn't" },
+      habito_progreso: 'Habit {n} of {total}',
+      habito_pregunta: 'Did you keep it today?',
+      habito_si: 'Yes',
+      habito_no: 'Not today',
+      contemplacion_titulo: 'Contemplate your day',
+      contemplacion_ayuda: 'Calmly go over what you have lived today. Write whatever you like: what you saw, what you learned, what you want to improve.',
+      contemplacion_placeholder: 'Write here…',
+      contemplacion_label: 'Contemplation and reflection',
+      gratitud_titulo: 'Give thanks',
+      gratitud_ayuda: 'Pause for a moment. What are you grateful for today? Write it down if you like.',
+      gratitud_placeholder: 'Today I am grateful for…',
+      gratitud_label: 'Gratitude',
+      continuar: 'Continue',
+      terminar: 'Finish the examination',
+      guardando: 'Saving…',
+      final_titulo: 'Day closed',
+      listo: 'Done',
+    },
+  },
+};

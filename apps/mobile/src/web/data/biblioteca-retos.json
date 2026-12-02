@@ -1,0 +1,4338 @@
+{
+ "version": "2.0.0",
+ "fecha": "2026-11-23",
+ "idioma": "es",
+ "descripcion": "Biblioteca de retos de Virtus. Sustituye por completo a la biblioteca anterior (40 retos por temperamento).",
+ "virtudes": [
+  {
+   "codigo": "PRU",
+   "id": "prudencia",
+   "nombre": "Prudencia",
+   "aspectos": [
+    "decision",
+    "deliberacion"
+   ]
+  },
+  {
+   "codigo": "FOR",
+   "id": "fortaleza",
+   "nombre": "Fortaleza",
+   "aspectos": [
+    "audacia",
+    "resistencia"
+   ]
+  },
+  {
+   "codigo": "DOM",
+   "id": "dominio",
+   "nombre": "Dominio de sí",
+   "aspectos": [
+    "estimulo",
+    "sometimiento"
+   ]
+  },
+  {
+   "codigo": "JUS",
+   "id": "justicia",
+   "nombre": "Justicia",
+   "aspectos": [
+    "bien_comun",
+    "comunion"
+   ]
+  },
+  {
+   "codigo": "MAG",
+   "id": "magnanimidad",
+   "nombre": "Magnanimidad",
+   "aspectos": [
+    "accion",
+    "contemplacion"
+   ]
+  },
+  {
+   "codigo": "HUM",
+   "id": "humildad",
+   "nombre": "Humildad",
+   "aspectos": [
+    "conocimiento_de_si",
+    "servir"
+   ]
+  }
+ ],
+ "temperamentos": [
+  {
+   "codigo": "COL",
+   "id": "colerico",
+   "nombre": "Colérico"
+  },
+  {
+   "codigo": "MEL",
+   "id": "melancolico",
+   "nombre": "Melancólico"
+  },
+  {
+   "codigo": "SAN",
+   "id": "sanguineo",
+   "nombre": "Sanguíneo"
+  },
+  {
+   "codigo": "FLE",
+   "id": "flematico",
+   "nombre": "Flemático"
+  }
+ ],
+ "ambitos": [
+  {
+   "id": "profesional",
+   "nombre": "Trabajo o estudios",
+   "requiere_ocupacion": [
+    "estudio",
+    "trabajo"
+   ]
+  },
+  {
+   "id": "familiar",
+   "nombre": "Familia"
+  },
+  {
+   "id": "social",
+   "nombre": "Amigos y entorno"
+  },
+  {
+   "id": "personal",
+   "nombre": "Para mí"
+  }
+ ],
+ "condiciones": [
+  "dirige_personas",
+  "tiene_hijos",
+  "vive_en_pareja"
+ ],
+ "aspectos": [
+  {
+   "id": "deliberacion",
+   "nombre": "Deliberación"
+  },
+  {
+   "id": "decision",
+   "nombre": "Decisión"
+  },
+  {
+   "id": "resistencia",
+   "nombre": "Resistencia"
+  },
+  {
+   "id": "audacia",
+   "nombre": "Audacia"
+  },
+  {
+   "id": "sometimiento",
+   "nombre": "Sometimiento de las bajas pasiones"
+  },
+  {
+   "id": "estimulo",
+   "nombre": "Estímulo de las pasiones nobles"
+  },
+  {
+   "id": "comunion",
+   "nombre": "Comunión"
+  },
+  {
+   "id": "bien_comun",
+   "nombre": "Bien común"
+  },
+  {
+   "id": "contemplacion",
+   "nombre": "Contemplación"
+  },
+  {
+   "id": "accion",
+   "nombre": "Acción"
+  },
+  {
+   "id": "conocimiento_de_si",
+   "nombre": "Conocimiento de sí"
+  },
+  {
+   "id": "servir",
+   "nombre": "Servir a los demás"
+  }
+ ],
+ "tipos": [
+  {
+   "dominante": "colerico",
+   "secundario": null,
+   "virtud_desafio": "Humildad",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "colerico",
+   "secundario": "melancolico",
+   "virtud_desafio": "Humildad fraterna",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": "servir"
+  },
+  {
+   "dominante": "colerico",
+   "secundario": "sanguineo",
+   "virtud_desafio": "Humildad fundamental",
+   "casilla": "HUM-COL",
+   "filtro_aspecto": "conocimiento_de_si"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": null,
+   "virtud_desafio": "Audacia",
+   "casilla": "FOR-MEL",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": "colerico",
+   "virtud_desafio": "Humildad fraterna",
+   "casilla": "HUM-MEL",
+   "filtro_aspecto": "servir"
+  },
+  {
+   "dominante": "melancolico",
+   "secundario": "flematico",
+   "virtud_desafio": "Audacia",
+   "casilla": "FOR-MEL",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": null,
+   "virtud_desafio": "Resistencia",
+   "casilla": "FOR-SAN",
+   "filtro_aspecto": "resistencia"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": "colerico",
+   "virtud_desafio": "Humildad fundamental",
+   "casilla": "HUM-SAN",
+   "filtro_aspecto": "conocimiento_de_si"
+  },
+  {
+   "dominante": "sanguineo",
+   "secundario": "flematico",
+   "virtud_desafio": "Magnanimidad",
+   "casilla": "MAG-SAN",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "flematico",
+   "secundario": null,
+   "virtud_desafio": "Magnanimidad",
+   "casilla": "MAG-FLE",
+   "filtro_aspecto": null
+  },
+  {
+   "dominante": "flematico",
+   "secundario": "melancolico",
+   "virtud_desafio": "Audacia",
+   "casilla": "FOR-FLE",
+   "filtro_aspecto": "audacia"
+  },
+  {
+   "dominante": "flematico",
+   "secundario": "sanguineo",
+   "virtud_desafio": "Magnanimidad",
+   "casilla": "MAG-FLE",
+   "filtro_aspecto": null
+  }
+ ],
+ "casillas": [
+  {
+   "id": "PRU-COL",
+   "virtud": "prudencia",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Deliberar antes de decidir y pedir consejo.",
+   "retos": [
+    {
+     "id": "PRU-COL-01",
+     "aspecto": "deliberacion",
+     "texto_base": "Antes de decidir algo hoy, pide consejo a alguien que sepa del asunto y escúchalo hasta el final.",
+     "fuente": "DTC cap. 3: debe aprender a pedir consejo de forma habitual. Test P5",
+     "variantes": [
+      {
+       "id": "PRU-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de tomar una decisión en tu trabajo o tus estudios, pide consejo a un compañero que sepa del asunto y escúchalo hasta el final.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de decidir algo que afecta a tu familia, pregunta su parecer a quien le afecta y escúchalo hasta el final.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Antes de decidir un plan con amigos, pregunta qué prefieren ellos y tenlo en cuenta.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-01-PER",
+       "ambito": "personal",
+       "texto": "Antes de tomar hoy una decisión personal, cuéntasela a alguien de confianza y pídele su opinión.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-02",
+     "aspecto": "deliberacion",
+     "texto_base": "Ante una decisión que hoy querrías tomar al momento, espera una hora y repasa los hechos antes de decidir.",
+     "fuente": "DTC cap. 3: «corre hacia la decisión»; debe moderar su impaciencia natural",
+     "variantes": [
+      {
+       "id": "PRU-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Ante una decisión de tu trabajo o tus estudios que querrías tomar al momento, espera una hora y repasa los hechos antes de decidir.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy en casa surge algo que querrías resolver al instante, espera una hora y repasa los hechos antes de decidir.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Ante una compra o una decisión personal que hoy querrías tomar al momento, espera una hora y vuelve a pensarla.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Antes de decidir algo, escribe qué sabes con certeza y qué solo supones.",
+     "fuente": "CCT: distinguir entre hechos y opiniones. Test P1",
+     "variantes": [
+      {
+       "id": "PRU-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de decidir algo en tu trabajo o tus estudios, escribe qué sabes con certeza y qué solo supones.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de reaccionar ante algo que te cuentan de alguien de tu familia, comprueba con esa persona qué ocurrió de verdad.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Antes de dar por cierto algo que te han contado de un amigo, pregúntaselo a él.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-03-PER",
+       "ambito": "personal",
+       "texto": "Sobre un asunto personal que tengas entre manos, escribe qué sabes con certeza y qué solo supones.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-04",
+     "aspecto": "deliberacion",
+     "texto_base": "Busca hoy a alguien que piense distinto que tú sobre un asunto y escucha sus razones sin rebatirlas.",
+     "fuente": "CCT: percibir las opiniones contrarias como información que enriquece la deliberación",
+     "variantes": [
+      {
+       "id": "PRU-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Busca hoy a un compañero que piense distinto que tú sobre un asunto de tu trabajo o tus estudios y escucha sus razones sin rebatirlas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Pregunta a alguien de tu familia que ve las cosas de otra manera por qué piensa así, y escúchalo sin rebatirle.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-04-SOC",
+       "ambito": "social",
+       "texto": "En una conversación con amigos, pide a quien no está de acuerdo contigo que te explique sus razones, y no las rebatas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Reconoce una decisión que tomaste demasiado deprisa y di qué habrías debido preguntar antes.",
+     "fuente": "DTC cap. 3: «primero dispara y luego pregunta»",
+     "variantes": [
+      {
+       "id": "PRU-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Reconoce ante un compañero una decisión que tomaste demasiado deprisa y di qué habrías debido preguntar antes.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Reconoce ante alguien de tu familia una decisión que tomaste sin contar con él, y pregúntale cómo la ve.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-05-PER",
+       "ambito": "personal",
+       "texto": "Repasa una decisión reciente que tomaste deprisa y anota qué habrías visto si hubieras preguntado antes.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-COL-06",
+     "aspecto": "decision",
+     "texto_base": "Si hoy algo que decidiste sale mal, asume tú la responsabilidad sin culpar a nadie.",
+     "fuente": "Test P8. CPG: asumir la responsabilidad personal de las decisiones",
+     "variantes": [
+      {
+       "id": "PRU-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy algo que decidiste en tu trabajo o tus estudios sale mal, asume tú la responsabilidad sin culpar a nadie.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy en casa algo sale mal por una decisión tuya, dilo tú primero y no busques culpables.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Si un plan que propusiste a tus amigos sale mal, asume tú la responsabilidad con buen humor.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-MEL",
+   "virtud": "prudencia",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Decidir sin esperar la certeza absoluta.",
+   "retos": [
+    {
+     "id": "PRU-MEL-01",
+     "aspecto": "decision",
+     "texto_base": "Toma hoy una decisión pequeña en menos de cinco minutos y no la revises.",
+     "fuente": "DTC cap. 4: tendencia a la indecisión. Test P6",
+     "variantes": [
+      {
+       "id": "PRU-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Toma hoy una decisión pequeña de tu trabajo o tus estudios en menos de cinco minutos y no la revises.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Decide hoy en menos de cinco minutos algo pequeño de casa, y no lo revises.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy toque elegir un plan con amigos, propón tú uno en el momento.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Toma hoy una decisión personal pequeña en menos de cinco minutos y no la revises.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-02",
+     "aspecto": "decision",
+     "texto_base": "Pon hora límite a una decisión que tienes pendiente y decide antes de esa hora.",
+     "fuente": "DTC cap. 4: a Hamlet siempre «le falta información»",
+     "variantes": [
+      {
+       "id": "PRU-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Pon hora límite a una decisión pendiente de tu trabajo o tus estudios y decide antes de esa hora.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Pon hora límite a una decisión familiar pendiente y comunícala hoy a quien le afecta.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-02-PER",
+       "ambito": "personal",
+       "texto": "Pon hora límite a una decisión personal que llevas tiempo pensando y decide antes de esa hora.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Ante una dificultad de hoy, nombra tres aspectos buenos de la situación antes de juzgarla.",
+     "fuente": "DTC cap. 4: exagera las dificultades; necesita realismo y optimismo",
+     "variantes": [
+      {
+       "id": "PRU-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ante una dificultad de hoy en tu trabajo o tus estudios, escribe tres aspectos buenos de la situación antes de juzgarla.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Ante un problema de casa, di primero en voz alta lo que sí está funcionando.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Cuando un amigo te proponga algo, di primero lo que te gusta de la idea antes de señalar las pegas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-03-PER",
+       "ambito": "personal",
+       "texto": "Sobre algo que hoy te preocupa, escribe tres aspectos buenos de la situación.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-04",
+     "aspecto": "decision",
+     "texto_base": "Pon en marcha hoy algo que ya decidiste, aunque el plan no esté perfecto.",
+     "fuente": "DTC cap. 4 (cita de Drucker): cuanto mejor es un hombre, más errores comete. Test P7",
+     "variantes": [
+      {
+       "id": "PRU-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Pon en marcha hoy algo que ya decidiste en tu trabajo o tus estudios, aunque el plan no esté perfecto.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Pon en marcha hoy algo que ya decidisteis en casa y sigue sin empezar.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Empieza hoy algo personal que ya decidiste hacer, sin esperar al momento ideal.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Pregunta a alguien sensato y optimista cómo ve un asunto que te preocupa.",
+     "fuente": "DTC cap. 4: tendencia al pesimismo. Test P5",
+     "variantes": [
+      {
+       "id": "PRU-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Pregunta a un compañero sensato y optimista cómo ve un asunto de tu trabajo o tus estudios que te preocupa.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Pregunta a alguien de tu familia que suele ver el lado bueno cómo ve algo que te preocupa.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Cuenta a un amigo sensato algo que te preocupa y pregúntale cómo lo ve él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-MEL-06",
+     "aspecto": "decision",
+     "texto_base": "Ante una decisión que temes, di «si me equivoco, lo corregiré» y decide hoy.",
+     "fuente": "DTC cap. 4: debe vencer su miedo a lo desconocido y habituarse a asumir riesgos",
+     "variantes": [
+      {
+       "id": "PRU-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Ante una decisión de tu trabajo o tus estudios que temes, di «si me equivoco, lo corregiré» y decide hoy.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Ante una decisión familiar que temes, di «si nos equivocamos, lo corregiremos» y decide hoy.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Ante una decisión personal que temes, di «si me equivoco, lo corregiré» y decide hoy.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-SAN",
+   "virtud": "prudencia",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Vencer la superficialidad y mirar la realidad de frente.",
+   "retos": [
+    {
+     "id": "PRU-SAN-01",
+     "aspecto": "deliberacion",
+     "texto_base": "Antes de comprometerte hoy a algo, calcula cuánto tiempo y esfuerzo te va a pedir.",
+     "fuente": "DTC cap. 5: tiende a subestimar las dificultades",
+     "variantes": [
+      {
+       "id": "PRU-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de aceptar hoy un encargo en tu trabajo o tus estudios, anota cuánto tiempo y esfuerzo te va a pedir.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de prometer hoy algo en casa, piensa cuándo vas a hacerlo exactamente, y dilo.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-SOC",
+       "ambito": "social",
+       "texto": "Antes de decir «sí» a un plan, mira tu agenda y comprueba que puedes cumplirlo.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Antes de empezar hoy algo nuevo, anota cuánto tiempo y esfuerzo te va a pedir.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-02",
+     "aspecto": "deliberacion",
+     "texto_base": "Antes de decir «saldrá bien», nombra dos cosas que podrían salir mal y cómo las afrontarías.",
+     "fuente": "DTC cap. 5: «¡Créeme, esto va a funcionar!», afirma sin pensar seriamente lo que dice",
+     "variantes": [
+      {
+       "id": "PRU-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de dar por hecho que algo de tu trabajo o tus estudios saldrá bien, nombra dos cosas que podrían fallar y cómo las afrontarías.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de un plan familiar, piensa dos cosas que podrían torcerse y prepáralas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-SOC",
+       "ambito": "social",
+       "texto": "Antes de organizar algo con amigos, piensa dos cosas que podrían fallar y resuélvelas de antemano.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Sobre un proyecto personal, nombra dos cosas que podrían salir mal y cómo las afrontarías.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-03",
+     "aspecto": "deliberacion",
+     "texto_base": "Infórmate a fondo sobre un asunto antes de opinar o decidir sobre él.",
+     "fuente": "DTC cap. 5: debe vencer la superficialidad en la deliberación",
+     "variantes": [
+      {
+       "id": "PRU-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Dedica media hora a estudiar a fondo un asunto de tu trabajo o tus estudios antes de opinar sobre él.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Hoy, antes de opinar sobre un tema en una conversación, di con sencillez lo que no sabes de él.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-03-PER",
+       "ambito": "personal",
+       "texto": "Dedica media hora a informarte a fondo sobre una decisión personal antes de tomarla.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-04",
+     "aspecto": "deliberacion",
+     "texto_base": "Pide a alguien prudente que te diga qué no estás viendo en un asunto.",
+     "fuente": "Test P5. DTC cap. 5: superficialidad",
+     "variantes": [
+      {
+       "id": "PRU-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Pide a un compañero prudente que te diga qué no estás viendo en un asunto de tu trabajo o tus estudios.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Pide a alguien de tu familia que te diga con franqueza qué no estás viendo en una decisión tuya.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Pide a un amigo sincero que te diga qué no estás viendo en algo que planeas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-05",
+     "aspecto": "deliberacion",
+     "texto_base": "Nombra hoy una verdad incómoda que estás evitando mirar.",
+     "fuente": "CCT: debe aprender a mirar la realidad a los ojos. Test P3",
+     "variantes": [
+      {
+       "id": "PRU-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Nombra hoy un problema de tu trabajo o tus estudios que estás evitando mirar y da un primer paso para afrontarlo.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Nombra hoy un asunto de casa que estás evitando mirar y háblalo con quien corresponde.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Escribe hoy una verdad sobre ti que te cuesta aceptar.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-SAN-06",
+     "aspecto": "decision",
+     "texto_base": "Sigue adelante hoy con una decisión que tomaste, aunque haya perdido la novedad.",
+     "fuente": "Test P7. DTC cap. 5: inestabilidad",
+     "variantes": [
+      {
+       "id": "PRU-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Sigue adelante hoy con una decisión de tu trabajo o tus estudios que tomaste, aunque haya perdido la novedad.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Mantén hoy una decisión que tomasteis en casa, aunque ya no te apetezca.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Sigue adelante hoy con un propósito personal que tomaste, aunque haya perdido la novedad.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PRU-FLE",
+   "virtud": "prudencia",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Decidirse pese al miedo a equivocarse.",
+   "retos": [
+    {
+     "id": "PRU-FLE-01",
+     "aspecto": "decision",
+     "texto_base": "Decide hoy algo que llevas tiempo analizando.",
+     "fuente": "DTC cap. 6: piensa con eficacia, pero le cuesta decidirse",
+     "variantes": [
+      {
+       "id": "PRU-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Decide hoy algo de tu trabajo o tus estudios que llevas tiempo analizando.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Decide hoy algo de casa a lo que llevas tiempo dando vueltas.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Decide hoy un asunto personal que llevas tiempo analizando.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-02",
+     "aspecto": "decision",
+     "texto_base": "Pon fecha a una decisión pendiente y díselo a alguien para comprometerte.",
+     "fuente": "DTC cap. 6: la esencia de la prudencia no es la deliberación, sino la decisión",
+     "variantes": [
+      {
+       "id": "PRU-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Pon fecha a una decisión pendiente de tu trabajo o tus estudios y díselo a un compañero.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Pon fecha a una decisión familiar pendiente y díselo a quien le afecta.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Di a un amigo qué decisión tienes pendiente y para cuándo la vas a tomar.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-03",
+     "aspecto": "decision",
+     "texto_base": "Cuando hoy te pregunten qué prefieres, elige en lugar de decir «me da igual».",
+     "fuente": "DTC cap. 6: se adecúa a las exigencias de los que le rodean",
+     "variantes": [
+      {
+       "id": "PRU-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy te pidan tu preferencia en tu trabajo o tus estudios, dila con claridad.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy en casa te pregunten qué prefieres, elige en lugar de decir «me da igual».",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy tus amigos pregunten qué hacer, propón tú en lugar de decir «me da igual».",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-04",
+     "aspecto": "decision",
+     "texto_base": "Lleva a cabo hoy una decisión ya tomada sin volver a revisarla.",
+     "fuente": "CCT: la prudencia no es inacción cautelosa, sino acción inteligente",
+     "variantes": [
+      {
+       "id": "PRU-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Lleva a cabo hoy una decisión ya tomada en tu trabajo o tus estudios sin volver a revisarla.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Lleva a cabo hoy algo que ya decidisteis en casa, sin volver a discutirlo.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Lleva a cabo hoy una decisión personal ya tomada, sin volver a revisarla.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-05",
+     "aspecto": "decision",
+     "texto_base": "Si hoy te piden opinión, da una recomendación clara en lugar de «depende».",
+     "fuente": "DTC cap. 6: le aterra la idea de equivocarse",
+     "variantes": [
+      {
+       "id": "PRU-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy te piden opinión en tu trabajo o tus estudios, da una recomendación clara en lugar de «depende».",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Si alguien de tu familia te pide consejo, dile con claridad qué harías tú.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Si un amigo te pide consejo, dile con claridad qué harías tú.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "PRU-FLE-06",
+     "aspecto": "decision",
+     "texto_base": "Entre dos opciones, elige hoy la que crees mejor aunque no sea la más segura.",
+     "fuente": "DTC cap. 6: Schuman, tímido por temperamento, tomó decisiones arriesgadas",
+     "variantes": [
+      {
+       "id": "PRU-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Entre dos opciones de tu trabajo o tus estudios, elige hoy la que crees mejor aunque no sea la más segura.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "En una decisión de casa, defiende la opción que crees mejor aunque no sea la más cómoda.",
+       "condiciones": []
+      },
+      {
+       "id": "PRU-FLE-06-PER",
+       "ambito": "personal",
+       "texto": "En un asunto personal, elige hoy la opción que crees mejor aunque no sea la más segura.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-COL",
+   "virtud": "fortaleza",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Asegurar que sus fines y sus medios son justos.",
+   "retos": [
+    {
+     "id": "FOR-COL-01",
+     "aspecto": "audacia",
+     "texto_base": "Antes de empujar hoy un objetivo, pregúntate si el modo de lograrlo respeta a las personas implicadas.",
+     "fuente": "DTC cap. 3: solo debe asegurarse de que sus objetivos y sus medios sean justos",
+     "variantes": [
+      {
+       "id": "FOR-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de empujar hoy un objetivo en tu trabajo o tus estudios, pregúntate si el modo de lograrlo respeta a las personas implicadas.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de imponer hoy algo en casa, pregúntate si el modo respeta a tu familia.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Antes de sacar adelante un plan con amigos, comprueba que no pasas por encima de nadie.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-02",
+     "aspecto": "audacia",
+     "texto_base": "Consigue hoy un resultado sin presionar ni pasar por encima de nadie.",
+     "fuente": "CCT: la fortaleza es expresión de una voluntad buena, que respeta la dignidad de las personas",
+     "variantes": [
+      {
+       "id": "FOR-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Consigue hoy un resultado en tu trabajo o tus estudios sin presionar ni pasar por encima de nadie.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-02-PRO2",
+       "ambito": "profesional",
+       "texto": "Saca hoy adelante un objetivo de tu equipo sin alzar la voz ni meter prisa a nadie.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "FOR-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Consigue hoy que algo se haga en casa pidiéndolo bien, sin presionar.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-03",
+     "aspecto": "resistencia",
+     "texto_base": "Revisa una pelea que estás dando: si es por ganar y no por algo justo, cede hoy.",
+     "fuente": "DTC cap. 3: en Pablo, antes de su conversión, había tenacidad más que fortaleza",
+     "variantes": [
+      {
+       "id": "FOR-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Revisa una discusión que mantienes en tu trabajo o tus estudios: si es por ganar y no por algo justo, cede hoy.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Revisa una discusión que mantienes en casa: si es por tener razón y no por algo justo, cede hoy.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Revisa una discusión con un amigo: si es por ganar y no por algo justo, cede hoy.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-04",
+     "aspecto": "audacia",
+     "texto_base": "Defiende hoy algo justo aunque no te beneficie.",
+     "fuente": "Test C2, C3. DTC cap. 3: la fortaleza está orientada hacia el bien",
+     "variantes": [
+      {
+       "id": "FOR-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Defiende hoy en tu trabajo o tus estudios algo justo, aunque no te beneficie.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Da hoy la razón en casa a quien la tiene, aunque no seas tú.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Defiende hoy ante tus amigos a alguien que no está presente.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-05",
+     "aspecto": "resistencia",
+     "texto_base": "Acepta hoy con paciencia un ritmo más lento que el tuyo, sin tomar tú el mando.",
+     "fuente": "DTC cap. 3: tiende a despreciar a los que son menos enérgicos que él",
+     "variantes": [
+      {
+       "id": "FOR-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Acepta hoy con paciencia el ritmo de un compañero más lento que tú, sin quitarle la tarea.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Acepta hoy con paciencia el ritmo de alguien de tu familia, sin hacerlo tú por él.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Deja hoy que tus amigos marquen el ritmo del plan, sin acelerarlo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-COL-06",
+     "aspecto": "audacia",
+     "texto_base": "Di hoy la verdad en una situación en la que callar te convendría.",
+     "fuente": "Test C3, C4. CPG: tener claros los ideales que se defienden",
+     "variantes": [
+      {
+       "id": "FOR-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Di hoy la verdad en tu trabajo o tus estudios en una situación en la que callar te convendría.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Di hoy en casa una verdad que te deja en mal lugar.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Di hoy a un amigo lo que piensas de verdad, aunque no te convenga.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-COL-06-PER",
+       "ambito": "personal",
+       "texto": "Escribe hoy un objetivo que persigues y revisa si los medios que usas son del todo justos; cambia uno.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-MEL",
+   "virtud": "fortaleza",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Asumir riesgos y pasar del sueño a la acción.",
+   "retos": [
+    {
+     "id": "FOR-MEL-01",
+     "aspecto": "audacia",
+     "texto_base": "Toma hoy una decisión que llevas tiempo aplazando y da el primer paso antes de que acabe el día.",
+     "fuente": "DTC cap. 7: no tardes en poner por obra tus decisiones",
+     "variantes": [
+      {
+       "id": "FOR-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Toma hoy una decisión de tu trabajo o tus estudios que llevas tiempo aplazando y da el primer paso antes de que acabe el día.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Toma hoy una decisión familiar que llevas tiempo aplazando y da el primer paso antes de que acabe el día.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Toma hoy una decisión personal que llevas tiempo aplazando y da el primer paso antes de que acabe el día.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-02",
+     "aspecto": "audacia",
+     "texto_base": "Comparte con alguien una idea o un proyecto que hasta ahora te has guardado.",
+     "fuente": "DTC cap. 7: comparte con todo el mundo lo que tienes en tu interior",
+     "variantes": [
+      {
+       "id": "FOR-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Comparte con un compañero una idea que hasta ahora te has guardado.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Cuenta a alguien de tu familia un proyecto o una ilusión que hasta ahora te has guardado.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Cuenta a un amigo una idea o un proyecto que hasta ahora te has guardado.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-03",
+     "aspecto": "audacia",
+     "texto_base": "Entrega o enseña algo que consideras «todavía no perfecto».",
+     "fuente": "DTC cap. 4: teme la acción, donde se manifiesta la imperfección. CCT: aprender a no ser perfecto",
+     "variantes": [
+      {
+       "id": "FOR-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Entrega o enseña hoy un trabajo que consideras «todavía no perfecto».",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Enseña a alguien de tu familia algo que has hecho y que consideras «todavía no perfecto».",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Enseña a un amigo algo que has hecho y que consideras «todavía no perfecto».",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-04",
+     "aspecto": "audacia",
+     "texto_base": "Inicia una conversación con alguien a quien no conoces o con quien apenas hablas.",
+     "fuente": "DTC cap. 7: no te aísles, ve al encuentro de la gente",
+     "variantes": [
+      {
+       "id": "FOR-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Inicia una conversación con un compañero con quien apenas hablas.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Llama o escribe a un familiar con quien apenas hablas.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Inicia una conversación con alguien a quien no conoces.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-05",
+     "aspecto": "audacia",
+     "texto_base": "Haz hoy algo que nunca has hecho, aunque sea pequeño.",
+     "fuente": "DTC cap. 4: debe vencer su miedo a lo desconocido y habituarse a asumir riesgos",
+     "variantes": [
+      {
+       "id": "FOR-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Ofrécete hoy en tu trabajo o tus estudios para una tarea que nunca has hecho.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Propón en casa hacer algo que nunca habéis hecho juntos.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Propón a tus amigos un plan que nunca habéis hecho.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-05-PER",
+       "ambito": "personal",
+       "texto": "Haz hoy algo que nunca has hecho, aunque sea pequeño.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-MEL-06",
+     "aspecto": "audacia",
+     "texto_base": "Escribe tu sueño en una frase y haz hoy una cosa concreta que lo acerque.",
+     "fuente": "DTC cap. 7: transforma tu sueño en misión y recuérdate esta misión cada día",
+     "variantes": [
+      {
+       "id": "FOR-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Escribe en una frase lo que te gustaría lograr con tu trabajo o tus estudios y da hoy un paso concreto hacia ello.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Escribe en una frase lo que sueñas para tu familia y haz hoy una cosa concreta que lo acerque.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Escribe tu sueño en una frase y haz hoy una cosa concreta que lo acerque.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-SAN",
+   "virtud": "fortaleza",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Terminar lo que empieza; poner la última piedra.",
+   "retos": [
+    {
+     "id": "FOR-SAN-01",
+     "aspecto": "resistencia",
+     "texto_base": "Termina una tarea que tienes a medias antes de empezar otra, cuidando los detalles.",
+     "fuente": "DTC cap. 7: termina el trabajo que te ocupa, cuidando los detalles. Test C9",
+     "variantes": [
+      {
+       "id": "FOR-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Termina una tarea de tu trabajo o tus estudios que tienes a medias antes de empezar otra, cuidando los detalles.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Termina una tarea de casa que tienes a medias antes de empezar otra, cuidando los detalles.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Termina algo personal que dejaste a medias antes de empezar otra cosa.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-02",
+     "aspecto": "resistencia",
+     "texto_base": "Haz primero lo más importante del día; lo agradable, después.",
+     "fuente": "DTC cap. 7: haz primero lo que es importante y, lo que es agradable, hazlo después",
+     "variantes": [
+      {
+       "id": "FOR-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Empieza hoy tu jornada por la tarea más importante, no por la más agradable.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Haz hoy en casa primero lo que toca y después lo que apetece.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Haz hoy primero lo más importante de tu lista personal; lo agradable, después.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-03",
+     "aspecto": "resistencia",
+     "texto_base": "Cumple hoy un compromiso que diste de palabra y aún no has cumplido.",
+     "fuente": "CCT: la resistencia es amor fiel que se manifiesta en obras y no solo en palabras",
+     "variantes": [
+      {
+       "id": "FOR-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Cumple hoy algo que prometiste a un compañero y aún no has hecho.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Cumple hoy algo que prometiste en casa y aún no has hecho.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-03-FAM2",
+       "ambito": "familiar",
+       "texto": "Cumple hoy algo que prometiste a tus hijos y aún no has hecho.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "FOR-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Cumple hoy algo que prometiste a un amigo y aún no has hecho.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-04",
+     "aspecto": "resistencia",
+     "texto_base": "Di con amabilidad algo que debes decirle a alguien, aunque te incomode.",
+     "fuente": "DTC cap. 7: corrige con caridad, incluso si te cuesta. Cap. 5: le incomodan los conflictos",
+     "variantes": [
+      {
+       "id": "FOR-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Di con amabilidad a un compañero algo que debes decirle, aunque te incomode.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-04-PRO2",
+       "ambito": "profesional",
+       "texto": "Corrige hoy con amabilidad a alguien de tu equipo en algo que debes decirle, aunque te cueste.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "FOR-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Di con amabilidad a alguien de tu familia algo que debes decirle, aunque te incomode.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Di con amabilidad a un amigo algo que debes decirle, aunque temas que le siente mal.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-05",
+     "aspecto": "resistencia",
+     "texto_base": "Soporta con buen humor una contrariedad de hoy, sin quejarte ante nadie.",
+     "fuente": "DTC cap. 7: soporta con buen humor las contrariedades, grandes y pequeñas",
+     "variantes": [
+      {
+       "id": "FOR-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Soporta con buen humor una contrariedad de hoy en tu trabajo o tus estudios, sin quejarte ante nadie.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Soporta con buen humor una contrariedad de hoy en casa, sin quejarte ante nadie.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Si hoy un plan con amigos se tuerce, llévalo con buen humor y sin quejarte.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Soporta con buen humor una molestia de hoy (cansancio, espera, mal tiempo), sin quejarte ante nadie.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-SAN-06",
+     "aspecto": "resistencia",
+     "texto_base": "Mantén hoy la rutina que te habías propuesto, aunque no te apetezca.",
+     "fuente": "CCT: la rutina le paraliza; está llamado a practicar estabilidad y fidelidad",
+     "variantes": [
+      {
+       "id": "FOR-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Mantén hoy tu horario de trabajo o de estudio tal como lo planeaste, aunque surja algo más apetecible.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Sé fiel hoy a una costumbre de tu familia, aunque no te apetezca.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-SAN-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Juega hoy con tus hijos aunque estés cansado.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "FOR-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Mantén hoy la rutina personal que te habías propuesto (ejercicio, lectura, un rato de silencio), aunque no te apetezca.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FOR-FLE",
+   "virtud": "fortaleza",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Salir de la rutina y del statu quo; actuar pese al miedo a equivocarse.",
+   "retos": [
+    {
+     "id": "FOR-FLE-01",
+     "aspecto": "audacia",
+     "texto_base": "Toma hoy una decisión sin esperar a tener toda la información.",
+     "fuente": "DTC cap. 6: le aterra equivocarse; la esencia de la prudencia es decidir",
+     "variantes": [
+      {
+       "id": "FOR-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Toma hoy una decisión de tu trabajo o tus estudios sin esperar a tener toda la información.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Toma hoy una decisión de casa sin esperar a tenerlo todo claro.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Toma hoy una decisión personal sin esperar a tener toda la información.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-02",
+     "aspecto": "audacia",
+     "texto_base": "Da tu opinión en una conversación en la que normalmente callarías.",
+     "fuente": "DTC cap. 6: evita los conflictos a cualquier precio",
+     "variantes": [
+      {
+       "id": "FOR-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Da hoy tu opinión en una reunión o en clase, donde normalmente callarías.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Da tu opinión en una conversación de casa en la que normalmente callarías.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Da tu opinión entre amigos sobre un tema en el que normalmente callarías.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-03",
+     "aspecto": "audacia",
+     "texto_base": "Propón tú un cambio o una mejora, en lugar de esperar a que lo proponga otro.",
+     "fuente": "CCT: debe mostrar iniciativa y creatividad. DTC cap. 6: le gusta el statu quo",
+     "variantes": [
+      {
+       "id": "FOR-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Propón hoy en tu trabajo o tus estudios un cambio o una mejora, en lugar de esperar a que lo proponga otro.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Propón hoy en casa un cambio o una mejora, en lugar de esperar a que lo proponga otro.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Propón tú hoy el plan a tus amigos, en lugar de esperar a que lo proponga otro.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-04",
+     "aspecto": "audacia",
+     "texto_base": "Cambia hoy algo de tu rutina: haz una cosa de una manera nueva.",
+     "fuente": "DTC cap. 6: se siente cómodo con la rutina y el statu quo",
+     "variantes": [
+      {
+       "id": "FOR-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy una tarea habitual de tu trabajo o tus estudios de una manera nueva.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Cambia hoy una costumbre de casa: propón hacer algo de una manera nueva.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Cambia hoy algo de tu rutina personal: haz una cosa de una manera nueva.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-05",
+     "aspecto": "audacia",
+     "texto_base": "Di «no» a algo con lo que no estás de acuerdo, con calma y sin rodeos.",
+     "fuente": "DTC cap. 6: debe estar dispuesto a sacrificar la paz por un valor más elevado",
+     "variantes": [
+      {
+       "id": "FOR-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Di «no» en tu trabajo o tus estudios a algo con lo que no estás de acuerdo, con calma y sin rodeos.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Di «no» en casa a algo con lo que no estás de acuerdo, con calma y sin rodeos.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Di «no» a un plan de amigos con el que no estás de acuerdo, con calma y sin rodeos.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "FOR-FLE-06",
+     "aspecto": "audacia",
+     "texto_base": "Haz hoy algo en lo que podrías equivocarte y, si te equivocas, sigue adelante.",
+     "fuente": "CCT: vencer el miedo a equivocarse y entrenarse en asumir riesgos",
+     "variantes": [
+      {
+       "id": "FOR-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy en tu trabajo o tus estudios algo en lo que podrías equivocarte y, si te equivocas, sigue adelante.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Prueba hoy con amigos algo que no dominas, sin miedo a hacerlo mal.",
+       "condiciones": []
+      },
+      {
+       "id": "FOR-FLE-06-PER",
+       "ambito": "personal",
+       "texto": "Haz hoy algo personal en lo que podrías equivocarte y, si te equivocas, sigue adelante.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-COL",
+   "virtud": "dominio",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Dominar el orgullo y la ira; cuidar la lengua.",
+   "retos": [
+    {
+     "id": "DOM-COL-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Cuando notes hoy que te enfadas, calla diez segundos antes de responder.",
+     "fuente": "DTC cap. 3: inclinado a la ira; debe aprender a controlar su lengua. Test S4",
+     "variantes": [
+      {
+       "id": "DOM-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy notes en tu trabajo o tus estudios que te enfadas, calla diez segundos antes de responder.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy notes en casa que te enfadas, calla diez segundos antes de responder.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy un amigo te lleve la contraria y notes que te enciendes, calla diez segundos antes de responder.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-02",
+     "aspecto": "sometimiento",
+     "texto_base": "No alces hoy la voz en ninguna conversación.",
+     "fuente": "Test S5. DTC cap. 3: la dulzura",
+     "variantes": [
+      {
+       "id": "DOM-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "No alces hoy la voz en ninguna conversación de tu trabajo o tus estudios.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "No alces hoy la voz en casa, pase lo que pase.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-02-FAM2",
+       "ambito": "familiar",
+       "texto": "Corrige hoy a tus hijos sin alzar la voz.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "DOM-COL-02-SOC",
+       "ambito": "social",
+       "texto": "En una discusión entre amigos, defiende hoy tu postura sin alzar la voz.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-03",
+     "aspecto": "sometimiento",
+     "texto_base": "Ante un retraso o un obstáculo de hoy, responde con calma en lugar de con prisa.",
+     "fuente": "CCT: mostrar calma, serenidad y paciencia al remover los obstáculos",
+     "variantes": [
+      {
+       "id": "DOM-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ante un retraso o un obstáculo de hoy en tu trabajo o tus estudios, responde con calma en lugar de con prisa.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy en casa algo va más despacio de lo que quieres, espera con calma y sin meter prisa.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-03-PER",
+       "ambito": "personal",
+       "texto": "Si hoy algo te hace esperar (una cola, un atasco, una respuesta), llévalo con calma.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-04",
+     "aspecto": "sometimiento",
+     "texto_base": "Cuando hoy te sorprendas comparándote con alguien, reconoce algo bueno de esa persona.",
+     "fuente": "CCT: el orgulloso se compara fácilmente con los demás",
+     "variantes": [
+      {
+       "id": "DOM-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy te sorprendas comparándote con un compañero, reconoce algo que él hace mejor que tú.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy te sorprendas juzgando a alguien de tu familia por ser más lento que tú, reconoce algo que hace mejor que tú.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy te sorprendas comparándote con un amigo, dile algo que admiras de él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Deja hoy que otra persona tenga la última palabra.",
+     "fuente": "Test H3. DTC cap. 3: no interpretar la opinión contraria como una declaración de guerra",
+     "variantes": [
+      {
+       "id": "DOM-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "En una conversación de tu trabajo o tus estudios, deja hoy que otra persona tenga la última palabra.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "En una conversación de casa, deja hoy que otra persona tenga la última palabra.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-05-SOC",
+       "ambito": "social",
+       "texto": "En una discusión entre amigos, deja hoy que otro tenga la última palabra.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-COL-06",
+     "aspecto": "estimulo",
+     "texto_base": "Si hoy ves tratar a alguien injustamente, sal en su defensa sin perder las formas.",
+     "fuente": "CCT: no debe moderar su ira justa ante la injusticia. Test S9",
+     "variantes": [
+      {
+       "id": "DOM-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy en tu trabajo o tus estudios ves tratar a alguien injustamente, sal en su defensa sin perder las formas.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy en tu familia alguien es tratado injustamente, sal en su defensa sin perder las formas.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Si hoy entre amigos se habla mal de alguien ausente, sal en su defensa sin perder las formas.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-MEL",
+   "virtud": "dominio",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Dominar el pesimismo, la ansiedad, el espíritu crítico y la susceptibilidad.",
+   "retos": [
+    {
+     "id": "DOM-MEL-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Cuando hoy te asalte una preocupación, escribe el hecho tal cual y pregúntate si el problema es real o imaginado.",
+     "fuente": "DTC cap. 4: «el 90 % de los problemas que me hacen sentir mal solo existen en mi imaginación»",
+     "variantes": [
+      {
+       "id": "DOM-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy te asalte una preocupación de tu trabajo o tus estudios, escribe el hecho tal cual y pregúntate si el problema es real o imaginado.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy te inquiete algo de tu familia, escribe el hecho tal cual y pregúntate si el problema es real o imaginado.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Cuando hoy te asalte una preocupación, escribe el hecho tal cual y pregúntate si el problema es real o imaginado.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-02",
+     "aspecto": "sometimiento",
+     "texto_base": "No critiques hoy a nadie, ni de palabra ni por dentro: cuando te venga una crítica, piensa algo bueno de esa persona.",
+     "fuente": "DTC cap. 4: el espíritu crítico solo puede vencerse mediante el amor",
+     "variantes": [
+      {
+       "id": "DOM-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "No critiques hoy a ningún compañero, ni de palabra ni por dentro: cuando te venga una crítica, piensa algo bueno de él.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "No critiques hoy a nadie de tu familia, ni de palabra ni por dentro: cuando te venga una crítica, piensa algo bueno de esa persona.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "No critiques hoy a ningún amigo o conocido: cuando te venga una crítica, piensa algo bueno de esa persona.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-03",
+     "aspecto": "sometimiento",
+     "texto_base": "Si hoy un comentario te duele, no le des vueltas: supón la mejor intención o pregunta qué quiso decir.",
+     "fuente": "DTC cap. 4: susceptibilidad; le cuesta olvidar las ofensas sufridas",
+     "variantes": [
+      {
+       "id": "DOM-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy un comentario de un compañero te duele, no le des vueltas: supón la mejor intención o pregúntale qué quiso decir.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy un comentario de alguien de tu familia te duele, no le des vueltas: supón la mejor intención o pregúntale qué quiso decir.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Si hoy un comentario de un amigo te duele, no le des vueltas: supón la mejor intención o pregúntale qué quiso decir.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-04",
+     "aspecto": "sometimiento",
+     "texto_base": "Al final del día, nombra tres cosas buenas que te han pasado hoy.",
+     "fuente": "DTC cap. 4: el pesimismo se vence con realismo. CCT: el diario de Etty Hillesum",
+     "variantes": [
+      {
+       "id": "DOM-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Al acabar tu jornada, anota tres cosas que han salido bien hoy en tu trabajo o tus estudios.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "En la cena, cuenta a tu familia tres cosas buenas que te han pasado hoy.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy hables con un amigo, cuéntale primero algo bueno que te ha pasado.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Antes de acostarte, escribe tres cosas buenas que te han pasado hoy.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Ríete hoy de un fallo tuyo en lugar de darle vueltas.",
+     "fuente": "DTC cap. 4: la tristeza no es problema mientras no deje de tener sentido del humor",
+     "variantes": [
+      {
+       "id": "DOM-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy cometes un fallo en tu trabajo o tus estudios, coméntalo con humor en lugar de darle vueltas.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Cuenta hoy en casa, riéndote, un fallo que hayas tenido.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Cuenta hoy a un amigo, riéndote, un fallo que hayas tenido.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-MEL-06",
+     "aspecto": "estimulo",
+     "texto_base": "Deja que algo noble te entusiasme hoy y compártelo con alguien.",
+     "fuente": "DTC cap. 4: se deja estimular fácilmente por pasiones nobles",
+     "variantes": [
+      {
+       "id": "DOM-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Di hoy a un compañero qué te entusiasma de lo que hacéis.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Comparte hoy con alguien de tu familia algo que te ha entusiasmado.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Comparte hoy con un amigo algo que te ha entusiasmado, sin rebajarlo después.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-SAN",
+   "virtud": "dominio",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Controlar los sentidos externos, sobre todo la vista.",
+   "retos": [
+    {
+     "id": "DOM-SAN-01",
+     "aspecto": "sometimiento",
+     "texto_base": "Pasa hoy un tramo del día sin mirar el móvil.",
+     "fuente": "DTC cap. 5: debe aprender a controlar sus sentidos externos, especialmente la vista",
+     "variantes": [
+      {
+       "id": "DOM-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Trabaja o estudia hoy una hora seguida con el móvil fuera de la vista.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Durante las comidas de hoy, deja el móvil en otra habitación.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-SOC",
+       "ambito": "social",
+       "texto": "Cuando estés hoy con amigos, no saques el móvil.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Pasa hoy la primera hora del día sin mirar el móvil.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-02",
+     "aspecto": "sometimiento",
+     "texto_base": "Renuncia hoy a un capricho sin compensarlo con otro.",
+     "fuente": "DTC cap. 7: come lo que te sirvan, sin caprichos",
+     "variantes": [
+      {
+       "id": "DOM-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Come hoy lo que haya en casa, sin pedir nada especial.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-02-SOC",
+       "ambito": "social",
+       "texto": "Si hoy sales con amigos, renuncia a un capricho sin comentarlo.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Renuncia hoy a un capricho (un dulce, una compra, un rato de pantalla) sin compensarlo con otro.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-03",
+     "aspecto": "sometimiento",
+     "texto_base": "No compres hoy nada que no necesites.",
+     "fuente": "DTC cap. 5: le atrae, como a la urraca, todo lo que brilla. Test S6",
+     "variantes": [
+      {
+       "id": "DOM-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de comprar hoy algo para casa, pregúntate si hace falta de verdad.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Disfruta hoy de un plan sencillo con amigos, sin gastar.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-03-PER",
+       "ambito": "personal",
+       "texto": "No compres hoy nada que no necesites; si algo te tienta, espera una semana.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-04",
+     "aspecto": "sometimiento",
+     "texto_base": "Cuando algo llamativo te distraiga hoy, vuelve enseguida a lo que estabas haciendo.",
+     "fuente": "DTC cap. 5: se siente atraído por todo lo nuevo",
+     "variantes": [
+      {
+       "id": "DOM-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy algo te distraiga en tu trabajo o tus estudios, vuelve enseguida a lo que estabas haciendo.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando estés hoy con tu familia y algo te distraiga, vuelve enseguida a la conversación.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-04-PER",
+       "ambito": "personal",
+       "texto": "Haz hoy una sola cosa cada vez: cuando algo te distraiga, vuelve a lo que estabas haciendo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-05",
+     "aspecto": "sometimiento",
+     "texto_base": "Haz hoy lo que debes antes de lo que te apetece.",
+     "fuente": "Test S1. DTC cap. 5: la diversión es un aspecto muy importante de su motivación",
+     "variantes": [
+      {
+       "id": "DOM-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy en tu trabajo o tus estudios lo que debes antes de lo que te apetece.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Haz hoy en casa lo que te toca antes de sentarte a descansar.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Deja hoy el entretenimiento para cuando hayas terminado tus obligaciones.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-SAN-06",
+     "aspecto": "sometimiento",
+     "texto_base": "Escucha hoy a alguien hasta el final, sin interrumpir ni cambiar de tema.",
+     "fuente": "DTC cap. 5: superficialidad; necesita fijar su atención",
+     "variantes": [
+      {
+       "id": "DOM-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Escucha hoy a un compañero hasta el final, sin interrumpir ni cambiar de tema.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Escucha hoy a alguien de tu familia hasta el final, sin interrumpir ni cambiar de tema.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Escucha hoy a un amigo hasta el final, sin interrumpir ni llevar la conversación a ti.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DOM-FLE",
+   "virtud": "dominio",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Avivar las pasiones nobles; sacrificar la paz por un bien mayor.",
+   "retos": [
+    {
+     "id": "DOM-FLE-01",
+     "aspecto": "estimulo",
+     "texto_base": "Si hoy ves algo injusto, dilo: no lo dejes pasar por evitar el conflicto.",
+     "fuente": "DTC cap. 6: debe superar su miedo a las situaciones conflictivas. Test S9",
+     "variantes": [
+      {
+       "id": "DOM-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy ves algo injusto en tu trabajo o tus estudios, dilo: no lo dejes pasar por evitar el conflicto.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy ves algo injusto en casa, dilo: no lo dejes pasar por tener la fiesta en paz.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Si hoy entre amigos se dice algo injusto, dilo: no lo dejes pasar por evitar el conflicto.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-02",
+     "aspecto": "estimulo",
+     "texto_base": "Di hoy a alguien, con calor, algo que admiras o agradeces de él.",
+     "fuente": "DTC cap. 6: inclinado a la apatía; debe estimular sus pasiones nobles",
+     "variantes": [
+      {
+       "id": "DOM-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Di hoy a un compañero, con calor, algo que admiras o agradeces de él.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Di hoy a alguien de tu familia, con calor, algo que admiras o agradeces de él.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-02-FAM2",
+       "ambito": "familiar",
+       "texto": "Di hoy a tu pareja, con calor, algo concreto que admiras en su manera de ser.",
+       "condiciones": [
+        "vive_en_pareja"
+       ]
+      },
+      {
+       "id": "DOM-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Di hoy a un amigo, con calor, algo que admiras o agradeces de él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-03",
+     "aspecto": "estimulo",
+     "texto_base": "Elige algo que te importa de verdad y haz hoy un gesto concreto por ello.",
+     "fuente": "CCT (cita de Kierkegaard): se pierde más al perder la pasión que al perderse en ella",
+     "variantes": [
+      {
+       "id": "DOM-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Elige algo de tu trabajo o tus estudios que te importa de verdad y haz hoy un gesto concreto por ello.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Elige una causa que te importa de verdad y haz hoy un gesto concreto por ella.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-03-PER",
+       "ambito": "personal",
+       "texto": "Elige un ideal que te importa de verdad y haz hoy un gesto concreto por él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-04",
+     "aspecto": "estimulo",
+     "texto_base": "Expresa hoy un sentimiento que normalmente te guardas.",
+     "fuente": "DTC cap. 6: su forma de abordar la realidad es desapasionada",
+     "variantes": [
+      {
+       "id": "DOM-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "Expresa hoy a alguien de tu familia un sentimiento que normalmente te guardas.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Expresa hoy a un amigo un sentimiento que normalmente te guardas.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Escribe hoy lo que sientes sobre algo que te importa, sin analizarlo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-05",
+     "aspecto": "estimulo",
+     "texto_base": "Busca hoy algo que te encienda (una música, una historia, un ejemplo) y deja que te mueva a actuar.",
+     "fuente": "CCT: le cuesta entusiasmarse. DTC cap. 7: llena tu corazón de cosas bellas y nobles",
+     "variantes": [
+      {
+       "id": "DOM-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Cuenta hoy en casa algo que te ha emocionado últimamente.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Pide hoy a un amigo apasionado que te cuente qué le mueve.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-05-PER",
+       "ambito": "personal",
+       "texto": "Busca hoy algo que te encienda (una música, una historia, un ejemplo) y haz una cosa movido por ello.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "DOM-FLE-06",
+     "aspecto": "estimulo",
+     "texto_base": "Defiende hoy tu opinión con convicción, aunque se rompa la calma.",
+     "fuente": "DTC cap. 6: amar la paz, pero estar dispuesto a sacrificarla por un valor más elevado",
+     "variantes": [
+      {
+       "id": "DOM-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Defiende hoy tu opinión en tu trabajo o tus estudios con convicción, aunque se rompa la calma.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Defiende hoy tu opinión en casa con convicción, aunque se rompa la calma.",
+       "condiciones": []
+      },
+      {
+       "id": "DOM-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Defiende hoy tu opinión entre amigos con convicción, aunque se rompa la calma.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-COL",
+   "virtud": "justicia",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Escuchar y no humillar: cuidar la comunión con las personas.",
+   "retos": [
+    {
+     "id": "JUS-COL-01",
+     "aspecto": "comunion",
+     "texto_base": "Escucha hoy a alguien sin interrumpir ni darle soluciones.",
+     "fuente": "DTC cap. 3: precisa humildad para escuchar a las personas y comprenderlas",
+     "variantes": [
+      {
+       "id": "JUS-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Escucha hoy a un compañero sin interrumpir ni darle soluciones.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Escucha hoy a alguien de tu familia sin interrumpir ni darle soluciones.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-01-FAM2",
+       "ambito": "familiar",
+       "texto": "Escucha hoy a cada uno de tus hijos unos minutos, sin corregir ni dar soluciones.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "JUS-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Escucha hoy a un amigo sin interrumpir ni darle soluciones.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-02",
+     "aspecto": "comunion",
+     "texto_base": "Pide perdón a alguien a quien hayas tratado con dureza.",
+     "fuente": "DTC cap. 3: no humillar, no herir los sentimientos, no violar la dignidad de las personas",
+     "variantes": [
+      {
+       "id": "JUS-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Pide perdón a un compañero a quien hayas tratado con dureza.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Pide perdón a alguien de tu familia a quien hayas tratado con dureza.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-02-SOC",
+       "ambito": "social",
+       "texto": "Pide perdón a un amigo a quien hayas tratado con dureza.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-03",
+     "aspecto": "comunion",
+     "texto_base": "Pregunta a alguien cómo le afecta algo que le has pedido o que has decidido.",
+     "fuente": "DTC cap. 3: tiende a ser conflictivo y dictatorial",
+     "variantes": [
+      {
+       "id": "JUS-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Pregunta a un compañero cómo le afecta algo que le has pedido, y escucha sin defenderte.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-03-PRO2",
+       "ambito": "profesional",
+       "texto": "Pregunta a alguien de tu equipo cómo lleva lo que le has encargado, y escucha sin defenderte.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "JUS-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Pregunta a alguien de tu familia cómo le afecta algo que has decidido, y escucha sin defenderte.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-04",
+     "aspecto": "comunion",
+     "texto_base": "Cuando hoy tengas que corregir o pedir algo, empieza por lo que esa persona hace bien.",
+     "fuente": "CCT: evitar pisotear los sentimientos de las personas",
+     "variantes": [
+      {
+       "id": "JUS-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy tengas que corregir o pedir algo a un compañero, empieza por lo que hace bien.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy tengas que corregir o pedir algo en casa, empieza por lo que esa persona hace bien.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-04-SOC",
+       "ambito": "social",
+       "texto": "Si hoy tienes que decirle algo a un amigo, empieza por lo que valoras de él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-05",
+     "aspecto": "comunion",
+     "texto_base": "Dedica hoy un rato a una persona sin ningún objetivo: solo para estar con ella.",
+     "fuente": "CCT: practicar la empatía, la amistad y el amor sin abandonar la acción. Test J4",
+     "variantes": [
+      {
+       "id": "JUS-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Toma hoy un café con un compañero sin hablar de trabajo ni de estudios.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Dedica hoy un rato a alguien de tu familia sin ningún objetivo: solo para estar con él.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Dedica hoy un rato a un amigo sin ningún objetivo: solo para estar con él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-COL-06",
+     "aspecto": "comunion",
+     "texto_base": "Perdona hoy un fallo ajeno sin recordárselo a quien lo cometió.",
+     "fuente": "Test J9. CCT: la misericordia, virtud de la comunión interpersonal",
+     "variantes": [
+      {
+       "id": "JUS-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Perdona hoy un fallo de un compañero sin recordárselo.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Perdona hoy un fallo de alguien de tu familia sin recordárselo.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Perdona hoy un fallo de un amigo sin recordárselo.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-MEL",
+   "virtud": "justicia",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Salir de sí, perdonar y trabajar con los demás.",
+   "retos": [
+    {
+     "id": "JUS-MEL-01",
+     "aspecto": "comunion",
+     "texto_base": "Interésate hoy por un proyecto de otra persona y apóyalo sin señalar sus defectos.",
+     "fuente": "DTC cap. 4: tiende a criticar a los demás y sus proyectos",
+     "variantes": [
+      {
+       "id": "JUS-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Interésate hoy por un proyecto de un compañero y apóyalo sin señalar sus defectos.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Interésate hoy por un proyecto de alguien de tu familia y apóyalo sin señalar sus defectos.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Interésate hoy por un proyecto de un amigo y apóyalo sin señalar sus defectos.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-02",
+     "aspecto": "comunion",
+     "texto_base": "Colabora hoy en algo común aceptando la manera de hacer de los demás.",
+     "fuente": "DTC cap. 4: debe aprender a trabajar en equipo; le encanta hacer las cosas a su manera",
+     "variantes": [
+      {
+       "id": "JUS-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Colabora hoy en una tarea común de tu trabajo o tus estudios aceptando la manera de hacer de los demás.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Colabora hoy en una tarea de casa aceptando la manera de hacer de los demás.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Súmate hoy a un plan de amigos tal como lo han organizado, sin cambiarlo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-03",
+     "aspecto": "comunion",
+     "texto_base": "Da hoy el primer paso con alguien con quien estás resentido.",
+     "fuente": "DTC cap. 4: tiende a guardar rencores durante largo tiempo. Test J9",
+     "variantes": [
+      {
+       "id": "JUS-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Da hoy el primer paso con un compañero con quien estás resentido: salúdalo y háblale con normalidad.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Da hoy el primer paso con alguien de tu familia con quien estás resentido.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Da hoy el primer paso con un amigo con quien estás resentido: escríbele o llámale.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-04",
+     "aspecto": "comunion",
+     "texto_base": "Cuenta hoy a alguien algo personal, para que te conozca como eres.",
+     "fuente": "Test J7. DTC cap. 4: reconcentramiento",
+     "variantes": [
+      {
+       "id": "JUS-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Cuenta hoy a un compañero algo personal, para que te conozca como eres.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Cuenta hoy a alguien de tu familia algo de ti que no sabe.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Cuenta hoy a un amigo algo personal que no sueles contar.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Ofrece hoy una idea tuya para mejorar algo que es de todos.",
+     "fuente": "DTC cap. 4: no podrá contribuir al bien común si no desarrolla la audacia",
+     "variantes": [
+      {
+       "id": "JUS-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Ofrece hoy en tu trabajo o tus estudios una idea tuya para mejorar algo que es de todos.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Ofrece hoy en casa una idea tuya para mejorar algo que es de todos.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Ofrece hoy una idea tuya para mejorar algo de tu comunidad, tu grupo o tu barrio.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-MEL-06",
+     "aspecto": "comunion",
+     "texto_base": "Saluda y sonríe hoy tú primero.",
+     "fuente": "DTC cap. 4: vivir las virtudes de la comunión interpersonal (empatía, amistad, alegría)",
+     "variantes": [
+      {
+       "id": "JUS-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Saluda hoy tú primero a cada compañero con quien te cruces, con una sonrisa.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Recibe hoy con una sonrisa a quien llegue a casa.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Saluda hoy tú primero a un vecino o conocido y pregúntale cómo está.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-SAN",
+   "virtud": "justicia",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Ser constante en sus compromisos para construir el bien común.",
+   "retos": [
+    {
+     "id": "JUS-SAN-01",
+     "aspecto": "bien_comun",
+     "texto_base": "Cumple hoy puntualmente una obligación que sueles dejar para luego.",
+     "fuente": "DTC cap. 5: para construir el bien común debe vencer su inestabilidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Cumple hoy puntualmente una obligación de tu trabajo o tus estudios que sueles dejar para luego.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Cumple hoy puntualmente una tarea de casa que sueles dejar para luego.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Haz hoy una gestión que sueles dejar para el último momento.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-02",
+     "aspecto": "bien_comun",
+     "texto_base": "Haz hoy con esmero una tarea rutinaria, como si fuera la más importante.",
+     "fuente": "Test J1. Texto del test: ejercítate en la laboriosidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy con esmero una tarea rutinaria de tu trabajo o tus estudios, como si fuera la más importante.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Haz hoy con esmero una tarea rutinaria de casa, como si fuera la más importante.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-03",
+     "aspecto": "bien_comun",
+     "texto_base": "Mantén hoy un compromiso aunque te surja un plan mejor.",
+     "fuente": "DTC cap. 5: ha de practicar las virtudes de la resistencia y la fidelidad",
+     "variantes": [
+      {
+       "id": "JUS-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Mantén hoy un compromiso de tu trabajo o tus estudios aunque te surja algo más apetecible.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Mantén hoy un compromiso con tu familia aunque te surja un plan mejor.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Mantén hoy un compromiso con un amigo aunque te surja un plan mejor.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-04",
+     "aspecto": "bien_comun",
+     "texto_base": "Termina hoy algo que otros están esperando de ti.",
+     "fuente": "CCT: no basta con empezar; hay que terminar, poner la última piedra",
+     "variantes": [
+      {
+       "id": "JUS-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Termina hoy algo de tu trabajo o tus estudios que otros están esperando de ti.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Termina hoy algo que en casa están esperando de ti.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Termina hoy algo que un amigo o tu grupo está esperando de ti.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Llega hoy puntual a todo.",
+     "fuente": "DTC cap. 5: inestabilidad; cumplimiento fiel de las responsabilidades",
+     "variantes": [
+      {
+       "id": "JUS-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Llega hoy puntual a todo en tu trabajo o tus estudios.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Llega hoy a casa a la hora que dijiste.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Llega hoy puntual a tu cita con amigos.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-SAN-06",
+     "aspecto": "comunion",
+     "texto_base": "Di hoy la verdad con delicadeza aunque no agrade, en lugar de decir lo que el otro quiere oír.",
+     "fuente": "Test J6. DTC cap. 5: quiere complacer y que todo el mundo le quiera",
+     "variantes": [
+      {
+       "id": "JUS-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Di hoy la verdad con delicadeza a un compañero, en lugar de decirle lo que quiere oír.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Di hoy la verdad con delicadeza a alguien de tu familia, en lugar de decirle lo que quiere oír.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Di hoy la verdad con delicadeza a un amigo, en lugar de decirle lo que quiere oír.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JUS-FLE",
+   "virtud": "justicia",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Vencer la pasividad: tomar la iniciativa por el bien común.",
+   "retos": [
+    {
+     "id": "JUS-FLE-01",
+     "aspecto": "bien_comun",
+     "texto_base": "Haz hoy algo que hace falta y que nadie está haciendo.",
+     "fuente": "DTC cap. 6: para construir el bien común debe aprender a vencer su apatía",
+     "variantes": [
+      {
+       "id": "JUS-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy en tu trabajo o tus estudios algo que hace falta y que nadie está haciendo.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Haz hoy en casa algo que hace falta y que nadie está haciendo.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Haz hoy en tu grupo, tu comunidad o tu barrio algo que hace falta y que nadie está haciendo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-02",
+     "aspecto": "bien_comun",
+     "texto_base": "Propón hoy una mejora concreta para algo que es de todos.",
+     "fuente": "CCT: tendrá que mostrar iniciativa y creatividad",
+     "variantes": [
+      {
+       "id": "JUS-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Propón hoy una mejora concreta para algo de tu trabajo o tus estudios que es de todos.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Propón hoy una mejora concreta para algo de casa.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Propón hoy una mejora concreta para algo de tu grupo, tu comunidad o tu barrio.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-03",
+     "aspecto": "bien_comun",
+     "texto_base": "Ofrécete hoy voluntario para una tarea, sin esperar a que te la pidan.",
+     "fuente": "DTC cap. 6: inclinado a la pasividad",
+     "variantes": [
+      {
+       "id": "JUS-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ofrécete hoy voluntario en tu trabajo o tus estudios para una tarea, sin esperar a que te la pidan.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Ofrécete hoy en casa para una tarea, sin esperar a que te la pidan.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Ofrécete hoy a un amigo o a tu grupo para algo que necesiten, sin esperar a que te lo pidan.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-04",
+     "aspecto": "bien_comun",
+     "texto_base": "Haz hoy algo concreto por tu barrio, tu comunidad o una causa común.",
+     "fuente": "Texto del test (justicia, bien común): fomenta tu ciudadanía",
+     "variantes": [
+      {
+       "id": "JUS-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "Haz hoy algo concreto por tu barrio, tu comunidad o una causa común.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Infórmate hoy de una necesidad de tu barrio o tu ciudad y decide cómo vas a ayudar.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-05",
+     "aspecto": "bien_comun",
+     "texto_base": "Defiende hoy lo que es justo aunque suponga un conflicto.",
+     "fuente": "Test J8. DTC cap. 6: evita los conflictos a cualquier precio",
+     "variantes": [
+      {
+       "id": "JUS-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Defiende hoy en tu trabajo o tus estudios lo que es justo aunque suponga un conflicto.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Defiende hoy en casa lo que es justo aunque suponga un conflicto.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Defiende hoy entre amigos lo que es justo aunque suponga un conflicto.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "JUS-FLE-06",
+     "aspecto": "bien_comun",
+     "texto_base": "En una obligación de hoy, haz un poco más de lo estrictamente debido.",
+     "fuente": "CCT: se acomoda en su rutina",
+     "variantes": [
+      {
+       "id": "JUS-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "En una obligación de hoy en tu trabajo o tus estudios, haz un poco más de lo estrictamente debido.",
+       "condiciones": []
+      },
+      {
+       "id": "JUS-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "En una tarea de casa de hoy, haz un poco más de lo que te toca.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-COL",
+   "virtud": "magnanimidad",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Contemplar antes de actuar; evitar el activismo.",
+   "retos": [
+    {
+     "id": "MAG-COL-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Reserva hoy quince minutos de silencio antes de empezar tu actividad.",
+     "fuente": "DTC cap. 3: necesita reforzar el lado contemplativo de su personalidad",
+     "variantes": [
+      {
+       "id": "MAG-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de empezar tu jornada, reserva quince minutos de silencio para pensar qué quieres lograr hoy y por qué.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-01-PER",
+       "ambito": "personal",
+       "texto": "Reserva hoy quince minutos de silencio, sin hacer nada más, antes de empezar tu actividad.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Antes de una tarea de hoy, pregúntate para qué la haces y a quién sirve.",
+     "fuente": "DTC cap. 3: su acción debe ser prolongación de su ser, no activismo",
+     "variantes": [
+      {
+       "id": "MAG-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de la tarea principal de hoy en tu trabajo o tus estudios, pregúntate para qué la haces y a quién sirve.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de una tarea de hoy en casa, pregúntate para qué la haces y a quién sirve.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Antes de un proyecto personal de hoy, pregúntate para qué lo haces y a quién sirve.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Deja hoy sin hacer una cosa que harías solo por estar ocupado.",
+     "fuente": "DTC cap. 3: muchos coléricos actúan por el placer de actuar o para colmar un vacío interior",
+     "variantes": [
+      {
+       "id": "MAG-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Deja hoy sin hacer en tu trabajo o tus estudios una cosa que harías solo por estar ocupado.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Deja hoy una tarea que no urge y dedica ese tiempo a estar con tu familia.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-03-PER",
+       "ambito": "personal",
+       "texto": "Deja hoy un hueco libre en tu día y no lo llenes con nada.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-04",
+     "aspecto": "contemplacion",
+     "texto_base": "Escribe tu misión en una frase y comprueba si lo que haces hoy le sirve.",
+     "fuente": "DTC cap. 7: descubre tu misión y exprésala en unas pocas palabras",
+     "variantes": [
+      {
+       "id": "MAG-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Escribe en una frase para qué trabajas o estudias y comprueba si lo que haces hoy le sirve.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-04-PER",
+       "ambito": "personal",
+       "texto": "Escribe tu misión en una frase y comprueba si lo que haces hoy le sirve.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-05",
+     "aspecto": "contemplacion",
+     "texto_base": "Contempla hoy algo bello sin prisa y sin hacer otra cosa a la vez.",
+     "fuente": "DTC cap. 7: aprende a contemplar la belleza y a maravillarte",
+     "variantes": [
+      {
+       "id": "MAG-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Contempla hoy algo bello con alguien de tu familia (un paisaje, una música), sin prisa.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Comparte hoy con un amigo algo bello (un paseo, una música), sin prisa y sin otro objetivo.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-05-PER",
+       "ambito": "personal",
+       "texto": "Contempla hoy algo bello sin prisa y sin hacer otra cosa a la vez.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-COL-06",
+     "aspecto": "accion",
+     "texto_base": "Hoy no compitas: alégrate en voz alta del éxito de otra persona.",
+     "fuente": "DTC cap. 7: no te compares con nadie. Test M17, H8",
+     "variantes": [
+      {
+       "id": "MAG-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Hoy no compitas: felicita a un compañero por algo que le ha salido bien.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Alégrate hoy en voz alta de un logro de alguien de tu familia.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Alégrate hoy en voz alta del éxito de un amigo.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-MEL",
+   "virtud": "magnanimidad",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Convertir el sueño en acción.",
+   "retos": [
+    {
+     "id": "MAG-MEL-01",
+     "aspecto": "accion",
+     "texto_base": "Da hoy un paso concreto hacia un proyecto que hasta ahora solo has pensado.",
+     "fuente": "DTC cap. 4: debe aprender a ser audaz para vencer su temor al futuro",
+     "variantes": [
+      {
+       "id": "MAG-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Da hoy un paso concreto hacia un proyecto de tu trabajo o tus estudios que hasta ahora solo has pensado.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Da hoy un paso concreto hacia un proyecto familiar que hasta ahora solo has pensado.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-01-PER",
+       "ambito": "personal",
+       "texto": "Da hoy un paso concreto hacia un proyecto personal que hasta ahora solo has pensado.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-02",
+     "aspecto": "accion",
+     "texto_base": "No dejes pasar hoy una ocasión de actuar: haz el bien que tienes delante.",
+     "fuente": "DTC cap. 7: no dejes pasar la ocasión de actuar. Test M14",
+     "variantes": [
+      {
+       "id": "MAG-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "No dejes pasar hoy en tu trabajo o tus estudios una ocasión de actuar: haz el bien que tienes delante.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "No dejes pasar hoy en casa una ocasión de actuar: haz el bien que tienes delante.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Si hoy ves que un amigo o un conocido necesita algo, actúa sin pensarlo dos veces.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-03",
+     "aspecto": "accion",
+     "texto_base": "Cuenta tu sueño a alguien que pueda ayudarte a realizarlo.",
+     "fuente": "DTC cap. 7: comparte lo que tienes en tu interior; transforma tu sueño en misión",
+     "variantes": [
+      {
+       "id": "MAG-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Cuenta a un compañero o a un superior un proyecto que te gustaría sacar adelante.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Cuenta a alguien de tu familia tu sueño y pídele ayuda para realizarlo.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Cuenta a un amigo tu sueño y pregúntale cómo podría ayudarte.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-04",
+     "aspecto": "accion",
+     "texto_base": "Pon fecha a un primer objetivo de tu misión y anótala donde la veas.",
+     "fuente": "DTC cap. 7: descubre tu misión y ponla por obra",
+     "variantes": [
+      {
+       "id": "MAG-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Pon fecha a un primer objetivo de un proyecto de tu trabajo o tus estudios y anótala donde la veas.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-04-PER",
+       "ambito": "personal",
+       "texto": "Pon fecha a un primer objetivo de tu misión y anótala donde la veas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-05",
+     "aspecto": "accion",
+     "texto_base": "Usa hoy un talento tuyo a la vista de otros.",
+     "fuente": "DTC cap. 7: desarrollar los puntos fuertes es más importante que luchar contra las debilidades. Test M6",
+     "variantes": [
+      {
+       "id": "MAG-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Usa hoy en tu trabajo o tus estudios un talento tuyo a la vista de otros.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Usa hoy un talento tuyo para tu familia.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Usa hoy un talento tuyo para un amigo o para tu grupo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-MEL-06",
+     "aspecto": "accion",
+     "texto_base": "Ante un obstáculo de hoy, escribe una cosa que puedes hacer con él y hazla.",
+     "fuente": "Test M15. CPG: ver los obstáculos como cimas que conquistar",
+     "variantes": [
+      {
+       "id": "MAG-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Ante un obstáculo de hoy en tu trabajo o tus estudios, escribe una cosa que puedes hacer con él y hazla.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Ante una dificultad de hoy en casa, piensa una cosa que puedes hacer y hazla.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-MEL-06-PER",
+       "ambito": "personal",
+       "texto": "Ante un obstáculo personal de hoy, escribe una cosa que puedes hacer con él y hazla.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-SAN",
+   "virtud": "magnanimidad",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Ganar profundidad y constancia; atreverse a soñar algo grande.",
+   "retos": [
+    {
+     "id": "MAG-SAN-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Dedica quince minutos a leer o contemplar algo grande y bello, sin distraerte.",
+     "fuente": "DTC cap. 7: aprende a contemplar la belleza. CCT: desarrollar su lado contemplativo",
+     "variantes": [
+      {
+       "id": "MAG-SAN-01-FAM",
+       "ambito": "familiar",
+       "texto": "Comparte hoy con alguien de tu familia algo bello (una lectura, una música) y dedicadle quince minutos sin distracciones.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Dedica hoy quince minutos a leer o contemplar algo grande y bello, sin distraerte.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Escribe en una frase qué te gustaría haber hecho con tu vida dentro de diez años.",
+     "fuente": "DTC cap. 7: descubre tu misión y exprésala en pocas palabras",
+     "variantes": [
+      {
+       "id": "MAG-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Escribe en una frase qué te gustaría haber logrado con tu trabajo o tus estudios dentro de diez años.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Escribe en una frase cómo te gustaría que fuera tu familia dentro de diez años.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Escribe en una frase qué te gustaría haber hecho con tu vida dentro de diez años.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Ten hoy una conversación de fondo con alguien: pregúntale por lo que de verdad le importa.",
+     "fuente": "DTC cap. 5: tendencia a la superficialidad. CCT: crecer en profundidad",
+     "variantes": [
+      {
+       "id": "MAG-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ten hoy una conversación de fondo con un compañero: pregúntale por lo que de verdad le importa.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Ten hoy una conversación de fondo con alguien de tu familia: pregúntale por lo que de verdad le importa.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Ten hoy una conversación de fondo con un amigo: pregúntale por lo que de verdad le importa.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-04",
+     "aspecto": "contemplacion",
+     "texto_base": "Piensa en alguien a quien admiras por su grandeza y haz hoy una cosa como la haría esa persona.",
+     "fuente": "DTC cap. 7: identifica personas magnánimas, contémplalas y procura imitarlas",
+     "variantes": [
+      {
+       "id": "MAG-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Piensa en alguien a quien admiras por cómo trabaja y haz hoy una cosa como la haría esa persona.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Piensa en alguien de tu familia a quien admiras y haz hoy una cosa como la haría esa persona.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-04-PER",
+       "ambito": "personal",
+       "texto": "Piensa en alguien a quien admiras por su grandeza y anota qué harías hoy como esa persona.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-05",
+     "aspecto": "accion",
+     "texto_base": "Elige una sola cosa importante para hoy y no te disperses hasta acabarla.",
+     "fuente": "DTC cap. 7: no te disperses en múltiples direcciones. Test M9",
+     "variantes": [
+      {
+       "id": "MAG-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Elige una sola cosa importante para hoy en tu trabajo o tus estudios y no te disperses hasta acabarla.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-05-FAM",
+       "ambito": "familiar",
+       "texto": "Elige una sola cosa importante que hacer hoy por tu familia y no te disperses hasta acabarla.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Elige una sola cosa importante para hoy y no te disperses hasta acabarla.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-SAN-06",
+     "aspecto": "accion",
+     "texto_base": "Renuncia hoy a una distracción y dedica ese tiempo a algo que te haga crecer.",
+     "fuente": "DTC cap. 7: sé selectivo; elabora un plan cotidiano de crecimiento",
+     "variantes": [
+      {
+       "id": "MAG-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Renuncia hoy a una distracción en tu trabajo o tus estudios y dedica ese tiempo a aprender algo que te haga mejor en lo tuyo.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Cambia hoy un rato de pantalla por una conversación con un amigo que te haga pensar.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-SAN-06-PER",
+       "ambito": "personal",
+       "texto": "Renuncia hoy a una distracción y dedica ese tiempo a algo que te haga crecer.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MAG-FLE",
+   "virtud": "magnanimidad",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Aprender a soñar y afirmar sus talentos.",
+   "retos": [
+    {
+     "id": "MAG-FLE-01",
+     "aspecto": "contemplacion",
+     "texto_base": "Escribe un sueño para tu vida sin preguntarte todavía si es realista.",
+     "fuente": "CCT: debe aprender a soñar; el sueño le parece una locura",
+     "variantes": [
+      {
+       "id": "MAG-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Escribe qué harías en tu trabajo o tus estudios si no tuvieras miedo a fracasar.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Escribe un sueño para tu familia sin preguntarte todavía si es realista.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-01-PER",
+       "ambito": "personal",
+       "texto": "Escribe un sueño para tu vida sin preguntarte todavía si es realista.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-02",
+     "aspecto": "contemplacion",
+     "texto_base": "Anota tres talentos tuyos y usa hoy uno de ellos para alguien.",
+     "fuente": "DTC cap. 6: debe descubrir y afirmar sus talentos. Test M5",
+     "variantes": [
+      {
+       "id": "MAG-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Anota tres talentos tuyos y usa hoy uno de ellos para un compañero.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Anota tres talentos tuyos y usa hoy uno de ellos para alguien de tu familia.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Anota tres talentos tuyos y usa hoy uno de ellos para un amigo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-03",
+     "aspecto": "contemplacion",
+     "texto_base": "Busca hoy la compañía o el ejemplo de alguien que apunta alto y fíjate en cómo lo hace.",
+     "fuente": "DTC cap. 7: busca la compañía de personas magnánimas. Test M3",
+     "variantes": [
+      {
+       "id": "MAG-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Busca hoy en tu trabajo o tus estudios la compañía de alguien que apunta alto y fíjate en cómo lo hace.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Queda o habla hoy con un amigo que apunta alto y pregúntale qué le mueve.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-03-PER",
+       "ambito": "personal",
+       "texto": "Lee o escucha hoy la historia de alguien que apuntó alto y anota qué te atrae de él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-04",
+     "aspecto": "accion",
+     "texto_base": "No dejes pasar hoy una ocasión de hacer un bien que normalmente dejarías pasar.",
+     "fuente": "DTC cap. 7: no dejes pasar la ocasión de actuar. Test M14",
+     "variantes": [
+      {
+       "id": "MAG-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "No dejes pasar hoy en tu trabajo o tus estudios una ocasión de hacer un bien que normalmente dejarías pasar.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-04-FAM",
+       "ambito": "familiar",
+       "texto": "No dejes pasar hoy en casa una ocasión de hacer un bien que normalmente dejarías pasar.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-04-SOC",
+       "ambito": "social",
+       "texto": "No dejes pasar hoy una ocasión de ayudar a un amigo o a un conocido.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-05",
+     "aspecto": "accion",
+     "texto_base": "En algo que hoy harías «como siempre», pregúntate cómo sería hacerlo de forma excelente, y hazlo así.",
+     "fuente": "DTC cap. 7: busca la grandeza en la realidad inmediata y tangible",
+     "variantes": [
+      {
+       "id": "MAG-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "En una tarea de tu trabajo o tus estudios que hoy harías «como siempre», pregúntate cómo sería hacerla de forma excelente, y hazla así.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "En algo de casa que hoy harías «como siempre», pregúntate cómo sería hacerlo de forma excelente, y hazlo así.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-05-PER",
+       "ambito": "personal",
+       "texto": "En algo personal que hoy harías «como siempre», pregúntate cómo sería hacerlo de forma excelente, y hazlo así.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "MAG-FLE-06",
+     "aspecto": "accion",
+     "texto_base": "Cuenta a alguien una meta tuya que hasta ahora no habías dicho en voz alta.",
+     "fuente": "CCT: transformar el sueño en misión; tiende a amoldarse a las metas de quienes le rodean",
+     "variantes": [
+      {
+       "id": "MAG-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Cuenta a un compañero una meta tuya que hasta ahora no habías dicho en voz alta.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Cuenta a alguien de tu familia una meta tuya que hasta ahora no habías dicho en voz alta.",
+       "condiciones": []
+      },
+      {
+       "id": "MAG-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Cuenta a un amigo una meta tuya que hasta ahora no habías dicho en voz alta.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-COL",
+   "virtud": "humildad",
+   "temperamento": "colerico",
+   "linea_de_trabajo": "Reconocer dones y errores; delegar e inspirar en lugar de mandar.",
+   "retos": [
+    {
+     "id": "HUM-COL-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Reconoce hoy un error tuyo ante la persona a la que afectó, sin justificarte.",
+     "fuente": "DTC cap. 3: le cuesta reconocer sus errores. Test H6, H7",
+     "variantes": [
+      {
+       "id": "HUM-COL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Reconoce hoy un error tuyo ante el compañero al que afectó, sin justificarte.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Reconoce hoy un error tuyo ante la persona de tu familia a la que afectó, sin justificarte.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-01-FAM2",
+       "ambito": "familiar",
+       "texto": "Si hoy te equivocas con tus hijos, pídeles perdón sin justificarte.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-COL-01-SOC",
+       "ambito": "social",
+       "texto": "Reconoce hoy un error tuyo ante el amigo al que afectó, sin justificarte.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Antes de decidir algo importante, pide consejo a alguien y escúchalo hasta el final.",
+     "fuente": "DTC cap. 3: debe aprender a pedir consejo de forma habitual",
+     "variantes": [
+      {
+       "id": "HUM-COL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de decidir algo importante en tu trabajo o tus estudios, pide consejo a un compañero y escúchalo hasta el final.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de decidir algo importante para tu familia, pide consejo a uno de ellos y escúchalo hasta el final.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-02-PER",
+       "ambito": "personal",
+       "texto": "Antes de decidir algo importante para ti, pide consejo a alguien de confianza y escúchalo hasta el final.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-03",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Cuando alguien opine lo contrario que tú, pregúntale por qué antes de responder.",
+     "fuente": "DTC cap. 3: no interpretar la opinión contraria como una declaración de guerra",
+     "variantes": [
+      {
+       "id": "HUM-COL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy un compañero opine lo contrario que tú, pregúntale por qué antes de responder.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy alguien de tu familia opine lo contrario que tú, pregúntale por qué antes de responder.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-03-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy un amigo opine lo contrario que tú, pregúntale por qué antes de responder.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Piensa en un talento tuyo y agradécelo como un don: di a quién se lo debes.",
+     "fuente": "DTC cap. 3: su fuerza no es resultado de su esfuerzo, sino un don. Test H5",
+     "variantes": [
+      {
+       "id": "HUM-COL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Da hoy las gracias a alguien que te enseñó algo de lo que hoy sabes hacer bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Da hoy las gracias a alguien de tu familia por algo bueno que hay en ti gracias a él.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-04-PER",
+       "ambito": "personal",
+       "texto": "Piensa en un talento tuyo y agradécelo como un don: escribe a quién se lo debes.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-05",
+     "aspecto": "servir",
+     "texto_base": "Delega hoy una decisión, no solo una tarea, y no la corrijas después.",
+     "fuente": "DTC cap. 7: delega el poder por principio, porque quieres que los demás crezcan",
+     "variantes": [
+      {
+       "id": "HUM-COL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Delega hoy en alguien de tu equipo una decisión, no solo una tarea, y no la corrijas después.",
+       "condiciones": [
+        "dirige_personas"
+       ]
+      },
+      {
+       "id": "HUM-COL-05-PRO2",
+       "ambito": "profesional",
+       "texto": "Deja hoy que un compañero decida cómo hacer algo que compartís, y no lo corrijas después.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Deja hoy que alguien de tu familia decida algo que sueles decidir tú, y no lo corrijas después.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-05-SOC",
+       "ambito": "social",
+       "texto": "Deja hoy que un amigo elija el plan y síguelo sin corregirlo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-06",
+     "aspecto": "servir",
+     "texto_base": "Enseña a alguien a hacer algo que tú harías más rápido solo.",
+     "fuente": "DTC cap. 7: enseña en lugar de ordenar. Test H14",
+     "variantes": [
+      {
+       "id": "HUM-COL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Enseña hoy a un compañero a hacer algo que tú harías más rápido solo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Enseña hoy a alguien de tu familia a hacer algo que tú harías más rápido solo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Enseña hoy a uno de tus hijos a hacer algo que tú harías más rápido solo.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-COL-06-SOC",
+       "ambito": "social",
+       "texto": "Enseña hoy a un amigo algo que sabes hacer, con paciencia y a su ritmo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-07",
+     "aspecto": "servir",
+     "texto_base": "Dile a una persona un talento concreto que ves en ella.",
+     "fuente": "DTC cap. 7: ayúdales a descubrir sus talentos. Test H11",
+     "variantes": [
+      {
+       "id": "HUM-COL-07-PRO",
+       "ambito": "profesional",
+       "texto": "Dile hoy a un compañero un talento concreto que ves en él.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-07-FAM",
+       "ambito": "familiar",
+       "texto": "Dile hoy a alguien de tu familia un talento concreto que ves en él.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-07-SOC",
+       "ambito": "social",
+       "texto": "Dile hoy a un amigo un talento concreto que ves en él.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-COL-08",
+     "aspecto": "servir",
+     "texto_base": "Pide a alguien su opinión sincera sobre algo tuyo, aunque sea crítica, y dale las gracias.",
+     "fuente": "DTC cap. 7: anima a los demás a expresar sus opiniones, aunque sean críticas",
+     "variantes": [
+      {
+       "id": "HUM-COL-08-PRO",
+       "ambito": "profesional",
+       "texto": "Pide hoy a un compañero su opinión sincera sobre un trabajo tuyo, aunque sea crítica, y dale las gracias.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-08-FAM",
+       "ambito": "familiar",
+       "texto": "Pide hoy a alguien de tu familia su opinión sincera sobre cómo le tratas, y dale las gracias.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-COL-08-SOC",
+       "ambito": "social",
+       "texto": "Pide hoy a un amigo su opinión sincera sobre algo tuyo, aunque sea crítica, y dale las gracias.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-MEL",
+   "virtud": "humildad",
+   "temperamento": "melancolico",
+   "linea_de_trabajo": "Salir del ensimismamiento para servir.",
+   "retos": [
+    {
+     "id": "HUM-MEL-01",
+     "aspecto": "servir",
+     "texto_base": "Pregunta a alguien cómo está y escucha sin hablar de ti.",
+     "fuente": "DTC cap. 4: absorto en sus pensamientos, olvida fácilmente a los demás",
+     "variantes": [
+      {
+       "id": "HUM-MEL-01-PRO",
+       "ambito": "profesional",
+       "texto": "Pregunta hoy a un compañero cómo está y escucha sin hablar de ti.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-01-FAM",
+       "ambito": "familiar",
+       "texto": "Pregunta hoy a alguien de tu familia cómo está y escucha sin hablar de ti.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-01-SOC",
+       "ambito": "social",
+       "texto": "Pregunta hoy a un amigo cómo está y escucha sin hablar de ti.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-02",
+     "aspecto": "servir",
+     "texto_base": "Haz un servicio concreto a alguien sin que te lo pida y sin comentarlo.",
+     "fuente": "DTC cap. 4: le resulta difícil servir. Test H10",
+     "variantes": [
+      {
+       "id": "HUM-MEL-02-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy un servicio concreto a un compañero sin que te lo pida y sin comentarlo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-02-FAM",
+       "ambito": "familiar",
+       "texto": "Haz hoy un servicio concreto a alguien de tu familia sin que te lo pida y sin comentarlo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-02-SOC",
+       "ambito": "social",
+       "texto": "Haz hoy un favor a un amigo o a un vecino sin que te lo pida y sin comentarlo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-03",
+     "aspecto": "servir",
+     "texto_base": "Haz hoy algo con otra persona y hazlo a su manera, no a la tuya.",
+     "fuente": "DTC cap. 4: trabaja mal en equipo; le gusta hacer las cosas a su manera",
+     "variantes": [
+      {
+       "id": "HUM-MEL-03-PRO",
+       "ambito": "profesional",
+       "texto": "Haz hoy una tarea con un compañero y hazla a su manera, no a la tuya.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-03-FAM",
+       "ambito": "familiar",
+       "texto": "Haz hoy algo con alguien de tu familia y hazlo a su manera, no a la tuya.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-03-SOC",
+       "ambito": "social",
+       "texto": "Haz hoy un plan con un amigo y hazlo a su manera, no a la tuya.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-04",
+     "aspecto": "servir",
+     "texto_base": "Cuando te venga una crítica hacia alguien, busca una cualidad suya y díselo.",
+     "fuente": "DTC cap. 4: el espíritu crítico solo puede vencerse mediante el amor",
+     "variantes": [
+      {
+       "id": "HUM-MEL-04-PRO",
+       "ambito": "profesional",
+       "texto": "Cuando hoy te venga una crítica hacia un compañero, busca una cualidad suya y díselo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-04-FAM",
+       "ambito": "familiar",
+       "texto": "Cuando hoy te venga una crítica hacia alguien de tu familia, busca una cualidad suya y díselo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-04-SOC",
+       "ambito": "social",
+       "texto": "Cuando hoy te venga una crítica hacia un amigo, busca una cualidad suya y díselo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-05",
+     "aspecto": "servir",
+     "texto_base": "Perdona hoy una ofensa pequeña que sigues recordando: trata a esa persona con normalidad.",
+     "fuente": "DTC cap. 4: tiende a guardar rencores. CCT: perdonar rápido",
+     "variantes": [
+      {
+       "id": "HUM-MEL-05-PRO",
+       "ambito": "profesional",
+       "texto": "Perdona hoy una ofensa pequeña de un compañero que sigues recordando: trátalo con normalidad.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-05-FAM",
+       "ambito": "familiar",
+       "texto": "Perdona hoy una ofensa pequeña de alguien de tu familia que sigues recordando: trátalo con normalidad.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-05-SOC",
+       "ambito": "social",
+       "texto": "Perdona hoy una ofensa pequeña de un amigo que sigues recordando: trátalo con normalidad.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-MEL-06",
+     "aspecto": "servir",
+     "texto_base": "Ayuda a alguien a ver un talento suyo y dile cómo podría aprovecharlo.",
+     "fuente": "DTC cap. 7: ayúdales a descubrir sus talentos y a hacerlos rendir",
+     "variantes": [
+      {
+       "id": "HUM-MEL-06-PRO",
+       "ambito": "profesional",
+       "texto": "Ayuda hoy a un compañero a ver un talento suyo y dile cómo podría aprovecharlo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-06-FAM",
+       "ambito": "familiar",
+       "texto": "Ayuda hoy a alguien de tu familia a ver un talento suyo y dile cómo podría aprovecharlo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-MEL-06-SOC",
+       "ambito": "social",
+       "texto": "Ayuda hoy a un amigo a ver un talento suyo y dile cómo podría aprovecharlo.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-SAN",
+   "virtud": "humildad",
+   "temperamento": "sanguineo",
+   "linea_de_trabajo": "Conocerse; vivir también de la relación consigo mismo.",
+   "retos": [
+    {
+     "id": "HUM-SAN-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Reserva hoy diez minutos a solas y en silencio, sin pantallas.",
+     "fuente": "CCT: vivir no solo de su relación con los demás, también de su relación consigo mismo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-01-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de empezar tu jornada, reserva diez minutos a solas y en silencio, sin pantallas.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-01-PER",
+       "ambito": "personal",
+       "texto": "Reserva hoy diez minutos a solas y en silencio, sin pantallas.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Escribe tres cosas en las que eres realmente bueno y una en la que fallas a menudo.",
+     "fuente": "CPG: «¿Sé qué es lo que yo sé hacer mejor?». LV: conocer cualidades y defectos",
+     "variantes": [
+      {
+       "id": "HUM-SAN-02-PRO",
+       "ambito": "profesional",
+       "texto": "Escribe tres cosas de tu trabajo o tus estudios en las que eres realmente bueno y una en la que fallas a menudo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-02-FAM",
+       "ambito": "familiar",
+       "texto": "Escribe tres cosas que haces bien por tu familia y una en la que fallas a menudo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-02-PER",
+       "ambito": "personal",
+       "texto": "Escribe tres cosas en las que eres realmente bueno y una en la que fallas a menudo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-03",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Pregunta a alguien que te conoce bien qué ve en ti que tú no ves.",
+     "fuente": "CPG: pedir a los amigos que nos ayuden a descubrirlo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-03-PRO",
+       "ambito": "profesional",
+       "texto": "Pregunta hoy a un compañero que te conoce bien qué ve en ti que tú no ves.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-03-FAM",
+       "ambito": "familiar",
+       "texto": "Pregunta hoy a alguien de tu familia qué ve en ti que tú no ves.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-03-SOC",
+       "ambito": "social",
+       "texto": "Pregunta hoy a un amigo que te conoce bien qué ve en ti que tú no ves.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Antes de decir «sí» a un plan o a una petición, pregúntate por qué quieres hacerlo.",
+     "fuente": "DTC cap. 5: quiere complacer y que todo el mundo le quiera",
+     "variantes": [
+      {
+       "id": "HUM-SAN-04-PRO",
+       "ambito": "profesional",
+       "texto": "Antes de decir hoy «sí» a una petición en tu trabajo o tus estudios, pregúntate por qué quieres hacerlo.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-04-FAM",
+       "ambito": "familiar",
+       "texto": "Antes de decir hoy «sí» a algo en casa, pregúntate si lo haces por convicción o por quedar bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-04-SOC",
+       "ambito": "social",
+       "texto": "Antes de decir hoy «sí» a un plan de amigos, pregúntate por qué quieres hacerlo.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-05",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Al final del día, anota un momento en que actuaste por agradar y no por convicción.",
+     "fuente": "CCT, guía de los 12 tipos: debe dedicar tiempo al examen de conciencia",
+     "variantes": [
+      {
+       "id": "HUM-SAN-05-PRO",
+       "ambito": "profesional",
+       "texto": "Al acabar tu jornada, anota un momento en que dijiste algo por quedar bien y no porque lo pensaras.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-05-SOC",
+       "ambito": "social",
+       "texto": "Después de estar hoy con amigos, anota un momento en que actuaste por agradar y no por convicción.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-05-PER",
+       "ambito": "personal",
+       "texto": "Al final del día, anota un momento en que actuaste por agradar y no por convicción.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-SAN-06",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Reconoce ante alguien un fallo tuyo de hoy, sin quitarle importancia con una broma.",
+     "fuente": "Test H7. El matiz de la broma es adaptación al sanguíneo",
+     "variantes": [
+      {
+       "id": "HUM-SAN-06-PRO",
+       "ambito": "profesional",
+       "texto": "Reconoce hoy ante un compañero un fallo tuyo, sin quitarle importancia con una broma.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-06-FAM",
+       "ambito": "familiar",
+       "texto": "Reconoce hoy ante alguien de tu familia un fallo tuyo, sin quitarle importancia con una broma.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-SAN-06-SOC",
+       "ambito": "social",
+       "texto": "Reconoce hoy ante un amigo un fallo tuyo, sin quitarle importancia con una broma.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUM-FLE",
+   "virtud": "humildad",
+   "temperamento": "flematico",
+   "linea_de_trabajo": "Descubrir sus talentos para servir mejor.",
+   "retos": [
+    {
+     "id": "HUM-FLE-01",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Pregunta a alguien qué cree que haces especialmente bien.",
+     "fuente": "DTC cap. 6: subestima sus talentos. CPG: pedir a los amigos que nos ayuden a descubrirlos",
+     "variantes": [
+      {
+       "id": "HUM-FLE-01-PRO",
+       "ambito": "profesional",
+       "texto": "Pregunta hoy a un compañero qué cree que haces especialmente bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-01-FAM",
+       "ambito": "familiar",
+       "texto": "Pregunta hoy a alguien de tu familia qué cree que haces especialmente bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-01-SOC",
+       "ambito": "social",
+       "texto": "Pregunta hoy a un amigo qué cree que haces especialmente bien.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-02",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Si hoy alguien te elogia, di «gracias» sin quitarle importancia.",
+     "fuente": "DTC cap. 6: subestima sus talentos; no reconocerlos no es humildad, sino pusilanimidad",
+     "variantes": [
+      {
+       "id": "HUM-FLE-02-PRO",
+       "ambito": "profesional",
+       "texto": "Si hoy un compañero te elogia, di «gracias» sin quitarle importancia.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-02-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy alguien de tu familia te elogia, di «gracias» sin quitarle importancia.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-02-SOC",
+       "ambito": "social",
+       "texto": "Si hoy un amigo te elogia, di «gracias» sin quitarle importancia.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-03",
+     "aspecto": "servir",
+     "texto_base": "Ofrece hoy a alguien un talento concreto tuyo, no solo tu buena voluntad.",
+     "fuente": "CCT: sirve con sus talentos, y no solo con su buena voluntad",
+     "variantes": [
+      {
+       "id": "HUM-FLE-03-PRO",
+       "ambito": "profesional",
+       "texto": "Ofrece hoy a un compañero un talento concreto tuyo, no solo tu buena voluntad.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-03-FAM",
+       "ambito": "familiar",
+       "texto": "Ofrece hoy a alguien de tu familia un talento concreto tuyo, no solo tu buena voluntad.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-03-SOC",
+       "ambito": "social",
+       "texto": "Ofrece hoy a un amigo un talento concreto tuyo, no solo tu buena voluntad.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-04",
+     "aspecto": "conocimiento_de_si",
+     "texto_base": "Al final del día, anota algo que hiciste bien y qué talento usaste.",
+     "fuente": "DTC cap. 6: debe aprender a descubrir sus talentos",
+     "variantes": [
+      {
+       "id": "HUM-FLE-04-PRO",
+       "ambito": "profesional",
+       "texto": "Al acabar tu jornada, anota algo que hiciste bien en tu trabajo o tus estudios y qué talento usaste.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-04-PER",
+       "ambito": "personal",
+       "texto": "Al final del día, anota algo que hiciste bien y qué talento usaste.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-05",
+     "aspecto": "servir",
+     "texto_base": "Acepta hoy una tarea a la medida de tu capacidad, no por debajo de ella.",
+     "fuente": "DTC cap. 6: no sabe reconocer las formas en que puede servir a los demás",
+     "variantes": [
+      {
+       "id": "HUM-FLE-05-PRO",
+       "ambito": "profesional",
+       "texto": "Acepta hoy en tu trabajo o tus estudios una tarea a la medida de tu capacidad, no por debajo de ella.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-05-FAM",
+       "ambito": "familiar",
+       "texto": "Si hoy en casa hace falta alguien para algo que se te da bien, hazlo tú.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-05-SOC",
+       "ambito": "social",
+       "texto": "Si hoy tus amigos necesitan que alguien organice o resuelva algo que se te da bien, hazlo tú.",
+       "condiciones": []
+      }
+     ]
+    },
+    {
+     "id": "HUM-FLE-06",
+     "aspecto": "servir",
+     "texto_base": "Enseña hoy a alguien algo que sabes hacer bien.",
+     "fuente": "DTC cap. 6: hacer rendir sus talentos para servir eficazmente. Test H14",
+     "variantes": [
+      {
+       "id": "HUM-FLE-06-PRO",
+       "ambito": "profesional",
+       "texto": "Enseña hoy a un compañero algo que sabes hacer bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-06-FAM",
+       "ambito": "familiar",
+       "texto": "Enseña hoy a alguien de tu familia algo que sabes hacer bien.",
+       "condiciones": []
+      },
+      {
+       "id": "HUM-FLE-06-FAM2",
+       "ambito": "familiar",
+       "texto": "Enseña hoy a uno de tus hijos algo que sabes hacer bien.",
+       "condiciones": [
+        "tiene_hijos"
+       ]
+      },
+      {
+       "id": "HUM-FLE-06-SOC",
+       "ambito": "social",
+       "texto": "Enseña hoy a un amigo algo que sabes hacer bien.",
+       "condiciones": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totales": {
+  "casillas": 24,
+  "retos_base": 146,
+  "variantes": 450
+ }
+}

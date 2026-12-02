@@ -114,6 +114,7 @@ export function I18nProvider({ children }) {
       }
       return val == null ? key : val;
     };
+    fijarT(t);
     return { lang, setLang, t, langs: LANGS };
   }, [lang, setLang]);
 
@@ -132,4 +133,33 @@ export function useT() {
 export function LocalLink({ to, ...props }) {
   const lp = useLocalPath();
   return <Link to={lp(to)} {...props} />;
+}
+
+// ── Textos fuera de un componente ────────────────────────────────────────────────────────────────
+// `tx(clave, vars)`: como `t` de useT, para funciones auxiliares y constantes que no pueden usar el
+// gancho. Usa el idioma de la dirección (/en/…), que LangProvider mantiene al día.
+let tActual = null;
+export function fijarT(t) { tActual = t; }
+export function tx(key, vars) {
+  if (tActual) return tActual(key, vars);
+  const lang = (typeof window !== 'undefined' && langFromPath(window.__vlRuta())) || DEFAULT_LANG;
+  let val = getNested(DICTS[lang] || DICTS.es, key);
+  if (val == null) val = getNested(DICTS.es, key);
+  if (typeof val === 'string' && vars) return Object.keys(vars).reduce((s, k) => s.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]), val);
+  return val == null ? key : val;
+}
+// Objeto o lista con textos que se calcula cada vez que se lee (así sigue el idioma si cambia sin recargar).
+export function perezoso(crear) {
+  const base = Array.isArray(crear()) ? [] : {};
+  return new Proxy(base, {
+    get: (_, k) => { const v = crear(); const x = v[k]; return typeof x === 'function' ? x.bind(v) : x; },
+    has: (_, k) => k in crear(),
+    ownKeys: () => Reflect.ownKeys(crear()),
+    getOwnPropertyDescriptor: (_, k) => { const v = crear(); return k in v ? { value: v[k], enumerable: k !== 'length', configurable: true, writable: true } : undefined; },
+  });
+}
+
+/** Idioma en curso (el de la dirección). Para elegir datos o imágenes por idioma fuera de un componente. */
+export function idiomaActual() {
+  return (typeof window !== 'undefined' && langFromPath(window.__vlRuta())) || DEFAULT_LANG;
 }

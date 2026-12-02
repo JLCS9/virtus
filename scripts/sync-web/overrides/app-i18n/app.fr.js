@@ -1,0 +1,33 @@
+// PROPIO DE LA APP : textes de ce qui n'existe que dans l'app (examen du soir en plein écran).
+export default {
+  app: {
+    examen: {
+      eyebrow: 'Examen du soir',
+      cerrar: 'Fermer',
+      empezar_titulo: "C'est le moment de ton examen",
+      empezar: 'Commencer',
+      seguir_titulo: 'Ton examen est à moitié fait',
+      seguir: 'Continuer',
+      tu_desafio: "Ton défi d'aujourd'hui",
+      logrado_pregunta: 'As-tu relevé ton défi ?',
+      logrado: { si: "Oui, je l'ai relevé", a_medias: 'À moitié', no: "Non, je ne l'ai pas relevé" },
+      habito_progreso: 'Habitude {n} sur {total}',
+      habito_pregunta: "L'as-tu tenue aujourd'hui ?",
+      habito_si: 'Oui',
+      habito_no: "Pas aujourd'hui",
+      contemplacion_titulo: 'Contemple ta journée',
+      contemplacion_ayuda: "Repasse calmement ce que tu as vécu aujourd'hui. Écris ce que tu veux : ce que tu as vu, ce que tu as appris, ce que tu veux améliorer.",
+      contemplacion_placeholder: 'Écris ici…',
+      contemplacion_label: 'Contemplation et réflexion',
+      gratitud_titulo: 'Rends grâce',
+      gratitud_ayuda: "Arrête-toi un instant. Pour quoi rends-tu grâce aujourd'hui ? Si tu veux, écris-le.",
+      gratitud_placeholder: "Aujourd'hui, je rends grâce pour…",
+      gratitud_label: 'Gratitude',
+      continuar: 'Continuer',
+      terminar: "Terminer l'examen",
+      guardando: 'Enregistrement…',
+      final_titulo: 'Journée close',
+      listo: 'Terminé',
+    },
+  },
+};
