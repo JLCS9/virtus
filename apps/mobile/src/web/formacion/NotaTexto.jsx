@@ -39,6 +39,21 @@ export function notaATexto(texto) {
     .trim();
 }
 
+/** Texto para editar en un cuadro de texto: el formato del editor pasa a marcas (**negrita**, *cursiva*,
+ *  __subrayado__), que notaAHtml vuelve a pintar igual. Así no se ve el HTML ni se pierde el formato. */
+export function notaAEditable(texto) {
+  if (!texto) return '';
+  return String(texto)
+    .replace(/<(b|strong)>([\s\S]*?)<\/\1>/gi, '**$2**')
+    .replace(/<(i|em)>([\s\S]*?)<\/\1>/gi, '*$2*')
+    .replace(/<u>([\s\S]*?)<\/u>/gi, '__$1__')
+    .replace(/<br\s*\/?>|<\/?(div|p)[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/\*\*\s*\*\*/g, '').replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 export default function NotaTexto({ texto, style, as: Tag = 'div' }) {
   return <Tag style={style} dangerouslySetInnerHTML={{ __html: notaAHtml(texto) }} />;
 }

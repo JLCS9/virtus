@@ -29,7 +29,7 @@ node scripts/sync-web.mjs ../virtuous-leadership-web
 python3 scripts/retos-idiomas.py docs/biblioteca-retos_ES-EN-FR.xlsx
 ```
 
-**Examen de la noche** (propio de la app, `overrides/app/caminoDiario/CierreNoche.jsx`): a pantalla completa, una página cada vez: ¿has logrado tu desafío? → repaso de hábitos → contemplación y reflexión (`camino_dia.reflexion`) → gratitud, con al menos 10 s (`camino_dia.vivido`).
+**Pantallas** (las mismas que el bloque «Portal /app» de `src/App.jsx` en la web, en `PortalWeb.tsx`): Hoy (`app/hoy`), Camino por días (`app/reflexion/Historial`, `camino/dia/:fecha`; el plan anterior en `camino/plan`), reflexiones (diaria, virtud, misión, libre), Citas, Misión, Formación, Perfil, Horarios… Las llamadas de la web a su API con ruta relativa (`/api/magna/…`, `/api/pago/…`) van a virtuousleadership.com.
 
 Los avisos (reto, reflexión y formación semanal) los programa el móvil a las horas de `preferencias_notificaciones` (lo que el usuario elige en «Tu día a día»), en su zona horaria. Se reprograman al abrir la app, al volver a ella y al salir de Horarios, Bienvenida o Perfil.
 

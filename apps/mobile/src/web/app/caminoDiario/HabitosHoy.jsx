@@ -5,7 +5,7 @@
 import { useRef, useState } from 'react';
 import { actualizarHabito, desmarcarHabito, marcarHabito } from '../../account/caminoDiario';
 import { useT } from '../../i18n';
-import { avance, decision, diasDelCiclo, fechasDe, resumenDelCiclo, tieneCasilla } from '../../lib/habitos.js';
+import { avance, decision, fechasDe, tieneCasilla } from '../../lib/habitos.js';
 import { LocalLink as Link } from '../../i18n';
 import { virtudDeHabito } from '../../lib/diaCamino.js';
 import { FONT_BODY, INK, LINE, MUTED, NAVY, PAPER, botonContorno, botonSobreClaro, eyebrow, parrafo, tarjeta } from '../tokens';
@@ -21,16 +21,14 @@ export function resumenDeHabito(t, habito, a) {
 }
 
 /**
- * Lo mismo, contado sobre el ciclo en curso (el único marco de tiempo de Hoy y Camino): «5 de 8 días de este
- * ciclo». `conEstado: false` omite «Activo» cuando todos los hábitos lo están (no aporta nada).
+ * En Hoy, con ciclo en curso: solo el estado, sin contar días (decisión de producto del 5-12-2026: sin
+ * contadores). En prueba se dice cuántos días quedan, que es un plazo y no una cuenta de aciertos.
+ * `conEstado: false` omite «Activo» cuando todos los hábitos lo están (no aporta nada).
  */
-function resumenEnCiclo(t, habito, fechas, hoy, ciclo, config, conEstado) {
+function resumenEnCiclo(t, habito, fechas, hoy, config, conEstado) {
   const estado = t(`camino.habitos.estados.${habito.estado}`);
   if (habito.estado === 'en_prueba') return `${estado} · ${t('camino.habitos.prueba', { n: avance(habito, fechas, hoy, config).diasDePrueba })}`;
-  const { hechos, total } = resumenDelCiclo(diasDelCiclo({ ciclo, hoy, desde: habito.alta_en, valor: (f) => (fechas.has(f) ? 'si' : 'sin') }));
-  // Hoy cuenta en el total aunque aún no esté marcado: «0 de 1» el primer día, no «0 de 0».
-  const dias = t('camino.habitos.en_ciclo', { n: hechos, total: Math.max(total, hechos) + (fechas.has(hoy) ? 0 : 1) });
-  return conEstado ? `${estado} · ${dias}` : dias;
+  return conEstado ? estado : '';
 }
 
 export default function HabitosHoy({ habitos, marcas, hoy, userId, config, onCambio, ciclo = null }) {
@@ -105,7 +103,7 @@ export default function HabitosHoy({ habitos, marcas, hoy, userId, config, onCam
                 <span style={{ minWidth: 0, display: 'block' }}>
                   <span style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.45, color: INK }}>{h.texto}</span>
                   <span style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 16, color: MUTED }}>
-                    {t(`camino.habitos.virtudes.${h.virtud}`)} · {ciclo ? resumenEnCiclo(t, h, fechas, hoy, ciclo, config, !todosActivos) : resumenDeHabito(t, h, avance(h, fechas, hoy, config))}
+                    {[t(`camino.habitos.virtudes.${h.virtud}`), ciclo ? resumenEnCiclo(t, h, fechas, hoy, config, !todosActivos) : resumenDeHabito(t, h, avance(h, fechas, hoy, config))].filter(Boolean).join(' · ')}
                   </span>
                 </span>
               </button>

@@ -236,7 +236,7 @@ export function MapaPersonas({ personas, nombreTu: nombreTuProp, miPrimario, hov
         .vl-mapa-libre circle { transition: stroke-opacity 150ms ease, fill 150ms ease; }
         .vl-mapa-libre:hover circle, .vl-mapa-libre:focus-visible circle { stroke-opacity: 1; fill: #F4F1EA; }
       `}</style>
-      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} width="100%" style={{ display: 'block' }} role="group"
+      <svg className="vl-mapa" viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} width="100%" style={{ display: 'block' }} role="group"
            aria-label={`${t('portal.miperfil.mapa.aria')}${personas.length ? `: ${personas.map((p) => p.nombre).join(', ')}` : ''}`}>
         <defs>
           <filter id="nodo-glow">

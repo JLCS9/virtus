@@ -15,7 +15,7 @@
 // Solo en desarrollo: `?comprados=1,7` simula que la cuenta tiene el curso 1 y el 7; `?comprados=` lo quita.
 import { useSession } from '../account/useSession';
 import { useLlaves } from '../account/useLlaves';
-import { accesoDesde } from '../lib/accesos.js';
+import { accesoDesde, repetidosEnCompra } from '../lib/accesos.js';
 
 const CLAVE = 'vl-comprados';
 
@@ -51,4 +51,11 @@ export function useAccesoFormacion() {
 
 export function useCursosComprados() {
   return useAccesoFormacion().comprados;
+}
+
+/** Qué productos de esta compra ya tiene la cuenta → { listo, repetidos }. Sin sesión o sin llaves: nada repetido. */
+export function useYaComprados(productos) {
+  const session = useSession();
+  const { productos: llaves, listo } = useLlaves(session?.user?.id ?? null);
+  return { listo: Boolean(session && listo && llaves), repetidos: repetidosEnCompra(productos, llaves) };
 }

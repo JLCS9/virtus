@@ -4,6 +4,9 @@ const base = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke
 export const IconoHoy = (p) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6" /></svg>
 );
+export const IconoCitas = (p) => (
+  <svg {...base} {...p}><path d="M10 7H6.5A1.5 1.5 0 005 8.5V12h4v2.5c0 1.400-1.100 2.500-2.500 2.500" /><path d="M19 7h-3.500A1.500 1.500 0 0014 8.500V12h4v2.500c0 1.400-1.100 2.500-2.500 2.500" /></svg>
+);
 export const IconoCamino = (p) => (
   <svg {...base} {...p}><circle cx="6" cy="18.5" r="2" /><circle cx="18" cy="5.5" r="2" /><path d="M7.6 17.2c3.4-1.6 1.4-5 4.4-6.3 2.4-1 3.6-1.9 4.4-3.9" /></svg>
 );
@@ -42,4 +45,7 @@ export const IconoEjercicio = (p) => (
 );
 export const IconoCuestionario = (p) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.6 2-2.6 3.7" /><circle cx="12" cy="17.5" r=".4" fill="currentColor" stroke="none" /></svg>
+);
+export const IconoCertificado = (p) => (
+  <svg {...base} {...p}><circle cx="12" cy="9" r="5.2" /><path d="m9.4 13.6-1.6 6.6 4.2-2.2 4.2 2.2-1.6-6.6" /><path d="m10 9 1.4 1.4L14.2 7.6" /></svg>
 );

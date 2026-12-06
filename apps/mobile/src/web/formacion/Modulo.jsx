@@ -7,12 +7,14 @@ import { useModuloProgreso } from './useModulo';
 import { Reproductor } from './Formacion';
 import { Quiz, Define, Desliza, Identifica, TestProfundo, TemperamentoPerfil, RetosTemperamento, CirculoPersonas, ConclusionModulo, ReflexionGuiada, Sintesis, TestCaracterFormacion, TestCorazonFormacion, TestCorazonEnlace, ReflexionPiramide, TemperamentoMagnanimidad, PlanCrecimiento, PantallaResumen, leerPlan, guardarPlan, BotonRehacerPlan, abrirPlanDesdeElPrincipio, PantallaTablaDinamica, PantallaChecklist, PantallaChecklistCategorias, PantallaReflexionDoble, PantallaReflexionTemperamento, PantallaProposito, renderElementoSlide, REFLEXION_IMAGENES, Lightbox, Lectura, ArmoniaTemperamento, ObjetivosCorazon, ProyectoMision, Shell } from './Actividad';
 import { supabase } from '../account/supabase';
+import { useSession } from '../account/useSession';
 import { BlocDeNotas, NotasLateral } from './BlocDeNotas';
 import { useNotas } from './useNotas';
 import { CuadernoPersonal } from './CuadernoPersonal';
 import { fetchLatestTemperament } from '../account/account';
 import { NAVY, MUTED, PAPER, LINE, GOLD_REF, GOLD_REF_DK, GOLD_REF_LT, FONT_SLAB, FONT_BODY, TEMP_COLORS, BEIGE, SUCCESS_DK, barraFondo, botonPrimario, botonSobreClaro, eyebrow, heroFondo, parrafo, tarjeta, titulo } from '../app/tokens';
-import { notaAHtml } from './NotaTexto';
+import { notaAHtml, notaAEditable } from './NotaTexto';
+import { useLikes, tomarInicio } from './useLikes';
 import { IconoCheck, IconoFlecha, IconoPlay, IconoChevron, IconoVideo, IconoEjercicio, IconoCuestionario } from '../app/Iconos';
 import { UMBRAL_VISTA } from './cursos';
 
@@ -29,6 +31,19 @@ import Pildoras from './Pildoras';
 // El contenido de cada curso lo entrega la base de datos (formacion/contenidoCursos.js): entero si la cuenta lo tiene,
 // y si no, la estructura y el primer vídeo (vista previa). Mismo formato que tenían los antiguos src/data/cursoN.json.
 const MODULOS = Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`curso-${n}`, () => cargarCurso(n)]));
+
+const CORAZON = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z';
+// «Me gusta»: el corazón late, sale uno que sube y vuelve a caer en el icono, y una onda dorada.
+const CSS_MEGUSTA = `
+  @keyframes vlLatido { 0% { transform: scale(1); } 20% { transform: scale(.7); } 50% { transform: scale(1.4); } 75% { transform: scale(.92); } 100% { transform: scale(1); } }
+  @keyframes vlVuela { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.6); } 25% { opacity: 1; transform: translate(-50%,-190%) scale(1.5); } 55% { opacity: 1; transform: translate(-50%,-230%) scale(1.3) rotate(-8deg); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(.5); } }
+  @keyframes vlOnda { 0% { opacity: .8; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.9); } }
+  .vl-megusta-icono { animation: vlLatido 600ms cubic-bezier(.3,1.4,.5,1) both; }
+  .vl-megusta-vuela { position: absolute; left: 50%; top: 50%; pointer-events: none; display: block; line-height: 0; animation: vlVuela 950ms cubic-bezier(.3,.8,.4,1) both; }
+  .vl-megusta-onda { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid ${GOLD_REF}; pointer-events: none; animation: vlOnda 700ms ease-out 450ms both; }
+  .vl-megusta:hover { border-color: ${GOLD_REF} !important; }
+  @media (prefers-reduced-motion: reduce) { .vl-megusta-icono, .vl-megusta-vuela, .vl-megusta-onda { animation: none; } .vl-megusta-vuela, .vl-megusta-onda { display: none; } }
+`;
 
 function catalogoAModulo(curso) {
   const pasos = curso.lecciones.map((l, i) => ({
@@ -136,6 +151,12 @@ function ColumnaNotas({ children }) {
 
 function PasoVideo({ paso, pasos, progreso, avanzar, retroceder, volver, cursoNum = 1, notasProps, temperamento }) {
   const { t } = useT();
+  // «Me gusta» del vídeo y minuto en el que se está (para guardarlo con el like y abrir ahí desde Favoritos).
+  const sesionVideo = useSession();
+  const likesHook = useLikes(sesionVideo?.user?.id ?? null);
+  const [latido, setLatido] = useState(0);
+  const segundoRef = useRef(0);
+  const [inicioVideo] = useState(() => tomarInicio(paso.id));
   const completado = Boolean(progreso.completados[paso.id]);
   const lec = moduloDelPaso(pasos, paso.id);
   const paginas = agruparIntro(paso.intro);
@@ -203,7 +224,8 @@ function PasoVideo({ paso, pasos, progreso, avanzar, retroceder, volver, cursoNu
     };
   }, [modoCine]);
 
-  function onProgreso(frac) {
+  function onProgreso(frac, segundos) {
+    if (segundos != null) segundoRef.current = segundos;
     if (frac >= UMBRAL_VISTA && !completado) {
       progreso.completar(paso.id, undefined, { tipo: 'video', modulo: paso.modulo ?? 0 });
     }
@@ -428,7 +450,7 @@ function PasoVideo({ paso, pasos, progreso, avanzar, retroceder, volver, cursoNu
       </div>
       <div ref={colCineRef} className={`vl-video-col${cineElevado ? ' vl-cine-elevated' : ''}${modoCine ? ' vl-cine-grande' : ''}`}>
         <div aria-hidden className={`vl-cine-halo${modoCine ? ' vl-cine-halo--on' : ''}`} />
-        <Reproductor leccion={{ id: paso.id, vimeoId: paso.vimeoId, titulo: paso.titulo }} onProgreso={onProgreso} />
+        <Reproductor leccion={{ id: paso.id, vimeoId: paso.vimeoId, titulo: paso.titulo }} onProgreso={onProgreso} inicio={inicioVideo} />
         {(() => {
           // «Tu tendencia»: si el temperamento del usuario inclina a la tendencia de este módulo, se avisa bajo el vídeo.
           const tp = temperamento?.primary;
@@ -447,8 +469,34 @@ function PasoVideo({ paso, pasos, progreso, avanzar, retroceder, volver, cursoNu
       <div ref={ladoRef} className="vl-video-lado">
         {/* En modo cine también se desvanece: solo queda el vídeo. */}
         <section className={`vl-modcard vl-cine-bloc${modoCine ? ' vl-cine-bloc--oculto' : ''}`} aria-hidden={modoCine || undefined} style={tarjeta}>
-          <div style={eyebrow}>
-            {lec?.introduccion ? t('portal.curso.introduccion') : lec ? etiquetaModulo(lec.numero, t) : t('portal.curso.video')}
+          <style>{CSS_MEGUSTA}</style>
+          {/* Rótulo y, arriba a la derecha (alineado con el borde de arriba de la caja), el «me gusta». */}
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
+            <div style={{ ...eyebrow, paddingTop: 2 }}>
+              {lec?.introduccion ? t('portal.curso.introduccion') : lec ? etiquetaModulo(lec.numero, t) : t('portal.curso.video')}
+            </div>
+            {sesionVideo?.user && (() => {
+              const meGusta = likesHook.tiene(paso.id);
+              return (
+                <button type="button" aria-pressed={meGusta} className="vl-megusta"
+                aria-label={meGusta ? t('portal.curso.quitar_me_gusta') : t('portal.curso.me_gusta')}
+                title={meGusta ? t('portal.curso.quitar_me_gusta') : t('portal.curso.me_gusta')}
+                onClick={() => {if (!meGusta) setLatido((n) => n + 1);likesHook.alternar(paso.id, cursoNum, segundoRef.current);}}
+                style={{ position: 'relative', flex: '0 0 auto', marginTop: -6, marginRight: -6, width: 44, height: 44, borderRadius: '50%', display: 'grid', placeItems: 'center',
+                  background: meGusta ? `${GOLD_REF}22` : 'transparent', border: `1.5px solid ${meGusta ? GOLD_REF : LINE}`,
+                  color: meGusta ? GOLD_REF_DK : MUTED, cursor: 'pointer', transition: 'background 200ms ease, border-color 200ms ease, color 200ms ease' }}>
+                  <svg key={`c${latido}`} className={latido ? 'vl-megusta-icono' : undefined} width="20" height="20" viewBox="0 0 24 24" fill={meGusta ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={CORAZON} />
+                  </svg>
+                  {latido > 0 && meGusta &&
+                  <span key={`v${latido}`} aria-hidden className="vl-megusta-vuela">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill={GOLD_REF} aria-hidden="true"><path d={CORAZON} /></svg>
+                    </span>
+                  }
+                  {latido > 0 && meGusta && <span key={`o${latido}`} aria-hidden className="vl-megusta-onda" />}
+                </button>);
+
+            })()}
           </div>
           <h2 style={{ ...titulo(26), margin: '8px 0 6px' }}>{paso.titulo}</h2>
           <div style={{ ...FILA_BOTONES_TARJETA, marginTop: 18 }}>
@@ -660,7 +708,7 @@ function ListaLecciones({ pasos, completados, irA, temperamento, abiertos = null
                     background: todoHecho ? GOLD_REF : 'transparent', color: todoHecho ? '#fff' : cerrado ? MUTED : NAVY,
                     fontFamily: FONT_SLAB, fontSize: 13, fontWeight: 700
                   }}>
-                {todoHecho ? <IconoCheck width={14} height={14} /> : cerrado ? <IconoCandado tam={13} /> : esIntro ? '·' : String(numMod).split(' ')[0]}
+                {todoHecho ? <IconoCheck width={14} height={14} /> : cerrado ? <IconoCandado tam={13} /> : esIntro ? '0' : String(numMod).split(' ')[0]}
               </span>
               <span style={{ flex: 1, minWidth: 0, fontFamily: FONT_BODY, fontSize: 14.5, color: cerrado ? MUTED : NAVY, fontWeight: 500 }}>
                 {esIntro && mod.video.titulo.toLowerCase().startsWith(t('portal.curso.introduccion').toLowerCase()) ? mod.video.titulo : `${esIntro ? t('portal.curso.introduccion') : etiquetaModulo(numMod, t)}${t('portal.ej.comun.dos_puntos')} ${mod.video.titulo}`}
@@ -1355,17 +1403,24 @@ function formatFechaNota(iso) {
 
 // `excluirIds`: pasos que no salen aquí (los del Plan de crecimiento personal salen de «Tus cuadernos»).
 // `soloIds`: solo estos pasos (el Plan de crecimiento personal). `sinNotas`: sin la pestaña del bloc de notas.
-function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, moduloId, temperamento, excluirIds = null, soloIds = null, sinNotas = false }) {
+function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, moduloId, temperamento, excluirIds = null, soloIds = null, sinNotas = false, pestanaExtra = null, pasosNotas = null }) {
   const entradas = pasos.filter((p) => !TIPOS_EXCLUIR_CUADERNO.has(p.tipo) && !excluirIds?.has(p.id) && (!soloIds || soloIds.has(p.id)));
   const [tab, setTab] = useState('ejercicios');
   const notasHook = useNotas(userId, moduloId);
+  // Editar y borrar notas desde el cuaderno, igual que en el bloc de notas del curso.
+  const [notaEditando, setNotaEditando] = useState(null);
+  const [textoNota, setTextoNota] = useState('');
 
+  // Para las notas, todos los pasos del curso (también los tests profundos de otros temperamentos): si no, una nota
+  // escrita en uno de ellos no encuentra su módulo y cae en «General».
+  const todosPasos = pasosNotas ?? pasos;
   const pasosMap = {};
-  for (const p of pasos) pasosMap[p.id] = p;
+  for (const p of todosPasos) pasosMap[p.id] = p;
 
-  const modHeaders = pasos.filter((p) => p.tipo === 'video' && !p.continua_modulo);
+  const modHeaders = todosPasos.filter((p) => p.tipo === 'video' && !p.continua_modulo);
 
   function modNumDePaso(pasoId) {
+    const pasos = todosPasos;
     const idx = pasos.findIndex((p) => p.id === pasoId);
     for (let i = idx - 1; i >= 0; i--) {
       if (pasos[i].tipo === 'video' && !pasos[i].continua_modulo) {
@@ -1374,12 +1429,29 @@ function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, 
     }
     const p = pasosMap[pasoId];
     if (p && p.tipo === 'video' && !p.continua_modulo) return modHeaders.indexOf(p) + 1;
+    // Pasos antes del primer vídeo (las pantallas de texto de la introducción): son del primer módulo.
+    if (p && modHeaders.length) return 1;
     return null;
+  }
+
+  // Cabecera de cada grupo de notas: «Módulo 1 · Título del módulo» (o «Introducción · …»), con la misma numeración
+  // que el listado de módulos.
+  function cabeceraModulo(mn) {
+    const video = modHeaders[mn - 1];
+    if (!video) return tx('portal.curso.modulo_n', { n: mn });
+    const m = moduloDelPaso(todosPasos, video.id);
+    const etiqueta = m?.introduccion ? tx('portal.curso.introduccion') : etiquetaModulo(m?.numero ?? mn, tx);
+    const tituloMod = String(video.titulo || '').replace(new RegExp(`^${tx('portal.curso.introduccion')}\\s*:\\s*`, 'i'), '');
+    return tituloMod ? `${etiqueta} · ${tituloMod}` : etiqueta;
   }
 
   const notasAgrupadas = (() => {
     const grupos = {};
+    // La tabla de notas trae las de TODOS los cursos: aquí solo las de este curso (sus pasos, o ids con su prefijo
+    // «mN-» de pasos que ya no existen). Antes las de otros cursos caían en «General».
+    const prefijo = todosPasos[0]?.id ? `${String(pasos[0].id).split('-')[0]}-` : null;
     for (const [pasoId, lista] of Object.entries(notasHook.notas)) {
+      if (!pasosMap[pasoId] && !(prefijo && pasoId.startsWith(prefijo))) continue;
       const mn = modNumDePaso(pasoId) ?? 0;
       if (!grupos[mn]) grupos[mn] = [];
       for (const nota of lista) {
@@ -1398,7 +1470,7 @@ function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, 
 
 
   return (
-    <div style={{ maxWidth: 800, margin: '0 auto' }}>
+    <div style={{ maxWidth: onVolver ? 800 : 'none', margin: '0 auto' }}>
       {onVolver &&
       <button type="button" onClick={onVolver} style={{
         fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: GOLD_REF_DK,
@@ -1417,7 +1489,7 @@ function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, 
         {!sinNotas &&
         <div style={{ marginBottom: 16, marginTop: 8 }}>
             <Pildoras etiqueta={tx('portal.ej.vistacuaderno.ejercicios_o_bloc_de_notas')} activa={tab} onCambiar={setTab}
-          opciones={[{ id: 'ejercicios', titulo: tx('portal.ej.vistacuaderno.ejercicios') }, { id: 'notas', titulo: tx('portal.ej.comun.bloc_de_notas') }]} />
+          opciones={[{ id: 'ejercicios', titulo: tx('portal.ej.vistacuaderno.ejercicios') }, { id: 'notas', titulo: tx('portal.ej.comun.bloc_de_notas') }, ...(pestanaExtra ? [{ id: pestanaExtra.id, titulo: pestanaExtra.titulo }] : [])]} />
           </div>
         }
 
@@ -1486,6 +1558,8 @@ function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, 
           </div>
         }
 
+        {pestanaExtra && tab === pestanaExtra.id && pestanaExtra.contenido}
+
         {tab === 'notas' &&
         <div>
             {totalNotas === 0 ?
@@ -1497,13 +1571,13 @@ function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, 
                 {notasAgrupadas.map((grupo) =>
             <div key={grupo.modulo}>
                     <div style={{ fontFamily: FONT_SLAB, fontSize: 13, fontWeight: 700, color: GOLD_REF_DK, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '14px 0 8px', borderTop: `1px solid ${LINE}` }}>
-                      {grupo.modulo > 0 ? tx('portal.curso.modulo_n', { n: grupo.modulo }) : tx('portal.ej.vistacuaderno.general')}
+                      {grupo.modulo > 0 ? cabeceraModulo(grupo.modulo) : tx('portal.ej.vistacuaderno.general')}
                     </div>
                     {grupo.notas.map((nota) => {
                 const paso = pasosMap[nota._pasoId];
                 const tipoLabel = paso ? ETIQUETA_TIPO_CUADERNO[paso.tipo] ?? tx('portal.ej.comun.ejercicio') : tx('portal.ej.vistacuaderno.nota');
                 return (
-                  <div key={nota.id} style={{ padding: '10px 0', borderTop: `1px solid ${LINE}20`, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div key={nota.id} style={{ padding: '10px 0', borderTop: `1px solid ${LINE}`, display: 'flex', flexDirection: 'column', gap: 6 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: GOLD_REF_DK, textTransform: 'uppercase', letterSpacing: '0.06em', background: `${GOLD_REF}18`, padding: '2px 8px' }}>
                               {tipoLabel}
@@ -1518,8 +1592,42 @@ function VistaCuaderno({ pasos, completados, onVolver, onIrA, onEditar, userId, 
                         padding: '3px 10px', cursor: 'pointer', flexShrink: 0
                       }}>{tx('portal.ej.vistacuaderno.ir')}</button>
                       }
+                            {notaEditando !== nota.id &&
+                      <>
+                                <button type="button" aria-label={tx('portal.ej.blocdenotas.editar_nota')} title={tx('portal.ej.blocdenotas.editar_nota')}
+                        onClick={() => {setNotaEditando(nota.id);setTextoNota(notaAEditable(nota.texto));}}
+                        style={{ background: 'none', border: 'none', color: MUTED, cursor: 'pointer', padding: '4px 6px', lineHeight: 1, flexShrink: 0 }}>
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /><path d="m15 5 4 4" />
+                                  </svg>
+                                </button>
+                                <button type="button" aria-label={tx('portal.ej.blocdenotas.eliminar_nota')} title={tx('portal.ej.blocdenotas.eliminar_nota')}
+                        onClick={() => notasHook.eliminar(nota._pasoId, nota.id)}
+                        style={{ background: 'none', border: 'none', color: MUTED, cursor: 'pointer', padding: '4px 6px', lineHeight: 1, fontSize: 15, flexShrink: 0 }}>
+                                  ✕
+                                </button>
+                              </>
+                      }
                           </div>
-                          <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: NAVY, lineHeight: 1.5 }} dangerouslySetInnerHTML={{ __html: notaAHtml(nota.texto) }} />
+                          {notaEditando === nota.id ?
+                    <div>
+                              <textarea value={textoNota} onChange={(e) => setTextoNota(e.target.value)} style={{
+                        width: '100%', padding: '10px 12px', border: `1px solid ${LINE}`, outline: 'none',
+                        fontFamily: FONT_BODY, fontSize: 16, color: NAVY, resize: 'vertical', boxSizing: 'border-box',
+                        minHeight: 90, background: '#fff', lineHeight: 1.55
+                      }} />
+                              <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+                                <button type="button" onClick={() => {const t = textoNota.trim();if (t) notasHook.editar(nota._pasoId, nota.id, t);setNotaEditando(null);}} style={{
+                          fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: PAPER, background: GOLD_REF, border: 'none', padding: '8px 18px', cursor: 'pointer'
+                        }}>{tx('portal.ej.comun.guardar')}</button>
+                                <button type="button" onClick={() => setNotaEditando(null)} style={{
+                          fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: MUTED, background: 'none', border: `1px solid ${LINE}`, padding: '8px 18px', cursor: 'pointer'
+                        }}>{tx('portal.ej.comun.cancelar')}</button>
+                              </div>
+                            </div> :
+
+                    <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: NAVY, lineHeight: 1.5 }} dangerouslySetInnerHTML={{ __html: notaAHtml(nota.texto) }} />
+                    }
                           <span style={{ fontFamily: FONT_BODY, fontSize: 11, color: MUTED }}>
                             {nota.fecha ? formatFechaNota(nota.fecha) : ''}
                           </span>

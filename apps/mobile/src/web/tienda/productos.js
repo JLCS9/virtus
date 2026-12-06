@@ -1,4 +1,4 @@
-import { PRECIOS } from '../lib/precios';
+import { PRECIOS, precioAppAnual } from '../lib/precios';
 import { CURSOS_TIENDA } from './cursosTienda';
 
 export const PRODUCTOS = [
@@ -18,6 +18,22 @@ export const PRODUCTOS = [
     periodo: 'mes',
     moneda: 'EUR',
     tipo: 'recurrente',
+  },
+  // App (Suscripción Magna): en la BD es UN producto 'app' con periodo (5-dic); la web sigue usando estos dos ids
+  // (carrito, enlaces, textos) y el servidor los traduce. Fijos aquí para que sigan existiendo aunque en el panel se
+  // oculten los productos viejos app-mensual / app-anual.
+  { id: 'app-mensual', pageId: null, precio: PRECIOS.appMes, periodo: 'mes', moneda: 'EUR', tipo: 'recurrente', visible: false },
+  { id: 'app-anual', pageId: null, precio: precioAppAnual(), periodo: 'anio', moneda: 'EUR', tipo: 'recurrente', visible: false },
+  // Renovación de la formación (75 €, un año más). Oculta: no sale en la tienda; solo se llega desde Formación cuando
+  // queda un mes o menos. El catálogo del panel pisa el precio al cargar.
+  {
+    id: 'formacion-renovacion',
+    pageId: null,
+    precio: 75,
+    periodo: null,
+    moneda: 'EUR',
+    tipo: 'unico',
+    visible: false,
   },
   // Los 7 cursos sueltos: mismo precio que en alexhavard.com. `nombre` es el título literal de su ficha.
   ...CURSOS_TIENDA.map((c) => ({

@@ -41,6 +41,7 @@ export const ROUTES = {
   test_temperamento_ninos: { es: 'tests/temperamento-infantil', en: 'tests/temperament-children', fr: 'tests/temperament-enfants', ru: 'testy/temperament-detey' },
   // Paginas legales — disponibles en 4 idiomas; menu oculto, solo bandera de idioma.
   politica_privacidad:   { es: 'politica-de-privacidad',  en: 'privacy-policy',         fr: 'politique-de-confidentialite', ru: 'politika-konfidentsialnosti' },
+  condiciones_compra:    { es: 'condiciones-de-compra',   en: 'purchase-terms',         fr: 'conditions-d-achat',           ru: 'usloviya-pokupki' },
   cookies:               { es: 'cookies',                  en: 'cookies',                fr: 'cookies',                       ru: 'cookies' },
   contacto:              { es: 'contacto',               en: 'contact',                 fr: 'contact',                  ru: 'kontakty' },
   // Personas de VL: socios y colaboradores certificados.
@@ -79,6 +80,7 @@ export const NO_LAYOUT_PAGES = new Set([
   'test_caracter',
   'test_corazon',
   'politica_privacidad',
+  'condiciones_compra',
   'cookies',
   'app',
   'login',

@@ -9,10 +9,10 @@
 //    (se puede terminar el reto y hacer el examen de ese día).
 //  · El examen se abre 2 horas antes de la hora de reflexión elegida en sus horarios; antes está cerrado.
 //    En el flujo guiado cuenta como pendiente a partir de la hora de reflexión.
-//  · Un examen empezado (con «¿Lo has hecho?» ya respondido) no se corta a la 01:00: se puede terminar
+//  · Un examen empezado (con algún paso ya respondido) no se corta a la 01:00: se puede terminar
 //    hasta las 05:00 (PRORROGA_EXAMEN), y mientras tanto el día sigue siendo el del examen.
 import { fechaLocal, sumarDias } from './camino.js';
-import { pasoDeNoche } from './diaCamino.js';
+import { examenEmpezado } from './diaCamino.js';
 
 export const HORA_EXAMEN_POR_DEFECTO = '21:30';
 
@@ -47,8 +47,7 @@ export function diaVigente(ahora, dias = []) {
   if (min < FIN_DEL_DIA || min >= FIN_DEL_DIA + PRORROGA_EXAMEN) return hoy;
   const ayer = sumarDias(hoy, -1);
   const fila = dias.find((d) => d.fecha === ayer);
-  const empezado = Boolean(fila?.opcion && !fila.examen_en && (fila.cumplido || fila.reflexion));
-  return empezado ? ayer : hoy;
+  return examenEmpezado(fila) ? ayer : hoy;
 }
 
 /** ¿Ya es hora del examen (cuenta como pendiente)? A partir de la hora de reflexión, hasta la 01:00. */
@@ -64,10 +63,10 @@ export function examenAbierto(ahora, hora = HORA_EXAMEN_POR_DEFECTO) {
 
 /**
  * ¿Hay que enseñar el examen como cerrado? Solo si el reto está aceptado y el examen aún no ha empezado
- * (`pasoDeNoche` = 'cumplido') y todavía no es su hora (`abierto` = examenAbierto o prórroga). Un examen ya
+ * (`examenEmpezado` = false) y todavía no es su hora (`abierto` = examenAbierto o prórroga). Un examen ya
  * empezado o hecho nunca se cierra.
  */
-export const examenCerrado = (diaDeHoy, abierto) => pasoDeNoche(diaDeHoy) === 'cumplido' && !abierto;
+export const examenCerrado = (diaDeHoy, abierto) => Boolean(diaDeHoy?.opcion) && !diaDeHoy.examen_en && !examenEmpezado(diaDeHoy) && !abierto;
 
 /** A qué hora se abre el examen, 'HH:MM' (para avisar: «Tu examen se abre a las 19:30»). */
 export function horaApertura(hora = HORA_EXAMEN_POR_DEFECTO) {

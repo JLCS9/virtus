@@ -4,7 +4,7 @@
 // Fotos: src/assets/equipo/<id>.(webp|jpg|png). Si falta la de alguien se pintan sus iniciales,
 // así que añadir o quitar a una persona es tocar esta lista y dejar su foto en esa carpeta.
 
-const fotos = ((c) => Object.fromEntries(c.keys().map((k) => ['../assets/equipo/' + k.replace(/^\.\//, ''), c(k)])))(require.context('../assets/equipo', false, /\.(webp|jpg|jpeg|png)$/));
+const fotos = ((c) => Object.fromEntries(c.keys().map((k) => ['../assets/equipo/' + k.replace(/^\.\//, ''), c(k)])))(require.context('../assets/equipo', false, /^\.\/.*\.(webp|jpg|jpeg|png)$/));
 
 const porNombre = Object.fromEntries(
   Object.entries(fotos).map(([ruta, url]) => [ruta.split('/').pop().replace(/\.[a-z]+$/, ''), url]),

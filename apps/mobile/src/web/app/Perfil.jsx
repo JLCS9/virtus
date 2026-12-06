@@ -18,6 +18,7 @@ import { supabase } from '../account/supabase';
 import { olvidarAcceso } from '../account/useAcceso';
 import { olvidarCatalogo } from '../formacion/useFormacion';
 import { olvidarOnboarding } from '../account/onboarding';
+import { TEMAS, useTemaReflexion } from '../account/temaReflexion';
 import { CUENTAS_DEMO, demoDe, entrarComo, esEquipo, puedeCambiarDeCuenta, volverAMiCuenta } from '../account/cuentasDemo';
 import { vaciarAlmacen } from '../lib/cacheLocal.js';
 import { NAVY, MUTED, GOLD_REF, GOLD_REF_DK, FONT_SLAB, FONT_BODY, LINE, PAPER, BEIGE, ERROR_BG, ERROR, ERROR_DK, SUCCESS_DK, tarjeta, eyebrow, parrafo, RADIO_PILL, RADIO_BLOQUE, RADIO_CAMPO, LOCALES_FECHA } from './tokens';
@@ -213,6 +214,30 @@ function SeccionSituacion({ userId }) {
 
 // Horarios del reto, la reflexión y la formación (preferencias_notificaciones). Se editan en
 // /app/horarios; aquí solo el resumen.
+// Aspecto de la hoja de reflexión (claro u oscuro). Se recuerda en este dispositivo: account/temaReflexion.js.
+function SeccionHoja() {
+  const { t } = useT(); const c = (k) => t('portal.cuenta.hoja.' + k);
+  const [tema, elegir] = useTemaReflexion();
+  return (
+    <section style={{ ...tarjeta, position: 'relative', display: 'flex', flexDirection: 'column' }}>
+      <div style={eyebrow}>{c('titulo')}</div>
+      <p style={{ ...parrafo, margin: '10px 0 14px', fontSize: 16 }}>{c('texto')}</p>
+      <div role="radiogroup" aria-label={c('titulo')} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        {TEMAS.map((op) => {
+          const activo = tema === op;
+          return (
+            <button key={op} type="button" role="radio" aria-checked={activo} onClick={() => elegir(op)}
+              style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, minHeight: 44, padding: '0 22px', cursor: 'pointer', borderRadius: RADIO_PILL,
+                border: `1px solid ${activo ? NAVY : LINE}`, background: activo ? NAVY : '#fff', color: activo ? '#fff' : NAVY }}>
+              {c(op)}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function SeccionHorarios({ userId }) {
   const { t } = useT(); const c = (k, v) => t('portal.cuenta.' + k, v);
   const estado = usePreferencias(userId);
@@ -677,6 +702,7 @@ function TabConfig({ user, profile, consents, onRefresh, sinApp = false }) {
 
           {/* Horarios del reto y del examen de noche, y «tu vida ahora» (elige retos): solo con la app. */}
           {!sinApp && <SeccionHorarios userId={user.id} />}
+          {!sinApp && <SeccionHoja />}
           {!sinApp && <SeccionSituacion userId={user.id} />}
 
           {/* «Sesión y cuenta» va en el mismo grupo, en filas de dos cajas (Álvaro, 2-dic). */}
