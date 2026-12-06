@@ -99,7 +99,7 @@ export function ElegirReto({ entornos, sugerido = null, linea = null, onElegir, 
  * cómo ha ido») · { estado: 'si' | 'a_medias' | 'no' } (ya revisado). Sin `revision`, solo se avisa de que
  * esta noche se preguntará.
  * Ya revisado, el reto queda cerrado: el resultado va arriba, bien visible, y no se ofrece cambiar nada.
- * `etiquetaCiclo` («Humildad · Día 8 de 30») sitúa el reto en el ciclo.
+ * `etiquetaCiclo` («Humildad») sitúa el reto en el ciclo.
  */
 export default function RetoDeHoy({ dia, entornos = [], sugerido = null, conQuien = null, cita, linea, onElegir, onGuardado, revision = null, etiquetaCiclo = null, dark = false }) {
   const { t } = useT();

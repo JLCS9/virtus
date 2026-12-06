@@ -4,7 +4,7 @@
 // Una fila de camino_dia por día. Con los retos nuevos:
 //   reto_id = id de la variante elegida · opcion = su ámbito · texto = lo que vio la persona
 //   ofrecidas = las tres que se ofrecieron · casilla, virtud = las de su ciclo ese día
-//   cumplido · vivido, falto («mirar el día») · ambito_manana («¿cómo es tu día de mañana?»)
+//   vivido · falto, cumplido · ambito_manana, proposito (los pasos del examen de la noche)
 // El reto se elige cada mañana entre tres opciones (los textos hablan de «hoy»). La noche anterior solo se
 // pregunta cómo será el día siguiente, y con eso se ordena la primera opción. Los días de la biblioteca antigua (opcion 'persona' | 'habito' | 'situacion') se
 // conservan tal cual.
@@ -165,22 +165,49 @@ export function citaDeVirtud({ citas, virtud, dias = [], fecha }) {
 // ───────────── Noche ─────────────
 
 /**
- * Por dónde va el cierre de la noche según lo guardado del día (fila de camino_dia o null):
- *  · null        → hoy no hay reto elegido: no hay cierre.
- *  · 'cumplido'  → ¿Cómo fue el reto de hoy?
- *  · 'mirar'     → las dos preguntas de «mirar el día» (opcionales; '' = saltadas).
- *  · 'manana'    → ¿Cómo es tu día de mañana? (al responder se cierra el examen).
- *  · 'hecho'     → cierre terminado.
- * Entre 'cumplido' y 'mirar' la pantalla repasa los hábitos de uno en uno (lib/habitos.js:
- * habitosPorRepasar); no es un paso guardado: cada «sí» es una marca del hábito.
- * Un día sin cierre no bloquea nada: a la mañana siguiente se ofrecen las opciones igualmente.
+ * Por dónde va el examen de la noche según lo guardado del día (fila de camino_dia o null). Los pasos son
+ * los del examen de Havard (docs/magna/contenidos-havard.es.md, 4.2):
+ *  · null      → hoy no hay reto elegido: no hay examen.
+ *  · 'vivido'  → paso 2, «¿Dónde viviste hoy la virtud?» (opcional; '' = saltada).
+ *  · 'falto'   → paso 3, «¿Dónde te faltó?» y «¿Hiciste tu reto?» (se guardan juntos).
+ *  · 'manana'  → paso 4, «¿Qué harás mañana, en concreto?» y cómo es su día de mañana; al guardar se cierra.
+ *  · 'hecho'   → examen terminado.
+ * El paso 1 (silencio) no guarda nada: la pantalla lo enseña al abrir el examen, antes de 'vivido'.
+ * Entre 'falto' y 'manana' la pantalla pregunta con quién vivió el reto y repasa los hábitos de uno en uno
+ * (lib/habitos.js: habitosPorRepasar); no son pasos guardados.
+ * Un examen empezado con el orden anterior (reto respondido, sin «lo vivido») sigue por 'vivido' y encuentra
+ * su respuesta al reto ya marcada en 'falto'.
+ * Un día sin examen no bloquea nada: a la mañana siguiente se ofrece el reto igualmente.
  */
 export function pasoDeNoche(dia) {
   if (!dia?.opcion) return null;
   if (dia.examen_en) return 'hecho';
-  if (!CUMPLIDOS.includes(dia.cumplido)) return 'cumplido';
-  if (dia.vivido == null) return 'mirar';
+  if (dia.vivido == null) return 'vivido';
+  if (!CUMPLIDOS.includes(dia.cumplido)) return 'falto';
   return 'manana';
+}
+
+/** Los cuatro pasos del examen, en orden, para «Paso 2 de 4». */
+export const PASOS_EXAMEN = ['silencio', 'vivido', 'falto', 'manana'];
+
+/** ¿Ha empezado el examen de ese día sin terminarlo? (ya respondió algo). */
+export const examenEmpezado = (dia) => Boolean(dia?.opcion && !dia.examen_en && (dia.vivido != null || dia.cumplido || dia.reflexion));
+
+const nota = (texto, max) => String(texto ?? '').trim().slice(0, max);
+
+/** Lo que se guarda en el paso 2 ('' = saltado). */
+export const camposDeVivido = (texto) => ({ vivido: nota(texto, 500) });
+
+/** Lo que se guarda en el paso 3: cómo fue el reto y, si lo escribe, dónde le faltó. */
+export const camposDeFalto = (cumplido, texto) => ({ cumplido, falto: nota(texto, 500) });
+
+/**
+ * Lo que se guarda en el paso 4 y cierra el examen: cómo es su día de mañana y, si la base de datos admite
+ * la columna (`conProposito`) y escribió algo, su propósito en una línea de 280 caracteres como mucho.
+ */
+export function camposDeCierre(ambito, proposito = '', { conProposito = false, ahora = new Date() } = {}) {
+  const limpio = String(proposito ?? '').replace(/\s+/g, ' ').trim().slice(0, 280);
+  return { ambito_manana: ambito, ...(conProposito && limpio ? { proposito: limpio } : {}), examen_en: ahora.toISOString() };
 }
 
 // ───────────── Hábitos ─────────────

@@ -8,16 +8,17 @@ import { olvidarAcceso } from '../account/useAcceso';
 import { olvidarDatos } from '../account/useDatos';
 import { olvidarCatalogo } from '../formacion/useFormacion';
 import logoUrl from '../assets/logo-1.png';
-import { NAVY, BEIGE, INK, MUTED, FONT_SLAB, FONT_BODY, GOLD_REF } from './tokens';
+import { NAVY, BEIGE, MUTED, FONT_SLAB, FONT_BODY, GOLD_REF } from './tokens';
 import { eyebrow, fechaLarga } from './tokens';
-import { EsqueletoPagina } from './Esqueleto';
-import { useRacha } from './useCaminoDiario';
-import { IconoHoy, IconoCamino, IconoFormacion, IconoColaborador, IconoOrganizacion, IconoPerfil } from './Iconos';
+import { EsqueletoPagina, Carga } from './Esqueleto';
+import { cargarFuentesPortal } from './fuentes';
+import { IconoHoy, IconoCitas, IconoCamino, IconoFormacion, IconoColaborador, IconoOrganizacion, IconoPerfil } from './Iconos';
 import { escenarioDe } from '../lib/escenarios.js';
 import { esColaborador, esDeOrganizacion } from './colaboradores/acceso';
 import { useLlaves } from '../account/useLlaves';
 import { FotoPerfil, useFotoPerfil } from './perfil/FotoPerfil';
 import { partesPermitidas, parteDeRuta } from '../lib/accesos.js';
+import { CSS_OSCURO, useModoOscuro } from './modoOscuro';
 import { demoDe, volverAMiCuenta } from '../account/cuentasDemo';
 import { CarritoCabecera } from '../formacion/compraEnApp';
 import VentanaChatVL, { BotonAyuda } from './ChatVL';
@@ -26,6 +27,8 @@ import VentanaChatVL, { BotonAyuda } from './ChatVL';
 const PESTANAS = [
 { ruta: '/app/camino', clave: 'camino', etiqueta: __tx("Camino"), Icono: IconoCamino, parte: 'app' },
 { ruta: '/app', clave: 'hoy', etiqueta: __tx("Hoy"), Icono: IconoHoy, parte: 'app' },
+// Citas, retos y preguntas de las seis virtudes mezcladas (app/citas/Citas.jsx); se abre a pantalla completa.
+{ ruta: '/app/citas', clave: 'citas', etiqueta: 'Citas', Icono: IconoCitas, parte: 'app' },
 { ruta: '/app/formacion', clave: 'formacion', etiqueta: __tx("Formación"), Icono: IconoFormacion, parte: 'formacion' }];
 
 
@@ -36,10 +39,14 @@ const PESTANA_ORGANIZACION = { ruta: '/app/organizacion', clave: 'organizacion',
 // Escenario «solo formación» (sin app; lib/escenarios.js): junto a Formación, «Mi perfil» con sus tests y su entorno.
 // Con la app no sale (sus tests y su entorno ya están en Camino).
 const PESTANA_MI_PERFIL = { ruta: '/app/mi-perfil', clave: 'mi_perfil', etiqueta: __tx("Mi perfil"), Icono: IconoPerfil };
+// La barra enseña siempre las tres pestañas principales (Álvaro, 2-dic), según lo comprado:
+//   · solo la app → Formación NO sale (Álvaro, 6-dic; lib/escenarios.js) y /app/formacion lleva a Hoy;
+//   · solo la formación → Camino y Hoy salen apagados y al tocarlos dicen «Próximamente» (la app Virtus).
 const pestanasDe = (productos) => {
   const partes = partesPermitidas(productos);
+  const sinFormacion = escenarioDe(productos)?.tieneFormacion === false;
   return [
-  ...PESTANAS.filter((p) => partes[p.parte]),
+  ...PESTANAS.filter((p) => !(sinFormacion && p.parte === 'formacion')).map((p) => p.parte === 'app' && !partes.app ? { ...p, bloqueada: true } : p),
   ...(escenarioDe(productos)?.soloFormacion ? [PESTANA_MI_PERFIL] : []),
   ...(esColaborador(productos) ? [PESTANA_COLABORADOR] : []), ...(esDeOrganizacion(productos) ? [PESTANA_ORGANIZACION] : [])];
 
@@ -53,39 +60,8 @@ function indicePestana(pestanas, pathname, lp) {
 // (Hasta el 30-nov la barra iba sobre una franja opaca del color del fondo; se quitó porque tapaba botones.)
 export const HUECO_BARRA = 96;
 
-// La racha junto al saludo: el fueguito y el número de días seguidos con reto. Nada mientras no se sabe.
-// Al pulsarla explica qué cuenta (aceptar el reto del día) y qué no (cómo salió, los hábitos).
-function Racha() {
-  const { t } = useT();
-  const racha = useRacha();
-  const [abierta, setAbierta] = useState(false);
-  const caja = useRef(null);
-  useEffect(() => {
-    if (!abierta) return undefined;
-    const fuera = (e) => {if (!caja.current?.contains(e.target)) setAbierta(false);};
-    const tecla = (e) => {if (e.key === 'Escape') setAbierta(false);};
-    document.addEventListener('pointerdown', fuera);
-    document.addEventListener('keydown', tecla);
-    return () => {document.removeEventListener('pointerdown', fuera);document.removeEventListener('keydown', tecla);};
-  }, [abierta]);
-  if (racha === null) return null;
-  const texto = racha === 0 ? t('camino.tira.racha_cero') : racha === 1 ? t('camino.tira.racha_uno') : t('camino.tira.racha', { n: racha });
-  return (
-    <span ref={caja} style={{ position: 'relative', flex: '0 0 auto' }}>
-      <button type="button" onClick={() => setAbierta((v) => !v)} aria-expanded={abierta} aria-label={`${texto}. ${t('camino.tira.racha_que_es')}`}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 3, background: 'none', border: 'none', padding: '6px 4px', margin: '-6px -4px', cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 17, fontWeight: 700, lineHeight: 1, color: racha ? NAVY : MUTED, opacity: racha ? 1 : 0.6 }}>
-        <span aria-hidden style={{ fontSize: 17, filter: racha ? 'none' : 'grayscale(1)' }}>🔥</span>
-        <span aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{racha}</span>
-      </button>
-      {abierta &&
-      <span role="status" style={{ position: 'absolute', top: 'calc(100% + 10px)', left: -8, zIndex: 960, width: 'min(300px, 78vw)', background: '#fff', borderRadius: 14, padding: '14px 16px', boxShadow: '0 8px 24px rgba(15,29,56,0.22)', border: '1px solid rgba(27,42,74,0.08)', fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.45, fontWeight: 400, color: INK, whiteSpace: 'normal' }}>
-          <strong style={{ display: 'block', color: NAVY, marginBottom: 4 }}>{texto}</strong>
-          {t('camino.tira.racha_explica')}
-        </span>
-      }
-    </span>);
-
-}
+// La racha (días seguidos con reto) ya no se enseña en la cabecera: decisión de producto del 5-12-2026, sin
+// rachas ni contadores. El cálculo sigue en lib/rachaDias.js y useCaminoDiario.js (useRacha), aparcado.
 
 export default function AppShell({ user }) {
   const lp = useLocalPath();
@@ -94,20 +70,14 @@ export default function AppShell({ user }) {
   const [nombre, setNombre] = useState('');
   // El onboarding va limpio: sin cabecera ni burbuja de navegación.
   const enBienvenida = pathname === lp('/app/bienvenida');
+  // Pantallas sin marco (ni cabecera ni barra inferior): la bienvenida y la hoja de reflexión, que ocupa toda la pantalla.
+  const sinMarco = enBienvenida || pathname.startsWith(lp('/app/reflexion')) || pathname.startsWith(lp('/app/camino/dia')) || pathname.startsWith(lp('/app/citas'));
 
-  // Tipografías del portal: un <link> que se pone una sola vez (con preconnect), no un @import dentro del
-  // <style>, que bloquea el pintado y hace que el texto cambie de fuente a mitad de carga.
-  useEffect(() => {
-    if (document.getElementById('vl-fuentes-portal')) return;
-    const pre = (href, extra = {}) => {const l = document.createElement('link');l.rel = 'preconnect';l.href = href;Object.assign(l, extra);document.head.appendChild(l);};
-    pre('https://fonts.googleapis.com');
-    pre('https://fonts.gstatic.com', { crossOrigin: 'anonymous' });
-    const hoja = document.createElement('link');
-    hoja.id = 'vl-fuentes-portal';
-    hoja.rel = 'stylesheet';
-    hoja.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap';
-    document.head.appendChild(hoja);
-  }, []);
+  // Modo oscuro (Mi cuenta → Configuración): ver ./modoOscuro.js.
+  useModoOscuro();
+
+  // Tipografías del portal (ver ./fuentes.js).
+  useEffect(() => {cargarFuentesPortal();}, []);
 
   // Al cambiar de pantalla se vuelve arriba al instante (el scroll suave es solo para moverse por la página).
   useEffect(() => {window.scrollTo({ top: 0, left: 0, behavior: 'instant' });}, [pathname]);
@@ -132,8 +102,11 @@ export default function AppShell({ user }) {
   const parte = parteDeRuta(pathname.replace(/^\/[a-z]{2}(?=\/)/, ''));
   const partes = partesPermitidas(productos);
   // El asistente («?» en la cabecera): de momento, para quien tiene panel de Colaborador u Organización.
-  const tieneAyuda = Boolean(partes.colaborador || partes.organizacion);
-  const destino = llavesListas && productos && parte && !partes[parte] ?
+  // Formación se puede abrir sin su llave (enseña los cursos cerrados); la app no.
+  // Sin ninguna llave de formación, /app/formacion (y sus cursos) no se ve: a Hoy. El pago sigue abierto.
+  const sinFormacion = llavesListas && escenarioDe(productos)?.tieneFormacion === false &&
+  /^\/app\/formacion(\/|$)/.test(pathname.replace(/^\/[a-z]{2}(?=\/)/, ''));
+  const destino = sinFormacion ? partes.app ? '/app' : '/app/perfil' : llavesListas && productos && parte && parte !== 'formacion' && !partes[parte] ?
   partes.app ? '/app' : partes.formacion ? '/app/formacion' : partes.colaborador ? '/app/colaboradores' : partes.organizacion ? '/app/organizacion' : '/app/perfil' :
   null;
 
@@ -145,7 +118,8 @@ export default function AppShell({ user }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: `radial-gradient(1100px 520px at 50% -8%, #fff 0%, rgba(255,255,255,0) 70%), ${BEIGE}`, fontFamily: FONT_BODY, WebkitFontSmoothing: 'antialiased', paddingBottom: enBienvenida ? 0 : HUECO_BARRA }}>
+    <div style={{ minHeight: '100vh', background: `radial-gradient(1100px 520px at 50% -8%, var(--vl-velo, #fff) 0%, rgba(255,255,255,0) 70%), ${BEIGE}`, fontFamily: FONT_BODY, WebkitFontSmoothing: 'antialiased', paddingBottom: sinMarco ? 0 : HUECO_BARRA }}>
+      <style>{CSS_OSCURO}</style>
       <style>{`
         .vl-app { --vl-pad: clamp(18px, 4vw, 56px); --vl-max: 1600px; }
         .vl-app * { box-sizing: border-box; }
@@ -230,6 +204,8 @@ export default function AppShell({ user }) {
         @media (min-width: 960px) {
           .vl-header { padding-top: 30px !important; padding-bottom: 16px !important; }
           .vl-main   { padding-top: 30px !important; }
+          /* En ordenador, el logo más grande (34 → 50 px). La cuenta se queda pequeña. */
+          .vl-header .vl-logo { width: 50px; height: 50px; }
         }
         @media (min-width: 1920px) {
           .vl-app { --vl-max: 1700px; }
@@ -248,7 +224,6 @@ export default function AppShell({ user }) {
         /* En pantallas estrechas «Mi cuenta» queda solo en el círculo, para que quepa el nombre. */
         @media (max-width: 520px) {
           .vl-mi-cuenta { padding: 4px !important; }
-          .vl-mi-cuenta > span:last-child { display: none; }
         }
 
         /* Tarjeta paginada de Formación. NORMA: sin alto fijo; mide lo que su contenido. Los botones
@@ -296,37 +271,27 @@ export default function AppShell({ user }) {
       <div className="vl-app">
         {/* Sin franja de demo arriba (Álvaro, 2-dic): la navegación debe ser fiel a la del usuario. Para volver,
              el botón discreto de Mi cuenta (BotonDemo en Perfil.jsx). AvisoDemo queda sin montar. */}
-        {!enBienvenida && <header className="vl-header" style={{ maxWidth: 'var(--vl-max)', margin: '0 auto', padding: '28px var(--vl-pad) 14px', display: 'flex', alignItems: 'center', gap: 14 }}>
+        {!sinMarco && <header className="vl-header" style={{ maxWidth: 'var(--vl-max)', margin: '0 auto', padding: '28px var(--vl-pad) 14px', display: 'flex', alignItems: 'center', gap: 14 }}>
           <Link to="/app" aria-label="Virtuous Leadership" style={{ display: 'flex' }}>
-            <img src={logoUrl} alt="" width="34" height="34" style={{ display: 'block' }} />
+            <img className="vl-logo" src={logoUrl} alt="" width="34" height="34" style={{ display: 'block' }} />
           </Link>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={eyebrow}>{fechaLarga(new Date(), lang)}</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, marginTop: 6 }}>
-              <div style={{ fontFamily: FONT_SLAB, fontSize: 18, fontWeight: 700, color: NAVY, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
-                {nombre ? t('portal.marco.hola_nombre', { nombre }) : t('portal.marco.hola')}
-              </div>
-              {/* La racha (retos del día) es de la app: sin la app no sale. */}
-              {partes.app && <Racha />}
-            </div>
-          </div>
+          {/* Cabecera mínima (6-dic-2026): solo el logo y la cuenta. Sin fecha, sin saludo y sin el «?». */}
+          <span style={{ flex: 1 }} />
           {/* Carrito: solo si hay algo dentro (compra dentro de la app, ver formacion/compraEnApp.jsx). */}
           <CarritoCabecera />
-          {/* «?» (a la izquierda de «Mi cuenta»): el asistente de Virtuous Leadership (ChatVL), para quien tiene panel de Colaborador u Organización. */}
-          {tieneAyuda && <BotonAyuda />}
-          <Link to="/app/perfil" className="vl-mi-cuenta" style={{
+          {/* El «?» (BotonAyuda: el asistente ChatVL para Colaborador u Organización) queda sin montar; el componente se conserva. */}
+          <Link to="/app/perfil" className="vl-mi-cuenta" aria-label={t('portal.marco.mi_cuenta')} title={t('portal.marco.mi_cuenta')} style={{
             display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none',
             color: pathname.startsWith(lp('/app/perfil')) ? NAVY : MUTED,
-            fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, padding: '4px 12px 4px 4px', borderRadius: 999,
+            padding: 4, borderRadius: 999,
             background: pathname.startsWith(lp('/app/perfil')) ? 'rgba(165,139,38,0.14)' : 'rgba(27,42,74,0.05)',
             transition: 'background 200ms ease, color 200ms ease'
           }}>
             {/* Foto de perfil (emoji + color elegidos en Configuración); sin elegir, la inicial sobre azul marino. */}
-            <FotoPerfil perfil={fotoPerfil} nombre={nombre} tam={30} />
-            <span style={{ whiteSpace: 'nowrap' }}>{t('portal.marco.mi_cuenta')}</span>
+            <FotoPerfil perfil={fotoPerfil} nombre={nombre} tam={34} />
           </Link>
         </header>}
-        {tieneAyuda && <VentanaChatVL />}
+        <VentanaChatVL />
 
         <main className="vl-main vl-pagina" key={pathname}
         style={{ maxWidth: 'var(--vl-max)', margin: '0 auto', padding: '28px var(--vl-pad) 0' }}>
@@ -335,7 +300,7 @@ export default function AppShell({ user }) {
           </Suspense>
         </main>
 
-        {!enBienvenida && <NavBurbuja pathname={pathname} lp={lp} user={user} />}
+        {!sinMarco && <NavBurbuja pathname={pathname} lp={lp} user={user} />}
       </div>
     </div>);
 
@@ -399,16 +364,16 @@ function NavBurbuja({ pathname, lp, user }) {
       {toast &&
         <div role="status" style={{
           pointerEvents: 'none', fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, borderRadius: 999,
-          color: NAVY, background: 'rgba(255,255,255,0.92)', padding: '10px 20px',
+          color: NAVY, background: 'var(--vl-cristal, rgba(255,255,255,0.92))', padding: '10px 20px',
           boxShadow: '0 2px 12px rgba(15,29,56,0.15)',
           backdropFilter: 'blur(8px)', animation: 'vl-entra 280ms ease both'
-        }}>{__tx(__tx("Próximamente"))}
-
+        }}>
+          {tr('portal.marco.proximamente')}
         </div>
         }
       <div ref={contenedorRef} style={{
           pointerEvents: 'auto', display: 'flex', gap: 4, padding: 6, borderRadius: 999,
-          background: 'rgba(255,255,255,0.78)', boxShadow: '0 8px 32px rgba(20,32,60,0.16), 0 1px 0 rgba(255,255,255,0.7) inset', border: '1px solid rgba(27,42,74,0.06)',
+          background: 'var(--vl-cristal, rgba(255,255,255,0.78))', boxShadow: 'var(--vl-cristal-sombra, 0 8px 32px rgba(20,32,60,0.16), 0 1px 0 rgba(255,255,255,0.7) inset)', border: '1px solid var(--vl-borde, rgba(27,42,74,0.06))',
           backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
           position: 'relative'
         }}>
@@ -459,10 +424,7 @@ function NavBurbuja({ pathname, lp, user }) {
 
 }
 
-export function Cargando({ texto = 'Cargando…' }) {
-  return (
-    <div style={{ minHeight: '100vh', background: BEIGE, display: 'grid', placeItems: 'center', color: MUTED, fontFamily: FONT_BODY, fontSize: 15 }}>
-      <span style={{ color: NAVY }}>{texto}</span>
-    </div>);
-
+/** Pantalla completa de espera (antes de que haya portal que pintar): la misma animación de carga. */
+export function Cargando() {
+  return <div style={{ minHeight: '100vh', background: BEIGE }}><Carga alto="100vh" /></div>;
 }

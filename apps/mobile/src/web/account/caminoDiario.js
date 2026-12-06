@@ -15,6 +15,21 @@ const comprobar = ({ data, error }) => {
 const VARIABLES = 'variable, valor, persona_id, origen';
 const DIA = 'fecha, reto_id, cita_id, temperamento, opcion, texto, elegido_en, cumplido, reflexion, nutrir_variable, nutrir_respuesta, examen_en, ofrecidas, casilla, virtud, vivido, falto, ambito_manana';
 
+/**
+ * Los retos ajustados por el modelo propio para `desde` en adelante: [{ fecha, reto_id, original, texto }].
+ * Los escribe el worker del VPS (worker/worker.mjs). Nunca rompe nada: sin tabla (migración
+ * 20261208_ia_cola_y_reto_ajustado.sql sin aplicar), sin worker o con un error, no hay ajustes y el portal
+ * enseña los retos de la biblioteca.
+ */
+export async function leerRetosAjustados(desde) {
+  try {
+    const { data, error } = await supabase.from('camino_reto_ajustado').select('fecha, reto_id, original, texto').gte('fecha', desde);
+    return error ? [] : data ?? [];
+  } catch {
+    return [];
+  }
+}
+
 /** Todas las variables del usuario: [{ variable, valor, persona_id, origen }]. */
 export async function leerVariables() {
   return comprobar(await supabase.from('camino_variables').select(VARIABLES));
@@ -33,26 +48,32 @@ export async function guardarVariable(userId, { variable, valor = null, personaI
 
 // `persona_id` (con quién se vive el reto) llega con 20261123_camino_dia_persona.sql. Hasta que Infra la
 // aplique la columna no existe: se lee y se escribe sin ella, y la web no pregunta «¿con quién?».
-let columnaPersona = true;
+// `proposito` (qué se propone para mañana, último paso del examen) llega con
+// 20261207_examen_y_dimension_espiritual.sql. Igual: sin la columna, el examen termina como antes.
+const OPCIONALES = ['persona_id', 'proposito'];
+const faltan = new Set();
 /** ¿Admite la base de datos guardar con quién se vive el reto? (se sabe tras la primera lectura de días). */
-export const admitePersona = () => columnaPersona;
+export const admitePersona = () => !faltan.has('persona_id');
+/** ¿Admite la base de datos guardar el propósito para mañana? (se sabe tras la primera lectura de días). */
+export const admiteProposito = () => !faltan.has('proposito');
 
 /** Los días con actividad, del más antiguo al más reciente. */
 export async function leerDias() {
-  const r = await supabase.from('camino_dia').select(`${DIA}, persona_id`).order('fecha');
-  if (r.error && /persona_id/.test(r.error.message ?? '')) {
-    columnaPersona = false;
-    return comprobar(await supabase.from('camino_dia').select(DIA).order('fecha'));
+  // Como mucho un intento por columna opcional: la que la base de datos no conozca se deja de pedir.
+  for (let intento = 0; ; intento += 1) {
+    const columnas = [DIA, ...OPCIONALES.filter((c) => !faltan.has(c))].join(', ');
+    const r = await supabase.from('camino_dia').select(columnas).order('fecha');
+    const ausente = r.error && OPCIONALES.find((c) => !faltan.has(c) && (r.error.message ?? '').includes(c));
+    if (!ausente || intento >= OPCIONALES.length) return comprobar(r);
+    faltan.add(ausente);
   }
-  columnaPersona = true;
-  return comprobar(r);
 }
 
 // Lo único que se puede escribir en un día: nada de user_id, fechas ni marcas internas.
 const CAMPOS_DIA = new Set([
   'reto_id', 'cita_id', 'temperamento', 'opcion', 'texto', 'elegido_en', 'cumplido', 'reflexion',
   'nutrir_variable', 'nutrir_respuesta', 'examen_en',
-  'ofrecidas', 'casilla', 'virtud', 'vivido', 'falto', 'ambito_manana', 'persona_id',
+  'ofrecidas', 'casilla', 'virtud', 'vivido', 'falto', 'ambito_manana', 'persona_id', 'proposito',
 ]);
 
 /**
@@ -93,7 +114,7 @@ export async function guardarDia(userId, fecha, campos) {
 async function escribirDia(userId, fecha, campos) {
   const limpio = {};
   for (const [k, v] of Object.entries(campos)) {
-    if (CAMPOS_DIA.has(k) && (k !== 'persona_id' || columnaPersona)) limpio[k] = v;
+    if (CAMPOS_DIA.has(k) && !faltan.has(k)) limpio[k] = v;
   }
   return comprobar(await supabase.from('camino_dia')
     .upsert({ user_id: userId, fecha, ...limpio }, { onConflict: 'user_id,fecha' })

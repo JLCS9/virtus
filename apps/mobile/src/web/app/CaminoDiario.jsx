@@ -21,6 +21,7 @@ import HabitosSemana from './caminoDiario/HabitosSemana';
 import MapaEntorno from './caminoDiario/MapaEntorno';
 import TuCaracter from './caminoDiario/TuCaracter';
 import VirtudActual from './caminoDiario/VirtudActual';
+import FranjaMision from './mision/FranjaMision';
 
 /** La única mención al reto del día: un enlace discreto a Hoy, donde se elige y se revisa. Sin reproches. */
 function EstadoDelReto({ dia, terminado }) {
@@ -99,6 +100,9 @@ export default function CaminoDiario() {
         @media (min-width: 1100px) and (max-height: 820px) { .vl-camino .vl-camino-extra { display: none !important; } }
       `}</style>
 
+      {/* «Tu misión», en una línea (solo con Magna activado). Si se cambia su alto, volver a medir que Camino
+          sigue cabiendo en una pantalla. */}
+      <FranjaMision />
       <div className="vl-camino-fila vl-camino-arriba">
         {virtud ? (
           <VirtudActual ciclo={ciclo} virtud={virtud} dia={dia} terminado={terminado} userId={camino.userId}

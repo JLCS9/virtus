@@ -5,7 +5,7 @@
 // Con caché: al volver a una pantalla se ve al instante y se actualiza en segundo plano.
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { actualizarHabito, crearCiclo, leerCiclos, leerDias, leerHabitos, leerMarcas, leerSituacion } from '../account/caminoDiario';
+import { actualizarHabito, crearCiclo, leerCiclos, leerDias, leerHabitos, leerMarcas, leerRetosAjustados, leerSituacion } from '../account/caminoDiario';
 import { useDatos } from '../account/useDatos';
 import { useSession } from '../account/useSession';
 import biblioteca from '../app-i18n/camino-biblioteca.js';
@@ -21,11 +21,12 @@ const CONFIG_HABITOS = biblioteca.habitos;
 // Marcas que hacen falta: la ventana de consolidación, las semanas completas de revisión y todos los días
 // del ciclo en curso (hasta 120, para pintarlos uno a uno en la pestaña Camino), con margen.
 const DIAS_DE_MARCAS = 130;
-const SIN_DATOS = { ciclos: [], situacion: null, dias: [], habitos: [], marcas: [] };
+const SIN_DATOS = { ciclos: [], situacion: null, dias: [], habitos: [], marcas: [], ajustes: [] };
 
 async function leerCamino() {
-  const [ciclos, situacion, dias, habitos, marcas] = await Promise.all([leerCiclos(), leerSituacion(), leerDias(), leerHabitos(), leerMarcas(sumarDias(fechaDelCamino(), -DIAS_DE_MARCAS))]);
-  return { ciclos, situacion, dias, habitos, marcas };
+  // Los ajustes de los retos (de ayer en adelante: «hoy» puede seguir siendo ayer hasta cerrar el examen).
+  const [ciclos, situacion, dias, habitos, marcas, ajustes] = await Promise.all([leerCiclos(), leerSituacion(), leerDias(), leerHabitos(), leerMarcas(sumarDias(fechaDelCamino(), -DIAS_DE_MARCAS)), leerRetosAjustados(sumarDias(fechaDelCamino(), -1))]);
+  return { ciclos, situacion, dias, habitos, marcas, ajustes };
 }
 
 /**
@@ -45,7 +46,7 @@ export function useCaminoDiario() {
   const session = useSession();
   const userId = session?.user?.id;
   const { datos, cargando, error, recargar } = useDatos(userId ? `camino:${userId}` : null, leerCamino);
-  const { ciclos, situacion, dias, habitos, marcas } = datos ?? SIN_DATOS;
+  const { ciclos, situacion, dias, habitos, marcas, ajustes = [] } = datos ?? SIN_DATOS;
   const ciclo = ciclos.find((c) => !c.cerrado_en) ?? null;
   const temperamento = useTemperamentoClave();
   const caracter = useCaracter();
@@ -83,7 +84,7 @@ export function useCaminoDiario() {
 
   return {
     // Mientras se abre el primer ciclo sigue «cargando»: sin ciclo no hay retos que enseñar.
-    cargando: cargando || (falta && !sinCiclo), error, ciclo, situacion, dias, habitos, marcas,
+    cargando: cargando || (falta && !sinCiclo), error, ciclo, situacion, dias, habitos, marcas, ajustes,
     recargar,
     userId,
     hoy,

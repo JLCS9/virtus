@@ -1,11 +1,10 @@
 // El día cerrado: lo que se ve en Hoy cuando el examen de la noche ya está hecho. Es la tarjeta protagonista
-// (azul marino) y no se contradice con nada: dice cómo quedó el reto, cuántos hábitos se hicieron, deja
+// (azul marino) y no se contradice con nada: dice cómo quedó el reto, deja
 // releer el examen («Ver mi examen») y cuenta lo que viene mañana. Sobre el reto de hoy ya no se puede
 // actuar, así que aquí no hay botones para cambiarlo. Si el reto salió (sí o a medias), ofrece hacerlo hábito.
 import { useState } from 'react';
 import { crearHabito } from '../../account/caminoDiario';
 import { useT } from '../../i18n';
-import { fechasDe, tieneCasilla } from '../../lib/habitos.js';
 import { FONT_BODY, GOLD_REF, NAVY, PAPER, botonPrimario, parrafo, rotulo, tarjeta, titulo } from '../tokens';
 
 const SUAVE = 'rgba(255,255,255,0.72)';
@@ -31,11 +30,8 @@ export default function DiaCerrado({ hoyState, etiquetaCiclo = null }) {
   const [estado, setEstado] = useState(null); // null · 'guardando' · 'error'
   if (!dia?.examen_en) return null;
 
-  const conCasilla = camino.habitos.filter(tieneCasilla);
-  const hechos = conCasilla.filter((h) => fechasDe(camino.marcas, h.id).has(camino.hoy)).length;
   const escrito = [
-    [t('app.examen.contemplacion_label'), dia.reflexion],
-    [t('app.examen.gratitud_label'), dia.vivido],
+    [t(`camino.noche.vivido.${dia.virtud ?? hoyState.ciclo.virtud}`), dia.vivido],
     [t('camino.noche.falto'), dia.falto],
   ].filter(([, texto]) => texto);
 
@@ -55,24 +51,28 @@ export default function DiaCerrado({ hoyState, etiquetaCiclo = null }) {
     <section style={{ ...tarjeta, background: NAVY, border: 'none', boxShadow: 'none', color: PAPER }} aria-labelledby="vl-dia-cerrado">
       <div style={{ ...rotulo, color: SUAVE }}>{t('camino.cerrado.rotulo')}{etiquetaCiclo ? ` · ${etiquetaCiclo}` : ''}</div>
       <h2 id="vl-dia-cerrado" style={{ ...titulo(30), color: PAPER, margin: '8px 0 6px' }}>{t('camino.cerrado.titulo')}</h2>
-      <p style={{ ...parrafo, color: PAPER }}>{t(`camino.noche.hecho_mensaje.${dia.cumplido}`)}</p>
+      <p style={{ ...parrafo, color: PAPER }}>{t('camino.noche.cierre_texto')}</p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px 24px', borderTop: RAYA, borderBottom: RAYA, margin: '16px 0', padding: '14px 0' }}>
         <Dato etiqueta={t('camino.cerrado.reto')} valor={t(`camino.noche.cumplidos.${dia.cumplido}`)} />
-        {conCasilla.length > 0 && <Dato etiqueta={t('camino.cerrado.habitos')} valor={t('camino.cerrado.habitos_n', { n: hechos, total: conCasilla.length })} />}
       </div>
 
       <div style={{ ...rotulo, color: GOLD_REF }}>{t('camino.cerrado.manana')}</div>
       <p style={{ ...parrafo, color: PAPER, margin: '4px 0 0' }}>
         {dia.ambito_manana ? t('camino.cerrado.manana_ambito', { ambito: t(`camino.noche.dias_manana.${dia.ambito_manana}`).toLowerCase() }) : t('camino.noche.hecho_manana')}
       </p>
+      {dia.proposito && (
+        <p style={{ ...parrafo, color: PAPER, margin: '8px 0 0' }}>
+          <span style={{ color: SUAVE }}>{t('camino.cerrado.proposito')}</span> {dia.proposito}
+        </p>
+      )}
 
       <div style={{ marginTop: 16 }}>
         <button type="button" aria-expanded={viendo} onClick={() => setViendo((v) => !v)} style={contorno}>{t(viendo ? 'camino.cerrado.ocultar_examen' : 'camino.cerrado.ver_examen')}</button>
       </div>
       {viendo && (
         <dl style={{ margin: '14px 0 0', fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.5 }}>
-          <dt style={{ color: SUAVE }}>{t('camino.noche.cumplido')}</dt>
+          <dt style={{ color: SUAVE }}>{t('camino.noche.reto_pregunta')}</dt>
           <dd style={{ margin: '0 0 10px', color: PAPER }}>{t(`camino.noche.cumplidos.${dia.cumplido}`)}{conQuien?.actual ? ` · ${t('camino.con_quien.con', { nombre: conQuien.actual.nombre })}` : ''}</dd>
           {escrito.map(([pregunta, texto]) => (
             <div key={pregunta}>

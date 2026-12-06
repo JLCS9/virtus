@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { NAVY, MUTED, LINE, GOLD_REF, GOLD_REF_DK, FONT_BODY, PAPER, SUCCESS_DK, tarjeta, eyebrow, botonContorno } from '../app/tokens';
 import { tx, perezoso, idiomaActual } from '../i18n';
 import { TAM_BOTON_TARJETA } from './navPaso.jsx';
-import { notaAHtml } from './NotaTexto';
+import { notaAHtml, notaAEditable } from './NotaTexto';
 
 function formatFecha(iso) {
   const d = new Date(iso);
@@ -316,7 +316,7 @@ export function BlocDeNotas({ videos, completados, pasoActualId, notas, onAgrega
 
   function iniciarEdicion(nota) {
     setEditandoId(nota.id);
-    setTextoEdicion(nota.texto);
+    setTextoEdicion(notaAEditable(nota.texto));
   }
 
   function guardarEdicion(pasoId, notaId) {

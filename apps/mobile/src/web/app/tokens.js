@@ -4,16 +4,38 @@
 // (Roboto Slab / Roboto, esquinas redondeadas, pill buttons).
 
 // ─── Colores ────────────────────────────────────────────────────
+// Los colores base del portal son VARIABLES con el valor de theme.js como reserva: `var(--vl-navy, #1B2A4A)`.
+// En claro nadie define las variables y todo se ve como siempre; el modo oscuro (AppShell, «Modo oscuro»)
+// las redefine y cambia el portal entero sin tocar cada pantalla. Por eso estas constantes NO son un color
+// en hexadecimal: no se les puede pegar un sufijo de transparencia (`${LINE}55`) ni pasarlas a un <canvas>.
+// Para eso, importar el valor fijo de '../theme'.
+import * as T from '../theme';
+
+const v = (nombre, claro) => `var(--vl-${nombre}, ${claro})`;
+export const NAVY = v('navy', T.NAVY);
+export const NAVY_SOFT = v('navy-soft', T.NAVY_SOFT);
+export const NAVY_DEEP = v('navy-deep', T.NAVY_DEEP);
+export const BEIGE = v('beige', T.BEIGE);
+export const PAPER = v('papel', T.PAPER);
+export const INK = v('tinta', T.INK);
+export const MUTED = v('suave', T.MUTED);
+export const LINE = v('linea', T.LINE);
+export const SUCCESS_BG = v('exito-fondo', T.SUCCESS_BG);
+export const ERROR_BG = v('error-fondo', T.ERROR_BG);
+export const WARNING_BG = v('aviso-fondo', T.WARNING_BG);
+export const SUCCESS_DK = v('exito-texto', T.SUCCESS_DK);
+export const ERROR_DK = v('error-texto', T.ERROR_DK);
+export const WARNING_DK = v('aviso-texto', T.WARNING_DK);
+/** Blanco de tarjetas y campos, y el texto que va sobre un relleno azul marino. */
+export const BLANCO = v('blanco', '#fff');
+export const SOBRE_NAVY = v('sobre', '#fff');
 export {
-  NAVY, NAVY_SOFT, NAVY_DEEP,
   GOLD, GOLD_SOFT, GOLD_DEEP,
-  BEIGE, PAPER, INK, MUTED, LINE,
   GOLD_REF, GOLD_REF_LT, GOLD_REF_DK,
-  SUCCESS_BG, SUCCESS, SUCCESS_DK,
-  ERROR_BG, ERROR, ERROR_DK,
-  WARNING_BG, WARNING, WARNING_DK,
+  SUCCESS, ERROR, WARNING,
   TEMP_COLORS,
 } from '../theme';
+const { GOLD_REF, GOLD_REF_DK } = T;
 
 // ─── Fuentes ────────────────────────────────────────────────────
 export const FONT_SLAB = "'Roboto Slab', Georgia, serif";
@@ -51,13 +73,12 @@ export const LS_EYEBROW = '0.14em';
 
 // ─── Estilos compuestos del portal ──────────────────────────────
 // (los colores importados arriba via re-export; aquí se usan directamente)
-import { NAVY, NAVY_DEEP, MUTED, GOLD_REF, GOLD_REF_DK } from '../theme'; // eslint-disable-line no-duplicate-imports
 
 export const sombra = SOMBRA_SM;
 
 export const tarjeta = {
-  background: '#fff',
-  border: '1px solid rgba(27,42,74,0.05)',
+  background: BLANCO,
+  border: `1px solid ${v('borde', 'rgba(27,42,74,0.05)')}`,
   borderRadius: RADIO_TARJETA,
   boxShadow: SOMBRA_SM,
   padding: '22px 22px',
@@ -73,14 +94,14 @@ export const tarjetaCentrada = {
 
 export const eyebrow = {
   fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, letterSpacing: LS_EYEBROW,
-  textTransform: 'uppercase', color: GOLD_REF_DK,
+  textTransform: 'uppercase', color: v('dorado-texto', GOLD_REF_DK),
 };
 
 // Rótulo sobrio de un bloque: sin dorado (el dorado se reserva para «hoy / en curso») y con contraste de sobra
 // sobre blanco y sobre beige. Nunca por debajo de 13 px.
 export const rotulo = {
   fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, letterSpacing: '0.08em',
-  textTransform: 'uppercase', color: '#555B66',
+  textTransform: 'uppercase', color: v('rotulo', '#555B66'),
 };
 
 const ESCALA_TITULOS = 0.8;
@@ -103,7 +124,7 @@ export const heroFondo = `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_DEEP} 100%)
  */
 export const botonCabecera = {
   position: 'relative', width: 38, height: 38, borderRadius: '50%', border: 'none', cursor: 'pointer', padding: 0,
-  display: 'grid', placeItems: 'center', flexShrink: 0, background: 'rgba(27,42,74,0.05)', color: NAVY,
+  display: 'grid', placeItems: 'center', flexShrink: 0, background: v('velado', 'rgba(27,42,74,0.05)'), color: NAVY,
   transition: 'background 200ms ease, color 200ms ease',
 };
 
@@ -115,16 +136,16 @@ export const botonPrimario = {
 };
 
 export const botonSobreClaro = {
-  ...botonPrimario, color: '#fff', background: NAVY, boxShadow: SOMBRA_NAVY,
+  ...botonPrimario, color: SOBRE_NAVY, background: NAVY, boxShadow: SOMBRA_NAVY,
 };
 
 export const botonContorno = {
   ...botonPrimario, background: 'transparent', color: NAVY,
-  border: '1px solid rgba(27,42,74,0.22)', boxShadow: 'none',
+  border: `1px solid ${v('borde-fuerte', 'rgba(27,42,74,0.22)')}`, boxShadow: 'none',
 };
 
 export const barraFondo = {
-  height: 6, borderRadius: RADIO_PILL, background: 'rgba(27,42,74,0.08)', overflow: 'hidden',
+  height: 6, borderRadius: RADIO_PILL, background: v('velado-fuerte', 'rgba(27,42,74,0.08)'), overflow: 'hidden',
 };
 
 // En el idioma del portal (lang: es, en, fr, ru); sin él, en español como siempre.

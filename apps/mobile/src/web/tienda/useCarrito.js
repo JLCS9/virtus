@@ -1,4 +1,7 @@
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { useSession } from '../account/useSession';
+import { useLlaves } from '../account/useLlaves';
+import { repetidosEnCompra } from '../lib/accesos.js';
 import { agregarAlCarrito, normalizarCarrito } from '../lib/carrito';
 import { supabase } from '../account/supabase';
 import { productoById } from './productos';
@@ -24,6 +27,7 @@ let aviso = null;
 let enBD = false;           // ¿el carrito vivo es el de la base de datos?
 let usuarioBD = null;       // id de la cuenta cuyo carrito está cargado
 const oyentes = new Set();
+const quitando = new Set();
 const avisar = () => oyentes.forEach((f) => f());
 
 function leerLocal() {
@@ -132,6 +136,15 @@ export default function useCarrito() {
     aviso = null;
     guardar(VACIO, () => supabase.rpc('carrito_vaciar'));
   }, []);
+
+  // Lo que ya tiene la cuenta sale solo del carrito (5-dic: comprada la formación completa, el carrito se vacía; comprado
+  // un curso, ese curso desaparece). quitando evita que varios componentes lo quiten a la vez.
+  const session = useSession();
+  const { productos: llaves } = useLlaves(session?.user?.id ?? null);
+  useEffect(() => {
+    const repetidos = repetidosEnCompra(items.map((i) => i.productoId), llaves).filter((p) => !quitando.has(p));
+    repetidos.forEach((p) => { quitando.add(p); eliminar(p); setTimeout(() => quitando.delete(p), 3000); });
+  }, [items, llaves, eliminar]);
 
   const estaEnCarrito = useCallback((productoId) => items.some((i) => i.productoId === productoId), [items]);
 

@@ -10,13 +10,16 @@ import { INK, LINE, MUTED, NAVY, PAPER, FONT_BODY, FONT_SLAB, GOLD_REF } from '.
 
 // El enlace que se comparte es siempre el del sitio real, también al probar el portal en local:
 // quien lo recibe tiene que poder abrirlo. (VITE_SITE_URL solo para apuntarlo a otro dominio.)
-const SITIO = (process.env.EXPO_PUBLIC_SITE_URL || 'https://virtuousleadership.com').replace(/\/+$/, '');
+export const SITIO = (process.env.EXPO_PUBLIC_SITE_URL || 'https://virtuousleadership.com').replace(/\/+$/, '');
 
-const boton = {
+// Botón de compartir (WhatsApp, correo, copiar…): también lo usa el certificado de Formación.
+export const botonCompartir = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48,
   fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, textDecoration: 'none', cursor: 'pointer',
   color: NAVY, background: PAPER, border: `1.5px solid ${NAVY}`, borderRadius: 999, padding: '11px 16px',
 };
+
+const boton = botonCompartir;
 
 export default function CompartirTest({ user, persona }) {
   const { t } = useT(); const lp = useLocalPath(); const k = (x, v) => t('portal.entorno.compartir.' + x, v);

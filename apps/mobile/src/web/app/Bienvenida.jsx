@@ -840,7 +840,7 @@ export default function Bienvenida() {
       `}</style>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <div style={{ flex: 1, height: 3, borderRadius: 2, background: `${LINE}55`, overflow: 'hidden' }}>
+        <div style={{ flex: 1, height: 3, borderRadius: 2, background: LINE, overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${(idx + 1) / total * 100}%`, background: GOLD_REF, transition: 'width 600ms cubic-bezier(.22,.61,.36,1)' }} />
         </div>
       </div>

@@ -30,9 +30,19 @@ export function partesPermitidas(productos) {
 
 /** La parte del portal a la que pertenece una ruta ('/app', '/app/camino' → app; '/app/formacion…' → formacion…). */
 export function parteDeRuta(ruta) {
-  if (ruta === '/app' || ruta === '/app/' || ruta.startsWith('/app/camino')) return 'app';
+  if (ruta === '/app' || ruta === '/app/' || ruta.startsWith('/app/camino') || ruta.startsWith('/app/reflexion') || ruta.startsWith('/app/citas')) return 'app';
   if (ruta.startsWith('/app/formacion') || ruta.startsWith('/app/pago')) return 'formacion';
   if (ruta.startsWith('/app/colaboradores')) return 'colaborador';
   if (ruta.startsWith('/app/organizacion')) return 'organizacion';
   return null; // perfil, personas, carácter, horarios, bienvenida…: no dependen de una llave
+}
+
+/**
+ * Productos de una compra que la cuenta YA tiene (5-dic: no se vende dos veces lo mismo). La formación completa
+ * ('cursos') cubre la formación y los 7 cursos. Misma regla que api/pagos.mjs (yaComprados) y la BD (_ya_tiene).
+ */
+export function repetidosEnCompra(productos, llaves) {
+  if (!Array.isArray(llaves)) return [];
+  const t = new Set(llaves);
+  return (productos || []).filter((p) => (p === 'formacion' ? t.has('cursos') : CURSO.test(p) ? t.has('cursos') || t.has(p) : /^app-(mensual|anual)$/.test(p) ? t.has('app') : false));
 }

@@ -5,7 +5,6 @@ import { useT } from '../i18n';
 import { NAVY, PAPER, FONT_SLAB, FONT_BODY, parrafo, tarjeta } from './tokens';
 import { IconoCheck } from './Iconos';
 import DiaCerrado from './caminoDiario/DiaCerrado';
-import { diferenciaDias } from '../lib/camino.js';
 import { virtudDeHabito } from '../lib/diaCamino.js';
 import HoyGuiado from './caminoDiario/HoyGuiado';
 import CierreNoche from './caminoDiario/CierreNoche';
@@ -15,6 +14,7 @@ import { NocheCerrada } from './caminoDiario/CaminoHoy';
 import { examenCerrado } from '../lib/hoyGuiado.js';
 import { useTemperamentoClave } from './useTemperamentoClave';
 import PlanDeCrecimiento from './caminoDiario/PlanDeCrecimiento';
+import TarjetaMision from './mision/TarjetaMision';
 
 function BannerTestOk({ onClose }) {
   return (
@@ -72,11 +72,9 @@ export default function Hoy() {
         { estado: 'abierto', onRevisar: revisar };
         // Con el examen hecho, el día está cerrado: manda el resumen del día y el reto pasa a segundo plano.
         const diaCerrado = Boolean(diaHoy?.examen_en);
-        // «Humildad · Día 8 de 30»: sitúa el reto en el ciclo.
+        // «Humildad»: sitúa el reto en el ciclo, sin contar días (5-dic-2026: sin contadores).
         const ciclo = camino?.ciclo;
-        const etiquetaCiclo = ciclo ?
-        `${t(`camino.habitos.virtudes.${virtudDeHabito(ciclo.virtud)}`)} · ${t('camino.pagina.virtud.dia', { n: Math.max(1, Math.min(ciclo.dias, diferenciaDias(ciclo.inicio, camino.hoy) + 1)), total: ciclo.dias })}` :
-        null;
+        const etiquetaCiclo = ciclo ? t(`camino.habitos.virtudes.${virtudDeHabito(ciclo.virtud)}`) : null;
 
         return (
           <div className="vl-hoy">
@@ -124,6 +122,8 @@ export default function Hoy() {
             }
 
             {!tieneReto && !hayError && habitosEl}
+            {/* Invitación a la sesión de descubrimiento de la misión: solo si Magna está activado y toca. */}
+            <TarjetaMision />
             {camino && !hayError && <PlanDeCrecimiento camino={camino} />}
           </div>);
 

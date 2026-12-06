@@ -43,8 +43,16 @@ const ENTRADAS = [
   'src/formacion/compraEnApp.jsx',
   'src/formacion/cursosBloqueados.jsx',
   'src/app/Bienvenida.jsx',
-  'src/app/Hoy.jsx',
+  'src/app/hoy/HoyNuevo.jsx',
   'src/app/CaminoDiario.jsx',
+  'src/app/reflexion/Historial.jsx',
+  'src/app/reflexion/DiaCamino.jsx',
+  'src/app/reflexion/ReflexionDiaria.jsx',
+  'src/app/reflexion/ReflexionVirtud.jsx',
+  'src/app/reflexion/ReflexionMision.jsx',
+  'src/app/reflexion/ReflexionLibre.jsx',
+  'src/app/mision/Mision.jsx',
+  'src/app/citas/Citas.jsx',
   'src/formacion/Formacion.jsx',
   'src/formacion/Modulo.jsx',
   'src/app/ResultadoCaracter.jsx',
@@ -67,10 +75,10 @@ const TRANSFORMACIONES = [
   // import(`…${x}…`) con ruta variable: Vite lo resuelve, Metro no. En la web solo se usa para leer contenido local
   // en desarrollo (VITE_CONTENIDO_LOCAL), que en la app no existe: falla y el código sigue su camino normal.
   [/import\(`[^`]*\$\{[^`]*`\)/g, "Promise.reject(new Error('import dinámico no disponible en la app'))"],
-  // import.meta.glob('<dir>/*.{webp,jpg}', { eager: true, import: 'default' }) de Vite → require.context de Metro,
-  // con las mismas claves ('<dir>/<fichero>').
-  [/import\.meta\.glob\(\s*'([^'*]+)\/\*\.\{([a-z,]+)\}'\s*,\s*\{\s*eager:\s*true,\s*import:\s*'default'\s*\}\s*\)/g,
-    (_, dir, exts) => `((c) => Object.fromEntries(c.keys().map((k) => ['${dir}/' + k.replace(/^\\.\\//, ''), c(k)])))(require.context('${dir}', false, /\\.(${exts.split(',').join('|')})$/))`],
+  // import.meta.glob('<dir>/<prefijo>*.{webp,jpg}' (o *.webp), { eager: true, import: 'default' }) de Vite →
+  // require.context de Metro, con las mismas claves ('<dir>/<fichero>').
+  [/import\.meta\.glob\(\s*'([^'*]+)\/([^'*\/]*)\*\.(?:\{([a-z,]+)\}|([a-z]+))'\s*,\s*\{\s*eager:\s*true,\s*import:\s*'default'\s*\}\s*\)/g,
+    (_, dir, prefijo, lista, una) => `((c) => Object.fromEntries(c.keys().map((k) => ['${dir}/' + k.replace(/^\\.\\//, ''), c(k)])))(require.context('${dir}', false, /^\\.\\/${prefijo.replace(/[.\-]/g, '\\$&')}.*\\.(${(lista ?? una).split(',').join('|')})$/))`],
 ];
 
 // Datos con texto que la app da en el idioma del portal (overrides/app-i18n/<nombre>.js).
@@ -81,14 +89,7 @@ TRANSFORMACIONES.push([
 ]);
 
 // Retoques puntuales en ficheros concretos (si la web cambia esas líneas, el script avisa y para).
-const PARCHES = [
-  {
-    // Día cerrado: en la app el examen guarda la contemplación en `reflexion` y la gratitud en `vivido`.
-    fichero: 'app/caminoDiario/DiaCerrado.jsx',
-    buscar: "    [t(`camino.noche.vivido.${dia.virtud ?? hoyState.ciclo.virtud}`), dia.vivido],\n",
-    poner: "    [t('app.examen.contemplacion_label'), dia.reflexion],\n    [t('app.examen.gratitud_label'), dia.vivido],\n",
-  },
-];
+const PARCHES = [];
 
 // Diccionarios: lo que la app añade a cada idioma (solo rellena lo que falta; lo de la web manda).
 const EXTRAS_I18N = {
@@ -109,9 +110,10 @@ function visitar(fichero) {
   if (!CODIGO.test(fichero)) return;
   const texto = fs.readFileSync(fichero, 'utf8');
   // Ficheros que Vite carga con import.meta.glob (ver TRANSFORMACIONES): se copian todos los de esa carpeta.
-  for (const [, dir, exts] of texto.matchAll(/import\.meta\.glob\(\s*'([^'*]+)\/\*\.\{([a-z,]+)\}'/g)) {
+  for (const [, dir, prefijo, lista, una] of texto.matchAll(/import\.meta\.glob\(\s*'([^'*]+)\/([^'*\/]*)\*\.(?:\{([a-z,]+)\}|([a-z]+))'/g)) {
+    const exts = (lista ?? una).split(',');
     const carpeta = path.resolve(path.dirname(fichero), dir);
-    for (const f of fs.readdirSync(carpeta)) if (exts.split(',').includes(path.extname(f).slice(1))) vistos.add(path.join(carpeta, f));
+    for (const f of fs.readdirSync(carpeta)) if (f.startsWith(prefijo) && exts.includes(path.extname(f).slice(1))) vistos.add(path.join(carpeta, f));
   }
   for (const m of texto.matchAll(IMPORT_RE)) {
     const spec = m[1] || m[2] || m[3];

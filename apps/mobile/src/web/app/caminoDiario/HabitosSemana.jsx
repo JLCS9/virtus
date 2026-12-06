@@ -58,9 +58,6 @@ export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], mar
     return { h, semana: semanaEnCurso({ hoy, desde: h.alta_en, valor: (f) => (fechas.has(f) ? 'si' : 'sin') }) };
   });
   const leyenda = ['hecho', 'no', 'hoy'];
-  // El total de la semana: marcas hechas de las que ya han llegado (hoy incluido), sin contar el reto.
-  const cuentan = enMarcha.flatMap((x) => x.semana).filter((d) => d.estado !== 'fuera');
-  const hechas = cuentan.filter((d) => d.estado === 'hecho').length;
 
   return (
     <section style={{ ...tarjeta, padding: '16px 22px 16px', height: '100%', boxSizing: 'border-box' }} aria-labelledby="vl-habitos-semana">
@@ -82,7 +79,6 @@ export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], mar
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <h2 id="vl-habitos-semana" style={titulo(24)}>{t('camino.pagina.semana.titulo')}</h2><QueEs clave="habitos" />
-          {cuentan.length > 0 && <span style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: INK, marginLeft: 6 }}>{t('camino.pagina.semana.total', { n: hechas, total: cuentan.length })}</span>}
         </div>
         <Link to={HABITOS} style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY }}>{t('camino.pagina.semana.gestionar')}</Link>
       </div>

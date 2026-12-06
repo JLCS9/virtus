@@ -11,6 +11,7 @@
 //  - Sesión: la mantiene el lado nativo y llega por props; aquí solo se usa (setSession).
 //  - Rutas: las mismas que el bloque «Portal /app» de src/App.jsx de la web, en un router en memoria.
 //    Lo que sale del portal (tests, páginas públicas) se abre en el navegador del móvil.
+//  - Llamadas a la API de la web con ruta relativa (`/api/…`: Magna, pagos…) van a virtuousleadership.com.
 //  - Enlaces externos, WhatsApp, correo, «copiar» y «compartir» van a las funciones nativas.
 //  - Avisa al lado nativo de cada cambio de pantalla (para reprogramar las notificaciones) y de
 //    cuando se cierra la sesión.
@@ -20,7 +21,7 @@
 // Este import va primero: deja la ruta lista antes de que se cargue el código de la web.
 import { idiomaAlCargar, ponerRuta, recordarRuta, rutaAlCargar } from './puente';
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
-import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { MemoryRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { IS_DOM } from 'expo/dom';
 import type { DOMProps } from 'expo/dom';
 
@@ -37,8 +38,16 @@ import Organizacion from '../web/app/organizaciones/Organizacion';
 import { PagoApp } from '../web/formacion/compraEnApp';
 import { ConAccesoAlCurso } from '../web/formacion/cursosBloqueados';
 import Bienvenida from '../web/app/Bienvenida';
-import Hoy from '../web/app/Hoy';
+import HoyNuevo from '../web/app/hoy/HoyNuevo';
 import CaminoDiario from '../web/app/CaminoDiario';
+import HistorialReflexiones from '../web/app/reflexion/Historial';
+import DiaCamino from '../web/app/reflexion/DiaCamino';
+import ReflexionDiaria from '../web/app/reflexion/ReflexionDiaria';
+import ReflexionVirtud from '../web/app/reflexion/ReflexionVirtud';
+import ReflexionMision from '../web/app/reflexion/ReflexionMision';
+import ReflexionLibre from '../web/app/reflexion/ReflexionLibre';
+import Mision from '../web/app/mision/Mision';
+import Citas from '../web/app/citas/Citas';
 import Formacion from '../web/formacion/Formacion';
 import Modulo from '../web/formacion/Modulo';
 import ResultadoCaracter from '../web/app/ResultadoCaracter';
@@ -116,6 +125,11 @@ export default function PortalWeb(props: Props) {
       }
     };
     document.addEventListener('click', alPulsar);
+    // La web llama a su API con rutas relativas (`/api/magna/…`, `/api/pago/…`); aquí no hay ese servidor.
+    // La API admite cualquier origen (CORS *) y la sesión va en la cabecera Authorization.
+    const fetchOriginal = window.fetch.bind(window);
+    window.fetch = ((entrada: RequestInfo | URL, init?: RequestInit) =>
+      fetchOriginal(typeof entrada === 'string' && entrada.startsWith('/api/') ? `${SITIO}${entrada}` : entrada, init)) as typeof window.fetch;
     if (IS_DOM) {
       window.open = ((url?: string | URL) => {
         if (url) acciones.current.abrirExterno(String(url));
@@ -130,7 +144,10 @@ export default function PortalWeb(props: Props) {
         value: (datos: ShareData) => acciones.current.compartir([datos?.text, datos?.url].filter(Boolean).join('\n')),
       });
     }
-    return () => document.removeEventListener('click', alPulsar);
+    return () => {
+      document.removeEventListener('click', alPulsar);
+      window.fetch = fetchOriginal;
+    };
   }, []);
 
   if (!lista) return <Cargando />;
@@ -178,8 +195,10 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
       {IDIOMAS.map((idioma) => (
         <Route key={idioma} path={`/${idioma}/app`} element={<PortalGuard />}>
           <Route path="bienvenida" element={<Bienvenida />} />
-          <Route index element={<Hoy />} />
-          <Route path="camino" element={<CaminoDiario />} />
+          <Route index element={<HoyNuevo />} />
+          <Route path="camino" element={<HistorialReflexiones />} />
+          <Route path="camino/plan" element={<CaminoDiario />} />
+          <Route path="camino/dia/:fecha" element={<DiaCamino />} />
           <Route path="formacion" element={<Formacion />} />
           <Route path="formacion/:cursoId" element={<ConAccesoAlCurso><Modulo /></ConAccesoAlCurso>} />
           <Route path="caracter" element={<ResultadoCaracter />} />
@@ -187,6 +206,14 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
           <Route path="personas/:personaId" element={<Personas />} />
           <Route path="perfil" element={<Perfil />} />
           <Route path="horarios" element={<Horarios />} />
+          <Route path="mision" element={<Mision />} />
+          <Route path="mision/sesion" element={<Navigate to="../reflexion/mision" replace />} />
+          <Route path="reflexion/diaria" element={<ReflexionDiaria />} />
+          <Route path="reflexion/virtud/:virtud" element={<ReflexionVirtud />} />
+          <Route path="reflexion/mision" element={<ReflexionMision />} />
+          <Route path="reflexion/libre" element={<ReflexionLibre />} />
+          <Route path="citas" element={<Citas />} />
+          <Route path="citas/:virtud" element={<Citas />} />
           <Route path="mi-perfil" element={<PerfilFormacion />} />
           <Route path="colaboradores" element={<Colaboradores />} />
           <Route path="colaborar" element={<Colaborar />} />

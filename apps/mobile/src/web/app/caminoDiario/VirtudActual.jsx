@@ -108,13 +108,14 @@ export default function VirtudActual({ ciclo, virtud, dia, terminado, userId, te
       </div>
       <h1 id="vl-virtud-actual" style={{ ...titulo(32), color: PAPER, margin: '6px 0 8px' }}>
         {t('camino.pagina.virtud.titulo', { virtud: nombre.toLowerCase() })}
-        <span style={{ fontWeight: 400, color: SUAVE }}>{' · '}{terminado ? t('camino.pagina.virtud.completado') : t('camino.pagina.virtud.dia', { n: dia, total: ciclo.dias })}</span>
+        {/* Sin «Día n de 30» (5-dic-2026: sin contadores): el plazo lo cuenta solo la barra de abajo. */}
+        {terminado && <span style={{ fontWeight: 400, color: SUAVE }}>{' · '}{t('camino.pagina.virtud.completado')}</span>}
       </h1>
 
       <p style={{ ...parrafo, lineHeight: 1.5, color: PAPER }}>{TEXTO_VIRTUD[clave]?.cultivar}</p>
       <p style={{ ...parrafo, lineHeight: 1.5, margin: '6px 0 0', color: SUAVE }}><Motivo ciclo={ciclo} clave={clave} valores={valores} /></p>
 
-      {/* El ciclo de 30 días: el día ya está en el título, así que aquí solo la barra. Dorado = en curso. */}
+      {/* El ciclo de 30 días, solo como barra (su texto queda para lectores de pantalla). Dorado = en curso. */}
       <div role="progressbar" aria-valuemin={0} aria-valuemax={ciclo.dias} aria-valuenow={Math.min(dia, ciclo.dias)}
            aria-label={t('camino.pagina.virtud.progreso_aria', { n: dia, total: ciclo.dias })}
            style={{ ...barraFondo, height: 8, background: 'rgba(255,255,255,0.18)', margin: '14px 0 16px' }}>

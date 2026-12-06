@@ -4,12 +4,13 @@
 //     ya», un icono para añadir al carrito y «Adquiere la formación completa».
 //   · Si hay algo en el carrito, en la cabecera del portal (junto a «Mi cuenta») sale <CarritoCabecera>: abre la
 //     ventana del carrito, la misma de la web (tienda/VentanaCarrito.jsx), con «Finalizar el pedido» → /app/pago.
-//   · El pago es dentro de la app: <PagoApp> en /app/pago (?producto=… o ?desde=carrito). El cobro aún NO está
-//     conectado (no hay pasarela): el botón de pagar sale desactivado, igual que en la web.
+//   · El pago es dentro de la app: <PagoApp> en /app/pago (?producto=… o ?desde=carrito). El cobro va con Stripe
+//     incrustado (tienda/FormularioPago.jsx), igual que en la web.
 // Carrito, productos y precios son los de la tienda de la web (tienda/useCarrito, tienda/productos): un solo
 // carrito para web y app, con su regla de «formación completa o cursos sueltos» (lib/carrito.js).
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useOutletContext, useSearchParams } from 'react-router-dom';
+import Pildoras from './Pildoras';
 import { LocalLink as Link, useT, tx, idiomaActual, perezoso } from '../i18n';
 import useCarrito from '../tienda/useCarrito';
 import VentanaCarrito, { abrirCarrito } from '../tienda/VentanaCarrito';
@@ -19,6 +20,8 @@ import { useSession } from '../account/useSession';
 import { useLlaves } from '../account/useLlaves';
 import { precioFormacion } from '../lib/precios.js';
 import imagenFormacion from '../assets/formacion/david-hero.webp';
+import FormularioPago from '../tienda/FormularioPago';
+import DatosCuenta from '../tienda/DatosCuenta';
 import {
   BEIGE, FONT_BODY, FONT_SLAB, GOLD_REF, GOLD_REF_DK, GOLD_REF_LT, LINE, MUTED, NAVY, PAPER, RADIO_BLOQUE, RADIO_CAMPO,
   botonCabecera, botonPrimario, eyebrow, heroFondo, parrafo, tarjeta, titulo,
@@ -40,8 +43,8 @@ const nombreCursoTraducido = (id) => {
   const n = /^curso-(\d)$/.exec(String(id))?.[1];
   return n && idiomaActual() !== 'es' ? tx(`portal.formacion.cursos.${n}`) : null;
 };
-export const nombreProducto = (id) => (nombreCursoTraducido(id) ?? cursoPorSlug(id)?.nombre ?? (id in NOMBRES_FIJOS ? productoById(id)?.nombre ?? NOMBRES_FIJOS[id] : productoById(id)?.nombre)) ?? id;
-export const detalleProducto = (id) => (id === 'formacion' ? tx('portal.formacion.compra.siete_cursos') : tx('portal.formacion.curso_n', { n: String(id).replace('curso-', '') }));
+export const nombreProducto = (id) => (/^app-(mensual|anual)$/.test(String(id)) ? tx(`tienda.pago.suscripcion.${id}`) : id === 'formacion-renovacion' ? tx('tienda.pago.renovacion.nombre') : null) ?? (nombreCursoTraducido(id) ?? cursoPorSlug(id)?.nombre ?? (id in NOMBRES_FIJOS ? productoById(id)?.nombre ?? NOMBRES_FIJOS[id] : productoById(id)?.nombre)) ?? id;
+export const detalleProducto = (id) => (/^app-(mensual|anual)$/.test(String(id)) ? tx('tienda.pago.suscripcion.eyebrow') : id === 'formacion-renovacion' ? tx('tienda.pago.renovacion.detalle') : id === 'formacion' ? tx('portal.formacion.compra.siete_cursos') : tx('portal.formacion.curso_n', { n: String(id).replace('curso-', '') }));
 // La formación completa sigue el modelo nuevo (lib/precios.js: 299 €, o 199 € con la app); el resto, la tienda.
 const precioDe = (id, productos = null) => (id === 'formacion' ? precioFormacion(productos, productoById('formacion')?.precio).precio : productoById(id)?.precio ?? 0);
 
@@ -192,13 +195,17 @@ export function CarritoCabecera() {
 // La misma «Finalizar compra» de la tienda de la web (pages/TiendaPago.jsx, de D2), con sus textos (i18n
 // tienda.pago.*), adaptada al portal: tarjetas, tipografías y colores de la app, sin el menú de la web.
 
-function NumeroPaso({ n, activo }) {
+// Paso del checkout: hecho (relleno con ✓), activo (relleno con su número) o pendiente (contorno).
+function NumeroPaso({ n, activo, hecho }) {
+  const lleno = activo || hecho;
   return (
     <span aria-hidden="true" style={{
       flex: '0 0 auto', width: 32, height: 32, borderRadius: '50%', display: 'grid', placeItems: 'center',
       fontFamily: FONT_SLAB, fontWeight: 700, fontSize: 15, boxSizing: 'border-box',
-      background: activo ? NAVY : '#fff', color: activo ? '#fff' : MUTED, border: activo ? 'none' : `1px solid ${LINE}`,
-    }}>{n}</span>
+      background: lleno ? NAVY : '#fff', color: lleno ? '#fff' : MUTED, border: lleno ? 'none' : `1px solid ${LINE}`,
+    }}>{hecho ? (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+    ) : n}</span>
   );
 }
 
@@ -217,11 +224,12 @@ const lista = (v) => (Array.isArray(v) ? v : []);
 
 export function PagoApp() {
   const { t } = useT();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const { user } = useOutletContext() ?? {};
-  const { items } = useCarrito();
+  const { items, vaciar } = useCarrito();
   const desdeCarrito = params.get('desde') === 'carrito' && items.length > 0;
-  const ids = desdeCarrito ? items.map((i) => i.productoId) : [productoById(params.get('producto')) ? params.get('producto') : 'formacion'];
+  const [comprado, setComprado] = useState(null); // tras pagar se congela lo comprado (el carrito se vacía)
+  const ids = comprado || (desdeCarrito ? items.map((i) => i.productoId) : [productoById(params.get('producto')) ? params.get('producto') : 'formacion']);
   const session = useSession();
   const { productos } = useLlaves(session?.user?.id ?? null);
   const total = ids.reduce((s, id) => s + precioDe(id, productos), 0);
@@ -238,7 +246,13 @@ export function PagoApp() {
     setApellidos((v) => v || user.user_metadata?.last_name || '');
   }, [user]);
 
+  // Con sesión (en el portal, siempre) los datos ya están: resumen + lápiz. Paso activo: 0 datos → 1 pago → 2 acceso.
+  const [editando, setEditando] = useState(false);
+  const pasoActual = comprado ? 2 : (user?.email && !editando ? 1 : 0);
+
+  const sus = ids.find((id) => /^app-(mensual|anual)$/.test(id)); // Suscripción Magna: renovación y paso final propios
   const pasos = lista(t('tienda.pago.pasos'));
+  if (sus && pasos.length === 3) pasos[2] = t('tienda.pago.suscripcion.paso_acceso');
   const incluye = lista(t('tienda.empieza_lista'));
   const volver = () => { if (window.history.length > 1) window.history.back(); };
 
@@ -262,8 +276,8 @@ export function PagoApp() {
           {pasos.map((p, i) => (
             <li key={p} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {i > 0 && <span aria-hidden="true" style={{ width: 22, height: 1, background: LINE }} />}
-              <NumeroPaso n={i + 1} activo={i === 0} />
-              <span className={`vl-pago-paso-texto${i === 0 ? ' activo' : ''}`} style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: i === 0 ? 600 : 400, color: i === 0 ? NAVY : MUTED }}>{p}</span>
+              <NumeroPaso n={i + 1} activo={i === pasoActual} hecho={i < pasoActual || (i === 2 && pasoActual === 2)} />
+              <span className={`vl-pago-paso-texto${i === pasoActual ? ' activo' : ''}`} style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: i === pasoActual ? 600 : 400, color: i <= pasoActual ? NAVY : MUTED }}>{p}</span>
             </li>
           ))}
         </ol>
@@ -274,9 +288,21 @@ export function PagoApp() {
           {/* 1 · Tus datos */}
           <section style={{ ...tarjeta }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-              <NumeroPaso n={1} activo />
+              <NumeroPaso n={1} activo={pasoActual === 0} hecho={pasoActual > 0} />
               <h2 style={{ ...titulo(24), margin: 0 }}>{t('tienda.pago.datos_titulo')}</h2>
             </div>
+            {user?.email && !editando ? (
+              <DatosCuenta
+                email={user.email} nombre={nombre} apellidos={apellidos}
+                onEditar={() => setEditando(true)}
+                estilos={{
+                  fuerte: { fontFamily: FONT_BODY, fontWeight: 600, fontSize: 18, color: NAVY },
+                  texto: { ...parrafo, margin: 0 },
+                  suave: { ...parrafo, margin: 0, color: MUTED },
+                  acento: GOLD_REF_DK, linea: LINE,
+                }}
+              />
+            ) : (<>
             <div className="vl-pago-datos">
               <CampoPago id="pago-nombre" etiqueta={t('tienda.pago.nombre')} valor={nombre} onChange={setNombre} autoComplete="given-name" />
               <CampoPago id="pago-apellidos" etiqueta={t('tienda.pago.apellidos')} valor={apellidos} onChange={setApellidos} autoComplete="family-name" />
@@ -287,27 +313,36 @@ export function PagoApp() {
             {user?.email && (
               <p style={{ ...parrafo, margin: '18px 0 0', paddingTop: 16, borderTop: `1px solid ${LINE}`, color: NAVY }}>{t('tienda.pago.sesion', { email: user.email })}</p>
             )}
+            </>)}
           </section>
 
           {/* 2 · Pago (pasarela pendiente) */}
           <section style={{ ...tarjeta }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-              <NumeroPaso n={2} activo />
+              <NumeroPaso n={2} activo={pasoActual === 1} hecho={pasoActual === 2} />
               <h2 style={{ ...titulo(24), margin: 0 }}>{t('tienda.pago.pago_titulo')}</h2>
             </div>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, borderRadius: RADIO_CAMPO, padding: 18, background: BEIGE }}>
-              <span aria-hidden="true" style={{ flex: '0 0 auto', width: 46, height: 46, borderRadius: 12, background: '#fff', display: 'grid', placeItems: 'center', color: NAVY }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5" /><path d="M2 10h20M6 15h4" /></svg>
-              </span>
-              <div>
-                <strong style={{ display: 'block', fontFamily: FONT_SLAB, fontSize: 18, color: NAVY }}>{t('tienda.pago.pago_pronto_titulo')}</strong>
-                <p style={{ ...parrafo, margin: '6px 0 0' }}>{t('tienda.pago.pago_pronto')}</p>
+            {/* App: un producto con dos planes (5-dic). Se elige aquí, mensual o anual. */}
+            {sus && !comprado && (
+              <div style={{ marginBottom: 18 }}>
+                <Pildoras etiqueta={t('tienda.pago.suscripcion.eyebrow')} activa={sus} llenar
+                  onCambiar={(id) => { const p = new URLSearchParams(params); p.set('producto', id); p.delete('desde'); setParams(p, { replace: true }); }}
+                  opciones={['app-mensual', 'app-anual'].map((id) => ({ id, titulo: t(`tienda.pago.suscripcion.plan_${id}`, { precio: euros(precioDe(id, productos)) }) }))} />
               </div>
-            </div>
-            <button type="button" disabled style={{ ...botonPrimario, width: '100%', marginTop: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '16px 22px', fontSize: 18, opacity: 0.45, cursor: 'not-allowed' }}>
-              <IconoCandado tam={18} /> {t('tienda.pago.pagar', { precio: euros(total) })}
-            </button>
-            <p style={{ ...parrafo, margin: '14px 0 0', textAlign: 'center' }}>{t('tienda.pago.garantia')}</p>
+            )}
+            <FormularioPago
+              key={ids.join(',')}
+              session={session}
+              productos={ids}
+              precio={euros(total)}
+              importe={total}
+              nombre={nombre}
+              apellidos={apellidos}
+              email={email}
+              onPagado={() => { setComprado(ids); if (desdeCarrito) vaciar(); }}
+            />
+            {/* «Pago único, sin suscripción…» no vale para la App (es una suscripción). */}
+            {!sus && <p style={{ ...parrafo, margin: '14px 0 0', textAlign: 'center' }}>{t('tienda.pago.garantia')}</p>}
           </section>
         </div>
 
@@ -318,6 +353,13 @@ export function PagoApp() {
             <>
               <div style={{ fontFamily: FONT_SLAB, fontWeight: 700, fontSize: 24, lineHeight: 1.2, margin: '12px 0 4px' }}>{nombreProducto(unico)}</div>
               <div style={{ fontFamily: FONT_BODY, fontSize: 16, opacity: 0.75 }}>{detalleProducto(unico)}</div>
+              {/* Renovación: qué pasa si no renuevas (Álvaro, 5-dic). El Plan de crecimiento personal no se pierde. */}
+              {unico === 'formacion-renovacion' && (
+                <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.16)' }}>
+                  <div style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: GOLD_REF_LT }}>{t('tienda.pago.renovacion.aviso_titulo')}</div>
+                  <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.45, margin: '6px 0 0' }}>{t('tienda.pago.renovacion.aviso')}</p>
+                </div>
+              )}
               {unico === 'formacion' && (
                 <ul style={{ listStyle: 'none', margin: '18px 0 0', padding: 0, display: 'grid', gap: 10 }}>
                   {incluye.map((texto) => (
@@ -343,7 +385,7 @@ export function PagoApp() {
             <span style={{ fontFamily: FONT_BODY, fontSize: 17 }}>{t('tienda.pago.total')}</span>
             <strong style={{ fontFamily: FONT_SLAB, fontSize: 'clamp(36px,4vw,48px)', lineHeight: 1 }}>{euros(total)}</strong>
           </div>
-          <div style={{ marginTop: 8, textAlign: 'right', fontFamily: FONT_BODY, fontSize: 16, opacity: 0.8 }}>{t('tienda.empieza_pago')}</div>
+          <div style={{ marginTop: 8, textAlign: 'right', fontFamily: FONT_BODY, fontSize: 16, opacity: 0.8 }}>{sus ? t(`tienda.pago.suscripcion.renueva_${sus}`) : unico === 'formacion-renovacion' ? t('tienda.pago.renovacion.renueva') : t('tienda.empieza_pago')}</div>
         </aside>
       </div>
     </div>

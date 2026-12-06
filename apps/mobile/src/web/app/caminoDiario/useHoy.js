@@ -8,6 +8,8 @@ import { leerPreferencias } from '../../account/preferencias';
 import { useDatos } from '../../account/useDatos';
 import retos from '../../app-i18n/biblioteca-retos.js';
 import antigua from '../../app-i18n/camino-biblioteca.js';
+import { textoDeOpcion } from '../../lib/retoAjustado.js';
+import { sumarDias } from '../../lib/camino.js';
 import { avanceDelCiclo, camposDeEleccion, citaDeVirtud, entornosPara, grupoDelReto, ofrecerHabito, virtudDeHabito } from '../../lib/diaCamino.js';
 import { textoDeHabito } from '../../lib/habitos.js';
 import { HORA_EXAMEN_POR_DEFECTO, aMinutos, examenAbierto, examenToca, fechaDelCamino, horaApertura, pasosDeHoy } from '../../lib/hoyGuiado.js';
@@ -47,7 +49,7 @@ export function useHoy(tempClave) {
   const sinContenido = !tipo || !ciclo;
   const base = { camino, cargando, error: camino.error, sinContenido, horaExamen };
   if (cargando || camino.error || sinContenido) {
-    return { ...base, pasos: [], hayReto: false, entornos: [], sugerido: null, conQuien: null, cita: null, linea: null, habito: null, aceptado: false, examenHecho: false, toca: false, abierto: false, abre: horaApertura(horaExamen) };
+    return { ...base, pasos: [], hayReto: false, entornos: [], sugerido: null, conQuien: null, cita: null, propositoDeAyer: null, linea: null, habito: null, aceptado: false, examenHecho: false, toca: false, abierto: false, abre: horaApertura(horaExamen) };
   }
 
   const situacion = camino.situacion ?? {};
@@ -57,7 +59,10 @@ export function useHoy(tempClave) {
   const examenHecho = Boolean(dia?.examen_en);
 
   // Primero elige el entorno; entonces ve el reto que le toca en ese entorno.
-  const { lista: entornos, sugerido } = aceptado ? { lista: [], sugerido: null } : entornosPara({ biblioteca: retos, ciclo, situacion, dias: camino.dias, fecha: hoy });
+  const { lista: deLaBiblioteca, sugerido } = aceptado ? { lista: [], sugerido: null } : entornosPara({ biblioteca: retos, ciclo, situacion, dias: camino.dias, fecha: hoy });
+  // Cada reto, con el texto ajustado por el modelo propio si lo hay y sigue valiendo (lib/retoAjustado.js);
+  // si no, el de la biblioteca. Lo que la persona acepte es lo que se guarda en el día.
+  const entornos = deLaBiblioteca.map((e) => ({ ...e, opcion: { ...e.opcion, texto: textoDeOpcion(e.opcion, { ajustes: camino.ajustes, fecha: hoy, situacion }) } }));
   const cita = citaDeVirtud({ citas: CITAS, virtud: ciclo.virtud, dias: camino.dias, fecha: hoy });
   /** Acepta `opcion` como reto de hoy. Definitivo: el texto se guarda tal cual. `vistas` son los retos que
    *  llegó a ver antes de aceptar (para no repetírselos pronto). */
@@ -91,8 +96,10 @@ export function useHoy(tempClave) {
     ...base,
     ciclo, linea: lineaDe(ciclo.casilla), hayReto, entornos, sugerido, conQuien, cita, elegir,
     habito, aceptado, examenHecho, toca, abierto, abre,
+    // Lo que se propuso anoche en el examen: se le recuerda por la mañana, al contemplar la frase.
+    propositoDeAyer: camino.dias.find((d) => d.fecha === sumarDias(hoy, -1))?.proposito ?? null,
     pasos: pasosDeHoy({ hayContenido: hayReto, cicloTerminado: avanceDelCiclo(ciclo, hoy).terminado, situacionPendiente: !camino.situacion,
-      // La cita ya no es un paso aparte: va debajo del reto, en su caja (el foco es el reto).
-      hayCita: false, retoAceptado: aceptado, examenHecho, examenToca: toca }),
+      // La mañana empieza por la contemplación de la frase del día (paso 'frase'), si hay frase.
+      hayCita: Boolean(cita), retoAceptado: aceptado, examenHecho, examenToca: toca }),
   };
 }
