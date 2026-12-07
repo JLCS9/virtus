@@ -1,6 +1,7 @@
 // PROPIO DE LA APP: texts for what only exists in the app (full-screen evening examination).
 export default {
   app: {
+    dato: { guardar: "Save", ahora_no: "Not now", guardando: "Saving…" },
     examen: {
       eyebrow: 'Evening examination',
       cerrar: 'Close',

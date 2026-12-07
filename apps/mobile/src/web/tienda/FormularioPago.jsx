@@ -86,7 +86,7 @@ export default function FormularioPago({ session, productos, precio, importe, no
   const token = session?.access_token;
 
   // Vuelta de Klarna o de la verificación del banco: Stripe redirige con ?payment_intent=…&redirect_status=…
-  const vuelta = new URLSearchParams(window.location.search);
+  const vuelta = new URLSearchParams(window.__vlBusqueda());
   const piVuelta = vuelta.get('payment_intent');
   const okVuelta = vuelta.get('redirect_status') === 'succeeded';
 

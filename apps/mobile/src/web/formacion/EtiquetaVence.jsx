@@ -34,7 +34,7 @@ export function useVenceFormacion(userId) {
   let sim = null;
   if ((process.env.NODE_ENV !== 'production') && typeof window !== 'undefined') {
     try {
-      const p = new URLSearchParams(window.location.search);
+      const p = new URLSearchParams(window.__vlBusqueda());
       if (p.has('vence')) { if (p.get('vence')) sessionStorage.setItem('vl-sim-vence', p.get('vence')); else sessionStorage.removeItem('vl-sim-vence'); }
       const n = sessionStorage.getItem('vl-sim-vence');
       if (n) sim = new Date(Date.now() + Number(n) * 864e5).toISOString().slice(0, 10);

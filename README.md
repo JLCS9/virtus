@@ -29,11 +29,15 @@ node scripts/sync-web.mjs ../virtuous-leadership-web
 python3 scripts/retos-idiomas.py docs/biblioteca-retos_ES-EN-FR.xlsx
 ```
 
-**Pantallas** (las mismas que el bloque «Portal /app» de `src/App.jsx` en la web, en `PortalWeb.tsx`): Hoy (`app/hoy`), Camino en una sola página (`app/reflexion/Historial`: ciclo, hábitos, entorno e historial; `camino/dia/:fecha`), el recorrido de primer uso (`app/hoy/GuiaPrimerUso`), la bienvenida nueva (`app/bienvenida/OnboardingMagna`), reflexiones (diaria, virtud, misión, libre), Citas, Misión, Formación, Perfil, Horarios… Las llamadas de la web a su API con ruta relativa (`/api/magna/…`, `/api/pago/…`) van a virtuousleadership.com.
+**Pantallas** (las mismas que el bloque «Portal /app» de `src/App.jsx` en la web, en `PortalWeb.tsx`): Hoy (`app/hoy`), Camino en una sola página (`app/reflexion/Historial`: ciclo, hábitos, entorno e historial; `camino/dia/:fecha`), el recorrido de primer uso (`app/hoy/GuiaPrimerUso`), la bienvenida nueva (`app/bienvenida/OnboardingMagna`), reflexiones (diaria, virtud, misión, libre), Citas, Misión, Formación, Perfil, Horarios… Las llamadas de la web a su API con ruta relativa (`/api/magna/…`, `/api/pago/…`) van a virtuousleadership.com; las `PUT` y `DELETE` (guardar la misión, borrar una nota), que el CORS de la API no admite desde la vista web, las hace el lado nativo (`api` en `app/portal.tsx`). Si Magna contesta `edad_desconocida`, la app pide el año de nacimiento (`portal/DatoQueFalta.tsx`), lo guarda en el perfil y repite la llamada.
 
-**Retoques para el móvil**: la web no se toca en la copia; lo propio de la app (toques, espacios, barra de pestañas en pantallas estrechas, zonas seguras) va en la hoja `vl-app-movil` de `apps/mobile/src/portal/puente.ts`.
+**Tests dentro de la app**: temperamento, carácter y corazón libre (`pages/Test*.jsx` de la web) se abren en el router del portal, con la sesión iniciada: guardan el resultado en la cuenta y solo piden los datos que falten en el perfil.
 
-Los avisos (reto, cita de mediodía, reflexión y formación semanal) los programa el móvil a las horas de `preferencias_notificaciones` (lo que el usuario elige en la bienvenida y en «Tu día a día»), en su zona horaria; cada momento del día tiene su interruptor (`aviso_reto`, `aviso_cita`, `aviso_reflexion`). Se reprograman al abrir la app, al volver a ella y al salir de Horarios, Bienvenida o Perfil.
+**Retoques para el móvil**: la web no se toca en la copia; lo propio de la app (toques, espacios, barra de pestañas de lado a lado, una sola animación de carga centrada, onboarding en una pantalla, zonas seguras) va en la hoja `vl-app-movil` de `apps/mobile/src/portal/puente.ts`. Lo que no se puede hacer con CSS va en `PARCHES` de `scripts/sync-web.mjs` (Hoy sin «Mis hábitos», retoques del onboarding) y los textos que la app cambia a propósito, en `scripts/sync-web/overrides/app-i18n/ajustes.js`.
+
+**Compartir una cita**: imagen horizontal 16:9 con el fondo elegido en el reel (`portal/imagenCita.ts`).
+
+Los avisos (reto, cita de mediodía, reflexión y formación semanal) los programa el móvil a las horas de `preferencias_notificaciones` (lo que el usuario elige en la bienvenida y en «Tu día a día»), en su zona horaria; cada momento del día tiene su interruptor (`aviso_reto`, `aviso_cita`, `aviso_reflexion`). Se reprograman al abrir la app, al volver a ella y al salir de Horarios, Bienvenida o Perfil. El permiso del móvil se pide la primera vez; si está rechazado, al salir de esas pantallas se explica cómo activarlo en Ajustes.
 
 ```bash
 pnpm install

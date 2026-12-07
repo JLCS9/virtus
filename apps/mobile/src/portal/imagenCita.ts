@@ -1,26 +1,43 @@
-// La imagen que se comparte desde Citas (una cita, un reto o una pregunta): el texto sobre el fondo que se está
-// viendo en el reel, con la marca «Magna — by Virtuous Leadership» y, debajo, en pequeño y con poco contraste,
-// www.virtuousleadership.com. Se dibuja en un <canvas> dentro del portal y sale en JPEG (base64).
+// La imagen que se comparte desde Citas (una cita, un reto o una pregunta): el texto sobre el fondo que la persona
+// tiene elegido en el reel (negro, blanco o una de las fotos), con la marca «Magna — by Virtuous Leadership» y,
+// debajo, en pequeño y con poco contraste, www.virtuousleadership.com. Se dibuja en un <canvas> dentro del portal
+// y sale en JPEG (base64).
 //
-// Formato 4:5 (1080 × 1350): el que mejor se ve en WhatsApp, Instagram y en la galería del móvil.
+// Formato horizontal 16:9 (1600 × 900): se ve entero en la vista previa de WhatsApp, y vale tal cual para una
+// publicación apaisada de Instagram, X, LinkedIn o una presentación.
 
-const ANCHO = 1080;
-const ALTO = 1350;
-const MARGEN = 104;
+const ANCHO = 1600;
+const ALTO = 900;
+const MARGEN = 128;
 const NAVY = '#1B2A4A';
 const NAVY_DEEP = '#0F1D38';
 const DORADO = '#C9AB42';
 const SERIF = "'Roboto Slab', Georgia, serif";
 const SANS = "'Roboto', system-ui, sans-serif";
 
-/** El fondo visible del reel (la foto, si la hay), o null para usar el azul marino de la marca. */
-function fondoDelReel(): string | null {
+type Fondo = { foto: string | null; color: string | null; posicion: number };
+
+/**
+ * El fondo elegido en el reel (la capa `.vl-reel-fondo` que se está viendo, ver app/citas/Citas.jsx): su foto,
+ * si la tiene, o su color (negro o blanco). Sin reel a la vista, null: el azul marino de la marca.
+ */
+function fondoDelReel(): Fondo | null {
   const capa = document.querySelector('.vl-reel-fondo[data-visible="true"]');
   if (!capa) return null;
-  const css = getComputedStyle(capa).backgroundImage || '';
+  const estilo = getComputedStyle(capa);
   // Puede haber varias capas (velo + foto): se toma la última url(), que es la foto.
-  const urls = [...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]);
-  return urls.at(-1) ?? null;
+  const urls = [...(estilo.backgroundImage || '').matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]);
+  // La parte horizontal de la foto que se enseña («46% center» → 0,46), para recortar por el mismo sitio.
+  const x = parseFloat(estilo.backgroundPositionX);
+  const posicion = Number.isFinite(x) && estilo.backgroundPositionX.endsWith('%') ? x / 100 : 0.5;
+  return { foto: urls.at(-1) ?? null, color: estilo.backgroundColor || null, posicion };
+}
+
+/** ¿Es claro ese color (`rgb(…)`)? Decide si el texto va en azul marino o en blanco. */
+function esClaro(color: string | null): boolean {
+  const m = color?.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+))?/);
+  if (!m || (m[4] !== undefined && Number(m[4]) < 0.5)) return false;
+  return (0.2126 * Number(m[1]) + 0.7152 * Number(m[2]) + 0.0722 * Number(m[3])) / 255 > 0.6;
 }
 
 function cargar(src: string): Promise<HTMLImageElement | null> {
@@ -77,90 +94,97 @@ export async function imagenDeCita(texto: string): Promise<string> {
   const ctx = lienzo.getContext('2d');
   if (!ctx) throw new Error('sin canvas');
 
-  // Fondo: la foto del reel (recortada para cubrir) con un velo oscuro, o el degradado azul marino.
-  const src = fondoDelReel();
-  const foto = src ? await cargar(src) : null;
+  // Fondo: el elegido en el reel. La foto (recortada para cubrir) lleva un velo oscuro; el negro y el blanco van
+  // lisos; sin reel, el degradado azul marino.
+  const fondo = fondoDelReel();
+  const foto = fondo?.foto ? await cargar(fondo.foto) : null;
+  const claro = !foto && esClaro(fondo?.color ?? null);
   if (foto) {
     const escala = Math.max(ANCHO / foto.width, ALTO / foto.height);
     const w = foto.width * escala;
     const h = foto.height * escala;
-    ctx.drawImage(foto, (ANCHO - w) / 2, (ALTO - h) / 2, w, h);
+    ctx.drawImage(foto, (ANCHO - w) * (fondo?.posicion ?? 0.5), (ALTO - h) / 2, w, h);
     const velo = ctx.createLinearGradient(0, 0, 0, ALTO);
     velo.addColorStop(0, 'rgba(8,12,22,0.50)');
     velo.addColorStop(0.5, 'rgba(8,12,22,0.42)');
     velo.addColorStop(1, 'rgba(8,12,22,0.70)');
     ctx.fillStyle = velo;
     ctx.fillRect(0, 0, ANCHO, ALTO);
+  } else if (fondo?.color && !/rgba\([^)]*,\s*0\)$/.test(fondo.color) && fondo.color !== 'transparent') {
+    ctx.fillStyle = fondo.color;
+    ctx.fillRect(0, 0, ANCHO, ALTO);
   } else {
-    const fondo = ctx.createLinearGradient(0, 0, ANCHO, ALTO);
-    fondo.addColorStop(0, NAVY);
-    fondo.addColorStop(1, NAVY_DEEP);
-    ctx.fillStyle = fondo;
+    const degradado = ctx.createLinearGradient(0, 0, ANCHO, ALTO);
+    degradado.addColorStop(0, NAVY);
+    degradado.addColorStop(1, NAVY_DEEP);
+    ctx.fillStyle = degradado;
     ctx.fillRect(0, 0, ANCHO, ALTO);
   }
+  const tinta = claro ? NAVY : '#FFFFFF';
+  const tintaSuave = (alfa: number) => (claro ? `rgba(27,42,74,${alfa})` : `rgba(255,255,255,${alfa})`);
 
-  // Texto: el tamaño más grande que cabe en el espacio central.
+  // Texto: el tamaño más grande que cabe en el espacio central (en horizontal hay menos alto y más ancho).
   const anchoTexto = ANCHO - MARGEN * 2;
-  const altoDisponible = ALTO - 2 * 190;
-  let tam = 68;
+  const altoDisponible = ALTO - 2 * 150;
+  let tam = 76;
   let filas: string[] = [];
-  for (; tam >= 34; tam -= 2) {
+  for (; tam >= 28; tam -= 2) {
     ctx.font = `400 ${tam}px ${SERIF}`;
     filas = lineas(ctx, cuerpo, anchoTexto);
-    const alto = filas.length * tam * 1.38 + (autor ? tam * 1.6 : 0);
+    const alto = filas.length * tam * 1.36 + (autor ? tam * 1.6 : 0);
     if (alto <= altoDisponible) break;
   }
-  const interlinea = tam * 1.38;
-  const altoAutor = autor ? 30 * 1.2 + tam * 0.7 : 0;
-  let y = (ALTO - (filas.length * interlinea + altoAutor)) / 2 - 30;
+  const interlinea = tam * 1.36;
+  const altoAutor = autor ? 30 * 1.2 + tam * 0.6 : 0;
+  let y = (ALTO - (filas.length * interlinea + altoAutor)) / 2 - 24;
 
   // Raya dorada encima, como en las tarjetas del portal.
   ctx.fillStyle = DORADO;
-  ctx.fillRect(MARGEN, y - 56, 72, 4);
+  ctx.fillRect(MARGEN, y - 44, 72, 4);
 
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = tinta;
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
-  ctx.shadowColor = 'rgba(0,0,0,0.35)';
-  ctx.shadowBlur = 18;
+  if (!claro) {
+    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+    ctx.shadowBlur = 18;
+  }
   ctx.font = `400 ${tam}px ${SERIF}`;
   for (const fila of filas) {
     ctx.fillText(fila, MARGEN, y);
     y += interlinea;
   }
   if (autor) {
-    y += tam * 0.7;
-    ctx.font = `500 32px ${SANS}`;
-    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    y += tam * 0.6;
+    ctx.font = `500 30px ${SANS}`;
+    ctx.fillStyle = tintaSuave(0.82);
     ctx.fillText(`— ${autor}`, MARGEN, y);
   }
   ctx.shadowBlur = 0;
 
   // Marca: «Magna — by Virtuous Leadership» y, debajo, la web en pequeño y con poco contraste.
-  const base = ALTO - 92;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'alphabetic';
-  ctx.font = `700 34px ${SERIF}`;
+  const base = ALTO - 74;
   const magna = 'Magna';
   const resto = ' — by Virtuous Leadership';
-  ctx.font = `700 34px ${SERIF}`;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.font = `700 32px ${SERIF}`;
   const anchoMagna = ctx.measureText(magna).width;
-  ctx.font = `400 26px ${SANS}`;
+  ctx.font = `400 25px ${SANS}`;
   const anchoResto = ctx.measureText(resto).width;
   let x = (ANCHO - anchoMagna - anchoResto) / 2;
-  ctx.textAlign = 'left';
-  ctx.font = `700 34px ${SERIF}`;
-  ctx.fillStyle = DORADO;
+  ctx.font = `700 32px ${SERIF}`;
+  ctx.fillStyle = claro ? '#A58B26' : DORADO;
   ctx.fillText(magna, x, base);
   x += anchoMagna;
-  ctx.font = `400 26px ${SANS}`;
-  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.font = `400 25px ${SANS}`;
+  ctx.fillStyle = tintaSuave(0.88);
   ctx.fillText(resto, x, base);
 
   ctx.textAlign = 'center';
-  ctx.font = `400 21px ${SANS}`;
-  ctx.fillStyle = 'rgba(255,255,255,0.38)';
-  ctx.fillText('www.virtuousleadership.com', ANCHO / 2, base + 40);
+  ctx.font = `400 20px ${SANS}`;
+  ctx.fillStyle = tintaSuave(claro ? 0.45 : 0.38);
+  ctx.fillText('www.virtuousleadership.com', ANCHO / 2, base + 36);
 
   return lienzo.toDataURL('image/jpeg', 0.9).split(',')[1] ?? '';
 }

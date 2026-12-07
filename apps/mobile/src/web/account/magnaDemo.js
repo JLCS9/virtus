@@ -46,7 +46,7 @@ export function crearDemo() {
     // La misión en sesiones (api/magnaMisionSesiones.mjs), recortada para recorrerla rápido.
     // `?caso=nuevo` en la dirección empieza sin nada; `?caso=formular`, con los tres resúmenes; `?caso=revision`, con la misión de hace más de un mes.
     if (recurso === 'mision') {
-      const caso = new URLSearchParams(window.location.search).get('caso');
+      const caso = new URLSearchParams(window.__vlBusqueda()).get('caso');
       if (caso && caso !== casoMision) {
         casoMision = caso;
         hojasMision = [];

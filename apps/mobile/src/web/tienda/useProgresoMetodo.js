@@ -35,7 +35,7 @@ export function useProgresoMetodo() {
 
   return useMemo(() => {
     if ((process.env.NODE_ENV !== 'production') && typeof window !== 'undefined') {
-      const simulados = new URLSearchParams(window.location.search).get('hechos');
+      const simulados = new URLSearchParams(window.__vlBusqueda()).get('hechos');
       if (simulados) return new Set(simulados.split(',').map(Number));
     }
     return datos ? new Set(datos) : NADA;

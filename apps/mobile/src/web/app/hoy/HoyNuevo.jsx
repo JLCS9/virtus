@@ -69,7 +69,7 @@ export default function HoyNuevo() {
       cita={lang === 'es' ? hoy.cita : null}
       mision={{ disponible: mision.disponible, texto: misionDe(mision.entradas), sesion: sesionDeMision(mision.entradas) }}
       virtudActual={camino.ciclo?.virtud === 'dominio' ? 'dominio_de_si' : camino.ciclo?.virtud ?? null}
-      habitos={<HabitosHoy habitos={camino.habitos} marcas={camino.marcas} hoy={camino.hoy} userId={camino.userId} config={camino.configHabitos} onCambio={camino.recargar} ciclo={camino.ciclo} />}
+      habitos={null}
       reflexionHecha={conReflexion(camino.diaDeHoy) || diaria.dias.includes(camino.hoy)}
       // El recorrido de primer uso: lo deja pendiente el onboarding al terminar (en este navegador), una vez.
       guiaDe={camino.userId}

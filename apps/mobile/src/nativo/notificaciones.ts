@@ -17,7 +17,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
 import { normalizar, zonaDelDispositivo } from '@/web/lib/preferencias.js';
@@ -92,11 +92,34 @@ async function leerPreferencias(): Promise<Preferencias | null> {
   return normalizar(data, zonaDelDispositivo()) as Preferencias;
 }
 
-async function permiso(): Promise<boolean> {
+// El permiso del móvil para enviar avisos. Si aún no se ha contestado, se pide (el diálogo del sistema); si se
+// rechazó, el sistema ya no deja volver a preguntar: solo se puede activar en Ajustes (ver avisarSinPermiso).
+async function permiso(): Promise<'si' | 'no' | 'rechazado'> {
+  // Android 13+: el diálogo del permiso no sale hasta que la app tiene un canal de notificaciones.
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync(CANAL, {
+      name: 'Avisos del día',
+      importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  }
   const actual = await Notifications.getPermissionsAsync();
-  if (actual.granted) return true;
-  if (!actual.canAskAgain) return false;
-  return (await Notifications.requestPermissionsAsync()).granted;
+  if (actual.granted) return 'si';
+  if (!actual.canAskAgain) return 'rechazado';
+  const pedido = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } });
+  return pedido.granted ? 'si' : 'no';
+}
+
+const SIN_PERMISO: Record<string, { titulo: string; texto: string; ajustes: string; ahora_no: string }> = {
+  es: { titulo: 'Activa las notificaciones', texto: 'Has elegido recibir avisos de Magna, pero el móvil los tiene desactivados. Actívalos en Ajustes para que te lleguen a tu hora.', ajustes: 'Abrir Ajustes', ahora_no: 'Ahora no' },
+  en: { titulo: 'Turn on notifications', texto: 'You chose to get reminders from Magna, but notifications are turned off on this phone. Turn them on in Settings so they reach you on time.', ajustes: 'Open Settings', ahora_no: 'Not now' },
+  fr: { titulo: 'Active les notifications', texto: 'Tu as choisi de recevoir les rappels de Magna, mais les notifications sont désactivées sur ce téléphone. Active-les dans Réglages pour les recevoir à l’heure.', ajustes: 'Ouvrir Réglages', ahora_no: 'Plus tard' },
+};
+function avisarSinPermiso() {
+  const t = SIN_PERMISO[idiomaActual()] ?? SIN_PERMISO.es;
+  Alert.alert(t.titulo, t.texto, [
+    { text: t.ahora_no, style: 'cancel' },
+    { text: t.ajustes, onPress: () => { Linking.openSettings().catch(() => {}); } },
+  ]);
 }
 
 function contenido(aviso: Aviso): Notifications.NotificationContentInput {
@@ -105,18 +128,28 @@ function contenido(aviso: Aviso): Notifications.NotificationContentInput {
 
 let enCurso: Promise<void> | null = null;
 
-/** Lee los horarios del usuario y deja programados exactamente esos avisos. Nunca lanza. */
-export function programarAvisos(): Promise<void> {
+/**
+ * Lee los horarios del usuario y deja programados exactamente esos avisos. Nunca lanza.
+ * `avisar`: la persona acaba de elegir sus avisos (onboarding, horarios); si el móvil los tiene rechazados, se le
+ * explica cómo activarlos en Ajustes (al abrir la app sin más no se insiste).
+ */
+export function programarAvisos({ avisar = false }: { avisar?: boolean } = {}): Promise<void> {
   if (Platform.OS === 'web') return Promise.resolve();
-  enCurso ??= programar()
+  const anterior = enCurso ?? Promise.resolve();
+  const turno: Promise<void> = anterior
+    .then(() => programar())
+    .then((estado) => {
+      if (avisar && estado === 'rechazado') avisarSinPermiso();
+    })
     .catch((e) => console.warn('[avisos] no se han podido programar', e))
     .finally(() => {
-      enCurso = null;
+      if (enCurso === turno) enCurso = null;
     });
-  return enCurso;
+  enCurso = turno;
+  return turno;
 }
 
-async function programar() {
+async function programar(): Promise<'si' | 'no' | 'rechazado' | void> {
   const p = await leerPreferencias();
   if (!p) return;
 
@@ -146,14 +179,8 @@ async function programar() {
     await AsyncStorage.setItem(CLAVE_FIRMA, firma);
     return;
   }
-  if (!(await permiso())) return;
-
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CANAL, {
-      name: 'Avisos del día',
-      importance: Notifications.AndroidImportance.DEFAULT,
-    });
-  }
+  const estado = await permiso();
+  if (estado !== 'si') return estado;
   const canal = Platform.OS === 'android' ? { channelId: CANAL } : {};
 
   for (const d of diarios) {
