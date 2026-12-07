@@ -5,33 +5,38 @@
 // abre en el navegador lo que sale del portal, comparte y copia con el móvil, y programa las
 // notificaciones según los horarios del usuario.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Linking, Share, View } from 'react-native';
+import { AppState, Linking, Share, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
+import { File, Paths } from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
+import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { olvidarAcceso, salir, useAcceso, useSession } from '@/nativo/cuenta';
 import { idiomaDeLaCuenta, olvidarIdioma, recordarIdioma } from '@/nativo/idioma';
 import { cancelarAvisos, programarAvisos, useAvisoTocado } from '@/nativo/notificaciones';
-import { BEIGE, NAVY } from '@/nativo/tema';
+import { BEIGE } from '@/nativo/tema';
 import PortalWeb from '@/portal/PortalWeb';
 
 // Pantallas del portal donde se cambian los horarios: al salir de ellas se reprograman los avisos.
 const PANTALLAS_HORARIOS = /^\/(es|en|fr|ru)\/app\/(horarios|bienvenida|perfil)$/;
 
+// Mientras se comprueba la sesión: el fondo del portal, sin nada encima (la animación de carga la pone el
+// portal en cuanto se abre; así no se ven dos indicadores distintos seguidos).
 function Cargando() {
-  return (
-    <View style={{ flex: 1, backgroundColor: BEIGE, alignItems: 'center', justifyContent: 'center' }}>
-      <ActivityIndicator color={NAVY} />
-    </View>
-  );
+  return <View style={{ flex: 1, backgroundColor: BEIGE }} />;
 }
+
+const NEGRO = '#0A0A0A'; // fondo del modo oscuro del portal (CSS_OSCURO en la web)
+
 
 export default function Portal() {
   const session = useSession();
   const acceso = useAcceso(Boolean(session));
-  const insets = useSafeAreaInsets();
+  // Modo claro u oscuro del portal: el fondo de la vista y los iconos de la barra de estado van a juego.
+  const [oscuro, setOscuro] = useState(false);
+  const onTema = useCallback(async (tema: string) => setOscuro(tema === 'oscuro'), []);
 
   // Avisos: al entrar y cada vez que se vuelve a la app (los horarios pueden haberse cambiado en la web).
   const dentro = Boolean(session && acceso);
@@ -92,6 +97,24 @@ export default function Portal() {
   const compartir = useCallback(async (texto: string) => {
     await Share.share({ message: texto }).catch(() => {});
   }, []);
+  // Un archivo hecho en el portal (la imagen de una cita, el certificado…): se guarda en la caché y se abre el
+  // menú de compartir del sistema.
+  const compartirArchivo = useCallback(async (archivo: { nombre: string; tipo: string; base64: string; texto?: string }) => {
+    try {
+      const nombre = archivo.nombre.replace(/[^\w.\-]+/g, '_') || 'virtuous-leadership';
+      const f = new File(Paths.cache, nombre);
+      if (f.exists) f.delete();
+      f.create();
+      f.write(archivo.base64, { encoding: 'base64' });
+      if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(f.uri, { mimeType: archivo.tipo, UTI: archivo.tipo === 'image/png' ? 'public.png' : archivo.tipo === 'image/jpeg' ? 'public.jpeg' : undefined });
+      } else if (archivo.texto) {
+        await Share.share({ message: archivo.texto });
+      }
+    } catch {
+      if (archivo.texto) await Share.share({ message: archivo.texto }).catch(() => {});
+    }
+  }, []);
 
   const access = session?.access_token;
   const refresh = session?.refresh_token;
@@ -104,7 +127,10 @@ export default function Portal() {
   if (idioma === undefined) return <Cargando />;
 
   return (
-    <View style={{ flex: 1, backgroundColor: BEIGE, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+    // De borde a borde: el portal deja sitio a la muesca y a la barra de inicio él mismo (env(safe-area-inset-*),
+    // ver portal/puente.ts), como en Safari. Así los fondos (reels, hojas de reflexión) llenan la pantalla.
+    <View style={{ flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE }}>
+      <StatusBar style={oscuro ? 'light' : 'dark'} />
       <PortalWeb
         sesion={sesion}
         idioma={idioma}
@@ -114,11 +140,20 @@ export default function Portal() {
         abrirExterno={abrirExterno}
         copiar={copiar}
         compartir={compartir}
+        compartirArchivo={compartirArchivo}
+        onTema={onTema}
         onRuta={onRuta}
         onSesionCerrada={onSesionCerrada}
         dom={{
-          style: { flex: 1, backgroundColor: BEIGE },
-          containerStyle: { flex: 1 },
+          style: { flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE },
+          containerStyle: { flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE },
+          contentInsetAdjustmentBehavior: 'never',
+          automaticallyAdjustContentInsets: false,
+          automaticallyAdjustsScrollIndicatorInsets: false,
+          scrollEnabled: true,
+          decelerationRate: 'normal',
+          textInteractionEnabled: true,
+          pullToRefreshEnabled: false,
           bounces: false,
           overScrollMode: 'never',
           allowsInlineMediaPlayback: true,

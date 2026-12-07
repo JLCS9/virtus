@@ -26,6 +26,7 @@ import { IS_DOM } from 'expo/dom';
 import type { DOMProps } from 'expo/dom';
 
 import { SITIO, type SesionPortal } from './constantes';
+import { imagenDeCita } from './imagenCita';
 import { I18nProvider } from '../web/i18n';
 import { supabase } from '../web/account/supabase';
 import { recordarIdioma } from '../web/app-i18n/idioma.js';
@@ -67,6 +68,10 @@ type Props = {
   abrirExterno: (url: string) => Promise<void>;
   copiar: (texto: string) => Promise<void>;
   compartir: (texto: string) => Promise<void>;
+  /** Comparte un archivo (base64) con el menú del sistema; `texto` es la alternativa si no se puede. */
+  compartirArchivo: (archivo: { nombre: string; tipo: string; base64: string; texto?: string }) => Promise<void>;
+  /** El portal ha pasado a modo claro u oscuro ('claro' | 'oscuro'). */
+  onTema: (tema: string) => Promise<void>;
   onRuta: (ruta: string) => Promise<void>;
   onSesionCerrada: () => Promise<void>;
   onIdioma: (idioma: string) => Promise<void>;
@@ -125,6 +130,8 @@ export default function PortalWeb(props: Props) {
       }
     };
     document.addEventListener('click', alPulsar);
+    // En desarrollo, para ver la imagen de compartir sin móvil: await window.__vlImagenCita('«…»\nAutor').
+    if (process.env.NODE_ENV !== 'production') (window as unknown as Record<string, unknown>).__vlImagenCita = imagenDeCita;
     // La web llama a su API con rutas relativas (`/api/magna/…`, `/api/pago/…`); aquí no hay ese servidor.
     // La API admite cualquier origen (CORS *) y la sesión va en la cabecera Authorization.
     const fetchOriginal = window.fetch.bind(window);
@@ -141,10 +148,22 @@ export default function PortalWeb(props: Props) {
       });
       Object.defineProperty(navigator, 'share', {
         configurable: true,
-        value: (datos: ShareData) => acciones.current.compartir([datos?.text, datos?.url].filter(Boolean).join('\n')),
+        value: (datos: ShareData) => compartirDesdePortal(datos, acciones.current),
       });
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
     }
+    // Modo claro u oscuro (clase vl-oscuro en <html>, ver app/modoOscuro.js): el lado nativo pone a juego el fondo
+    // y la barra de estado.
+    let tema = '';
+    const avisarTema = () => {
+      const ahora = document.documentElement.classList.contains('vl-oscuro') ? 'oscuro' : 'claro';
+      if (ahora !== tema) acciones.current.onTema((tema = ahora));
+    };
+    avisarTema();
+    const observador = new MutationObserver(avisarTema);
+    observador.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => {
+      observador.disconnect();
       document.removeEventListener('click', alPulsar);
       window.fetch = fetchOriginal;
     };
@@ -224,6 +243,34 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
       <Route path="*" element={<FueraDelPortal acciones={acciones} />} />
     </Routes>
   );
+}
+
+// «Compartir» del portal en el móvil:
+//  - con archivos (el certificado): se pasan al lado nativo y se comparten como archivo;
+//  - desde Citas (una cita, un reto o una pregunta): se comparte una imagen con el texto y la marca
+//    («Magna — by Virtuous Leadership», www.virtuousleadership.com), ver imagenCita.ts;
+//  - lo demás (invitaciones, enlaces): texto, como siempre.
+async function compartirDesdePortal(datos: ShareData, acciones: Props) {
+  const texto = [datos?.text, datos?.url].filter(Boolean).join('\n');
+  const archivo = datos?.files?.[0];
+  if (archivo) {
+    const base64 = await new Promise<string>((resolve, reject) => {
+      const lector = new FileReader();
+      lector.onload = () => resolve(String(lector.result).split(',')[1] ?? '');
+      lector.onerror = () => reject(lector.error);
+      lector.readAsDataURL(archivo);
+    });
+    return acciones.compartirArchivo({ nombre: archivo.name || 'virtuous-leadership', tipo: archivo.type || 'application/octet-stream', base64, texto });
+  }
+  if (!datos?.url && datos?.text && /^\/[a-z]{2}\/app\/citas(\/|$)/.test(window.__vlRuta?.() ?? '')) {
+    try {
+      const base64 = await imagenDeCita(datos.text);
+      if (base64) return acciones.compartirArchivo({ nombre: 'magna-virtuous-leadership.jpg', tipo: 'image/jpeg', base64, texto });
+    } catch {
+      /* si la imagen no se puede hacer, se comparte el texto */
+    }
+  }
+  return acciones.compartir(texto);
 }
 
 // Enlaces del portal a páginas públicas de la web (tests, resultados…): se abren en el navegador
