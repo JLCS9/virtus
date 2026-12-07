@@ -187,3 +187,27 @@ export function semanaEnCurso({ hoy, desde = null, valor }) {
     return { fecha, estado: v === 'sin' && fecha === hoy ? 'hoy' : 'no' };
   });
 }
+
+/* ─── Cuántos días se quiere trabajar un hábito (dic-2026) ─── */
+
+/** Lo que ofrece la rueda al crear un hábito; null = sin fin. */
+export const DIAS_HABITO = [7, 14, 21, 30, 45, 60, 90, 120, 180, 365, null];
+export const DIAS_HABITO_RECOMENDADO = 60;
+
+/** Deja unos días válidos para guardar: un entero de 1 a 365, o null (sin fin). */
+export function diasObjetivo(valor) {
+  const n = Number(valor);
+  return valor !== null && valor !== undefined && Number.isInteger(n) && n >= 1 && n <= 365 ? n : null;
+}
+
+/**
+ * Por qué día va un hábito con días fijados: { dia, de } (desde su alta, contando el primero), o null si es sin
+ * fin o aún no se sabe. `dia` no pasa de `de`.
+ */
+export function diaDeHabito(habito, hoy) {
+  const de = diasObjetivo(habito?.dias_objetivo);
+  const a = Date.parse(`${habito?.alta_en}T12:00:00Z`);
+  const b = Date.parse(`${hoy}T12:00:00Z`);
+  if (!de || Number.isNaN(a) || Number.isNaN(b)) return null;
+  return { dia: Math.min(de, Math.max(1, Math.round((b - a) / 86400000) + 1)), de };
+}

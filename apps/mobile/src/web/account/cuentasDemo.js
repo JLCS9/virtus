@@ -13,19 +13,8 @@
 //
 // Cada cuenta lleva en app_metadata.demo su clave: con ella los paneles de Colaborador y Organización saben qué
 // persona enseñar mientras esos paneles usan datos de ejemplo (aún no hay tablas en la base de datos).
+import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
-
-// Cuentas del equipo que ven los paneles en construcción con su selector «Ver como» y pueden cambiar de cuenta.
-// Ids, no emails: este código va en el bundle público. (Álvaro y Luis están en admin_users; José, en EQUIPO_DEMO de
-// api/cuentasDemo.mjs, sin ser admin del panel.)
-export const CUENTAS_EQUIPO = new Set([
-  '2fda982d-da5a-489a-84b9-48a517e45c3e', // Álvaro (cuenta de pruebas)
-  'fd847f82-b867-42f1-9322-255d6eef7b44', // Luis (cuenta de pruebas)
-  '804685f7-e8f9-4ec6-831e-83431a59704b', // José (cuenta de pruebas de CSO)
-  '4f52375a-505d-48c6-a776-e698d682d861', // Luis (cuenta principal)
-  'd4b83a56-8eb0-4193-8ffa-8a104e6d6074', // Luis (cuenta de la app)
-  'd8f6f62b-92ba-4d53-b07d-75abf5e4adce', // Luis (cuenta de demo)
-]);
 
 /**
  * Las cuentas de demostración. `colaborador`: id del perfil de ejemplo en colaboradores/datosEjemplo.js.
@@ -49,7 +38,37 @@ export const CUENTAS_DEMO = [
 
 const CLAVE_ORIGINAL = 'vl-cuenta-original';
 
-export const esEquipo = (user) => Boolean(user && CUENTAS_EQUIPO.has(user.id));
+// «Equipo en la App» (Álvaro, 7-dic): los permisos viven solo en la base (admin_users + usuario_permisos, desde
+// Admin › ficha de usuario › Permisos). rpc mis_permisos → equipo_app. Se pide una vez por sesión y se guarda en
+// memoria. Si la rpc falla, sin permisos de equipo: esas opciones se ocultan y no se rompe nada. Sin lista fija.
+const permisos = new Map(); // userId → { admin, equipo_app } (si la rpc falla: los dos en false)
+const oyentes = new Set();
+const pidiendo = new Set();
+export async function cargarPermisos(user) {
+  if (!user?.id || permisos.has(user.id) || pidiendo.has(user.id)) return;
+  pidiendo.add(user.id);
+  let p = { admin: false, equipo_app: false };
+  try {
+    if (supabase) {
+      const { data, error } = await supabase.rpc('mis_permisos');
+      if (!error && data) p = { admin: data.admin === true, equipo_app: data.equipo_app === true };
+    }
+  } catch { /* sin rpc: sin permisos */ } finally { pidiendo.delete(user.id); }
+  permisos.set(user.id, p);
+  oyentes.forEach((f) => f());
+}
+/** Los permisos de quien ha iniciado sesión: undefined mientras llegan. Vuelve a pintar cuando llegan. */
+export function usePermisos(user) {
+  const [, setN] = useState(0);
+  useEffect(() => {
+    const f = () => setN((n) => n + 1);
+    oyentes.add(f);
+    cargarPermisos(user);
+    return () => { oyentes.delete(f); };
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  return user?.id ? permisos.get(user.id) : undefined;
+}
+export const esEquipo = (user) => Boolean(user && (permisos.get(user.id)?.equipo_app === true));
 /** La cuenta de demo con la que se ha entrado (o null si es una cuenta normal). */
 export const demoDe = (user) => CUENTAS_DEMO.find((c) => c.clave === user?.app_metadata?.demo) ?? null;
 

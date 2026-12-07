@@ -12,7 +12,6 @@ import { EsqueletoPagina } from '../Esqueleto';
 import MapaCaracter from '../MapaCaracter';
 import MiResultado from '../MiResultado';
 import Historial from '../caminoDiario/Historial';
-import ListaHabitos from '../caminoDiario/ListaHabitos';
 import { botonContorno, parrafo, tarjeta } from '../tokens';
 import { useCaminoDiario } from '../useCaminoDiario';
 import { useTemperamentoClave } from '../useTemperamentoClave';
@@ -54,13 +53,8 @@ export default function MiPerfil({ sinApp = false }) {
           <Link to="/tests/caracter?desde=portal" style={{ ...botonContorno, textDecoration: 'none' }}>{t('camino.test_completo.enlace')}</Link>
         </section>
       )}
-      {!sinApp && <div className="vl-perfil-dos">
-        <div id="vl-perfil-habitos" className="vl-perfil-ancla">
-          <ListaHabitos
-            habitos={camino.habitos} marcas={camino.marcas} hoy={camino.hoy} userId={camino.userId}
-            config={camino.configHabitos} onCambio={camino.recargar}
-          />
-        </div>
+      {!sinApp && <div>
+        {/* Los hábitos se crean y se editan en Camino (caminoDiario/HabitosCamino.jsx), ya no aquí. */}
         <div id="vl-perfil-historial" className="vl-perfil-ancla">
           <Historial dias={camino.dias.filter((d) => d.fecha <= camino.hoy)} />
         </div>

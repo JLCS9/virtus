@@ -43,8 +43,9 @@ const ENTRADAS = [
   'src/formacion/compraEnApp.jsx',
   'src/formacion/cursosBloqueados.jsx',
   'src/app/Bienvenida.jsx',
+  // Solo en desarrollo (PortalWeb.tsx, /<idioma>/bienvenida-prueba): el onboarding con datos de ejemplo, sin guardar.
+  'src/app/bienvenida/BienvenidaPrueba.jsx',
   'src/app/hoy/HoyNuevo.jsx',
-  'src/app/CaminoDiario.jsx',
   'src/app/reflexion/Historial.jsx',
   'src/app/reflexion/DiaCamino.jsx',
   'src/app/reflexion/ReflexionDiaria.jsx',
@@ -87,6 +88,18 @@ TRANSFORMACIONES.push([
   new RegExp(`(['"])((?:\\.\\.?/)+)data/(${DATOS_TRADUCIDOS.join('|')})\\.json\\1`, 'g'),
   '$1$2app-i18n/$3.js$1',
 ]);
+
+// Pantallas que se ajustan al alto de la pantalla (cada paso del onboarding cabe sin scroll; las hojas de reflexión
+// llenan la pantalla). En la web el alto útil es 100vh; en la app la vista web va de borde a borde y hay que
+// descontar la barra de estado y la barra de inicio: --vl-alto (apps/mobile/src/portal/puente.ts).
+const ALTO_UTIL = [
+  'app/Bienvenida.jsx',
+  'app/bienvenida/OnboardingMagna.jsx',
+  'app/bienvenida/BienvenidaPrueba.jsx',
+  'app/reflexion/Reflexion.jsx',
+  'app/reflexion/RetoHecho.jsx',
+  'app/reflexion/Aviso.jsx',
+];
 
 // Retoques puntuales en ficheros concretos (si la web cambia esas líneas, el script avisa y para).
 const PARCHES = [];
@@ -144,6 +157,10 @@ for (const origen of [...vistos].sort()) {
   if (CODIGO.test(origen)) {
     let texto = fs.readFileSync(origen, 'utf8');
     for (const [re, por] of TRANSFORMACIONES) texto = texto.replace(re, por);
+    if (ALTO_UTIL.includes(rel.split(path.sep).join('/'))) {
+      if (!/\b100d?vh\b/.test(texto)) console.warn(`ALTO_UTIL: ${rel} ya no usa 100vh`);
+      texto = texto.replace(/\b100d?vh\b/g, 'var(--vl-alto, 100dvh)');
+    }
     if (/import\.meta/.test(texto)) throw new Error(`Queda import.meta sin transformar en ${rel}: añade la regla a TRANSFORMACIONES`);
     fs.writeFileSync(destino, texto);
   } else {

@@ -53,7 +53,7 @@ export default function Etiquetas({ id }) {
   if (!id || usadas === null) return null;
   const llena = puestas.length >= MAX_ETIQUETAS;
   return (
-    <section aria-labelledby="vl-etiquetas" style={{ width: '100%', maxWidth: 520, display: 'grid', gap: 12, justifyItems: 'center', margin: '4px 0 10px' }}>
+    <section aria-labelledby="vl-etiquetas" style={{ width: '100%', maxWidth: 520, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, justifyItems: 'center', margin: '4px 0 10px' }}>
       <h2 id="vl-etiquetas" style={{ ...rotulo, color: V('suave'), margin: 0 }}>{t('portal.reflexion.etiquetas.titulo')}</h2>
       {etiquetasOfrecidas(usadas, puestas).length > 0 && (
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>

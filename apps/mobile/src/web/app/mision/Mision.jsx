@@ -33,11 +33,11 @@ function Entrada({ entrada, onCambio }) {
   const { t, lang } = useT();
   const [texto, setTexto] = useState(null); // null = leyendo; texto = corrigiendo
   const [borrando, setBorrando] = useState(false);
-  const [estado, setEstado] = useState(null); // null · 'guardando' · 'error'
+  const [estado, setEstado] = useState(null); // null · 'guardando' · 'error' · 'no_es_mision' · 'parece_objetivo' (filtro de la misión)
 
   async function hacer(accion) {
     setEstado('guardando');
-    try { await accion(); } catch { setEstado('error'); return; }
+    try { await accion(); } catch (e) { setEstado(['no_es_mision', 'parece_objetivo'].includes(e?.codigo) ? e.codigo : 'error'); return; }
     setEstado(null); setTexto(null); setBorrando(false);
     onCambio();
   }
@@ -76,6 +76,12 @@ function Entrada({ entrada, onCambio }) {
         </>
       )}
       {estado === 'error' && <p role="alert" style={aviso}>{t('portal.mision.errores.general')}</p>}
+      {(estado === 'no_es_mision' || estado === 'parece_objetivo') && (
+        <p role="alert" style={aviso}>
+          {t(`portal.mision.sesiones.filtro.${estado}.titulo`)} {t(`portal.mision.sesiones.filtro.${estado}.texto`)}{' '}
+          {estado === 'parece_objetivo' && <button type="button" onClick={() => hacer(() => guardarEntrada(entrada.tipo, texto, { aunAsi: true }))} style={enlace}>{t('portal.mision.sesiones.filtro.parece_objetivo.aun_asi')}</button>}
+        </p>
+      )}
     </article>
   );
 }

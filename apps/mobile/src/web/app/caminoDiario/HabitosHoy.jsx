@@ -78,7 +78,7 @@ export default function HabitosHoy({ habitos, marcas, hoy, userId, config, onCam
   });
 
   return (
-    <section style={{ ...tarjeta, gridColumn: '1 / -1' }} aria-label={t('camino.habitos.eyebrow')}>
+    <section data-guia="habitos" style={{ ...tarjeta, gridColumn: '1 / -1' }} aria-label={t('camino.habitos.eyebrow')}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><div style={eyebrow}>{t('camino.habitos.eyebrow')}</div><QueEs clave="habitos" /></div>
       <ul style={{ listStyle: 'none', margin: '14px 0 0', padding: 0, display: 'grid', gap: 12 }}>
         {visibles.map((h) => {
@@ -103,7 +103,7 @@ export default function HabitosHoy({ habitos, marcas, hoy, userId, config, onCam
                 <span style={{ minWidth: 0, display: 'block' }}>
                   <span style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.45, color: INK }}>{h.texto}</span>
                   <span style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 16, color: MUTED }}>
-                    {[t(`camino.habitos.virtudes.${h.virtud}`), ciclo ? resumenEnCiclo(t, h, fechas, hoy, config, !todosActivos) : resumenDeHabito(t, h, avance(h, fechas, hoy, config))].filter(Boolean).join(' · ')}
+                    {[ciclo ? resumenEnCiclo(t, h, fechas, hoy, config, !todosActivos) : resumenDeHabito(t, h, avance(h, fechas, hoy, config))].filter(Boolean).join(' · ')}
                   </span>
                 </span>
               </button>
@@ -140,7 +140,7 @@ export default function HabitosHoy({ habitos, marcas, hoy, userId, config, onCam
       {sinHabitoDelCiclo && (
         <p style={{ ...parrafo, borderTop: `1px solid ${LINE}`, marginTop: 12, paddingTop: 12 }}>
           {t('camino.habitos.sin_del_ciclo', { virtud: t(`camino.habitos.virtudes.${virtudCiclo}`).toLowerCase() })}{' '}
-          <Link to="/app/perfil?seccion=habitos" style={{ color: NAVY, fontWeight: 600 }}>{t('camino.habitos.anadir_del_ciclo')}</Link>
+          <Link to="/app/camino" style={{ color: NAVY, fontWeight: 600 }}>{t('camino.habitos.anadir_del_ciclo')}</Link>
         </p>
       )}
       {error && <p role="alert" style={{ ...parrafo, fontSize: 16, color: '#9b1c1c', marginTop: 12 }}>{t('camino.error_guardar')}</p>}

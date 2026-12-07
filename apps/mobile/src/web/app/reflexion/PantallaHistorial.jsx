@@ -10,8 +10,8 @@ import { useSession } from '../../account/useSession';
 import { LocalLink as Link, useT } from '../../i18n';
 import { etiquetasDe, tieneEtiqueta } from '../../lib/etiquetas.js';
 import { historialPorDias } from '../../lib/reflexion.js';
-import { claveDeVirtud } from './PantallaDia';
-import { FONT_BODY, FONT_SLAB, INK, LINE, LOCALES_FECHA, MUTED, NAVY, PAPER, RADIO_PILL, botonContorno, botonSobreClaro, parrafo, rotulo, tarjeta, titulo } from '../tokens';
+import { claveDeVirtud, textoDeReto } from './PantallaDia';
+import { BEIGE, FONT_BODY, FONT_SLAB, INK, LINE, LOCALES_FECHA, MUTED, NAVY, PAPER, RADIO_PILL, botonContorno, botonSobreClaro, parrafo, rotulo, tarjeta, titulo } from '../tokens';
 
 const fechaDe = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00`);
 const mayuscula = (x) => x.charAt(0).toLocaleUpperCase() + x.slice(1);
@@ -25,35 +25,52 @@ function temaDe(r, t) {
   return t('portal.historial.diaria');
 }
 
-// Un día, resumido: la fecha, cuánto hay, de qué escribió y dos líneas de lo que escribió. Todo el bloque es
-// el enlace al día, donde se lee entero.
+// Un día, resumido, para leerlo de un vistazo: a la izquierda la fecha (el número grande y el día de la semana);
+// a la derecha, de qué escribió (fichas), el resumen del día y, aparte y con su rótulo, el reto que tuvo.
+// Todo el bloque es el enlace al día, donde se lee entero.
+const fichaTema = { fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY, padding: '3px 12px', borderRadius: RADIO_PILL, border: `1px solid ${LINE}`, whiteSpace: 'nowrap' };
 function Dia({ d, a }) {
   const { t, lang } = useT();
-  const fecha = fechaDe(d.fecha).toLocaleDateString(LOCALES_FECHA[lang] || 'es-ES', { weekday: 'long', day: 'numeric' });
+  const local = LOCALES_FECHA[lang] || 'es-ES';
+  const f = fechaDe(d.fecha);
   const n = d.reflexiones.length;
   const g = d.gustan.length;
   const resumen = [
     n > 0 && (n === 1 ? t('portal.historial.dia.reflexion') : t('portal.historial.dia.reflexiones', { n })),
     g > 0 && (g === 1 ? t('portal.historial.dia.gusta') : t('portal.historial.dia.gustan', { n: g })),
   ].filter(Boolean).join(' · ');
-  // El día de un vistazo: de qué escribió (sin repetir) y el principio de lo primero que escribió (la diaria va
-  // delante). Las preguntas, las notas y el resto se leen dentro del día.
+  // De qué escribió (sin repetir). Las preguntas, las notas y el resto se leen dentro del día.
   const temas = [...new Set(d.reflexiones.map((r) => temaDe(r, t)))];
   // Con resumen del día (lo escribe la IA: api/magnaDias.mjs), va el resumen; si no, el principio de lo escrito.
   const extracto = d.resumen || d.reflexiones.map((r) => r.extracto).find(Boolean);
+  // El reto que tuvo ese día: el personalizado o, si no se guardó su texto, el de la biblioteca en su idioma.
+  const reto = textoDeReto(d.reto, lang);
   return (
     <li>
-      <Link to={a(d.fecha)} className="vl-dia" style={{ ...tarjeta, display: 'grid', gridTemplateColumns: '1fr auto', gap: 14, alignItems: 'center', textDecoration: 'none' }}>
-        <span style={{ display: 'grid', gap: 10, minWidth: 0 }}>
-          <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
-            <span style={{ ...titulo(25), lineHeight: 1.25 }}>{mayuscula(fecha)}</span>
-            <span style={parrafo}>{resumen}</span>
-          </span>
-          {temas.length > 0 && <span style={rotulo}>{temas.join(' · ')}</span>}
-          {extracto && <span style={{ ...parrafo, fontSize: 18, color: INK, ...(d.resumen ? null : dosLineas) }}>{extracto}</span>}
-          {!extracto && d.gustan[0] && <span style={{ ...parrafo, fontSize: 17, fontStyle: 'italic', ...dosLineas }}>♥ {d.gustan[0].tipo === 'cita' ? `«${d.gustan[0].texto}»` : d.gustan[0].texto}</span>}
+      <Link to={a(d.fecha)} className="vl-dia" aria-label={`${f.toLocaleDateString(local, { weekday: 'long', day: 'numeric', month: 'long' })}. ${resumen}`}
+            style={{ ...tarjeta, display: 'grid', gridTemplateColumns: '46px minmax(0, 1fr)', gap: 14, alignItems: 'start', textDecoration: 'none', padding: '20px 18px' }}>
+        <span aria-hidden style={{ display: 'grid', justifyItems: 'center', gap: 2, paddingTop: 2 }}>
+          <span style={{ fontFamily: FONT_SLAB, fontSize: 34, fontWeight: 600, lineHeight: 1, color: NAVY }}>{f.getDate()}</span>
+          <span style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>{f.toLocaleDateString(local, { weekday: 'short' }).replace('.', '')}</span>
         </span>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={NAVY} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+        <span style={{ display: 'grid', gap: 12, minWidth: 0 }}>
+          {temas.length > 0 && <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{temas.map((x) => <span key={x} style={fichaTema}>{x}</span>)}</span>}
+          {extracto && <span style={{ fontFamily: FONT_BODY, fontSize: 18, lineHeight: 1.6, color: INK, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}>{extracto}</span>}
+          {!extracto && d.gustan[0] && <span style={{ fontFamily: FONT_SLAB, fontSize: 18, lineHeight: 1.5, color: NAVY, ...dosLineas }}>♥ {d.gustan[0].tipo === 'cita' ? `«${d.gustan[0].texto}»` : d.gustan[0].texto}</span>}
+          {reto && (
+            <span style={{ display: 'grid', gap: 4, background: BEIGE, borderRadius: 12, padding: '10px 14px' }}>
+              <span style={{ ...rotulo, fontSize: 13 }}>{t('portal.historial.dia.reto')}</span>
+              <span style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.5, color: INK, ...dosLineas, WebkitLineClamp: 3 }}>{reto}</span>
+            </span>
+          )}
+          <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, fontFamily: FONT_BODY, fontSize: 16, color: MUTED }}>
+            <span>{resumen}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontWeight: 600, color: NAVY, whiteSpace: 'nowrap' }}>
+              {t('portal.historial.leer')}
+              <svg className="vl-dia-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+            </span>
+          </span>
+        </span>
       </Link>
     </li>
   );
@@ -157,10 +174,10 @@ function Guardado() {
   );
 }
 
-/** `aPlan`: la pantalla anterior de Camino (virtud del ciclo, hábitos, carácter y entorno); null la esconde.
+/** `plan`: lo que va arriba, ya montado (ciclo, hábitos y entorno: caminoDiario/PlanResumen.jsx), o null.
  * `mision`: { disponible, texto } (texto null = aún sin borrador); va encima de lo guardado y de las reflexiones.
  * `reflexiones`: lo que devuelve la API. `resumenes`: { fecha: texto }, el resumen de cada día (IA). `error`: no se pudo cargar. `aDiaria`: adónde lleva «Escribir la de hoy». */
-export default function PantallaHistorial({ reflexiones = [], resumenes = {}, error = false, mision = null, aMision = '/app/reflexion/mision', aDiaria = '/app/reflexion/diaria', aPlan = '/app/camino/plan', aDia = (fecha) => `/app/camino/dia/${fecha}` }) {
+export default function PantallaHistorial({ reflexiones = [], resumenes = {}, retos = {}, error = false, mision = null, aMision = '/app/reflexion/mision', aDiaria = '/app/reflexion/diaria', plan = null, aDia = (fecha) => `/app/camino/dia/${fecha}` }) {
   const { t, lang } = useT();
   // Filtro por etiqueta (las de la persona: las que aparecen en sus reflexiones). null = todas.
   const [filtro, setFiltro] = useState(null);
@@ -169,17 +186,27 @@ export default function PantallaHistorial({ reflexiones = [], resumenes = {}, er
   // Los «me gusta» viven en este dispositivo (account/gustan.js); con un filtro puesto solo cuentan las reflexiones.
   const sesion = useSession();
   const [gustan] = useGustan(sesion?.user?.id);
-  const meses = activo ? historialPorDias(reflexiones.filter((r) => tieneEtiqueta(r.etiquetas ?? [], activo)), [], resumenes) : historialPorDias(reflexiones, gustan, resumenes);
+  const meses = activo ? historialPorDias(reflexiones.filter((r) => tieneEtiqueta(r.etiquetas ?? [], activo)), [], resumenes, retos) : historialPorDias(reflexiones, gustan, resumenes, retos);
   const ficha = (puesta) => ({ minHeight: 44, padding: '0 16px', borderRadius: RADIO_PILL, cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, background: puesta ? NAVY : 'transparent', color: puesta ? PAPER : NAVY, border: `1px solid ${puesta ? NAVY : 'rgba(27,42,74,0.22)'}` });
   const nombreDeMes = (mes) => fechaDe(`${mes}-01`).toLocaleDateString(LOCALES_FECHA[lang] || 'es-ES', { month: 'long', year: 'numeric' });
   return (
     <section style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gap: 22 }} aria-labelledby="vl-historial">
-      <header>
-        <h1 id="vl-historial" style={titulo(36)}>{t('portal.historial.titulo')}</h1>
-        {meses.length > 0 && <p style={{ ...parrafo, marginTop: 6 }}>{t('portal.historial.intro')}</p>}
-        {aPlan && <p style={{ margin: '10px 0 0' }}><Link to={aPlan} style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: NAVY, textUnderlineOffset: 4, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>{t('portal.historial.plan')}</Link></p>}
-      </header>
+      <style>{`
+        .vl-dia { transition: transform 180ms ease, box-shadow 180ms ease; }
+        .vl-dia:hover { transform: translateY(-2px); }
+        .vl-dia-flecha { transition: transform 180ms ease; }
+        .vl-dia:hover .vl-dia-flecha { transform: translateX(3px); }
+        .vl-dia:focus-visible { outline: 3px solid rgba(165,139,38,0.6); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { .vl-dia, .vl-dia-flecha { transition: none; transform: none !important; } }
+      `}</style>
+      {/* Sin título visible («Tu camino»): la pestaña ya lo dice y aquí el espacio es para el contenido. */}
+      <h1 id="vl-historial" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{t('portal.historial.titulo')}</h1>
       {mision?.disponible && <Mision texto={mision.texto} a={aMision} />}
+      {plan}
+      <header data-guia="historial" style={{ marginTop: 10 }}>
+        <h2 style={titulo(28)}>{t('portal.historial.reflexiones')}</h2>
+        {meses.length > 0 && <p style={{ ...parrafo, marginTop: 6 }}>{t('portal.historial.intro')}</p>}
+      </header>
       {etiquetas.length > 0 && (
         <div role="group" aria-label={t('portal.historial.etiquetas.filtro')} style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <button type="button" aria-pressed={!activo} onClick={() => setFiltro(null)} style={ficha(!activo)}>{t('portal.historial.etiquetas.todas')}</button>
@@ -189,14 +216,14 @@ export default function PantallaHistorial({ reflexiones = [], resumenes = {}, er
       {error && <p role="alert" style={{ ...tarjeta, ...parrafo }}>{t('portal.historial.error')}</p>}
       {!error && meses.length === 0 && (
         <div style={{ ...tarjeta, display: 'grid', gap: 12, justifyItems: 'start' }}>
-          <h2 style={titulo(26)}>{t('portal.historial.vacio_titulo')}</h2>
+          <h3 style={titulo(26)}>{t('portal.historial.vacio_titulo')}</h3>
           <p style={{ ...parrafo, fontSize: 18 }}>{t('portal.historial.vacio')}</p>
           <Link to={aDiaria} style={botonSobreClaro}>{t('portal.historial.empezar')}</Link>
         </div>
       )}
       {meses.map((m) => (
         <section key={m.mes} aria-label={nombreDeMes(m.mes)} style={{ display: 'grid', gap: 12 }}>
-          <h2 style={{ ...rotulo, textTransform: 'none', letterSpacing: 0, fontSize: 16 }}>{mayuscula(nombreDeMes(m.mes))}</h2>
+          <h3 style={{ ...rotulo, margin: '6px 0 0' }}>{nombreDeMes(m.mes)}</h3>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
             {m.dias.map((d) => <Dia key={d.fecha} d={d} a={aDia} />)}
           </ul>

@@ -6,6 +6,7 @@ import { olvidarDatos } from '../account/useDatos';
 import ConfirmacionCompra from './ConfirmacionCompra';
 import { useYaComprados } from './useCursosComprados';
 import { abrirChatVL } from '../app/ChatVL';
+import { supabase } from '../account/supabase';
 
 // Pago incrustado con Stripe (Payment Element): la tarjeta se escribe en esta misma página, dentro de un marco seguro
 // de Stripe; nunca pasa por nuestro servidor. Flujo:
@@ -71,6 +72,17 @@ export default function FormularioPago({ session, productos, precio, importe, no
   // Suscripción Magna (app mensual/anual): cobro recurrente, solo tarjeta, y la tarjeta queda guardada para renovar.
   const esSuscripcion = productos.some((p) => /^app-(mensual|anual)$/.test(p));
   const subRef = useRef(null);
+  // Código de descuento de un colaborador (Álvaro, 7-dic). La App no admite cupón. Se comprueba en la BD antes de pagar
+  // (comprobar_cupon) y el precio final lo vuelve a calcular la BD al crear el pedido.
+  const [cuponTexto, setCuponTexto] = useState('');
+  const [cupon, setCupon] = useState(null); // { codigo, descuento, total }
+  const [cuponError, setCuponError] = useState('');
+  const [comprobando, setComprobando] = useState(false);
+  const totalRef = useRef(null);
+  const importeFinal = cupon ? Number(cupon.total) : Number(importe || 0);
+  const precioFinal = cupon
+    ? new Intl.NumberFormat({ es: 'es-ES', en: 'en-US', fr: 'fr-FR', ru: 'ru-RU' }[lang] ?? 'es-ES', { style: 'currency', currency: 'EUR' }).format(importeFinal)
+    : precio;
   const token = session?.access_token;
 
   // Vuelta de Klarna o de la verificación del banco: Stripe redirige con ?payment_intent=…&redirect_status=…
@@ -100,7 +112,7 @@ export default function FormularioPago({ session, productos, precio, importe, no
   // portal abra lo comprado al momento y se enseña la ventana de confirmación.
   async function terminar(pi) {
     setEstado('pagado');
-    setCompra({ pedidos: pedidosRef.current, total: Number(importe || 0), paymentIntent: pi?.id || null });
+    setCompra({ pedidos: pedidosRef.current, total: totalRef.current ?? importeFinal, paymentIntent: pi?.id || null });
     await verificarCobro(pi?.id);
     try { sessionStorage.removeItem('vl-pago-suscripcion'); } catch { /* sin almacenamiento */ }
     olvidarDatos();
@@ -118,6 +130,9 @@ export default function FormularioPago({ session, productos, precio, importe, no
         const r = await fetch('/api/pago/config');
         const json = await r.json().catch(() => ({}));
         if (!r.ok || !json.publishableKey) throw new Error(json.error || 'config');
+        // Pago rápido: las tarjetas guardadas de la cuenta salen en el formulario (si falla, sin ellas).
+        const sc = await fetch('/api/pago/sesion-cliente', { method: 'POST', headers: { Authorization: `Bearer ${token}` } })
+          .then((x) => x.json()).catch(() => ({}));
         const Stripe = await cargarStripe();
         if (!vivo) return;
         const stripe = Stripe(json.publishableKey, { locale: lang });
@@ -125,6 +140,7 @@ export default function FormularioPago({ session, productos, precio, importe, no
           mode: esSuscripcion ? 'subscription' : 'payment',
           amount: Math.max(50, Math.round(Number(importe || 0) * 100)),
           currency: 'eur',
+          ...(sc?.customerSessionClientSecret ? { customerSessionClientSecret: sc.customerSessionClientSecret } : null),
           // Solo tarjeta y Klarna: la configuración de métodos la da el servidor (la misma que usa el cobro).
           ...(esSuscripcion ? { paymentMethodTypes: ['card'] }
             : json.paymentMethodConfiguration ? { paymentMethodConfiguration: json.paymentMethodConfiguration } : null),
@@ -155,6 +171,21 @@ export default function FormularioPago({ session, productos, precio, importe, no
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, clave, repetidos.length]);
 
+  async function aplicarCupon() {
+    const codigo = cuponTexto.trim();
+    if (!codigo || !supabase || comprobando) return;
+    setComprobando(true); setCuponError('');
+    const { data, error: e } = await supabase.rpc('comprobar_cupon', { p_cupon: codigo, p_productos: productos });
+    setComprobando(false);
+    if (e || !data?.valido) { setCupon(null); setCuponError(t('tienda.pago.cupon.no_valido')); return; }
+    setCupon(data);
+    elementsRef.current?.update({ amount: Math.max(50, Math.round(Number(data.total) * 100)) });
+  }
+  function quitarCupon() {
+    setCupon(null); setCuponTexto(''); setCuponError('');
+    elementsRef.current?.update({ amount: Math.max(50, Math.round(Number(importe || 0) * 100)) });
+  }
+
   async function pagar() {
     if (estado !== 'listo' || !stripeRef.current) return;
     if (!acepta) { setFaltaAceptar(true); setError(t('tienda.pago.condiciones.falta')); return; }
@@ -169,7 +200,7 @@ export default function FormularioPago({ session, productos, precio, importe, no
       const r = await fetch('/api/pago/iniciar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ productos, guardarTarjeta, condiciones: VERSION_CONDICIONES, idioma: lang }),
+        body: JSON.stringify({ productos, cupon: cupon?.codigo || null, guardarTarjeta, condiciones: VERSION_CONDICIONES, idioma: lang }),
       });
       const json = await r.json().catch(() => ({}));
       if (r.status === 409 && json.error === 'ya_pagado') { subRef.current = json.suscripcion || null; await terminar({ id: json.paymentIntent }); return; }
@@ -179,6 +210,7 @@ export default function FormularioPago({ session, productos, precio, importe, no
       subRef.current = json.suscripcion || null;
       try { if (json.suscripcion) sessionStorage.setItem('vl-pago-suscripcion', json.suscripcion); } catch { /* sin almacenamiento */ }
       pedidosRef.current = json.pedidos || [];
+      if (json.total != null) totalRef.current = Number(json.total);
     } catch (e) {
       console.error('[pago]', e.message);
       setError(t('tienda.pago.error_iniciar')); setEstado('listo'); return;
@@ -262,6 +294,35 @@ export default function FormularioPago({ session, productos, precio, importe, no
           </svg>
         </label>
       )}
+      {estado !== 'preparando' && estado !== 'error_iniciar' && !esSuscripcion && (
+        <div style={{ marginTop: 18 }}>
+          {cupon ? (
+            <p style={{ ...texto, display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'baseline', justifyContent: 'space-between', padding: '14px 16px', borderRadius: 12, border: `1px solid ${C.blueDeep}`, background: C.page, color: C.blueDeep }}>
+              <span>{t('tienda.pago.cupon.aplicado', { codigo: cupon.codigo, descuento: Number(cupon.descuento) })}</span>
+              <button type="button" onClick={quitarCupon} style={{ background: 'none', border: 'none', padding: 0, fontFamily: SANS, fontSize: 16, color: C.blueDeep, textDecoration: 'underline', textUnderlineOffset: 3, cursor: 'pointer' }}>
+                {t('tienda.pago.cupon.quitar')}
+              </button>
+            </p>
+          ) : (
+            <>
+              <label htmlFor="vl-pago-cupon" style={{ display: 'block', marginBottom: 8, fontFamily: SANS, fontWeight: 600, fontSize: 16, color: C.blueDeep }}>
+                {t('tienda.pago.cupon.etiqueta')}
+              </label>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <input id="vl-pago-cupon" className="vl-pago-campo" value={cuponTexto} autoComplete="off"
+                       onChange={(e) => { setCuponTexto(e.target.value); setCuponError(''); }}
+                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupon(); } }}
+                       style={{ flex: 1, minWidth: 0, boxSizing: 'border-box', fontFamily: SANS, fontSize: 18, color: C.pizarra, padding: '14px 16px', borderRadius: 12, border: `1px solid ${cuponError ? '#b3261e' : C.line}`, background: '#fff', textTransform: 'uppercase' }} />
+                <button type="button" onClick={aplicarCupon} disabled={!cuponTexto.trim() || comprobando}
+                        style={{ flex: '0 0 auto', padding: '0 20px', borderRadius: 12, border: `1px solid ${C.blueDeep}`, background: '#fff', color: C.blueDeep, fontFamily: SANS, fontWeight: 600, fontSize: 16, cursor: cuponTexto.trim() ? 'pointer' : 'default', opacity: cuponTexto.trim() ? 1 : 0.5 }}>
+                  {comprobando ? t('tienda.pago.cupon.comprobando') : t('tienda.pago.cupon.aplicar')}
+                </button>
+              </div>
+              {cuponError && <p role="alert" style={{ ...texto, marginTop: 8, color: '#8c1d18' }}>{cuponError}</p>}
+            </>
+          )}
+        </div>
+      )}
       {estado !== 'preparando' && estado !== 'error_iniciar' && (
         <label style={{
           ...texto, position: 'relative', display: 'flex', alignItems: 'flex-start', gap: 14, marginTop: 18, padding: '14px 16px',
@@ -305,7 +366,7 @@ export default function FormularioPago({ session, productos, precio, importe, no
             <rect x="4" y="11" width="16" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
-          {estado === 'pagando' ? t('tienda.pago.procesando') : t('tienda.pago.pagar', { precio })}
+          {estado === 'pagando' ? t('tienda.pago.procesando') : t('tienda.pago.pagar', { precio: precioFinal })}
         </button>
       )}
       <p style={{ ...texto, marginTop: 14, textAlign: 'center', color: C.plomo }}>{t('tienda.pago.seguro')}</p>

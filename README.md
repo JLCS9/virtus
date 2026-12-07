@@ -29,9 +29,11 @@ node scripts/sync-web.mjs ../virtuous-leadership-web
 python3 scripts/retos-idiomas.py docs/biblioteca-retos_ES-EN-FR.xlsx
 ```
 
-**Pantallas** (las mismas que el bloque «Portal /app» de `src/App.jsx` en la web, en `PortalWeb.tsx`): Hoy (`app/hoy`), Camino por días (`app/reflexion/Historial`, `camino/dia/:fecha`; el plan anterior en `camino/plan`), reflexiones (diaria, virtud, misión, libre), Citas, Misión, Formación, Perfil, Horarios… Las llamadas de la web a su API con ruta relativa (`/api/magna/…`, `/api/pago/…`) van a virtuousleadership.com.
+**Pantallas** (las mismas que el bloque «Portal /app» de `src/App.jsx` en la web, en `PortalWeb.tsx`): Hoy (`app/hoy`), Camino en una sola página (`app/reflexion/Historial`: ciclo, hábitos, entorno e historial; `camino/dia/:fecha`), el recorrido de primer uso (`app/hoy/GuiaPrimerUso`), la bienvenida nueva (`app/bienvenida/OnboardingMagna`), reflexiones (diaria, virtud, misión, libre), Citas, Misión, Formación, Perfil, Horarios… Las llamadas de la web a su API con ruta relativa (`/api/magna/…`, `/api/pago/…`) van a virtuousleadership.com.
 
-Los avisos (reto, reflexión y formación semanal) los programa el móvil a las horas de `preferencias_notificaciones` (lo que el usuario elige en «Tu día a día»), en su zona horaria. Se reprograman al abrir la app, al volver a ella y al salir de Horarios, Bienvenida o Perfil.
+**Retoques para el móvil**: la web no se toca en la copia; lo propio de la app (toques, espacios, barra de pestañas en pantallas estrechas, zonas seguras) va en la hoja `vl-app-movil` de `apps/mobile/src/portal/puente.ts`.
+
+Los avisos (reto, cita de mediodía, reflexión y formación semanal) los programa el móvil a las horas de `preferencias_notificaciones` (lo que el usuario elige en la bienvenida y en «Tu día a día»), en su zona horaria; cada momento del día tiene su interruptor (`aviso_reto`, `aviso_cita`, `aviso_reflexion`). Se reprograman al abrir la app, al volver a ella y al salir de Horarios, Bienvenida o Perfil.
 
 ```bash
 pnpm install

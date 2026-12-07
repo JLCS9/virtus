@@ -1,0 +1,586 @@
+{
+ "PRU-COL-01": {
+  "en": "Before deciding something today, ask for advice from someone who knows the subject and listen to them to the end.",
+  "fr": "Avant de décider quelque chose aujourd'hui, demande conseil à quelqu'un qui connaît le sujet et écoute-le jusqu'au bout."
+ },
+ "PRU-COL-02": {
+  "en": "When faced with a decision you would want to make on the spot today, wait an hour and review the facts before deciding.",
+  "fr": "Face à une décision que tu voudrais prendre sur-le-champ aujourd'hui, attends une heure et passe les faits en revue avant de décider."
+ },
+ "PRU-COL-03": {
+  "en": "Before deciding something, write down what you know for certain and what you are only assuming.",
+  "fr": "Avant de décider quelque chose, écris ce que tu sais avec certitude et ce que tu supposes seulement."
+ },
+ "PRU-COL-04": {
+  "en": "Today, seek out someone who thinks differently from you about an issue and listen to their reasons without rebutting them.",
+  "fr": "Cherche aujourd'hui quelqu'un qui pense autrement que toi sur un sujet et écoute ses raisons sans les réfuter."
+ },
+ "PRU-COL-05": {
+  "en": "Acknowledge a decision you made too hastily and say what you should have asked beforehand.",
+  "fr": "Reconnais une décision que tu as prise trop vite et dis ce que tu aurais dû demander auparavant."
+ },
+ "PRU-COL-06": {
+  "en": "If something you decided goes wrong today, take responsibility yourself without blaming anyone.",
+  "fr": "Si quelque chose que tu as décidé tourne mal aujourd'hui, assume toi-même la responsabilité sans accuser personne."
+ },
+ "PRU-MEL-01": {
+  "en": "Make a small decision today in under five minutes and don't revisit it.",
+  "fr": "Prends aujourd'hui une petite décision en moins de cinq minutes et n'y reviens pas."
+ },
+ "PRU-MEL-02": {
+  "en": "Set a deadline for a pending decision and decide before that time.",
+  "fr": "Fixe une heure limite pour une décision en suspens et décide avant cette heure."
+ },
+ "PRU-MEL-03": {
+  "en": "Faced with a difficulty today, name three good aspects of the situation before judging it.",
+  "fr": "Face à une difficulté aujourd'hui, nomme trois aspects positifs de la situation avant de la juger."
+ },
+ "PRU-MEL-04": {
+  "en": "Get something you have already decided underway today, even if the plan isn't perfect.",
+  "fr": "Mets en route aujourd'hui quelque chose que tu as déjà décidé, même si le plan n'est pas parfait."
+ },
+ "PRU-MEL-05": {
+  "en": "Ask a sensible, optimistic person how they see an issue that worries you.",
+  "fr": "Demande à une personne sensée et optimiste comment elle voit un sujet qui t'inquiète."
+ },
+ "PRU-MEL-06": {
+  "en": "Faced with a decision you fear, say “if I'm wrong, I'll fix it” and decide today.",
+  "fr": "Face à une décision que tu redoutes, dis « si je me trompe, je corrigerai » et décide aujourd'hui."
+ },
+ "PRU-SAN-01": {
+  "en": "Before committing to something today, estimate how much time and effort it will demand of you.",
+  "fr": "Avant de t'engager aujourd'hui à quelque chose, évalue le temps et l'effort que cela va te demander."
+ },
+ "PRU-SAN-02": {
+  "en": "Before saying “it'll turn out fine,” name two things that could go wrong and how you would handle them.",
+  "fr": "Avant de dire « ça ira », nomme deux choses qui pourraient mal tourner et comment tu y ferais face."
+ },
+ "PRU-SAN-03": {
+  "en": "Get thoroughly informed about an issue before giving an opinion or deciding about it.",
+  "fr": "Informe-toi à fond sur un sujet avant de donner ton avis ou de décider à son propos."
+ },
+ "PRU-SAN-04": {
+  "en": "Ask a prudent person to tell you what you are not seeing in an issue.",
+  "fr": "Demande à une personne prudente de te dire ce que tu ne vois pas dans une affaire."
+ },
+ "PRU-SAN-05": {
+  "en": "Today, name an uncomfortable truth you have been avoiding looking at.",
+  "fr": "Nomme aujourd'hui une vérité dérangeante que tu évites de regarder en face."
+ },
+ "PRU-SAN-06": {
+  "en": "Follow through today on a decision you made, even if it has lost its novelty.",
+  "fr": "Poursuis aujourd'hui une décision que tu as prise, même si elle a perdu son attrait de nouveauté."
+ },
+ "PRU-FLE-01": {
+  "en": "Decide something today that you have been analyzing for a long time.",
+  "fr": "Décide aujourd'hui quelque chose que tu analyses depuis longtemps."
+ },
+ "PRU-FLE-02": {
+  "en": "Set a date for a pending decision and tell someone so you hold yourself to it.",
+  "fr": "Fixe une date pour une décision en suspens et dis-le à quelqu'un pour t'engager."
+ },
+ "PRU-FLE-03": {
+  "en": "When someone asks what you prefer today, choose instead of saying “I don't mind.”",
+  "fr": "Quand on te demande aujourd'hui ce que tu préfères, choisis au lieu de dire « ça m'est égal »."
+ },
+ "PRU-FLE-04": {
+  "en": "Carry out a decision you have already made today without reviewing it again.",
+  "fr": "Mets en œuvre aujourd'hui une décision déjà prise sans la réexaminer."
+ },
+ "PRU-FLE-05": {
+  "en": "If you are asked for your opinion today, give a clear recommendation instead of “it depends.”",
+  "fr": "Si on te demande ton avis aujourd'hui, donne une recommandation claire au lieu de « ça dépend »."
+ },
+ "PRU-FLE-06": {
+  "en": "Between two options, choose today the one you think is better, even if it isn't the safest.",
+  "fr": "Entre deux options, choisis aujourd'hui celle que tu juges la meilleure, même si ce n'est pas la plus sûre."
+ },
+ "FOR-COL-01": {
+  "en": "Before pushing an objective today, ask yourself whether the way you are achieving it respects the people involved.",
+  "fr": "Avant de pousser un objectif aujourd'hui, demande-toi si la manière de l'atteindre respecte les personnes concernées."
+ },
+ "FOR-COL-02": {
+  "en": "Achieve a result today without pressuring anyone or running over anyone.",
+  "fr": "Obtiens aujourd'hui un résultat sans faire pression sur personne ni passer par-dessus qui que ce soit."
+ },
+ "FOR-COL-03": {
+  "en": "Review a fight you are waging: if it is about winning and not about something just, give way today.",
+  "fr": "Passe en revue un combat que tu mènes : si c'est pour gagner et non pour une cause juste, cède aujourd'hui."
+ },
+ "FOR-COL-04": {
+  "en": "Defend something just today, even if it doesn't benefit you.",
+  "fr": "Défends aujourd'hui quelque chose de juste, même si cela ne te profite pas."
+ },
+ "FOR-COL-05": {
+  "en": "Today, patiently accept a pace slower than yours, without taking charge.",
+  "fr": "Accepte aujourd'hui avec patience un rythme plus lent que le tien, sans prendre les commandes."
+ },
+ "FOR-COL-06": {
+  "en": "Tell the truth today in a situation where staying silent would suit you.",
+  "fr": "Dis aujourd'hui la vérité dans une situation où te taire t'arrangerait."
+ },
+ "FOR-MEL-01": {
+  "en": "Make a decision today that you have been putting off for a while and take the first step before the day ends.",
+  "fr": "Prends aujourd'hui une décision que tu repousses depuis longtemps et fais le premier pas avant la fin de la journée."
+ },
+ "FOR-MEL-02": {
+  "en": "Share with someone an idea or project you have kept to yourself until now.",
+  "fr": "Partage avec quelqu'un une idée ou un projet que tu gardais pour toi jusqu'à présent."
+ },
+ "FOR-MEL-03": {
+  "en": "Hand in or show something you consider “not yet perfect.”",
+  "fr": "Remets ou montre quelque chose que tu juges « pas encore parfait »."
+ },
+ "FOR-MEL-04": {
+  "en": "Start a conversation with someone you don't know or barely talk to.",
+  "fr": "Engage la conversation avec quelqu'un que tu ne connais pas ou à qui tu parles à peine."
+ },
+ "FOR-MEL-05": {
+  "en": "Do something today that you have never done, even if it is small.",
+  "fr": "Fais aujourd'hui quelque chose que tu n'as jamais fait, même si c'est petit."
+ },
+ "FOR-MEL-06": {
+  "en": "Write your dream in one sentence and do one concrete thing today that brings it closer.",
+  "fr": "Écris ton rêve en une phrase et fais aujourd'hui une chose concrète qui t'en rapproche."
+ },
+ "FOR-SAN-01": {
+  "en": "Finish a half-done task before starting another, taking care over the details.",
+  "fr": "Termine une tâche à moitié faite avant d'en commencer une autre, en soignant les détails."
+ },
+ "FOR-SAN-02": {
+  "en": "Do the most important thing of the day first; the enjoyable things afterwards.",
+  "fr": "Fais d'abord ce qui est le plus important de la journée ; ce qui est agréable, ensuite."
+ },
+ "FOR-SAN-03": {
+  "en": "Fulfill a commitment you gave your word on and haven't yet kept.",
+  "fr": "Tiens aujourd'hui un engagement que tu as pris de vive voix et que tu n'as pas encore tenu."
+ },
+ "FOR-SAN-04": {
+  "en": "Kindly say something you need to tell someone, even if it makes you uncomfortable.",
+  "fr": "Dis avec gentillesse quelque chose que tu dois dire à quelqu'un, même si cela te met mal à l'aise."
+ },
+ "FOR-SAN-05": {
+  "en": "Bear a setback today with good humor, without complaining to anyone.",
+  "fr": "Supporte avec bonne humeur un contretemps aujourd'hui, sans te plaindre à personne."
+ },
+ "FOR-SAN-06": {
+  "en": "Keep to the routine you had set for yourself today, even if you don't feel like it.",
+  "fr": "Tiens aujourd'hui la routine que tu t'étais fixée, même si tu n'en as pas envie."
+ },
+ "FOR-FLE-01": {
+  "en": "Make a decision today without waiting to have all the information.",
+  "fr": "Prends aujourd'hui une décision sans attendre d'avoir toutes les informations."
+ },
+ "FOR-FLE-02": {
+  "en": "Give your opinion in a conversation where you would normally stay silent.",
+  "fr": "Donne ton avis dans une conversation où tu te tairais normalement."
+ },
+ "FOR-FLE-03": {
+  "en": "Propose a change or an improvement yourself, instead of waiting for someone else to propose it.",
+  "fr": "Propose toi-même un changement ou une amélioration, au lieu d'attendre qu'un autre le propose."
+ },
+ "FOR-FLE-04": {
+  "en": "Change something in your routine today: do one thing in a new way.",
+  "fr": "Change quelque chose à ta routine aujourd'hui : fais une chose d'une manière nouvelle."
+ },
+ "FOR-FLE-05": {
+  "en": "Say “no” to something you don't agree with, calmly and without beating around the bush.",
+  "fr": "Dis « non » à quelque chose avec lequel tu n'es pas d'accord, calmement et sans détour."
+ },
+ "FOR-FLE-06": {
+  "en": "Do something today in which you could be wrong and, if you are, keep going.",
+  "fr": "Fais aujourd'hui quelque chose où tu pourrais te tromper et, si tu te trompes, continue d'avancer."
+ },
+ "DOM-COL-01": {
+  "en": "When you notice you are getting angry today, stay silent for ten seconds before answering.",
+  "fr": "Quand tu sens aujourd'hui que tu t'énerves, tais-toi dix secondes avant de répondre."
+ },
+ "DOM-COL-02": {
+  "en": "Don't raise your voice in any conversation today.",
+  "fr": "Ne hausse la voix dans aucune conversation aujourd'hui."
+ },
+ "DOM-COL-03": {
+  "en": "Faced with a delay or an obstacle today, respond calmly instead of in a rush.",
+  "fr": "Face à un retard ou à un obstacle aujourd'hui, réponds calmement plutôt qu'avec précipitation."
+ },
+ "DOM-COL-04": {
+  "en": "When you catch yourself comparing yourself with someone today, acknowledge something good about that person.",
+  "fr": "Quand tu te surprends aujourd'hui à te comparer à quelqu'un, reconnais une qualité de cette personne."
+ },
+ "DOM-COL-05": {
+  "en": "Let someone else have the last word today.",
+  "fr": "Laisse aujourd'hui quelqu'un d'autre avoir le dernier mot."
+ },
+ "DOM-COL-06": {
+  "en": "If you see someone treated unfairly today, come to their defense without losing your manners.",
+  "fr": "Si tu vois aujourd'hui quelqu'un traité injustement, prends sa défense sans perdre les formes."
+ },
+ "DOM-MEL-01": {
+  "en": "When a worry hits you today, write down the bare fact and ask yourself whether the problem is real or imagined.",
+  "fr": "Quand une inquiétude t'assaille aujourd'hui, écris le fait tel quel et demande-toi si le problème est réel ou imaginaire."
+ },
+ "DOM-MEL-02": {
+  "en": "Don't criticize anyone today, neither aloud nor inwardly: when a criticism comes to mind, think something good about that person.",
+  "fr": "Ne critique personne aujourd'hui, ni en paroles ni intérieurement : quand une critique te vient, pense à quelque chose de bien chez cette personne."
+ },
+ "DOM-MEL-03": {
+  "en": "If a comment hurts you today, don't dwell on it: assume the best intention or ask what they meant.",
+  "fr": "Si un commentaire te blesse aujourd'hui, n'y ressasse pas : suppose la meilleure intention ou demande ce que la personne voulait dire."
+ },
+ "DOM-MEL-04": {
+  "en": "At the end of the day, name three good things that happened to you today.",
+  "fr": "En fin de journée, nomme trois bonnes choses qui te sont arrivées aujourd'hui."
+ },
+ "DOM-MEL-05": {
+  "en": "Laugh today at a mistake of yours instead of dwelling on it.",
+  "fr": "Ris aujourd'hui d'une de tes erreurs au lieu de la ressasser."
+ },
+ "DOM-MEL-06": {
+  "en": "Let something noble excite you today and share it with someone.",
+  "fr": "Laisse aujourd'hui quelque chose de noble t'enthousiasmer et partage-le avec quelqu'un."
+ },
+ "DOM-SAN-01": {
+  "en": "Spend a stretch of the day today without looking at your phone.",
+  "fr": "Passe aujourd'hui un moment de la journée sans regarder ton téléphone."
+ },
+ "DOM-SAN-02": {
+  "en": "Give up a whim today without compensating with another.",
+  "fr": "Renonce aujourd'hui à un caprice sans le compenser par un autre."
+ },
+ "DOM-SAN-03": {
+  "en": "Don't buy anything today that you don't need.",
+  "fr": "N'achète rien aujourd'hui dont tu n'as pas besoin."
+ },
+ "DOM-SAN-04": {
+  "en": "When something eye-catching distracts you today, go straight back to what you were doing.",
+  "fr": "Quand quelque chose de tape-à-l'œil te distrait aujourd'hui, reviens aussitôt à ce que tu faisais."
+ },
+ "DOM-SAN-05": {
+  "en": "Do what you must today before what you feel like doing.",
+  "fr": "Fais aujourd'hui ce que tu dois avant ce dont tu as envie."
+ },
+ "DOM-SAN-06": {
+  "en": "Listen to someone to the end today, without interrupting or changing the subject.",
+  "fr": "Écoute aujourd'hui quelqu'un jusqu'au bout, sans l'interrompre ni changer de sujet."
+ },
+ "DOM-FLE-01": {
+  "en": "If you see something unjust today, say so: don't let it pass to avoid conflict.",
+  "fr": "Si tu vois aujourd'hui quelque chose d'injuste, dis-le : ne laisse pas passer pour éviter le conflit."
+ },
+ "DOM-FLE-02": {
+  "en": "Tell someone warmly today something you admire or are grateful for about them.",
+  "fr": "Dis aujourd'hui à quelqu'un, avec chaleur, quelque chose que tu admires ou dont tu lui es reconnaissant."
+ },
+ "DOM-FLE-03": {
+  "en": "Choose something that truly matters to you and make one concrete gesture for it today.",
+  "fr": "Choisis quelque chose qui compte vraiment pour toi et fais aujourd'hui un geste concret pour cela."
+ },
+ "DOM-FLE-04": {
+  "en": "Express a feeling today that you normally keep to yourself.",
+  "fr": "Exprime aujourd'hui un sentiment que tu gardes d'ordinaire pour toi."
+ },
+ "DOM-FLE-05": {
+  "en": "Look today for something that fires you up (a piece of music, a story, an example) and let it move you to act.",
+  "fr": "Cherche aujourd'hui quelque chose qui t'enflamme (une musique, une histoire, un exemple) et laisse-le te pousser à agir."
+ },
+ "DOM-FLE-06": {
+  "en": "Defend your opinion with conviction today, even if the calm is broken.",
+  "fr": "Défends aujourd'hui ton opinion avec conviction, même si le calme est rompu."
+ },
+ "JUS-COL-01": {
+  "en": "Listen to someone today without interrupting or offering solutions.",
+  "fr": "Écoute aujourd'hui quelqu'un sans l'interrompre ni lui proposer de solutions."
+ },
+ "JUS-COL-02": {
+  "en": "Ask forgiveness from someone you have treated harshly.",
+  "fr": "Demande pardon à quelqu'un que tu as traité durement."
+ },
+ "JUS-COL-03": {
+  "en": "Ask someone how something you asked of them or decided affects them.",
+  "fr": "Demande à quelqu'un comment l'affecte quelque chose que tu lui as demandé ou que tu as décidé."
+ },
+ "JUS-COL-04": {
+  "en": "When you have to correct someone or ask for something today, start with what that person does well.",
+  "fr": "Quand tu dois aujourd'hui corriger quelqu'un ou lui demander quelque chose, commence par ce que cette personne fait bien."
+ },
+ "JUS-COL-05": {
+  "en": "Spend some time today with a person with no goal at all: just to be with them.",
+  "fr": "Consacre aujourd'hui un moment à une personne sans aucun objectif : simplement pour être avec elle."
+ },
+ "JUS-COL-06": {
+  "en": "Forgive someone else's mistake today without reminding the person who made it.",
+  "fr": "Pardonne aujourd'hui une faute d'autrui sans la rappeler à celui qui l'a commise."
+ },
+ "JUS-MEL-01": {
+  "en": "Take an interest today in someone else's project and support it without pointing out its flaws.",
+  "fr": "Intéresse-toi aujourd'hui au projet de quelqu'un d'autre et soutiens-le sans en relever les défauts."
+ },
+ "JUS-MEL-02": {
+  "en": "Collaborate today on something shared, accepting the way others do things.",
+  "fr": "Collabore aujourd'hui à quelque chose de commun en acceptant la manière de faire des autres."
+ },
+ "JUS-MEL-03": {
+  "en": "Take the first step today with someone you resent.",
+  "fr": "Fais aujourd'hui le premier pas envers quelqu'un à qui tu en veux."
+ },
+ "JUS-MEL-04": {
+  "en": "Tell someone something personal today, so they get to know you as you are.",
+  "fr": "Confie aujourd'hui à quelqu'un quelque chose de personnel, pour qu'il te connaisse tel que tu es."
+ },
+ "JUS-MEL-05": {
+  "en": "Offer an idea of your own today to improve something that belongs to everyone.",
+  "fr": "Propose aujourd'hui une idée à toi pour améliorer quelque chose qui appartient à tous."
+ },
+ "JUS-MEL-06": {
+  "en": "Be the first to greet and smile today.",
+  "fr": "Sois aujourd'hui le premier à saluer et à sourire."
+ },
+ "JUS-SAN-01": {
+  "en": "Fulfill on time today an obligation you usually leave for later.",
+  "fr": "Remplis aujourd'hui, dans les délais, une obligation que tu remets d'habitude à plus tard."
+ },
+ "JUS-SAN-02": {
+  "en": "Do a routine task with care today, as if it were the most important one.",
+  "fr": "Accomplis aujourd'hui avec soin une tâche routinière, comme si c'était la plus importante."
+ },
+ "JUS-SAN-03": {
+  "en": "Keep a commitment today even if a better plan comes up.",
+  "fr": "Tiens aujourd'hui un engagement même si un meilleur plan se présente."
+ },
+ "JUS-SAN-04": {
+  "en": "Finish something today that others are waiting on you for.",
+  "fr": "Termine aujourd'hui quelque chose que d'autres attendent de toi."
+ },
+ "JUS-SAN-05": {
+  "en": "Be on time for everything today.",
+  "fr": "Sois aujourd'hui à l'heure partout."
+ },
+ "JUS-SAN-06": {
+  "en": "Tell the truth gently today even if it isn't welcome, instead of saying what the other person wants to hear.",
+  "fr": "Dis aujourd'hui la vérité avec délicatesse même si elle déplaît, au lieu de dire ce que l'autre veut entendre."
+ },
+ "JUS-FLE-01": {
+  "en": "Do something today that needs doing and that no one is doing.",
+  "fr": "Fais aujourd'hui quelque chose qu'il faut faire et que personne ne fait."
+ },
+ "JUS-FLE-02": {
+  "en": "Propose a concrete improvement today for something that belongs to everyone.",
+  "fr": "Propose aujourd'hui une amélioration concrète pour quelque chose qui appartient à tous."
+ },
+ "JUS-FLE-03": {
+  "en": "Volunteer today for a task, without waiting to be asked.",
+  "fr": "Porte-toi volontaire aujourd'hui pour une tâche, sans attendre qu'on te le demande."
+ },
+ "JUS-FLE-04": {
+  "en": "Do something concrete today for your neighborhood, your community, or a common cause.",
+  "fr": "Fais aujourd'hui quelque chose de concret pour ton quartier, ta communauté ou une cause commune."
+ },
+ "JUS-FLE-05": {
+  "en": "Defend what is just today even if it means conflict.",
+  "fr": "Défends aujourd'hui ce qui est juste, même si cela entraîne un conflit."
+ },
+ "JUS-FLE-06": {
+  "en": "In one of today's obligations, do a little more than what is strictly owed.",
+  "fr": "Dans une de tes obligations d'aujourd'hui, fais un peu plus que le strict nécessaire."
+ },
+ "MAG-COL-01": {
+  "en": "Set aside fifteen minutes of silence today before starting your activity.",
+  "fr": "Réserve aujourd'hui quinze minutes de silence avant de commencer ton activité."
+ },
+ "MAG-COL-02": {
+  "en": "Before a task today, ask yourself why you are doing it and whom it serves.",
+  "fr": "Avant une tâche aujourd'hui, demande-toi pourquoi tu la fais et qui elle sert."
+ },
+ "MAG-COL-03": {
+  "en": "Leave undone today one thing you would do only to stay busy.",
+  "fr": "Laisse aujourd'hui de côté une chose que tu ne ferais que pour rester occupé."
+ },
+ "MAG-COL-04": {
+  "en": "Write your mission in one sentence and check whether what you do today serves it.",
+  "fr": "Écris ta mission en une phrase et vérifie si ce que tu fais aujourd'hui la sert."
+ },
+ "MAG-COL-05": {
+  "en": "Contemplate something beautiful today, unhurried and without doing anything else at the same time.",
+  "fr": "Contemple aujourd'hui quelque chose de beau sans te presser et sans rien faire d'autre en même temps."
+ },
+ "MAG-COL-06": {
+  "en": "Don't compete today: rejoice aloud in someone else's success.",
+  "fr": "Ne rivalise pas aujourd'hui : réjouis-toi à voix haute du succès de quelqu'un d'autre."
+ },
+ "MAG-MEL-01": {
+  "en": "Take a concrete step today toward a project you have only thought about until now.",
+  "fr": "Fais aujourd'hui un pas concret vers un projet auquel tu n'as fait que penser jusqu'ici."
+ },
+ "MAG-MEL-02": {
+  "en": "Don't let an opportunity to act pass today: do the good that is right in front of you.",
+  "fr": "Ne laisse pas passer aujourd'hui une occasion d'agir : fais le bien qui est devant toi."
+ },
+ "MAG-MEL-03": {
+  "en": "Tell your dream to someone who can help you make it happen.",
+  "fr": "Raconte ton rêve à quelqu'un qui peut t'aider à le réaliser."
+ },
+ "MAG-MEL-04": {
+  "en": "Set a date for a first objective of your mission and write it down where you will see it.",
+  "fr": "Fixe une date pour un premier objectif de ta mission et note-la là où tu la verras."
+ },
+ "MAG-MEL-05": {
+  "en": "Use one of your talents today in view of others.",
+  "fr": "Utilise aujourd'hui un de tes talents sous les yeux des autres."
+ },
+ "MAG-MEL-06": {
+  "en": "Faced with an obstacle today, write down one thing you can do with it and do it.",
+  "fr": "Face à un obstacle aujourd'hui, écris une chose que tu peux faire avec lui et fais-la."
+ },
+ "MAG-SAN-01": {
+  "en": "Spend fifteen minutes reading or contemplating something great and beautiful, without getting distracted.",
+  "fr": "Consacre quinze minutes à lire ou à contempler quelque chose de grand et de beau, sans te laisser distraire."
+ },
+ "MAG-SAN-02": {
+  "en": "Write in one sentence what you would like to have done with your life ten years from now.",
+  "fr": "Écris en une phrase ce que tu aimerais avoir fait de ta vie d'ici dix ans."
+ },
+ "MAG-SAN-03": {
+  "en": "Have a meaningful conversation with someone today: ask them about what truly matters to them.",
+  "fr": "Aie aujourd'hui une conversation de fond avec quelqu'un : interroge-le sur ce qui compte vraiment pour lui."
+ },
+ "MAG-SAN-04": {
+  "en": "Think of someone you admire for their greatness and do one thing today the way that person would.",
+  "fr": "Pense à quelqu'un que tu admires pour sa grandeur et fais aujourd'hui une chose comme cette personne la ferait."
+ },
+ "MAG-SAN-05": {
+  "en": "Choose one single important thing for today and don't scatter yourself until you finish it.",
+  "fr": "Choisis une seule chose importante pour aujourd'hui et ne te disperse pas avant de l'avoir terminée."
+ },
+ "MAG-SAN-06": {
+  "en": "Give up a distraction today and devote that time to something that makes you grow.",
+  "fr": "Renonce aujourd'hui à une distraction et consacre ce temps à quelque chose qui te fait grandir."
+ },
+ "MAG-FLE-01": {
+  "en": "Write down a dream for your life without yet asking whether it is realistic.",
+  "fr": "Écris un rêve pour ta vie sans te demander encore s'il est réaliste."
+ },
+ "MAG-FLE-02": {
+  "en": "Write down three of your talents and use one of them today for someone.",
+  "fr": "Note trois de tes talents et utilise-en un aujourd'hui pour quelqu'un."
+ },
+ "MAG-FLE-03": {
+  "en": "Seek out today the company or example of someone who aims high and notice how they do it.",
+  "fr": "Recherche aujourd'hui la compagnie ou l'exemple de quelqu'un qui vise haut et observe comment il s'y prend."
+ },
+ "MAG-FLE-04": {
+  "en": "Don't let pass today an opportunity to do a good deed that you would normally let pass.",
+  "fr": "Ne laisse pas passer aujourd'hui une occasion de faire un bien que tu laisserais normalement passer."
+ },
+ "MAG-FLE-05": {
+  "en": "In something you would do “as usual” today, ask yourself what it would be like to do it excellently, and do it that way.",
+  "fr": "Dans quelque chose que tu ferais aujourd'hui « comme d'habitude », demande-toi ce que serait le faire de manière excellente, et fais-le ainsi."
+ },
+ "MAG-FLE-06": {
+  "en": "Tell someone a goal of yours that you hadn't yet said out loud.",
+  "fr": "Confie à quelqu'un un objectif à toi que tu n'avais pas encore dit à voix haute."
+ },
+ "HUM-COL-01": {
+  "en": "Acknowledge a mistake of yours today to the person it affected, without justifying yourself.",
+  "fr": "Reconnais aujourd'hui une erreur de ta part devant la personne qu'elle a touchée, sans te justifier."
+ },
+ "HUM-COL-02": {
+  "en": "Before deciding something important, ask someone for advice and listen to them to the end.",
+  "fr": "Avant de décider quelque chose d'important, demande conseil à quelqu'un et écoute-le jusqu'au bout."
+ },
+ "HUM-COL-03": {
+  "en": "When someone holds the opposite opinion to yours, ask them why before responding.",
+  "fr": "Quand quelqu'un a une opinion contraire à la tienne, demande-lui pourquoi avant de répondre."
+ },
+ "HUM-COL-04": {
+  "en": "Think of one of your talents and be grateful for it as a gift: say whom you owe it to.",
+  "fr": "Pense à un de tes talents et remercie-en comme d'un don : dis à qui tu le dois."
+ },
+ "HUM-COL-05": {
+  "en": "Delegate a decision today, not just a task, and don't correct it afterwards.",
+  "fr": "Délègue aujourd'hui une décision, pas seulement une tâche, et ne la corrige pas ensuite."
+ },
+ "HUM-COL-06": {
+  "en": "Teach someone how to do something that you would do faster alone.",
+  "fr": "Apprends à quelqu'un à faire quelque chose que tu ferais plus vite tout seul."
+ },
+ "HUM-COL-07": {
+  "en": "Tell a person a specific talent you see in them.",
+  "fr": "Dis à une personne un talent précis que tu vois en elle."
+ },
+ "HUM-COL-08": {
+  "en": "Ask someone for their honest opinion on something of yours, even if critical, and thank them.",
+  "fr": "Demande à quelqu'un son avis sincère sur quelque chose qui est à toi, même s'il est critique, et remercie-le."
+ },
+ "HUM-MEL-01": {
+  "en": "Ask someone how they are and listen without talking about yourself.",
+  "fr": "Demande à quelqu'un comment il va et écoute sans parler de toi."
+ },
+ "HUM-MEL-02": {
+  "en": "Do a concrete favor for someone without being asked and without mentioning it.",
+  "fr": "Rends un service concret à quelqu'un sans qu'il te le demande et sans en parler."
+ },
+ "HUM-MEL-03": {
+  "en": "Do something with another person today and do it their way, not yours.",
+  "fr": "Fais aujourd'hui quelque chose avec une autre personne et fais-le à sa manière, pas à la tienne."
+ },
+ "HUM-MEL-04": {
+  "en": "When a criticism of someone comes to mind, find a quality of theirs and tell them.",
+  "fr": "Quand une critique à l'égard de quelqu'un te vient, trouve une qualité chez lui et dis-la-lui."
+ },
+ "HUM-MEL-05": {
+  "en": "Forgive a small offense today that you keep remembering: treat that person normally.",
+  "fr": "Pardonne aujourd'hui une petite offense dont tu te souviens encore : traite cette personne normalement."
+ },
+ "HUM-MEL-06": {
+  "en": "Help someone see a talent of theirs and tell them how they could put it to use.",
+  "fr": "Aide quelqu'un à voir un de ses talents et dis-lui comment il pourrait en tirer parti."
+ },
+ "HUM-SAN-01": {
+  "en": "Set aside ten minutes today alone and in silence, without screens.",
+  "fr": "Réserve aujourd'hui dix minutes seul et en silence, sans écrans."
+ },
+ "HUM-SAN-02": {
+  "en": "Write down three things you are truly good at and one you often fail at.",
+  "fr": "Écris trois choses dans lesquelles tu es vraiment bon et une dans laquelle tu échoues souvent."
+ },
+ "HUM-SAN-03": {
+  "en": "Ask someone who knows you well what they see in you that you don't see.",
+  "fr": "Demande à quelqu'un qui te connaît bien ce qu'il voit en toi que tu ne vois pas."
+ },
+ "HUM-SAN-04": {
+  "en": "Before saying “yes” to a plan or a request, ask yourself why you want to do it.",
+  "fr": "Avant de dire « oui » à un projet ou à une demande, demande-toi pourquoi tu veux le faire."
+ },
+ "HUM-SAN-05": {
+  "en": "At the end of the day, note a moment when you acted to please and not out of conviction.",
+  "fr": "En fin de journée, note un moment où tu as agi pour plaire et non par conviction."
+ },
+ "HUM-SAN-06": {
+  "en": "Admit to someone a mistake of yours from today, without downplaying it with a joke.",
+  "fr": "Reconnais devant quelqu'un une erreur de ta part d'aujourd'hui, sans la minimiser par une plaisanterie."
+ },
+ "HUM-FLE-01": {
+  "en": "Ask someone what they think you do especially well.",
+  "fr": "Demande à quelqu'un ce qu'il pense que tu fais particulièrement bien."
+ },
+ "HUM-FLE-02": {
+  "en": "If someone praises you today, say “thank you” without downplaying it.",
+  "fr": "Si quelqu'un te fait un compliment aujourd'hui, dis « merci » sans en minimiser la portée."
+ },
+ "HUM-FLE-03": {
+  "en": "Offer someone a concrete talent of yours today, not just your good will.",
+  "fr": "Offre aujourd'hui à quelqu'un un talent concret à toi, pas seulement ta bonne volonté."
+ },
+ "HUM-FLE-04": {
+  "en": "At the end of the day, note something you did well and which talent you used.",
+  "fr": "En fin de journée, note quelque chose que tu as bien fait et le talent que tu as utilisé."
+ },
+ "HUM-FLE-05": {
+  "en": "Accept a task today that matches your ability, not one below it.",
+  "fr": "Accepte aujourd'hui une tâche à la mesure de tes capacités, pas en dessous."
+ },
+ "HUM-FLE-06": {
+  "en": "Teach someone today something you know how to do well.",
+  "fr": "Apprends aujourd'hui à quelqu'un quelque chose que tu sais bien faire."
+ }
+}

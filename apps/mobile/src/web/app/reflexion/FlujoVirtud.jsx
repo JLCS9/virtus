@@ -48,6 +48,7 @@ export default function FlujoVirtud({ fecha, virtud, nombre, material = [], semi
       <Reflexion
         key={claveSemilla}
         paraNota={{ virtud }}
+        medir={{ flujo: 'virtud', virtud, semilla: ['cita', 'reto'].includes(semilla.tipo) ? semilla.tipo : null, ref: ['cita', 'reto'].includes(semilla.tipo) ? semilla.id ?? null : null }}
         ficha={nombre}
         contexto={deTarjeta ? `${semilla.tipo === 'cita' ? `«${semilla.texto}»` : semilla.texto}${semilla.autor ? `\n${semilla.autor}` : ''}` : null}
         pregunta={deTarjeta ? (semilla.tipo === 'cita' && semilla.pregunta) || t('portal.citas.semilla.pregunta') : semilla.pregunta}
@@ -69,6 +70,7 @@ export default function FlujoVirtud({ fecha, virtud, nombre, material = [], semi
     <Reflexion
       key={hoja.id}
       paraNota={{ virtud }}
+      medir={{ flujo: 'virtud', virtud, semilla: null }}
       ficha={hoja.aspecto ? `${nombre} · ${t(`portal.reflexion.aspectos.${hoja.aspecto}`)}` : nombre}
       pregunta={hoja.pregunta} subtexto={hoja.subtexto} salirA={salirA}
       accion={{ texto: t('portal.reflexion.otra'), onClick: () => { descartadas.current = [...descartadas.current, hoja.pregunta]; pedir(); } }}

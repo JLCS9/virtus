@@ -4,10 +4,10 @@
 // lib/habitos.js (semanaEnCurso); aquí solo se pinta.
 import { LocalLink as Link, useT } from '../../i18n';
 import { fechasDe, semanaEnCurso, tieneCasilla } from '../../lib/habitos.js';
-import { FONT_BODY, GOLD_REF, INK, MUTED, NAVY, rotulo, tarjeta, titulo } from '../tokens';
+import { FONT_BODY, GOLD_REF, INK, MUTED, NAVY, botonContorno, rotulo, tarjeta, titulo } from '../tokens';
 import QueEs from './QueEs';
 
-const HABITOS = '/app/perfil?seccion=habitos'; // donde se crean, ajustan y dejan los hábitos
+const HABITOS = '/app/camino'; // sin `onAnadir`/`onGestionar` (pantallas aparcadas), los enlaces llevan a Camino, donde se gestionan
 const GRIS = '#8A909B';
 // Marcas redondas: informan, no se pulsan (las casillas de marcar están en Hoy). Cuatro aspectos que no se
 // confunden: hecho (relleno con check), no hecho (aro gris con una raya), hoy sin marcar (aro dorado vacío) y
@@ -36,12 +36,13 @@ function Marca({ estado, esHoy }) {
   );
 }
 
-function Fila({ t, nombre, semana, hoy, to = null }) {
+function Fila({ t, nombre, semana, hoy, to = null, onPulsar = null }) {
   const dias = semana.map((d, i) => `${t(`camino.tira.dias.${i + 1}`)} ${t(`camino.pagina.semana.${d.estado}`).toLowerCase()}`).join(', ');
-  const Caja = to ? Link : 'div';
+  const Caja = onPulsar ? 'button' : to ? Link : 'div';
+  const deBoton = onPulsar ? { type: 'button', onClick: onPulsar, title: t('portal.historial.habitos.editar'), style: { background: 'none', border: 'none', font: 'inherit', textAlign: 'left', cursor: 'pointer' } } : null;
   return (
     <li className="vl-hs-li">
-      <Caja className={`vl-hs-fila${to ? ' vl-hs-enlace' : ''}`} {...(to ? { to, title: t('camino.pagina.semana.gestionar') } : {})} aria-label={`${nombre}: ${dias}`}>
+      <Caja className={`vl-hs-fila${to || onPulsar ? ' vl-hs-enlace' : ''}`} {...(deBoton ?? (to ? { to, title: t('camino.pagina.semana.gestionar') } : {}))} aria-label={`${nombre}: ${dias}`}>
         <span className="vl-hs-nombre" style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.4, color: INK, minWidth: 0, overflowWrap: 'anywhere' }}>{nombre}</span>
         {semana.map((d) => <Marca key={d.fecha} estado={d.estado} esHoy={d.fecha === hoy} />)}
       </Caja>
@@ -49,9 +50,10 @@ function Fila({ t, nombre, semana, hoy, to = null }) {
   );
 }
 
-export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], marcas = [] }) {
+/** `onAnadir` y `onGestionar`: con ellos, los hábitos se crean y se editan aquí mismo (Camino); `cabe`: si admite otro. */
+export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], marcas = [], onAnadir = null, onGestionar = null, cabe = true }) {
   const { t } = useT();
-  const cumplido = Object.fromEntries(dias.map((d) => [d.fecha, d.opcion ? d.cumplido : null]));
+  const cumplido = Object.fromEntries(dias.map((d) => [d.fecha, d.cumplido ?? null]));
   const reto = semanaEnCurso({ hoy, desde: ciclo?.inicio ?? null, valor: (f) => ({ si: 'si', a_medias: 'medias', no: 'no' }[cumplido[f]] ?? 'sin') });
   const enMarcha = habitos.filter(tieneCasilla).map((h) => {
     const fechas = fechasDe(marcas, h.id);
@@ -60,7 +62,7 @@ export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], mar
   const leyenda = ['hecho', 'no', 'hoy'];
 
   return (
-    <section style={{ ...tarjeta, padding: '16px 22px 16px', height: '100%', boxSizing: 'border-box' }} aria-labelledby="vl-habitos-semana">
+    <section data-guia="habitos-camino" style={{ ...tarjeta, padding: '16px 22px 16px', height: '100%', boxSizing: 'border-box' }} aria-labelledby="vl-habitos-semana">
       <style>{`
         /* Móvil: el nombre arriba, entero, y debajo sus siete días. Escritorio: nombre y días en una línea. */
         .vl-hs-fila { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 6px; align-items: center; max-width: 340px; }
@@ -73,14 +75,19 @@ export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], mar
         }
         /* Una raya fina entre filas: el ojo sigue el nombre hasta sus marcas. */
         .vl-hs-li + .vl-hs-li { border-top: 1px solid rgba(27,42,74,0.09); padding-top: 5px; }
-        .vl-hs-enlace { text-decoration: none; border-radius: 10px; margin: -4px -8px; padding: 4px 8px; transition: background 150ms ease; }
+        /* La fila que se pulsa (un hábito) sobresale 8 px por cada lado para el fondo al pasar el ratón: su ancho
+           tiene que crecer esos 16 px, o sus círculos quedan corridos respecto a los de la fila del reto. */
+        .vl-hs-enlace { text-decoration: none; border-radius: 10px; margin: -4px -8px; padding: 4px 8px; width: calc(100% + 16px); max-width: 356px; box-sizing: border-box; transition: background 150ms ease; }
+        @media (min-width: 620px) { .vl-hs-enlace { max-width: none; } }
         .vl-hs-enlace:hover, .vl-hs-enlace:focus-visible { background: rgba(27,42,74,0.05); }
       `}</style>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <h2 id="vl-habitos-semana" style={titulo(24)}>{t('camino.pagina.semana.titulo')}</h2><QueEs clave="habitos" />
         </div>
-        <Link to={HABITOS} style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY }}>{t('camino.pagina.semana.gestionar')}</Link>
+        {onGestionar
+          ? enMarcha.length > 0 && <button type="button" onClick={onGestionar} style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: NAVY, background: 'none', border: 'none', padding: '8px 0', minHeight: 44, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('portal.historial.habitos.editar')}</button>
+          : <Link to={HABITOS} style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: NAVY }}>{t('camino.pagina.semana.gestionar')}</Link>}
       </div>
 
       {/* Las letras de los días: la de hoy, en dorado (el dorado es solo «hoy / en curso»). */}
@@ -92,11 +99,11 @@ export default function HabitosSemana({ ciclo, hoy, dias = [], habitos = [], mar
       </div>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 5 }}>
         <Fila t={t} nombre={t('camino.pagina.semana.reto')} semana={reto} hoy={hoy} />
-        {enMarcha.map(({ h, semana }) => <Fila key={h.id} t={t} to={HABITOS} nombre={h.texto} hoy={hoy} semana={semana} />)}
+        {enMarcha.map(({ h, semana }) => <Fila key={h.id} t={t} to={onGestionar ? null : HABITOS} onPulsar={onGestionar} nombre={h.texto} hoy={hoy} semana={semana} />)}
       </ul>
-      {!enMarcha.length && (
-        <Link to={HABITOS} style={{ display: 'inline-block', fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: NAVY, marginTop: 14 }}>{t('camino.pagina.semana.anadir')}</Link>
-      )}
+      {onAnadir
+        ? cabe && <button type="button" data-guia="habito-nuevo" onClick={onAnadir} style={{ ...botonContorno, fontSize: 16, padding: '10px 18px', minHeight: 44, marginTop: 14 }}>+ {t(enMarcha.length ? 'portal.historial.habitos.anadir' : 'portal.historial.habitos.primero')}</button>
+        : !enMarcha.length && <Link to={HABITOS} style={{ display: 'inline-block', fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: NAVY, marginTop: 14 }}>{t('camino.pagina.semana.anadir')}</Link>}
 
       <div className="vl-camino-extra" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', fontFamily: FONT_BODY, fontSize: 14, color: MUTED, marginTop: 10 }}>
         {leyenda.map((estado) => (

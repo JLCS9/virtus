@@ -74,7 +74,7 @@ async function leerTodo() {
     leerTarjetas(),
     leerIntentos(),
     // Baja pedida (20261205_baja_suscripcion_y_no_repetir_compra.sql). Sin la tabla aún, como si no hubiera.
-    supabase.from('suscripcion_bajas').select('creado_en, acceso_hasta').is('anulada_en', null).maybeSingle(),
+    supabase.from('suscripcion_bajas').select('creado_en, acceso_hasta, motivo').is('anulada_en', null).maybeSingle(),
   ]);
   // App = un producto ('app') con su periodo (5-dic): aquí se enseña como el plan de siempre (mensual / anual).
   const pedidos = (pe.data ?? []).map((p) => (p.producto_id === 'app' ? { ...p, producto_id: p.periodo === 'anio' ? 'app-anual' : 'app-mensual' } : p));
@@ -118,6 +118,9 @@ function CampoFact({ label, value, onChange, placeholder, ancho = false, tipo = 
 }
 
 const CAMPOS = ['nombre', 'nif', 'email', 'direccion', 'codigo_postal', 'ciudad', 'provincia', 'pais'];
+// Con «Quiero factura», la factura no puede salir sin estos datos.
+const OBLIGATORIOS = ['nombre', 'nif', 'direccion', 'codigo_postal', 'ciudad', 'pais'];
+export const faltanDatosFactura = (f) => OBLIGATORIOS.filter((k) => !String(f?.[k] ?? '').trim());
 const CAMPOS_VACIOS = { nombre: '', nif: '', email: '', direccion: '', codigo_postal: '', ciudad: '', provincia: '', pais: 'España' };
 
 // Datos de cada tipo: los de datos_por_tipo; si no hay (antes de la migración), los sueltos cuentan para su tipo.
@@ -146,6 +149,7 @@ function DatosFacturacion({ userId, datos, onGuardado }) {
 
   async function guardar(e) {
     e.preventDefault();
+    if (quiere && faltanDatosFactura(borradores[tipo]).length) { setEstado('faltan'); return; }
     setEstado('guardando');
     const porTipo = { ...(datos?.datos_por_tipo ?? {}), [tipo]: limpio(borradores[tipo]) };
     const fila = { user_id: userId, quiere_factura: quiere, tipo, ...limpio(borradores[tipo]), datos_por_tipo: porTipo, actualizado_en: new Date().toISOString() };
@@ -193,6 +197,7 @@ function DatosFacturacion({ userId, datos, onGuardado }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
           <button type="submit" disabled={estado === 'guardando'} style={{ ...botonSobreClaro }}>{estado === 'guardando' ? t('portal.cuenta.guardando') : c('guardar')}</button>
           {estado === 'ok' && <span style={{ fontFamily: FONT_BODY, fontSize: 15, color: SUCCESS_DK }}>{c('guardado')}</span>}
+          {estado === 'faltan' && <span role="alert" style={{ fontFamily: FONT_BODY, fontSize: 15, color: ERROR_DK }}>{c('faltan_datos_factura')}</span>}
           {estado === 'error' && <span style={{ fontFamily: FONT_BODY, fontSize: 15, color: ERROR_DK }}>{t('portal.cuenta.config.error_guardar')}</span>}
         </div>
       </form>
@@ -274,7 +279,7 @@ function MetodoPago({ pagos, tarjetas: inicial = [] }) {
   }
 
   return (
-    <section style={{ ...tarjeta }}>
+    <section id="vl-metodo-pago" style={{ ...tarjeta }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div style={eyebrow}>{c('metodo')}</div>
         {!anadiendo && (
@@ -358,6 +363,22 @@ export function AvisoNoRenueva({ baja, onReactivada, compacto = false }) {
     if (!r?.ok) { setEstado('error'); return; }
     setEstado(null); onReactivada?.();
   }
+  // Impago (Álvaro, 7-dic): 'impago_gracia' = no se pudo cobrar y tiene una semana para cambiar la tarjeta;
+  // 'impago' = pasada la semana, Stripe canceló la suscripción. Ninguna de las dos se «reactiva».
+  const tipo = baja.motivo === 'impago_gracia' ? 'gracia' : baja.motivo === 'impago' ? 'impago' : null;
+  const vf = { fecha: baja.acceso_hasta ? fecha(baja.acceso_hasta, lang) : '' };
+  const titulo = tipo ? c(`${tipo}_titulo`) : c('no_renueva_titulo');
+  const texto = tipo ? c(`${tipo}_texto`, vf)
+    : baja.acceso_hasta ? c('no_renueva_texto', vf) : c('no_renueva_sin_fecha');
+  const accion = tipo === 'gracia'
+    ? <a href="#vl-metodo-pago" style={{ ...botonSobreClaro, alignSelf: 'center', textDecoration: 'none' }}>{c('gracia_boton')}</a>
+    : tipo === 'impago'
+      ? <Link to="/app/pago?producto=app-mensual" style={{ ...botonSobreClaro, alignSelf: 'center', textDecoration: 'none' }}>{c('impago_boton')}</Link>
+      : (
+        <button type="button" onClick={reactivar} disabled={estado === 'enviando'} style={{ ...botonContorno, alignSelf: 'center' }}>
+          {estado === 'enviando' ? c('reactivando') : c('reactivar')}
+        </button>
+      );
   return (
     <div role="status" style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap', marginTop: compacto ? 0 : 12, padding: '16px 18px',
                                  borderRadius: RADIO_CAMPO, background: '#fdf6e7', border: `1px solid ${GOLD_REF_DK}` }}>
@@ -365,15 +386,11 @@ export function AvisoNoRenueva({ baja, onReactivada, compacto = false }) {
         <circle cx="12" cy="12" r="9" /><path d="M12 7.5v5M12 16.2v.01" />
       </svg>
       <div style={{ flex: '1 1 260px', minWidth: 0 }}>
-        <strong style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 17, color: NAVY }}>{c('no_renueva_titulo')}</strong>
-        <p style={{ ...parrafo, margin: '4px 0 0' }}>
-          {baja.acceso_hasta ? c('no_renueva_texto', { fecha: fecha(baja.acceso_hasta, lang) }) : c('no_renueva_sin_fecha')}
-        </p>
+        <strong style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 17, color: NAVY }}>{titulo}</strong>
+        <p style={{ ...parrafo, margin: '4px 0 0' }}>{texto}</p>
         {estado === 'error' && <p role="alert" style={{ ...parrafo, margin: '6px 0 0', color: ERROR_DK }}>{c('reactivar_error')}</p>}
       </div>
-      <button type="button" onClick={reactivar} disabled={estado === 'enviando'} style={{ ...botonContorno, alignSelf: 'center' }}>
-        {estado === 'enviando' ? c('reactivando') : c('reactivar')}
-      </button>
+      {accion}
     </div>
   );
 }
@@ -459,7 +476,9 @@ function Suscripciones({ accesos, pedidos, pagos, precios, facturas, onFactura, 
                 <Etiqueta texto={c('sus_activa')} color={SUCCESS_DK} />
               </div>
               <p style={{ ...parrafo, margin: '4px 0 0' }}>
-                {baja
+                {baja?.motivo === 'impago_gracia' ? c('baja.gracia_linea', { fecha: fecha(baja.acceso_hasta, lang) })
+                  : baja?.motivo === 'impago' ? c('baja.impago_linea')
+                  : baja
                   ? (baja.acceso_hasta ? c('baja.acceso_hasta', { fecha: fecha(baja.acceso_hasta, lang) }) : c('baja.sin_fecha'))
                   : renovacion ? c(anual ? 'sus_renovacion_anual' : ultimoPedido ? 'sus_renovacion_mensual' : 'sus_renovacion', { fecha: fecha(renovacion, lang) }) : c('sus_sin_fin')}
               </p>

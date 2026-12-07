@@ -63,7 +63,8 @@ export async function leerCuaderno() {
   }
 }
 
-export const guardarEntrada = (tipo, texto) => pedir('PUT', `cuaderno/${tipo}`, { texto });
+/** La misión pasa un filtro en el servidor: puede fallar con `no_es_mision` o `parece_objetivo` (`aunAsi` guarda esta última). */
+export const guardarEntrada = (tipo, texto, { aunAsi = false } = {}) => pedir('PUT', `cuaderno/${tipo}`, { texto, ...(aunAsi ? { aun_asi: true } : {}) });
 export const borrarEntrada = (tipo) => pedir('DELETE', `cuaderno/${tipo}`);
 /** Borra todo el cuaderno y su clave: no se puede recuperar. */
 export const borrarCuaderno = () => pedir('DELETE', 'cuaderno');
@@ -80,14 +81,28 @@ export const confirmarSesion = (id, entradas) => pedir('POST', `sesion/${id}/con
  * Devuelve { nota, origen: 'ia' | 'reserva' } o { riesgo: true, nota } (texto de ayuda). No guarda nada.
  */
 // ── Reflexión diaria (api/magnaDiaria.mjs) ──
-/** Para Hoy: { dias: [fechas con reflexión], sellado: { fecha, reto_id, candidatos } | null }. */
+/** Para Hoy: { dias: [fechas con reflexión], sellado: { fecha, reto_id, texto, persona_id } | null } (el reto ya preparado para ese día). */
 export const estadoDiaria = (fecha) => pedir('GET', `diaria?fecha=${fecha}`);
 /** Abre la hoja del día: { fecha, pregunta, subtexto, hecha }. */
-export const empezarDiaria = ({ fecha, reto = null }) => pedir('POST', 'diaria', { fecha, reto });
+export const empezarDiaria = ({ fecha, reto = null, cumplido = null }) => pedir('POST', 'diaria', { fecha, reto, ...(cumplido ? { cumplido } : {}) });
 /** Guarda la hoja: { guardada } o { guardada, riesgo, nota }. */
 export const cerrarDiaria = ({ fecha, bloques, segundos, candidatos = [] }) => pedir('POST', 'diaria/cerrar', { fecha, bloques, segundos, candidatos });
 
-/** El historial para Camino: { dias: { fecha: resumen del día (IA) }, reflexiones: [{ flujo, fecha, virtud, aspecto, pregunta, subtexto, bloques, palabras, segundos }] }, de la más reciente a la más antigua. */
+// ── El reto del día, personalizado (api/magnaReto.mjs) ──
+/** El reto de `fecha`: el ya preparado o, si no lo hay, uno que se prepara ahora entre `candidatos` (retos base
+ *  [{ id, aspecto, texto }]). Devuelve { sellado: { fecha, reto_id, texto, persona_id } | null }; `texto` null =
+ *  sin personalizar (se enseña el de la biblioteca). */
+export const prepararReto = ({ fecha, candidatos = [] }) => pedir('POST', 'reto', { fecha, candidatos });
+
+// ── «Me gusta» de Citas (api/magnaGustan.mjs) ──
+/** { disponible, gustan: [{ k, tipo, virtud, fecha, texto, autor }] }. `disponible: false` = el servidor aún no los guarda. */
+export const misGustan = () => pedir('GET', 'gustan');
+/** Guarda (`gusta: true`) o quita (`false`, basta `{ k }`) un «me gusta». */
+export const cambiarGusta = (item, gusta) => pedir('POST', 'gustan', { item, gusta });
+/** Sube de una vez los que la persona tenía guardados en su navegador. */
+export const subirGustan = (items) => pedir('POST', 'gustan', { items });
+
+/** El historial para Camino (`retos`: { fecha: { reto_id, texto, persona_id } }, el reto de cada día): { dias: { fecha: resumen del día (IA) }, reflexiones: [{ flujo, fecha, virtud, aspecto, pregunta, subtexto, bloques, palabras, segundos }] }, de la más reciente a la más antigua. */
 export const historialReflexiones = () => pedir('GET', 'reflexiones');
 
 // ── Etiquetas de las reflexiones (api/magnaEtiquetas.mjs) ──
@@ -107,7 +122,8 @@ export const cerrarVirtud = ({ id, bloques, segundos }) => pedir('POST', 'virtud
 
 // ── Misión como reflexiones sueltas (api/magnaMisionHojas.mjs) ──
 /** La pregunta de misión que toca: { id, etapa, n, total, pregunta, subtexto }. */
-export const empezarMision = ({ fecha }) => pedir('POST', 'mision', { fecha });
+/** `saltar`: las sesiones opcionales del cuaderno que la persona ha decidido no hacer. */
+export const empezarMision = ({ fecha, saltar = [] }) => pedir('POST', 'mision', { fecha, ...(saltar.length ? { saltar } : {}) });
 /** Guarda la hoja: { guardada, mision } (mision: era el borrador y ha pasado al cuaderno) o { guardada, riesgo, nota }. */
 /** Reflexión libre: una hoja en blanco (api/magnaLibre.mjs). */
 export const empezarLibre = ({ fecha }) => pedir('POST', 'libre', { fecha });

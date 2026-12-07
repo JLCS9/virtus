@@ -5,7 +5,7 @@
 // Con caché: al volver a una pantalla se ve al instante y se actualiza en segundo plano.
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { actualizarHabito, crearCiclo, leerCiclos, leerDias, leerHabitos, leerMarcas, leerRetosAjustados, leerSituacion } from '../account/caminoDiario';
+import { actualizarHabito, crearCiclo, leerCiclos, leerDias, leerHabitos, leerMarcas, leerSituacion } from '../account/caminoDiario';
 import { useDatos } from '../account/useDatos';
 import { useSession } from '../account/useSession';
 import biblioteca from '../app-i18n/camino-biblioteca.js';
@@ -13,7 +13,6 @@ import { sumarDias } from '../lib/camino.js';
 import { diaVigente, fechaDelCamino } from '../lib/hoyGuiado.js';
 import { cicloInicial } from '../lib/diaCamino.js';
 import { cambioDeEstado, fechasDe } from '../lib/habitos.js';
-import { rachaDeCompromisos } from '../lib/rachaDias.js';
 import { useCaracter } from './useCaracter';
 import { useTemperamentoClave } from './useTemperamentoClave';
 
@@ -21,32 +20,18 @@ const CONFIG_HABITOS = biblioteca.habitos;
 // Marcas que hacen falta: la ventana de consolidación, las semanas completas de revisión y todos los días
 // del ciclo en curso (hasta 120, para pintarlos uno a uno en la pestaña Camino), con margen.
 const DIAS_DE_MARCAS = 130;
-const SIN_DATOS = { ciclos: [], situacion: null, dias: [], habitos: [], marcas: [], ajustes: [] };
+const SIN_DATOS = { ciclos: [], situacion: null, dias: [], habitos: [], marcas: [] };
 
 async function leerCamino() {
-  // Los ajustes de los retos (de ayer en adelante: «hoy» puede seguir siendo ayer hasta cerrar el examen).
-  const [ciclos, situacion, dias, habitos, marcas, ajustes] = await Promise.all([leerCiclos(), leerSituacion(), leerDias(), leerHabitos(), leerMarcas(sumarDias(fechaDelCamino(), -DIAS_DE_MARCAS)), leerRetosAjustados(sumarDias(fechaDelCamino(), -1))]);
-  return { ciclos, situacion, dias, habitos, marcas, ajustes };
-}
-
-/**
- * La racha (días seguidos con un reto aceptado), para la cabecera del portal. Lee los mismos datos que
- * useCaminoDiario (misma caché, una sola petición) pero sin sus efectos: no abre ciclos ni cambia hábitos.
- * null mientras no se sabe.
- */
-export function useRacha() {
-  const session = useSession();
-  const userId = session?.user?.id;
-  const { datos } = useDatos(userId ? `camino:${userId}` : null, leerCamino);
-  if (!datos) return null;
-  return rachaDeCompromisos(datos.dias, diaVigente(new Date(), datos.dias));
+  const [ciclos, situacion, dias, habitos, marcas] = await Promise.all([leerCiclos(), leerSituacion(), leerDias(), leerHabitos(), leerMarcas(sumarDias(fechaDelCamino(), -DIAS_DE_MARCAS))]);
+  return { ciclos, situacion, dias, habitos, marcas };
 }
 
 export function useCaminoDiario() {
   const session = useSession();
   const userId = session?.user?.id;
   const { datos, cargando, error, recargar } = useDatos(userId ? `camino:${userId}` : null, leerCamino);
-  const { ciclos, situacion, dias, habitos, marcas, ajustes = [] } = datos ?? SIN_DATOS;
+  const { ciclos, situacion, dias, habitos, marcas } = datos ?? SIN_DATOS;
   const ciclo = ciclos.find((c) => !c.cerrado_en) ?? null;
   const temperamento = useTemperamentoClave();
   const caracter = useCaracter();
@@ -84,7 +69,7 @@ export function useCaminoDiario() {
 
   return {
     // Mientras se abre el primer ciclo sigue «cargando»: sin ciclo no hay retos que enseñar.
-    cargando: cargando || (falta && !sinCiclo), error, ciclo, situacion, dias, habitos, marcas, ajustes,
+    cargando: cargando || (falta && !sinCiclo), error, ciclo, situacion, dias, habitos, marcas,
     recargar,
     userId,
     hoy,
