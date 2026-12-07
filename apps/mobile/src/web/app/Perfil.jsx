@@ -617,7 +617,7 @@ function TabConfig({ user, profile, consents, onRefresh, sinApp = false }) {
     try {
       await guardarIdiomaCuenta(user.id, idioma);
       olvidarDatos(); olvidarCursos(); olvidarCatalogo();
-      window.__vlAbrirWeb(pathForLang(stripLangFromPath(window.__vlRuta()), idioma) + window.location.search);
+      window.__vlAbrirWeb(pathForLang(stripLangFromPath(window.__vlRuta()), idioma) + window.__vlBusqueda());
     } catch { setGuardando(false); }
   }
 

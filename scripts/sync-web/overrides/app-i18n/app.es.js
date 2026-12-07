@@ -1,6 +1,7 @@
 // PROPIO DE LA APP: textos de lo que solo existe en la app (examen de la noche a pantalla completa).
 export default {
   app: {
+    dato: { guardar: 'Guardar', ahora_no: 'Ahora no', guardando: 'Guardando…' },
     examen: {
       eyebrow: 'Examen de la noche',
       cerrar: 'Cerrar',

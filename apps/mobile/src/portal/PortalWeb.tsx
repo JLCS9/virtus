@@ -10,8 +10,12 @@
 // Lo que pone la app alrededor (el resto es de la web):
 //  - Sesión: la mantiene el lado nativo y llega por props; aquí solo se usa (setSession).
 //  - Rutas: las mismas que el bloque «Portal /app» de src/App.jsx de la web, en un router en memoria.
-//    Lo que sale del portal (tests, páginas públicas) se abre en el navegador del móvil.
-//  - Llamadas a la API de la web con ruta relativa (`/api/…`: Magna, pagos…) van a virtuousleadership.com.
+//    Los tests (temperamento, carácter, corazón libre) se hacen dentro de la app, con la sesión iniciada: guardan
+//    el resultado en la cuenta y solo piden los datos que le falten al perfil. Lo demás que sale del portal
+//    (páginas públicas) se abre en el navegador del móvil.
+//  - Llamadas a la API de la web con ruta relativa (`/api/…`: Magna, pagos…) van a virtuousleadership.com. Las
+//    que el navegador no deja hacer desde otro origen (PUT y DELETE: guardar la misión, borrar una nota) las hace
+//    el lado nativo. Si la API pide el año de nacimiento, se pregunta aquí mismo (DatoQueFalta.tsx) y se repite.
 //  - Enlaces externos, WhatsApp, correo, «copiar» y «compartir» van a las funciones nativas.
 //  - Avisa al lado nativo de cada cambio de pantalla (para reprogramar las notificaciones) y de
 //    cuando se cierra la sesión.
@@ -20,14 +24,15 @@
 //    nazcan en ese idioma, y se avisa al lado nativo (notificaciones y pantallas nativas).
 // Este import va primero: deja la ruta lista antes de que se cargue el código de la web.
 import { idiomaAlCargar, ponerRuta, recordarRuta, rutaAlCargar } from './puente';
-import { useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { MemoryRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { IS_DOM } from 'expo/dom';
 import type { DOMProps } from 'expo/dom';
 
 import { SITIO, type SesionPortal } from './constantes';
+import { DatoQueFalta, pedirAnioDeNacimiento } from './DatoQueFalta';
 import { imagenDeCita } from './imagenCita';
-import { I18nProvider } from '../web/i18n';
+import { I18nProvider, ROUTES, useT } from '../web/i18n';
 import { supabase } from '../web/account/supabase';
 import { recordarIdioma } from '../web/app-i18n/idioma.js';
 import PortalGuard from '../web/app/PortalGuard';
@@ -54,6 +59,9 @@ import ResultadoCaracter from '../web/app/ResultadoCaracter';
 import Personas from '../web/app/Personas';
 import Perfil from '../web/app/Perfil';
 import Horarios from '../web/app/Horarios';
+import TestTemperamento from '../web/pages/TestTemperamento';
+import TestCaracter from '../web/pages/TestCaracter';
+import TestCorazon from '../web/pages/TestCorazon';
 
 // Solo en desarrollo: el onboarding con datos de ejemplo, sin sesión del portal y sin guardar nada
 // (/<idioma>/bienvenida-prueba?perfil=SAN-COL&paso=momento…), para revisarlo en el móvil. En producción no se empaqueta.
@@ -68,6 +76,8 @@ type Props = {
   /** Petición de ir a una pantalla (p. ej. al tocar una notificación); `n` distingue peticiones iguales. */
   ir?: { ruta: string; n: number } | null;
   abrirWeb: (url: string) => Promise<void>;
+  /** Una llamada a la API de la web hecha por el lado nativo (sin las restricciones de origen del navegador). */
+  api: (peticion: PeticionApi) => Promise<{ status: number; cuerpo: string }>;
   abrirExterno: (url: string) => Promise<void>;
   copiar: (texto: string) => Promise<void>;
   compartir: (texto: string) => Promise<void>;
@@ -81,7 +91,39 @@ type Props = {
   dom?: DOMProps;
 };
 
+export type PeticionApi = { metodo: string; ruta: string; cabeceras: Record<string, string>; cuerpo?: string };
+
 const IDIOMAS = ['es', 'en', 'fr', 'ru'] as const;
+type Idioma = (typeof IDIOMAS)[number];
+
+// Los tests que se hacen dentro de la app, con su dirección en cada idioma (la misma que en la web).
+const TESTS = [
+  { id: 'test_temperamento', Pagina: TestTemperamento },
+  { id: 'test_caracter', Pagina: TestCaracter },
+  { id: 'test_corazon', Pagina: TestCorazon },
+] as const;
+const rutaTest = (id: string, idioma: string): string => `/${idioma}/${(ROUTES as Record<string, Record<string, string>>)[id][idioma]}`;
+/** El test al que lleva una dirección, venga con el idioma delante o no y con el nombre en el idioma que sea. */
+function testDe(pathname: string): string | null {
+  const partes = pathname.split('/').filter(Boolean);
+  const resto = (IDIOMAS.includes(partes[0] as Idioma) ? partes.slice(1) : partes).join('/');
+  const test = TESTS.find(({ id }) => IDIOMAS.some((i) => (ROUTES as Record<string, Record<string, string>>)[id][i] === resto));
+  return test?.id ?? null;
+}
+/** Direcciones que se quedan dentro de la app: el portal y los tests. */
+const esDeLaApp = (url: string) => {
+  const pathname = url.split(/[?#]/)[0];
+  return /^\/(es|en|fr|ru)\/app(\/|$)/.test(pathname) || testDe(pathname) !== null;
+};
+// La navegación del portal (router en memoria), para lo que el código de la web hace con la dirección del navegador.
+let navegarDentro: ((ruta: string) => void) | null = null;
+
+// Métodos que el navegador no deja usar contra la API de la web desde otro origen (su CORS solo admite GET y POST).
+const POR_LA_APP = /^(PUT|DELETE|PATCH)$/i;
+// Si la persona deja el año de nacimiento «para luego», no se le vuelve a preguntar por las llamadas que el portal
+// hace solo al abrir una pantalla (preparar el reto, las preguntas…); sí cuando toca algo que lo necesita (empezar
+// la reflexión del día o una sesión de la misión, guardar).
+let anioAplazado = false;
 
 const absoluta = (url: string) => (/^https?:/i.test(url) ? url : `${SITIO}${url.startsWith('/') ? '' : '/'}${url}`);
 const EXTERNO = /^(https?:|mailto:|tel:|whatsapp:|sms:)/i;
@@ -118,7 +160,8 @@ export default function PortalWeb(props: Props) {
   // Puente con el móvil: lo que en la web hace el navegador, aquí lo hace la app.
   useEffect(() => {
     window.__vlAbrirWeb = (url) => {
-      acciones.current.abrirWeb(absoluta(url));
+      if (url.startsWith('/') && esDeLaApp(url) && navegarDentro) navegarDentro(url);
+      else acciones.current.abrirWeb(absoluta(url));
     };
     const alPulsar = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]');
@@ -129,17 +172,40 @@ export default function PortalWeb(props: Props) {
         acciones.current.abrirExterno(href);
       } else if (href.startsWith('/')) {
         e.preventDefault();
-        acciones.current.abrirWeb(absoluta(href));
+        if (esDeLaApp(href) && navegarDentro) navegarDentro(href);
+        else acciones.current.abrirWeb(absoluta(href));
       }
     };
     document.addEventListener('click', alPulsar);
     // En desarrollo, para ver la imagen de compartir sin móvil: await window.__vlImagenCita('«…»\nAutor').
     if (process.env.NODE_ENV !== 'production') (window as unknown as Record<string, unknown>).__vlImagenCita = imagenDeCita;
     // La web llama a su API con rutas relativas (`/api/magna/…`, `/api/pago/…`); aquí no hay ese servidor.
-    // La API admite cualquier origen (CORS *) y la sesión va en la cabecera Authorization.
+    // La API admite cualquier origen (CORS *) para GET y POST, y la sesión va en la cabecera Authorization.
+    // PUT y DELETE no pasan su CORS: en el móvil los hace el lado nativo, que no tiene esa restricción.
     const fetchOriginal = window.fetch.bind(window);
-    window.fetch = ((entrada: RequestInfo | URL, init?: RequestInit) =>
-      fetchOriginal(typeof entrada === 'string' && entrada.startsWith('/api/') ? `${SITIO}${entrada}` : entrada, init)) as typeof window.fetch;
+    const aLaApi = async (ruta: string, init?: RequestInit): Promise<Response> => {
+      const metodo = init?.method ?? 'GET';
+      const cuerpo = init?.body;
+      if (!IS_DOM || !POR_LA_APP.test(metodo) || (cuerpo != null && typeof cuerpo !== 'string')) return fetchOriginal(`${SITIO}${ruta}`, init);
+      const cabeceras: Record<string, string> = {};
+      new Headers(init?.headers).forEach((valor, nombre) => { cabeceras[nombre] = valor; });
+      const r = await acciones.current.api({ metodo: metodo.toUpperCase(), ruta, cabeceras, cuerpo: cuerpo ?? undefined });
+      if (!(r.status >= 200 && r.status <= 599)) throw new TypeError('Sin conexión');
+      return new Response([204, 205, 304].includes(r.status) ? null : r.cuerpo, { status: r.status, headers: { 'Content-Type': 'application/json' } });
+    };
+    window.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
+      if (typeof entrada !== 'string' || !entrada.startsWith('/api/')) return fetchOriginal(entrada, init);
+      const res = await aLaApi(entrada, init);
+      if (res.status !== 403 || !entrada.startsWith('/api/magna/')) return res;
+      // Magna necesita el año de nacimiento y la cuenta no lo tiene: se pide y se repite la llamada.
+      const motivo = await res.clone().json().then((j) => j?.error, () => null);
+      if (motivo !== 'edad_desconocida') return res;
+      const pedida = /^\/api\/magna\/(diaria|sesion)(\/|$)/.test(entrada) || POR_LA_APP.test(init?.method ?? '');
+      if ((anioAplazado && !pedida) || /\/bienvenida/.test(window.__vlRuta?.() ?? '')) return res;
+      const guardado = await pedirAnioDeNacimiento();
+      anioAplazado = !guardado;
+      return guardado ? aLaApi(entrada, init) : res;
+    }) as typeof window.fetch;
     if (IS_DOM) {
       window.open = ((url?: string | URL) => {
         if (url) acciones.current.abrirExterno(String(url));
@@ -181,6 +247,7 @@ export default function PortalWeb(props: Props) {
     <MemoryRouter initialEntries={[inicio]}>
       <I18nProvider>
         <Rutas ir={props.ir ?? null} acciones={acciones} />
+        <DatoQueFalta />
       </I18nProvider>
     </MemoryRouter>
   );
@@ -190,7 +257,11 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
 
-  ponerRuta(pathname); // antes de pintar: el código de la web lee de aquí el idioma
+  ponerRuta(pathname, search); // antes de pintar: el código de la web lee de aquí el idioma
+  useEffect(() => {
+    navegarDentro = (ruta) => navigate(ruta);
+    return () => { navegarDentro = null; };
+  }, [navigate]);
   useEffect(() => {
     acciones.current.onRuta(pathname + search);
     recordarRuta(pathname + search);
@@ -247,6 +318,10 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
       {BienvenidaPrueba && IDIOMAS.map((idioma) => (
         <Route key={`prueba-${idioma}`} path={`/${idioma}/bienvenida-prueba`} element={<BienvenidaPrueba />} />
       ))}
+      {/* Los tests, dentro de la app, en la dirección de cada idioma. */}
+      {IDIOMAS.flatMap((idioma) => TESTS.map(({ id, Pagina }) => (
+        <Route key={`${id}-${idioma}`} path={rutaTest(id, idioma)} element={<PaginaTest><Pagina /></PaginaTest>} />
+      )))}
       <Route path="*" element={<FueraDelPortal acciones={acciones} />} />
     </Routes>
   );
@@ -285,10 +360,36 @@ async function compartirDesdePortal(datos: ShareData, acciones: Props) {
 function FueraDelPortal({ acciones }: { acciones: MutableRefObject<Props> }) {
   const { pathname, search, hash, key } = useLocation();
   const navigate = useNavigate();
+  // Un test escrito sin idioma o con el nombre de otro idioma (`/tests/caracter`, `/en/tests/corazon-libre`):
+  // a su dirección en el idioma del portal, dentro de la app.
+  const test = testDe(pathname);
   useEffect(() => {
+    if (test) {
+      const idioma = IDIOMAS.find((i) => i === pathname.split('/')[1]) ?? idiomaAlCargar;
+      navigate(rutaTest(test, idioma) + search + hash, { replace: true });
+      return;
+    }
     acciones.current.abrirWeb(absoluta(pathname + search + hash));
     if (key === 'default') navigate(`/${idiomaAlCargar}/app`, { replace: true });
     else navigate(-1);
-  }, [pathname, search, hash, key, navigate, acciones]);
+  }, [pathname, search, hash, key, navigate, acciones, test]);
   return <Cargando />;
+}
+
+// Marco de un test dentro de la app: deja sitio a la barra de estado y a la de inicio, y pone arriba un botón
+// para salir (en la web, el test va en una página aparte con la cabecera del sitio).
+function PaginaTest({ children }: { children: ReactNode }) {
+  const t = useT().t as unknown as (clave: string) => string;
+  const { key } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const salir = () => (key === 'default' ? navigate(`/${idiomaAlCargar}/app`, { replace: true }) : navigate(-1));
+  return (
+    <div className="vl-app vl-test">
+      <button type="button" className="vl-test-salir" onClick={salir} aria-label={String(t('portal.reflexion.cerrar'))}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      {children}
+    </div>
+  );
 }

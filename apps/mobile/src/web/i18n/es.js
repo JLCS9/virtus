@@ -3814,7 +3814,8 @@ const DICCIONARIO = {
   },
 };
 
-// Añadido por scripts/sync-web.mjs: textos de la app (solo rellenan lo que falta).
+// Añadido por scripts/sync-web.mjs: textos de la app (solo rellenan lo que falta) y sus ajustes.
 import extra0 from '../app-i18n/app.es.js';
 import { rellenar } from '../app-i18n/rellenar.js';
-export default rellenar(DICCIONARIO, extra0.default ?? extra0);
+import { ajustar } from '../app-i18n/ajustes.js';
+export default ajustar(rellenar(DICCIONARIO, extra0.default ?? extra0), 'es');

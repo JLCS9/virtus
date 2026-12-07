@@ -1,6 +1,6 @@
 // Diccionario ruso (Русский).
 
-export default {
+const DICCIONARIO = {
   cookies_banner: {
     title: 'Мы используем файлы cookie',
     body: 'Мы используем файлы cookie для персонализации контента и рекламы, работы функций социальных сетей и анализа трафика. Мы также передаём информацию об использовании сайта партнёрам по социальным сетям, рекламе и аналитике.',
@@ -2751,3 +2751,9 @@ export default {
     },
   },
 };
+
+// Añadido por scripts/sync-web.mjs: textos de la app (solo rellenan lo que falta) y sus ajustes.
+import extra0 from '../app-i18n/app.ru.js';
+import { rellenar } from '../app-i18n/rellenar.js';
+import { ajustar } from '../app-i18n/ajustes.js';
+export default ajustar(rellenar(DICCIONARIO, extra0.default ?? extra0), 'ru');

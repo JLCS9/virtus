@@ -92,8 +92,8 @@ function Temperamento({ d, onSi, onNo }) {
       {/* El principal manda (disco grande y nombre de héroe); el secundario es un matiz: disco pequeño y una línea. */}
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <span style={{ position: 'relative', display: 'inline-block', filter: `drop-shadow(0 10px 24px ${tinte(TEMP_COLORS[d.primario], 35)})` }}>
-          <Disco temp={d.primario} lado={108} />
-          {d.secundario && <span style={{ position: 'absolute', right: -14, bottom: -6, display: 'inline-flex' }}><Disco temp={d.secundario} lado={48} borde /></span>}
+          <Disco temp={d.primario} lado={68} />
+          {d.secundario && <span style={{ position: 'absolute', right: -12, bottom: -5, display: 'inline-flex' }}><Disco temp={d.secundario} lado={32} borde /></span>}
         </span>
       </div>
       <div style={{ ...rotulo, marginTop: 'clamp(9px, calc((var(--vl-alto, 100dvh) - 560px) * 0.076), 26px)' }}>{t('portal.bienvenida.temp.rotulo')}</div>
@@ -190,7 +190,6 @@ function Virtud({ d }) {
     <>
       <div style={{ display: 'flex', justifyContent: 'center' }}><Sello lado={84}><IconoCamino width={38} height={38} /></Sello></div>
       <div style={{ ...rotulo, marginTop: 'clamp(8px, calc((var(--vl-alto, 100dvh) - 560px) * 0.065), 22px)' }}>{t('portal.bienvenida.virtud.rotulo')}</div>
-      <p style={{ ...suave, margin: '14px auto 0' }}>{t('portal.bienvenida.virtud.entrada')}</p>
       <h2 style={{ ...heroe, fontSize: 'clamp(40px, 8.6vw, 64px)', margin: '8px 0 24px' }}>{d.virtud.nombre}</h2>
       <p style={texto}>{d.virtud.porCaracter ? t('portal.bienvenida.virtud.por_caracter') : d.virtud.texto}</p>
       <p style={{ ...subtitulo, fontSize: 'clamp(22px, 3.6vw, 26px)', marginTop: 'clamp(10px, calc((var(--vl-alto, 100dvh) - 560px) * 0.082), 28px)' }}>{t('portal.bienvenida.virtud.cierre')}</p>
@@ -207,8 +206,7 @@ function Magna() {
   const pasos = t('portal.bienvenida.magna.pasos');
   return (
     <>
-      <div style={rotulo}>{t('portal.bienvenida.magna.rotulo')}</div>
-      <h2 style={titulo}>{t('portal.bienvenida.magna.titulo')}</h2>
+      <h2 style={titulo}>{t('portal.bienvenida.magna.rotulo')}</h2>
       {/* Tres momentos del día, unidos por una línea: cada uno, su icono, un verbo y una frase. */}
       <ol className="vl-onb-serie" style={{ ...caja, listStyle: 'none', margin: 'clamp(8px, calc((var(--vl-alto, 100dvh) - 560px) * 0.065), 22px) auto 0', padding: '8px 26px', maxWidth: 600, width: '100%' }}>
         {(Array.isArray(pasos) ? pasos : []).map((p, i) => {

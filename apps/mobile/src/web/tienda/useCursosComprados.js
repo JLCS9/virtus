@@ -22,7 +22,7 @@ const CLAVE = 'vl-comprados';
 function simuladosEnDesarrollo() {
   if (!(process.env.NODE_ENV !== 'production') || typeof window === 'undefined') return [];
   try {
-    const p = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams(window.__vlBusqueda());
     if (p.has('comprados')) {
       const v = p.get('comprados');
       if (v) sessionStorage.setItem(CLAVE, v);

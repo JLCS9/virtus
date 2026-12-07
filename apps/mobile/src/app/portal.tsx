@@ -17,7 +17,8 @@ import { olvidarAcceso, salir, useAcceso, useSession } from '@/nativo/cuenta';
 import { idiomaDeLaCuenta, olvidarIdioma, recordarIdioma } from '@/nativo/idioma';
 import { cancelarAvisos, programarAvisos, useAvisoTocado } from '@/nativo/notificaciones';
 import { BEIGE } from '@/nativo/tema';
-import PortalWeb from '@/portal/PortalWeb';
+import { SITIO } from '@/portal/constantes';
+import PortalWeb, { type PeticionApi } from '@/portal/PortalWeb';
 
 // Pantallas del portal donde se cambian los horarios: al salir de ellas se reprograman los avisos.
 const PANTALLAS_HORARIOS = /^\/(es|en|fr|ru)\/app\/(horarios|bienvenida|perfil)$/;
@@ -73,7 +74,7 @@ export default function Portal() {
   const onRuta = useCallback(async (ruta: string) => {
     const antes = rutaAnterior.current.split('?')[0];
     rutaAnterior.current = ruta;
-    if (PANTALLAS_HORARIOS.test(antes) && antes !== ruta.split('?')[0]) programarAvisos();
+    if (PANTALLAS_HORARIOS.test(antes) && antes !== ruta.split('?')[0]) programarAvisos({ avisar: true });
   }, []);
 
   const onSesionCerrada = useCallback(async () => {
@@ -86,6 +87,17 @@ export default function Portal() {
 
   const abrirWeb = useCallback(async (url: string) => {
     await WebBrowser.openBrowserAsync(url).catch(() => Linking.openURL(url));
+  }, []);
+  // Llamadas a la API de la web que la vista web no puede hacer (PUT y DELETE: su CORS solo admite GET y POST).
+  // Solo a rutas `/api/…` del sitio; la sesión va en la cabecera Authorization que pone el portal.
+  const api = useCallback(async ({ metodo, ruta, cabeceras, cuerpo }: PeticionApi) => {
+    if (!ruta.startsWith('/api/')) return { status: 0, cuerpo: '' };
+    try {
+      const res = await fetch(`${SITIO}${ruta}`, { method: metodo, headers: cabeceras, body: cuerpo });
+      return { status: res.status, cuerpo: await res.text() };
+    } catch {
+      return { status: 0, cuerpo: '' };
+    }
   }, []);
   const abrirExterno = useCallback(async (url: string) => {
     if (/^https?:/i.test(url) && !/wa\.me|whatsapp\.com/i.test(url)) await abrirWeb(url);
@@ -137,6 +149,7 @@ export default function Portal() {
         onIdioma={onIdioma}
         ir={ir}
         abrirWeb={abrirWeb}
+        api={api}
         abrirExterno={abrirExterno}
         copiar={copiar}
         compartir={compartir}

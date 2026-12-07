@@ -28,7 +28,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 function simuladoEnDesarrollo() {
   if (!(process.env.NODE_ENV !== 'production') || typeof window === 'undefined') return [];
   try {
-    const p = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams(window.__vlBusqueda());
     if (p.has('calendario')) {
       const v = p.get('calendario');
       if (v) sessionStorage.setItem(CLAVE, v);

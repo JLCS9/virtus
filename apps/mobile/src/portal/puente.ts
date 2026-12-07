@@ -8,6 +8,7 @@ const CLAVE_RUTA = 'vl-app-ruta';
 declare global {
   interface Window {
     __vlRuta?: () => string;
+    __vlBusqueda?: () => string;
     __vlAbrirWeb?: (url: string) => void;
   }
 }
@@ -104,25 +105,144 @@ if (typeof document !== 'undefined') {
       /* · Botón de cerrar de esas capas: por debajo de la barra de estado, no detrás de ella. */
       .vl-app [style*="position: fixed"][style*="top: 12px"] { top: calc(12px + var(--vl-st)) !important; }
     }
-    /* · Barra de pestañas en móviles estrechos (iPhone SE, mini): las pestañas se reparten el ancho y la barra
-         nunca se sale de la pantalla. */
-    @media (max-width: 400px) {
-      .vl-app nav > div:has(> [data-tab]) { max-width: calc(100vw - 20px); gap: 2px !important; }
-      .vl-app nav [data-tab] { min-width: 0 !important; flex: 1 1 auto; padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; }
+    /* · Menú de abajo: en el móvil es una barra de pestañas de lado a lado, pegada al borde inferior (como en
+         cualquier app), no la píldora flotante de la web: las pestañas se reparten el ancho por igual, sea cual
+         sea su número y el tamaño del móvil, y la barra llega hasta debajo de la barra de inicio. La pestaña
+         en curso se marca con una pastilla dorada tras el icono (la de la web se mide en píxeles y se descuadra). */
+    @media (max-width: 767px) {
+      #root .vl-app nav:has([data-tab]) { bottom: 0 !important; gap: 8px !important; }
+      #root .vl-app nav > div:has(> [data-tab]) {
+        width: 100%; box-sizing: border-box; border-radius: 0 !important; gap: 0 !important;
+        padding: 5px max(6px, env(safe-area-inset-left, 0px)) calc(4px + var(--vl-sb)) !important;
+        border-width: 1px 0 0 !important; box-shadow: 0 -6px 24px rgba(20,32,60,0.07) !important;
+        background: var(--vl-cristal, rgba(255,255,255,0.9)) !important;
+      }
+      #root .vl-app nav > div:has(> [data-tab]) > span[aria-hidden] { display: none !important; }
+      #root .vl-app nav [data-tab] {
+        flex: 1 1 0; min-width: 0 !important; padding: 5px 2px 3px !important; gap: 3px !important; border-radius: 12px !important;
+        font-size: 11px !important; line-height: 1.2; letter-spacing: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      #root .vl-app nav [data-tab] svg { position: relative; z-index: 1; flex: none; }
+      #root .vl-app nav [data-tab][aria-current="page"]::before {
+        content: ''; position: absolute; top: 2px; left: 50%; width: 56px; height: 30px; margin-left: -28px;
+        border-radius: 999px; background: rgba(165,139,38,0.18);
+      }
+      /* El final de cada página deja sitio a la barra (alto de la barra + un respiro). */
+      #root .vl-app:has(nav [data-tab]) { padding-bottom: calc(64px + var(--vl-sb)) !important; }
     }
+
+    /* ── Una sola animación de carga, siempre en el centro de la pantalla ──
+       La web pone sus tres puntos en el centro de cada hueco (la página, cada tarjeta): en el móvil se veían a
+       distintas alturas y saltando de una a otra al cambiar de pantalla. Aquí los de la web no se pintan (su hueco
+       sí se respeta, para que la página no salte) y la app enseña los suyos, fijos en el centro, mientras haya
+       algo cargando a la vista. */
+    .vl-carga { visibility: hidden !important; }
+    @keyframes vl-app-carga { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-6px); } }
+    #vl-app-carga { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2000; display: flex; gap: 8px;
+      color: var(--vl-navy, #1B2A4A); pointer-events: none; opacity: 0; transition: opacity 160ms ease; }
+    #vl-app-carga[data-visible="true"] { opacity: 1; }
+    #vl-app-carga i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: vl-app-carga 1.2s ease-in-out infinite; }
+    #vl-app-carga i:nth-child(2) { animation-delay: .15s; }
+    #vl-app-carga i:nth-child(3) { animation-delay: .3s; }
+    html.vl-oscuro #vl-app-carga { color: #E9E4D6; }
+    /* Con una ventana de la app encima (el dato que falta), la animación no se pinta sobre ella. */
+    body:has(.vl-dato) #vl-app-carga { display: none; }
+    @media (prefers-reduced-motion: reduce) { #vl-app-carga i { animation: none; opacity: .6; } }
+    /* Cada pantalla entra con un fundido corto, sin desplazarse: el cambio de página se ve limpio. */
+    @keyframes vl-app-entra { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 767px) {
+      #root .vl-app .vl-main { animation: vl-app-entra 200ms ease both !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { #root .vl-app .vl-main { animation: none !important; } }
+
+    /* ── Onboarding en el móvil: cada paso, en una pantalla ── */
+    @media (max-width: 767px) {
+      /* · Tamaños de móvil: el héroe (temperamento, virtud) y la lectura, más contenidos. */
+      #root .vl-app .vl-onb-paso h2 { margin-top: 6px !important; margin-bottom: 10px !important; }
+      #root .vl-app .vl-onb-paso > p { font-size: 16px !important; line-height: 1.45 !important; }
+      #root .vl-app .vl-onb-paso > p[style*="margin-top: 18px"] { margin-top: 10px !important; }
+      /* · Tu temperamento: los puntos fuertes y «lo que te cuesta» se deslizan con el dedo (se ve asomar la
+           segunda tarjeta), en vez de ir una debajo de otra. */
+      #root .vl-app .vl-onb-rejilla {
+        display: flex !important; align-items: stretch; gap: 10px !important; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        width: auto !important; max-width: none !important; box-sizing: border-box;
+        margin-left: calc(-1 * var(--vl-pad)) !important; margin-right: calc(-1 * var(--vl-pad)) !important;
+        padding: 2px var(--vl-pad) 8px; scroll-padding: 0 var(--vl-pad);
+      }
+      #root .vl-app .vl-onb-rejilla::-webkit-scrollbar { display: none; }
+      #root .vl-app .vl-onb-rejilla > * { flex: 0 0 86%; box-sizing: border-box; scroll-snap-align: start; padding: 14px 16px !important; animation: none !important; }
+      #root .vl-app .vl-onb-rejilla > * > div:first-child { margin-bottom: 8px !important; }
+      #root .vl-app .vl-onb-rejilla ul { gap: 4px !important; }
+      #root .vl-app .vl-onb-rejilla li { font-size: 16px !important; line-height: 1.35 !important; }
+      /* · Botones del onboarding: a lo ancho, cómodos para el pulgar, sin comerse media pantalla. */
+      #root .vl-app .vl-onb-paso .vl-onb-cta, #root .vl-app .vl-onb-paso button.vl-onb-opcion:not(.vl-onb-tarjeta):not([aria-pressed]) { font-size: 17px !important; padding: 14px 22px !important; }
+      /* · Cómo te acompaña Magna: filas más compactas. */
+      #root .vl-app .vl-onb-paso ol.vl-onb-serie { padding: 4px 18px !important; }
+      #root .vl-app .vl-onb-paso ol.vl-onb-serie > li { gap: 14px !important; padding: 14px 0 !important; }
+      #root .vl-app .vl-onb-paso ol.vl-onb-serie > li > span { width: 48px !important; height: 48px !important; }
+      #root .vl-app .vl-onb-paso ol.vl-onb-serie > li > span svg { width: 24px; height: 24px; }
+      #root .vl-app .vl-onb-paso ol.vl-onb-serie > li > div > div:first-child { font-size: 21px !important; }
+      #root .vl-app .vl-onb-paso ol.vl-onb-serie > li > div > div:last-child { font-size: 16px !important; line-height: 1.4 !important; }
+    }
+
+    /* ── Los tests, dentro de la app ── */
+    .vl-test { position: relative; min-height: var(--vl-alto); }
+    #root .vl-test { padding-bottom: var(--vl-sb); }
+    .vl-test-salir { position: fixed; top: calc(8px + var(--vl-st)); right: 12px; z-index: 60; width: 40px; height: 40px; padding: 0;
+      display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--vl-linea, rgba(27,42,74,0.12));
+      background: var(--vl-cristal, rgba(255,255,255,0.86)); color: var(--vl-navy, #1B2A4A); cursor: pointer;
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   `;
   document.head.appendChild(estilo);
+
+  // La animación de carga de la app (ver el CSS de arriba): visible mientras el portal aún no ha pintado nada o
+  // haya en pantalla algún hueco de carga de la web (`.vl-carga`).
+  const carga = document.createElement('div');
+  carga.id = 'vl-app-carga';
+  carga.setAttribute('aria-hidden', 'true');
+  carga.dataset.visible = 'true';
+  carga.innerHTML = '<i></i><i></i><i></i>';
+  const montar = () => document.body?.appendChild(carga);
+  if (document.body) montar();
+  else document.addEventListener('DOMContentLoaded', montar);
+  const aLaVista = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  };
+  let pendiente = 0;
+  const revisar = () => {
+    pendiente = 0;
+    const raiz = document.getElementById('root');
+    const vacio = !raiz || raiz.childElementCount === 0;
+    const cargando = vacio || [...document.querySelectorAll('.vl-carga')].some(aLaVista);
+    if (carga.dataset.visible !== String(cargando)) carga.dataset.visible = String(cargando);
+  };
+  const pedirRevision = () => {
+    if (!pendiente) pendiente = requestAnimationFrame(revisar);
+  };
+  const observar = () => new MutationObserver(pedirRevision).observe(document.body, { childList: true, subtree: true });
+  if (document.body) observar();
+  else document.addEventListener('DOMContentLoaded', observar);
+  window.addEventListener('scroll', pedirRevision, { passive: true });
+  window.addEventListener('resize', pedirRevision, { passive: true });
 }
 
 let ruta = rutaGuardada() ?? `/${idiomaGuardado()}/app`;
-if (typeof window !== 'undefined') window.__vlRuta = () => ruta;
+let busqueda = '';
+if (typeof window !== 'undefined') {
+  window.__vlRuta = () => ruta;
+  // Los parámetros de la dirección (`?desde=portal&volver=…`): los del router del portal, no los de la vista web.
+  window.__vlBusqueda = () => busqueda;
+}
 
 export const rutaAlCargar = ruta;
 /** El idioma con el que se cargó el código (el de los datos calculados al cargar). */
 export const idiomaAlCargar = ruta.split('/')[1] || 'es';
 
-export function ponerRuta(nueva: string) {
+export function ponerRuta(nueva: string, parametros = '') {
   ruta = nueva;
+  busqueda = parametros;
 }
 
 /** Antes de recargar el portal: volver a la misma pantalla. */

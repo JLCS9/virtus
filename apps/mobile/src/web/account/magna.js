@@ -14,7 +14,7 @@ export class MagnaError extends Error {
 export function enDemo() {
   if (!(process.env.NODE_ENV !== 'production') || typeof window === 'undefined') return false;
   try {
-    const p = new URLSearchParams(window.location.search).get('magna');
+    const p = new URLSearchParams(window.__vlBusqueda()).get('magna');
     if (p === 'demo') sessionStorage.setItem('vl-magna-demo', '1');
     if (p === 'no') sessionStorage.removeItem('vl-magna-demo');
     return sessionStorage.getItem('vl-magna-demo') === '1';

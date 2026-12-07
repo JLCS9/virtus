@@ -60,6 +60,11 @@ const ENTRADAS = [
   'src/app/Personas.jsx',
   'src/app/Perfil.jsx',
   'src/app/Horarios.jsx',
+  // Los tests, dentro de la app (PortalWeb.tsx): con la sesión iniciada guardan el resultado en la cuenta y solo
+  // piden los datos que le falten al perfil (p. ej. el año de nacimiento).
+  'src/pages/TestTemperamento.jsx',
+  'src/pages/TestCaracter.jsx',
+  'src/pages/TestCorazon.jsx',
   'src/i18n/index.jsx',
   'src/lib/preferencias.js',
 ];
@@ -68,11 +73,16 @@ const ENTRADAS = [
 const TRANSFORMACIONES = [
   // Variables de Vite → variables de Expo (se incrustan al compilar).
   [/import\.meta\.env\.DEV\b/g, "(process.env.NODE_ENV !== 'production')"],
+  // Los tests envían el resultado a la API de la web, en las mismas rutas que su .env.production.
+  [/import\.meta\.env\.VITE_SUBMIT_URL\b/g, "'/api/submit'"],
+  [/import\.meta\.env\.VITE_SUBMIT_CHARACTER_URL\b/g, "'/api/submit-character'"],
+  [/import\.meta\.env\.VITE_SUBMIT_HEART_URL\b/g, "'/api/submit-heart'"],
   [/import\.meta\.env\.VITE_(\w+)/g, 'process.env.EXPO_PUBLIC_$1'],
   // La app no tiene la URL del navegador: la ruta es la del router del portal y las páginas de la
   // web fuera del portal (tests…) se abren en el navegador del móvil (ver PortalWeb.tsx).
   [/window\.location\.assign\(/g, 'window.__vlAbrirWeb('],
   [/window\.location\.pathname/g, 'window.__vlRuta()'],
+  [/window\.location\.search/g, 'window.__vlBusqueda()'],
   // import(`…${x}…`) con ruta variable: Vite lo resuelve, Metro no. En la web solo se usa para leer contenido local
   // en desarrollo (VITE_CONTENIDO_LOCAL), que en la app no existe: falla y el código sigue su camino normal.
   [/import\(`[^`]*\$\{[^`]*`\)/g, "Promise.reject(new Error('import dinámico no disponible en la app'))"],
@@ -99,16 +109,35 @@ const ALTO_UTIL = [
   'app/reflexion/Reflexion.jsx',
   'app/reflexion/RetoHecho.jsx',
   'app/reflexion/Aviso.jsx',
+  'TestTBP.jsx',
+  'TestCharacter.jsx',
+  'TestHeart.jsx',
 ];
 
 // Retoques puntuales en ficheros concretos (si la web cambia esas líneas, el script avisa y para).
-const PARCHES = [];
+// `buscar` es el texto exacto (o una expresión regular) tal como queda tras las TRANSFORMACIONES.
+const PARCHES = [
+  // Hoy, en la app, sin el bloque «Mis hábitos» (decisión de producto para el móvil: siguen en Camino).
+  { fichero: 'app/hoy/HoyNuevo.jsx', buscar: /habitos=\{<HabitosHoy [^\n]*\/>\}/, poner: 'habitos={null}' },
+  // Onboarding en el móvil:
+  //  · Tu temperamento, en una sola pantalla: discos más pequeños (los rasgos se deslizan: ver portal/puente.ts).
+  { fichero: 'app/bienvenida/OnboardingMagna.jsx', buscar: '<Disco temp={d.primario} lado={108} />', poner: '<Disco temp={d.primario} lado={68} />' },
+  { fichero: 'app/bienvenida/OnboardingMagna.jsx', buscar: "right: -14, bottom: -6, display: 'inline-flex' }}><Disco temp={d.secundario} lado={48} borde />", poner: "right: -12, bottom: -5, display: 'inline-flex' }}><Disco temp={d.secundario} lado={32} borde />" },
+  //  · Tu virtud desafío: sin la frase de entrada («Por tu forma de ser…»).
+  { fichero: 'app/bienvenida/OnboardingMagna.jsx', buscar: /\n *<p style=\{\{ \.\.\.suave, margin: '14px auto 0' \}\}>\{t\('portal\.bienvenida\.virtud\.entrada'\)\}<\/p>/, poner: '' },
+  //  · Cómo te acompaña Magna: ese rótulo pasa a ser el título (sin «Un poco cada día»).
+  { fichero: 'app/bienvenida/OnboardingMagna.jsx',
+    buscar: /<div style=\{rotulo\}>\{t\('portal\.bienvenida\.magna\.rotulo'\)\}<\/div>\s*<h2 style=\{titulo\}>\{t\('portal\.bienvenida\.magna\.titulo'\)\}<\/h2>/,
+    poner: "<h2 style={titulo}>{t('portal.bienvenida.magna.rotulo')}</h2>" },
+];
 
-// Diccionarios: lo que la app añade a cada idioma (solo rellena lo que falta; lo de la web manda).
+// Diccionarios: lo que la app añade a cada idioma (solo rellena lo que falta; lo de la web manda), y los pocos
+// textos que la app cambia a propósito (overrides/app-i18n/ajustes.js: ahí sí manda la app).
 const EXTRAS_I18N = {
   es: ['app.es.js'],
   en: ['app.en.js', 'camino.en.js'],
   fr: ['app.fr.js', 'camino.fr.js'],
+  ru: ['app.ru.js'],
 };
 
 const EXT = ['', '.js', '.jsx', '/index.js', '/index.jsx'];
@@ -179,15 +208,16 @@ for (const [idioma, extras] of Object.entries(EXTRAS_I18N)) {
   if (!/^export default \{/m.test(texto)) throw new Error(`i18n/${idioma}.js ya no empieza por «export default {»`);
   texto = texto.replace(/^export default \{/m, 'const DICCIONARIO = {');
   const imports = extras.map((e, i) => `import extra${i} from '../app-i18n/${e}';`).join('\n');
-  texto += `\n// Añadido por scripts/sync-web.mjs: textos de la app (solo rellenan lo que falta).\n${imports}\nimport { rellenar } from '../app-i18n/rellenar.js';\nexport default rellenar(DICCIONARIO, ${extras.map((_, i) => `extra${i}.default ?? extra${i}`).join(', ')});\n`;
+  texto += `\n// Añadido por scripts/sync-web.mjs: textos de la app (solo rellenan lo que falta) y sus ajustes.\n${imports}\nimport { rellenar } from '../app-i18n/rellenar.js';\nimport { ajustar } from '../app-i18n/ajustes.js';\nexport default ajustar(rellenar(DICCIONARIO${extras.map((_, i) => `, extra${i}.default ?? extra${i}`).join('')}), '${idioma}');\n`;
   fs.writeFileSync(f, texto);
 }
 
 for (const { fichero, buscar, poner } of PARCHES) {
   const f = path.join(DESTINO, fichero);
   const texto = fs.readFileSync(f, 'utf8');
-  if (!texto.includes(buscar)) throw new Error(`Parche sin sitio en ${fichero}: la web ha cambiado esa parte; revisa PARCHES`);
-  fs.writeFileSync(f, texto.replace(buscar, poner));
+  const esta = typeof buscar === 'string' ? texto.includes(buscar) : buscar.test(texto);
+  if (!esta) throw new Error(`Parche sin sitio en ${fichero} (${buscar}): la web ha cambiado esa parte; revisa PARCHES`);
+  fs.writeFileSync(f, texto.replace(buscar, () => poner));
 }
 
 envolverFrases();
