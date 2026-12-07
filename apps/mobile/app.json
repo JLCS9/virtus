@@ -15,7 +15,7 @@
       }
     },
     "android": {
-      "package": "com.virtuousleadership.virtus",
+      "package": "magna.virtuousleadership",
       "adaptiveIcon": {
         "backgroundColor": "#1A304F",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
