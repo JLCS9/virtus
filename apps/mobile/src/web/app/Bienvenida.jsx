@@ -31,6 +31,12 @@ import { __tx, __txp } from '../app-i18n/frases.js';
 // se rellena desde su sección y los horarios desde el perfil. Las pantallas largas NO se han borrado: siguen
 // en `pantallas()` y se recuperan poniendo BIENVENIDA_CORTA a false.
 //
+// ONBOARDING DE MAGNA (dic-2026, decisión de producto): lo que se enseña hoy es `bienvenida/OnboardingMagna.jsx`
+// (temperamento con «¿te reconoces?» y cambio a mano → tu virtud → cómo acompaña Magna → espacio privado →
+// tu momento del día). Ya no se pregunta la situación (a qué te dedicas, con quién vives). Este fichero pone
+// los datos y el guardado; las pantallas de abajo (`pantallas()`) quedan aparcadas, sin borrar: se recuperan
+// poniendo BIENVENIDA_MAGNA a false.
+//
 // Pantallas por tema, rápidas y con poco texto, todo centrado (horizontal y vertical). Sin columnas
 // largas, ejemplos plegados ni diagramas. Estilos del portal (Curso 1). Solo barra de progreso, sin
 // contador «X de Y».
@@ -40,7 +46,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LocalLink, useLocalPath, useT } from '../i18n';
 import { useSession } from '../account/useSession';
-import { fetchLatestCharacter, fetchLatestTemperament, fetchNombreYSexo, saludoBienvenida } from '../account/account';
+import { fetchLatestCharacter, fetchLatestTemperament, fetchNombreYSexo, saludoBienvenida, saveTemperamentResult } from '../account/account';
 import { CHALLENGE_VIRTUE } from '../account/challengeVirtues';
 import { claveTemperamento, etapa, resultadoCaracter, virtudConArticulo, VIRTUDES } from '../lib/virtudes.js';
 // La pantalla de retos por temperamento del Curso 1 (m1-13c): el onboarding la enseña a todos, así que va aparte
@@ -57,6 +63,10 @@ import { usePersonas } from './usePersonas';
 import CrearFicha from './personas/CrearFicha';
 import { crearPersona } from '../account/personas';
 import { TEMP_FEMENINO } from '../lib/personas.js';
+import { resultadoManual } from '../lib/bienvenida.js';
+import { registrar } from '../account/eventos.js';
+import { dejarGuiaPendiente } from '../lib/primerUso.js';
+import OnboardingMagna from './bienvenida/OnboardingMagna';
 import { GOLD_REF, GOLD_REF_DK, GOLD_DEEP, INK, LINE, MUTED, NAVY, PAPER, TEMP_COLORS, FONT_BODY, FONT_SLAB, botonPrimario, eyebrow, RADIO_PILL, RADIO_BLOQUE, RADIO_CAMPO, ERROR_DK } from './tokens';
 
 // Escala tipográfica única del onboarding: solo dos pesos. Roboto Slab 700 para títulos (h2 34px,
@@ -113,10 +123,10 @@ const PUNTOS = {
   MEL: [__tx("Tienes un espíritu contemplativo, original y creativo, y buscas la perfección en todo."), __tx("Te dan miedo la acción, la incertidumbre y el riesgo.")],
   'MEL-COL': [__tx("Sueñas en grande y tienes la energía para convertir esos sueños en una misión."), __tx("Tiendes a encerrarte en ti y a olvidarte de los demás, o a utilizarlos en lugar de servirles.")],
   'MEL-FLE': [__tx("Unes sensibilidad, creatividad y deseo de perfección con sentido práctico."), __tx("Te da miedo actuar y equivocarte, así que te cuesta tomar la iniciativa.")],
-  SAN: [__tx("Te comunicas con facilidad y transmites calidez y alegría de vivir."), 'Empiezas muchas cosas y te cuesta terminarlas: siempre buscas algo nuevo.'],
+  SAN: [__tx("Te comunicas con facilidad y transmites calidez y alegría de vivir."), __tx("Empiezas muchas cosas y te cuesta terminarlas: siempre buscas algo nuevo.")],
   'SAN-COL': [__tx("Te importan las personas y sabes cuidar las relaciones, y además tienes empuje para lograr resultados."), __tx("Conoces mejor a los demás que a ti, y tu impulso puede llevarte a un activismo ciego.")],
   'SAN-FLE': [__tx("Creas buenas relaciones con facilidad, y tu lado sereno y racional da coherencia a tu vida."), __tx("Vives mucho en el presente y te cuesta soñar con posibilidades más grandes.")],
-  FLE: ['Tienes serenidad, sentido práctico y precisión: resuelves problemas y unes a las personas.', __tx("Buscas la seguridad y nunca vas a contracorriente.")],
+  FLE: [__tx("Tienes serenidad, sentido práctico y precisión: resuelves problemas y unes a las personas."), __tx("Buscas la seguridad y nunca vas a contracorriente.")],
   'FLE-MEL': [__tx("Tienes los pies en la tierra y, a la vez, una sensibilidad que te impulsa a soñar en grande."), __tx("El miedo a equivocarte y a la imperfección te frena a la hora de actuar.")],
   'FLE-SAN': [__tx("Tu serenidad da coherencia a tu vida y se te dan bien las relaciones con los demás."), __tx("Te cuesta soñar y vives tanto en el presente que pierdes la visión a largo plazo.")]
 };
@@ -126,12 +136,12 @@ const PUNTOS = {
 const RASGOS = {
   COL: [[__tx("Energía y entusiasmo"), __tx("Orientación a la acción"), __tx("Capacidad de gestión")], [__tx("Activismo"), __tx("Descuidar a las personas"), __tx("Descuidar tu crecimiento")]],
   'COL-MEL': [[__tx("Energía para actuar"), __tx("Sensibilidad profunda"), __tx("Mente creativa")], [__tx("Servirte de las personas"), __tx("Encerrarte en ti")]],
-  'COL-SAN': [[__tx("Eficacia"), __tx("Cariño por las personas"), __tx("Buenas relaciones")], [__tx("Activismo sin rumbo"), 'Poco autoconocimiento']],
+  'COL-SAN': [[__tx("Eficacia"), __tx("Cariño por las personas"), __tx("Buenas relaciones")], [__tx("Activismo sin rumbo"), __tx("Poco autoconocimiento")]],
   MEL: [[__tx("Contemplación"), __tx("Creatividad"), __tx("Búsqueda de la perfección")], [__tx("Miedo a la acción"), __tx("Miedo a la incertidumbre"), __tx("Aversión al riesgo")]],
   'MEL-COL': [[__tx("Soñar en grande"), __tx("Sensibilidad"), __tx("Fuerza para lograrlo")], [__tx("Ensimismamiento"), __tx("Utilizar a los demás")]],
   'MEL-FLE': [[__tx("Sensibilidad"), __tx("Creatividad"), __tx("Sentido práctico")], [__tx("Miedo a la acción"), __tx("Falta de iniciativa")]],
   SAN: [[__tx("Comunicación"), __tx("Calidez"), __tx("Alegría de vivir")], [__tx("Poca constancia"), __tx("Dejar las cosas a medias")]],
-  'SAN-COL': [[__tx("Amor por las personas"), __tx("Buenas relaciones"), __tx("Empuje para actuar")], ['Poco autoconocimiento', __tx("Activismo ciego")]],
+  'SAN-COL': [[__tx("Amor por las personas"), __tx("Buenas relaciones"), __tx("Empuje para actuar")], [__tx("Poco autoconocimiento"), __tx("Activismo ciego")]],
   'SAN-FLE': [[__tx("Amor por las personas"), __tx("Serenidad"), __tx("Coherencia")], [__tx("Vivir solo el presente"), __tx("Miedo a soñar")]],
   FLE: [[__tx("Serenidad"), __tx("Sentido práctico"), __tx("Mediación")], [__tx("Buscar la seguridad"), __tx("No arriesgar")]],
   'FLE-MEL': [[__tx("Realismo"), __tx("Precisión"), __tx("Soñar en grande")], [__tx("Miedo a equivocarte"), __tx("Miedo a la imperfección")]],
@@ -269,7 +279,7 @@ function PasoHorario({ paso, prefs, setPrefs }) {
         onChange={(e) => {if (horaValida(e.target.value)) cambiar(paso.campo, e.target.value);}}
         style={{ fontFamily: FONT_BODY, fontSize: 20, padding: '10px 14px', borderRadius: RADIO_CAMPO, border: `1px solid ${LINE}`, color: INK, background: PAPER, textAlign: 'center' }} />
       </div>
-      <p style={{ ...nota, margin: '24px 0 0' }}>{__tx(__tx("Hora de"))} {textoZona(prefs.zona_horaria)}. Podrás cambiarlo cuando quieras desde tu perfil.</p>
+      <p style={{ ...nota, margin: '24px 0 0' }}>{__tx(__tx("Hora de"))} {textoZona(prefs.zona_horaria)}{__tx(__tx(". Podrás cambiarlo cuando quieras desde tu perfil."))}</p>
     </>);
 
 }
@@ -314,6 +324,7 @@ function useDatos() {
   const [sexo, setSexo] = useState(null);
   const [fila, setFila] = useState(undefined);
   const [caracter, setCaracter] = useState(undefined); // fila del último test de carácter, o null
+  const [vuelta, setVuelta] = useState(0); // sube para volver a leer (tras elegir el temperamento a mano)
   const user = session?.user;
 
   useEffect(() => {
@@ -323,7 +334,7 @@ function useDatos() {
     fetchLatestTemperament().then((r) => {if (vivo) setFila(r ?? null);}).catch(() => {if (vivo) setFila(null);});
     fetchLatestCharacter().then((r) => {if (vivo) setCaracter(r ?? null);}).catch(() => {if (vivo) setCaracter(null);});
     return () => {vivo = false;};
-  }, [user]);
+  }, [user, vuelta]);
 
   const r = fila?.result;
   const clave = claveTemperamento(r) ?? ([r?.primario, r?.secundario].filter(Boolean).join('-') || null);
@@ -333,6 +344,8 @@ function useDatos() {
   const resultado = resultadoCaracter(caracter?.result);
   return {
     cargando: fila === undefined || caracter === undefined,
+    recargar: () => setVuelta((n) => n + 1),
+    manual: r?.origen === 'manual',
     nombre, sexo, clave, primario, secundario,
     tieneCaracter: Boolean(caracter),
     caracter: resultado,
@@ -346,6 +359,7 @@ function useDatos() {
 /* ─── Pantallas ─── */
 
 // Con la bienvenida corta solo se enseñan estas pantallas, en este orden; la última cierra el onboarding.
+const BIENVENIDA_MAGNA = true;
 const BIENVENIDA_CORTA = true;
 const PANTALLAS_CORTAS = ['falta-temperamento', 'resultado', 'situacion-ocupacion', 'situacion-dirige', 'situacion-convivencia', 'horario-hora_reto', 'a-trabajar'];
 function acortar(lista) {
@@ -389,7 +403,7 @@ function pantallas(d, r, responder, h, e, s) {
     cuerpo:
     <>
         <h2 style={h2}>{saludoBienvenida(d.nombre, d.sexo)}</h2>
-        <p style={separados}>Acabas de empezar tu camino: conocerte mejor para crecer en virtud.</p>
+        <p style={separados}>{__tx(__tx("Acabas de empezar tu camino: conocerte mejor para crecer en virtud."))}</p>
         <p style={separados}>{__tx(__tx("Al hacer el test diste el primer paso."))}</p>
         <p style={separados}>{__tx(__tx("Ahora vas a entender lo que dice de ti y lo que puedes llegar a ser."))}</p>
       </>
@@ -469,7 +483,7 @@ function pantallas(d, r, responder, h, e, s) {
                 {['COL', 'MEL', 'SAN', 'FLE'].map((k) =>
               <p key={k} style={{ ...parrafoCaja, margin: 0 }}>
                     <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: TEMP_COLORS[k], marginRight: 8 }} />
-                    <span style={tituloCaja}>{TEMP_NOMBRE[k]}</span>: le cuesta {RETOS.facilita_dificulta?.[k]?.dificulta}
+                    <span style={tituloCaja}>{TEMP_NOMBRE[k]}</span>{__tx(__tx(": le cuesta"))} {RETOS.facilita_dificulta?.[k]?.dificulta}
                   </p>
               )}
               </div>
@@ -500,7 +514,7 @@ function pantallas(d, r, responder, h, e, s) {
     <>
         <h2 style={h2}>{__tx(__tx("Liderar es una cuestión de carácter"))}</h2>
         <p style={texto}>{__tx(__tx("No depende de tu temperamento, sino de tus virtudes. Y las virtudes se aprenden."))}</p>
-        <p style={texto}>El carácter es el conjunto de virtudes que vas forjando con tus actos: hábitos que se adquieren con la práctica. No naces con él; lo construyes tú.</p>
+        <p style={texto}>{__tx(__tx("El carácter es el conjunto de virtudes que vas forjando con tus actos: hábitos que se adquieren con la práctica. No naces con él; lo construyes tú."))}</p>
         <p style={enfasis}>{__tx(__tx("Tu temperamento es tu punto de partida. Tu carácter decide hasta dónde llegas."))}</p>
       </>
 
@@ -531,13 +545,13 @@ function pantallas(d, r, responder, h, e, s) {
       cuerpo:
       <>
           <h2 style={h2}>{__tx(__tx("Así está hoy tu carácter"))}</h2>
-          <p style={intro}>Es el resultado de tu test: cuánto has desarrollado cada virtud.</p>
+          <p style={intro}>{__tx(__tx("Es el resultado de tu test: cuánto has desarrollado cada virtud."))}</p>
           <BarrasCaracter valores={d.caracter.valores} desafio={meta?.virtud} etiqueta={meta?.esDesafio ? __tx("Tu desafío") : __tx("Tu meta")} />
           {pctMeta != null &&
         <p style={{ ...enfasis, marginTop: 26 }}>
               {meta.esDesafio ?
-          <>{__tx(__tx("Tu virtud-desafío,"))} {virtudConArticulo(meta.virtud)}{__tx(__tx(", está al"))} {Math.round(pctMeta)} %. Es la que vas a trabajar.</> :
-          <>{__tx(__tx("Hoy tu virtud menos desarrollada es"))} {virtudConArticulo(meta.virtud)}: está al {Math.round(pctMeta)} %. Es la que vas a trabajar.</>}
+          <>{__tx(__tx("Tu virtud-desafío,"))} {virtudConArticulo(meta.virtud)}{__tx(__tx(", está al"))} {Math.round(pctMeta)} {__tx(__tx("%. Es la que vas a trabajar."))}</> :
+          <>{__tx(__tx("Hoy tu virtud menos desarrollada es"))} {virtudConArticulo(meta.virtud)}{__tx(__tx(": está al"))} {Math.round(pctMeta)} {__tx(__tx("%. Es la que vas a trabajar."))}</>}
             </p>
         }
         </>
@@ -561,7 +575,7 @@ function pantallas(d, r, responder, h, e, s) {
           <p style={{ ...tituloCaja, margin: '0 0 4px' }}>{__tx(__tx("Por qué"))}</p>
           <p style={texto}>
             {meta && !meta.esDesafio ?
-          <>Según tu test de carácter, es la virtud que tienes menos desarrollada: está al {Math.round(pctMeta)} %.</> :
+          <>{__tx(__tx("Según tu test de carácter, es la virtud que tienes menos desarrollada: está al"))} {Math.round(pctMeta)} %.</> :
           <>{__tx(__tx("Es tu virtud-desafío, la que más te cuesta por tu temperamento"))}{pctMeta != null ? <>{__tx(__tx(", y en tu test de carácter está al"))} {Math.round(pctMeta)} %</> : null}.</>}
           </p>
           <p style={{ ...tituloCaja, margin: '0 0 4px' }}>{__tx(__tx("Cómo"))}</p>
@@ -596,7 +610,7 @@ function pantallas(d, r, responder, h, e, s) {
         )}
         </div>
         <p style={{ ...enfasis, marginTop: 34 }}>{__tx(__tx("Tu temperamento no cambia. Tu carácter, sí."))}</p>
-        <p style={{ ...texto, color: MUTED, margin: '8px 0 0' }}>Vamos a prepararlo: dinos cuándo te viene mejor.</p>
+        <p style={{ ...texto, color: MUTED, margin: '8px 0 0' }}>{__tx(__tx("Vamos a prepararlo: dinos cuándo te viene mejor."))}</p>
       </>
 
   });
@@ -653,7 +667,7 @@ function pantallas(d, r, responder, h, e, s) {
       cuerpo:
       <>
           <h2 style={{ ...h2, margin: '10px 0 14px' }}>{__tx(__tx("Mapea tu entorno"))}</h2>
-          <p style={intro}>Tres personas de tu día a día: alguien de tu trabajo, de tu familia y un amigo.</p>
+          <p style={intro}>{__tx(__tx("Tres personas de tu día a día: alguien de tu trabajo, de tu familia y un amigo."))}</p>
         </>
 
     });
@@ -802,6 +816,9 @@ export default function Bienvenida() {
       if (situacion.ocupacion && situacion.convivencia) await guardarSituacion(session.user.id, situacion);
       await subirFichas();
       await marcarOnboardingHecho(session.user.id);
+      registrar('onboarding_completado');
+      // Al entrar en Hoy, la guía de primer uso (la frase y dónde está cada cosa): una vez, en este navegador.
+      if (BIENVENIDA_MAGNA) dejarGuiaPendiente(session.user.id);
       try {localStorage.removeItem(claveProgreso);} catch {/* sin almacenamiento */}
     } catch {
       setGuardado('error');
@@ -812,8 +829,29 @@ export default function Bienvenida() {
 
   if (d.cargando) return null;
 
+  if (BIENVENIDA_MAGNA) {
+    // La virtud del primer ciclo: la del test de carácter si lo ha hecho y señala otra; si no, su virtud-desafío.
+    const porCaracter = Boolean(d.tieneCaracter && d.meta && !d.meta.esDesafio);
+    const virtud = {
+      nombre: porCaracter ? t(`portal.hoy.virtudes.${d.meta.virtud}`) : d.desafio?.name ?? '',
+      texto: d.perfil?.reto ?? d.desafio?.def ?? '',
+      porCaracter
+    };
+    // Elegir el temperamento a mano guarda un resultado nuevo (origen: 'manual'); el del test no se borra.
+    const elegir = async (primario, secundario) => {
+      const resultado = resultadoManual(primario, secundario, d.clave);
+      if (!resultado) throw new Error('perfil');
+      await saveTemperamentResult(resultado);
+      d.recargar();
+    };
+    return (
+      <OnboardingMagna d={{ clave: d.clave, primario: d.primario, secundario: d.secundario, manual: d.manual, virtud }}
+      prefs={prefs} setPrefs={setPrefs} onElegir={elegir} onTerminar={terminar} guardado={guardado} />);
+
+  }
+
   return (
-    <div style={{ maxWidth: 800, margin: '0 auto', padding: '24px 0 40px', display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 60px)', boxSizing: 'border-box' }}>
+    <div style={{ maxWidth: 800, margin: '0 auto', padding: '24px 0 40px', display: 'flex', flexDirection: 'column', minHeight: 'calc(var(--vl-alto, 100dvh) - 60px)', boxSizing: 'border-box' }}>
       <style>{`
         /* Cada pantalla entra con la transición del portal (izq/der) y su contenido aparece en cascada. */
         @keyframes vl-onb-sube { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }

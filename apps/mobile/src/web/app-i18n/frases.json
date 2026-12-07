@@ -1439,22 +1439,17 @@
   "Resultado guardado": {
     "en": "Result saved",
     "fr": "Résultat enregistré",
-    "ficheros": [
-      "app/Hoy.jsx"
-    ]
+    "ficheros": []
   },
   "Tu test de temperamento se ha registrado. Esta es una versión interna del portal.": {
     "en": "Your temperament test has been recorded. This is an internal version of the portal.",
     "fr": "Ton test de tempérament a été enregistré. Ceci est une version interne du portail.",
-    "ficheros": [
-      "app/Hoy.jsx"
-    ]
+    "ficheros": []
   },
   "Cerrar": {
     "en": "Close",
     "fr": "Fermer",
     "ficheros": [
-      "app/Hoy.jsx",
       "app/caminoDiario/Historial.jsx"
     ]
   },
@@ -1841,6 +1836,104 @@
     "fr": "Rubriques",
     "ficheros": [
       "formacion/Pildoras.jsx"
+    ]
+  },
+  "Citas": {
+    "en": "Quotes",
+    "fr": "Citations",
+    "ficheros": [
+      "app/AppShell.jsx"
+    ]
+  },
+  "Empiezas muchas cosas y te cuesta terminarlas: siempre buscas algo nuevo.": {
+    "en": "You start many things and find it hard to finish them: you are always looking for something new.",
+    "fr": "Tu commences beaucoup de choses et tu as du mal à les terminer : tu cherches toujours quelque chose de nouveau.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tienes serenidad, sentido práctico y precisión: resuelves problemas y unes a las personas.": {
+    "en": "You have serenity, practical sense and precision: you solve problems and bring people together.",
+    "fr": "Tu as de la sérénité, du sens pratique et de la précision : tu résous les problèmes et tu unis les personnes.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Poco autoconocimiento": {
+    "en": "Little self-knowledge",
+    "fr": "Peu de connaissance de soi",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  ". Podrás cambiarlo cuando quieras desde tu perfil.": {
+    "en": ". You can change it whenever you like from your profile.",
+    "fr": ". Tu pourras le modifier quand tu voudras depuis ton profil.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Acabas de empezar tu camino: conocerte mejor para crecer en virtud.": {
+    "en": "You have just begun your path: knowing yourself better in order to grow in virtue.",
+    "fr": "Tu viens de commencer ton chemin : mieux te connaître pour grandir en vertu.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  ": le cuesta": {
+    "en": ": struggles with",
+    "fr": ": a du mal avec",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "El carácter es el conjunto de virtudes que vas forjando con tus actos: hábitos que se adquieren con la práctica. No naces con él; lo construyes tú.": {
+    "en": "Character is the set of virtues you forge through your actions: habits acquired by practice. You are not born with it; you build it yourself.",
+    "fr": "Le caractère est l'ensemble des vertus que tu forges par tes actes : des habitudes qui s'acquièrent par la pratique. Tu ne nais pas avec lui ; c'est toi qui le construis.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Es el resultado de tu test: cuánto has desarrollado cada virtud.": {
+    "en": "This is the result of your test: how far you have developed each virtue.",
+    "fr": "C'est le résultat de ton test : à quel point tu as développé chaque vertu.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "%. Es la que vas a trabajar.": {
+    "en": "%. It is the one you are going to work on.",
+    "fr": "%. C'est celle que tu vas travailler.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  ": está al": {
+    "en": ": it is at",
+    "fr": " : elle est à",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Según tu test de carácter, es la virtud que tienes menos desarrollada: está al": {
+    "en": "According to your character test, it is your least developed virtue: it is at",
+    "fr": "D'après ton test de caractère, c'est ta vertu la moins développée : elle est à",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Vamos a prepararlo: dinos cuándo te viene mejor.": {
+    "en": "Let's get it ready: tell us when suits you best.",
+    "fr": "Préparons-le : dis-nous quand cela te convient le mieux.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
+    ]
+  },
+  "Tres personas de tu día a día: alguien de tu trabajo, de tu familia y un amigo.": {
+    "en": "Three people from your daily life: someone from work, someone from your family and a friend.",
+    "fr": "Trois personnes de ton quotidien : quelqu'un de ton travail, de ta famille et un ami.",
+    "ficheros": [
+      "app/Bienvenida.jsx"
     ]
   }
 }

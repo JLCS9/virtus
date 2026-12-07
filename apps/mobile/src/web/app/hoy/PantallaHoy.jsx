@@ -7,6 +7,11 @@
 //   (orden desde el 6-dic-2026: semana → el bloque del día, que une reto, cita y la reflexión y es todo él el botón → virtudes → hábitos)
 import { LocalLink as Link, useT } from '../../i18n';
 import { VIRTUDES_HOY } from '../../lib/hoyNuevo.js';
+import { Carga } from '../Esqueleto';
+import { useEffect, useState } from 'react';
+import { cerrarGuia, guiaPendiente, irAPaso, primerPaso } from '../../lib/primerUso.js';
+import { track } from '../../lib/track.js';
+import { FraseInicial } from './GuiaPrimerUso';
 import { BLANCO, SOBRE_NAVY, FONT_BODY, FONT_SLAB, GOLD_REF, INK, LINE, LOCALES_FECHA, MUTED, NAVY, PAPER, RADIO_PILL, botonPrimario, parrafo, rotulo, tarjeta, titulo } from '../tokens';
 
 const trazo = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
@@ -34,7 +39,7 @@ function Mision({ texto, sesion = null, a }) {
   if (!texto) {
     if (!sesion) return null;
     return (
-      <section className="vl-hoy-mision" aria-labelledby="vl-hoy-mision" style={marcoMision}>
+      <section className="vl-hoy-mision" data-guia="mision" aria-labelledby="vl-hoy-mision" style={marcoMision}>
         <Link to={a} style={enlaceMision}>
           <h2 id="vl-hoy-mision" style={{ ...titulo(24), margin: 0 }}>{t('portal.hoy.mision.descubre')}</h2>
           <span aria-hidden style={{ display: 'flex', gap: 6 }}>
@@ -42,14 +47,14 @@ function Mision({ texto, sesion = null, a }) {
               <span key={i} style={{ width: 34, height: 6, borderRadius: 3, background: i + 1 < sesion.n ? NAVY : i + 1 === sesion.n ? GOLD_REF : LINE }} />
             ))}
           </span>
-          <span style={{ fontFamily: FONT_BODY, fontSize: 16, color: MUTED }}>{t('portal.hoy.mision.sesion', { n: sesion.n, total: sesion.total, etapa: t(`portal.mision.etapas.${sesion.etapa}`) })}</span>
+          <span style={{ fontFamily: FONT_BODY, fontSize: 16, color: MUTED }}>{t('portal.hoy.mision.sesion', { n: sesion.n, total: sesion.total, etapa: t(`portal.mision.capitulos.${sesion.etapa}`) })}</span>
           <span style={accionMision}>{t(sesion.n === 1 ? 'portal.hoy.mision.empezar' : 'portal.hoy.mision.continuar')}<Flecha /></span>
         </Link>
       </section>
     );
   }
   return (
-    <section className="vl-hoy-mision" aria-labelledby="vl-hoy-mision" style={marcoMision}>
+    <section className="vl-hoy-mision" data-guia="mision" aria-labelledby="vl-hoy-mision" style={marcoMision}>
       <Link to={a} style={enlaceMision}>
         <h2 id="vl-hoy-mision" style={{ ...rotulo, margin: 0 }}>{t('portal.hoy.mision.rotulo')}</h2>
         <span style={{ fontFamily: FONT_SLAB, fontSize: 20, lineHeight: 1.4, fontWeight: 500, color: NAVY, whiteSpace: 'pre-wrap', textWrap: 'balance', maxWidth: 560 }}>{texto}</span>
@@ -67,11 +72,11 @@ function Semana({ semana }) {
   const letras = t('portal.hoy.letras');
   const largo = (fecha) => new Date(`${fecha}T12:00:00`).toLocaleDateString(LOCALES_FECHA[lang] || 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   return (
-    <ol className="vl-hoy-semana" aria-label={t('portal.hoy.semana')} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
+    <ol className="vl-hoy-semana" data-guia="semana" aria-label={t('portal.hoy.semana')} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 6 }}>
       {semana.map((d, i) => (
         <li key={d.fecha} style={{ display: 'grid', justifyItems: 'center', gap: 6 }}>
           <span aria-hidden style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: d.esHoy ? NAVY : MUTED }}>{letras[i]}</span>
-          <span aria-hidden style={{ width: 40, height: 40, borderRadius: '50%', display: 'grid', placeItems: 'center',
+          <span aria-hidden style={{ width: '100%', maxWidth: 40, aspectRatio: '1', boxSizing: 'border-box', borderRadius: '50%', display: 'grid', placeItems: 'center',
             background: d.hecho ? NAVY : 'transparent', color: '#fff',
             border: d.hecho ? `2px solid ${NAVY}` : d.esHoy ? `2px solid ${GOLD_REF}` : `1.5px ${d.futuro ? 'dashed' : 'solid'} ${LINE}` }}>
             {d.hecho ? <Check /> : <span style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: d.esHoy ? 700 : 500, color: d.esHoy ? NAVY : MUTED }}>{Number(d.fecha.slice(8, 10))}</span>}
@@ -87,15 +92,20 @@ function Semana({ semana }) {
 
 // El bloque del día, uno solo: el reto con su cita y, debajo, la invitación a la reflexión de hoy (o que ya
 // está hecha). Todo el bloque es el botón: lleva a escribirla o, si ya está, a una reflexión libre.
-function Reto({ reto, cita, hecha, aDiaria, aLibre }) {
+function Reto({ reto, cita, hecha, aDiaria, aLibre, preparando = false, conQuien = null }) {
   const { t } = useT();
   return (
     <Link to={hecha ? aLibre : aDiaria} className="vl-hoy-panel" aria-labelledby="vl-hoy-reto vl-hoy-reflexion"
           style={{ ...tarjeta, padding: 0, overflow: 'hidden', display: 'block', textDecoration: 'none', color: 'inherit' }}>
-      {(reto || cita) && (
-        <div style={{ padding: tarjeta.padding ?? 22 }}>
-          <h2 id="vl-hoy-reto" style={rotulo}>{t('portal.hoy.reto.rotulo')}</h2>
+      {(reto || cita || preparando) && (
+        <div data-guia="reto" style={{ padding: tarjeta.padding ?? 22 }}>
+          {/* Sin reto (no se ha podido preparar), lo que queda es la frase: no se anuncia como reto. */}
+          <h2 id="vl-hoy-reto" style={rotulo}>{t(reto || preparando ? 'portal.hoy.reto.rotulo' : 'portal.hoy.guia.cita.rotulo')}</h2>
           {reto && <p style={{ fontFamily: FONT_SLAB, fontSize: 20, lineHeight: 1.5, color: NAVY, margin: '8px 0 0' }}>{reto}</p>}
+          {/* Mientras el servidor prepara el reto de hoy: la animación de carga, no un reto que luego cambie. */}
+          {!reto && preparando && <Carga alto={64} />}
+          {/* El reto no nombra a nadie: con quién vivirlo es una idea aparte, con una ficha de «Tu entorno». */}
+          {reto && conQuien && <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.5, color: MUTED, margin: '8px 0 0' }}>{t('portal.hoy.reto.idea', { nombre: conQuien })}</p>}
           {cita && (
             <figure style={{ margin: reto ? '16px 0 0' : '8px 0 0', paddingTop: reto ? 14 : 0, borderTop: reto ? `1px solid ${LINE}` : 'none' }}>
               <blockquote style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.6, fontStyle: 'italic', color: INK }}>«{cita.texto}»</blockquote>
@@ -107,7 +117,7 @@ function Reto({ reto, cita, hecha, aDiaria, aLibre }) {
       {/* La misma franja en los dos casos: sin la reflexión del día, invita a hacerla; ya hecha, a una
           reflexión libre (con un aviso pequeño de que la de hoy está hecha).
           `data-panel-marino`: en modo oscuro, modoOscuro.js da a este fondo azul sus propios colores. */}
-      <div id="vl-hoy-reflexion" data-panel-marino style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '20px 22px', background: NAVY, color: PAPER }}>
+      <div id="vl-hoy-reflexion" data-guia="reflexion" data-panel-marino style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '20px 22px', background: NAVY, color: PAPER }}>
         <span style={{ flex: 1, minWidth: 0 }}>
           {hecha && (
             <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: FONT_BODY, fontSize: 16, color: PAPER, opacity: 0.85, marginBottom: 4 }}>
@@ -180,11 +190,11 @@ function Panel({ hecha, aDiaria, aVirtud, aCamino = null }) {
 }
 
 // `actual`: es la virtud que la persona trabaja en este ciclo. Las seis tienen el mismo estilo; a esa solo
-// la distingue el aro dorado.
-function BotonVirtud({ virtud, actual = false }) {
+// va destacada.
+function BotonVirtud({ virtud, actual = false, senalada = false, a = (v) => `/app/citas/${v}` }) {
   const { t } = useT();
   return (
-    <Link to={`/app/citas/${virtud}`} aria-current={actual ? 'true' : undefined} title={actual ? t('portal.hoy.citas.actual') : undefined}
+    <Link to={a(virtud)} data-guia={senalada ? 'virtud-actual' : undefined} aria-current={actual ? 'true' : undefined} title={actual ? t('portal.hoy.citas.actual') : undefined}
           style={{ display: 'grid', justifyItems: 'center', gap: 8, textDecoration: 'none', color: NAVY, padding: '6px 2px', minWidth: 0 }}>
       <span style={{ width: 60, height: 60, borderRadius: '50%', display: 'grid', placeItems: 'center', boxSizing: 'border-box',
         background: BLANCO, color: NAVY, border: actual ? `2.5px solid ${GOLD_REF}` : `1px solid ${LINE}` }}>{ICONOS[virtud]}</span>
@@ -194,10 +204,12 @@ function BotonVirtud({ virtud, actual = false }) {
   );
 }
 
-function Virtudes({ actual = null }) {
+function Virtudes({ actual = null, aCitas }) {
   const { t } = useT();
+  // La que señala el recorrido de primer uso: la del ciclo o, sin ciclo, la primera.
+  const senalada = actual ?? VIRTUDES_HOY.corazon[0];
   return (
-    <nav aria-labelledby="vl-hoy-virtudes">
+    <nav data-guia="virtudes" aria-labelledby="vl-hoy-virtudes">
       <h2 id="vl-hoy-virtudes" style={rotulo}>{t('portal.hoy.citas.rotulo')}</h2>
       <style>{`
         .vl-hoy-virtudes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 6px; margin-top: 14px; }
@@ -210,8 +222,8 @@ function Virtudes({ actual = null }) {
         }
       `}</style>
       <div className="vl-hoy-virtudes">
-        <div>{VIRTUDES_HOY.corazon.map((v) => <BotonVirtud key={v} virtud={v} actual={v === actual} />)}</div>
-        <div>{VIRTUDES_HOY.cardinales.map((v) => <BotonVirtud key={v} virtud={v} actual={v === actual} />)}</div>
+        <div>{VIRTUDES_HOY.corazon.map((v) => <BotonVirtud key={v} virtud={v} actual={v === actual} senalada={v === senalada} a={aCitas} />)}</div>
+        <div>{VIRTUDES_HOY.cardinales.map((v) => <BotonVirtud key={v} virtud={v} actual={v === actual} senalada={v === senalada} a={aCitas} />)}</div>
       </div>
     </nav>
   );
@@ -221,8 +233,14 @@ function Virtudes({ actual = null }) {
  * `semana`: de lib/hoyNuevo.js. `mision`: { disponible, texto, sesion }: la frase o, sin ella, la sesión del descubrimiento que toca.
  * `habitos`: el bloque de hábitos ya montado (o null). `virtudActual`: la virtud del ciclo (clave de VIRTUDES_HOY), que se destaca.
  * `reto`: texto o null. `cita`: { texto, autor } o null. `reflexionHecha`: la diaria de hoy ya está escrita.
+ * `guiaDe`: de quién es el recorrido de primer uso (id de usuario) o null. Si está pendiente, Hoy enseña primero la
+ *  frase del día, sola; al seguir, arranca el recorrido (lo pinta el marco del portal: hoy/GuiaPrimerUso.jsx).
  */
-export default function PantallaHoy({ semana, mision = null, aMision = '/app/reflexion/mision', reto, cita, reflexionHecha, virtudActual = null, habitos = null, aLibre = '/app/reflexion/libre', aDiaria = '/app/reflexion/diaria', aVirtud = (v) => `/app/reflexion/virtud/${v}` }) {
+export default function PantallaHoy({ semana, mision = null, aMision = '/app/reflexion/mision', reto, cita, reflexionHecha, preparandoReto = false, conQuien = null, virtudActual = null, habitos = null, aLibre = '/app/reflexion/libre', aDiaria = '/app/reflexion/diaria', aVirtud = (v) => `/app/reflexion/virtud/${v}`, aCitas = (v) => `/app/citas/${v}`, guiaDe = null }) {
+  // El recorrido de primer uso empieza por la frase del día, sola; sin frase, directamente por el primer paso.
+  const [frasePendiente, setFrasePendiente] = useState(() => guiaPendiente(guiaDe));
+  const empezarRecorrido = () => { irAPaso(guiaDe, primerPaso()); setFrasePendiente(false); };
+  useEffect(() => { if (frasePendiente && !cita?.texto) empezarRecorrido(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [frasePendiente, cita?.texto]);
   return (
     <div className="vl-hoy-arriba" style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gap: 22 }}>
       {/* La semana sube un poco: queda pegada bajo la cabecera, en móvil y en ordenador. */}
@@ -239,9 +257,10 @@ export default function PantallaHoy({ semana, mision = null, aMision = '/app/ref
       `}</style>
       <Semana semana={semana} />
       {mision?.disponible && <Mision texto={mision.texto} sesion={mision.sesion} a={aMision} />}
-      <Reto reto={reto} cita={cita} hecha={Boolean(reflexionHecha)} aDiaria={aDiaria} aLibre={aLibre} />
-      <Virtudes actual={virtudActual} />
+      <Reto reto={reto} cita={cita} hecha={Boolean(reflexionHecha)} aDiaria={aDiaria} aLibre={aLibre} preparando={preparandoReto} conQuien={conQuien} />
+      <Virtudes actual={virtudActual} aCitas={aCitas} />
       {habitos}
+      {frasePendiente && cita?.texto && <FraseInicial cita={cita} onSeguir={empezarRecorrido} onSaltar={() => { track('primer_uso', { resultado: 'saltada', paso: 'cita', visita: 'hoy' }); cerrarGuia(guiaDe, 'hoy'); setFrasePendiente(false); }} />}
     </div>
   );
 }

@@ -19,7 +19,7 @@ import { olvidarAcceso } from '../account/useAcceso';
 import { olvidarCatalogo } from '../formacion/useFormacion';
 import { olvidarOnboarding } from '../account/onboarding';
 import { TEMAS, useTemaReflexion } from '../account/temaReflexion';
-import { CUENTAS_DEMO, demoDe, entrarComo, esEquipo, puedeCambiarDeCuenta, volverAMiCuenta } from '../account/cuentasDemo';
+import { CUENTAS_DEMO, demoDe, entrarComo, esEquipo, puedeCambiarDeCuenta, usePermisos, volverAMiCuenta } from '../account/cuentasDemo';
 import { vaciarAlmacen } from '../lib/cacheLocal.js';
 import { NAVY, MUTED, GOLD_REF, GOLD_REF_DK, FONT_SLAB, FONT_BODY, LINE, PAPER, BEIGE, ERROR_BG, ERROR, ERROR_DK, SUCCESS_DK, tarjeta, eyebrow, parrafo, RADIO_PILL, RADIO_BLOQUE, RADIO_CAMPO, LOCALES_FECHA } from './tokens';
 import { usePreferencias } from './Horarios';
@@ -165,8 +165,8 @@ function BtnGuardar({ onClick, guardando }) {
 
 /* ─── Tab 1: Configuración ─── */
 
-// «Caché y datos locales» y «Bienvenida» (repetir el onboarding): solo el equipo (Álvaro, Luis y José: CUENTAS_EQUIPO
-// de account/cuentasDemo.js). El resto de usuarios no las ve, tampoco las cuentas de demo (Álvaro, 30-nov).
+// «Caché y datos locales» y «Bienvenida» (repetir el onboarding): solo el equipo (permiso «Equipo en la App», que se da
+// en Admin; esEquipo de account/cuentasDemo.js). El resto de usuarios no las ve, tampoco las cuentas de demo (Álvaro, 30-nov).
 const verOtrasConfiguraciones = (user) => esEquipo(user);
 
 // Vacía la caché del navegador SIN cerrar la sesión ni perder la vuelta a la cuenta del equipo (lib/cacheLocal.js) y
@@ -1243,6 +1243,7 @@ function BotonDemo({ user }) {
 export default function Perfil() {
   const { t } = useT();
   const { user } = useOutletContext();
+  usePermisos(user);
   // Escenario «solo formación» (sin app; lib/escenarios.js): se OCULTA lo de la app (hábitos, retos, horarios del reto
   // y del examen, «tu vida ahora», tu camino). No se borra: vuelve en cuanto tenga la app.
   const { productos } = useLlaves(user?.id ?? null);

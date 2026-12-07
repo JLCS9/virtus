@@ -40,7 +40,6 @@ import { PagoApp } from '../web/formacion/compraEnApp';
 import { ConAccesoAlCurso } from '../web/formacion/cursosBloqueados';
 import Bienvenida from '../web/app/Bienvenida';
 import HoyNuevo from '../web/app/hoy/HoyNuevo';
-import CaminoDiario from '../web/app/CaminoDiario';
 import HistorialReflexiones from '../web/app/reflexion/Historial';
 import DiaCamino from '../web/app/reflexion/DiaCamino';
 import ReflexionDiaria from '../web/app/reflexion/ReflexionDiaria';
@@ -56,6 +55,10 @@ import Personas from '../web/app/Personas';
 import Perfil from '../web/app/Perfil';
 import Horarios from '../web/app/Horarios';
 
+// Solo en desarrollo: el onboarding con datos de ejemplo, sin sesión del portal y sin guardar nada
+// (/<idioma>/bienvenida-prueba?perfil=SAN-COL&paso=momento…), para revisarlo en el móvil. En producción no se empaqueta.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const BienvenidaPrueba = process.env.NODE_ENV !== 'production' ? require('../web/app/bienvenida/BienvenidaPrueba').default : null;
 
 type Props = {
   /** Tokens de la sesión nativa (cambian cuando el lado nativo la renueva). */
@@ -216,7 +219,8 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
           <Route path="bienvenida" element={<Bienvenida />} />
           <Route index element={<HoyNuevo />} />
           <Route path="camino" element={<HistorialReflexiones />} />
-          <Route path="camino/plan" element={<CaminoDiario />} />
+          {/* «Tu plan» ya no es una página: el ciclo, los hábitos y el entorno van arriba de Camino. */}
+          <Route path="camino/plan" element={<Navigate to="../camino" replace />} />
           <Route path="camino/dia/:fecha" element={<DiaCamino />} />
           <Route path="formacion" element={<Formacion />} />
           <Route path="formacion/:cursoId" element={<ConAccesoAlCurso><Modulo /></ConAccesoAlCurso>} />
@@ -239,6 +243,9 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
           <Route path="organizacion" element={<Organizacion />} />
           <Route path="pago" element={<PagoApp />} />
         </Route>
+      ))}
+      {BienvenidaPrueba && IDIOMAS.map((idioma) => (
+        <Route key={`prueba-${idioma}`} path={`/${idioma}/bienvenida-prueba`} element={<BienvenidaPrueba />} />
       ))}
       <Route path="*" element={<FueraDelPortal acciones={acciones} />} />
     </Routes>

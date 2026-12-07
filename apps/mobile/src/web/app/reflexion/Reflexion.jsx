@@ -19,7 +19,9 @@ import { descartadosLimpios, mencionados } from '../../lib/mencionados.js';
 import { profundizar } from '../../account/magna';
 import { useTemaReflexion } from '../../account/temaReflexion';
 import { claveDeError } from '../../lib/mision.js';
-import { cierreDe, conNota, hojaVacia, notasDe, puedeProfundizar, quedaProfundizar, textoDe } from '../../lib/reflexion.js';
+import { registrar } from '../../account/eventos';
+import { nuevoIdReflexion } from '../../lib/eventosApp.js';
+import { contarPalabras, cierreDe, conNota, hojaVacia, notasDe, puedeProfundizar, quedaProfundizar, textoDe } from '../../lib/reflexion.js';
 import { FONT_BODY, FONT_SLAB, RADIO_PILL, botonSobreClaro, parrafo, rotulo, titulo } from '../tokens';
 import Etiquetas from './Etiquetas';
 import EntornoMencionado from './EntornoMencionado';
@@ -160,7 +162,7 @@ function Cierre({ cierre, salirA, tema, idGuardada = null, onSeguir = null }) {
   const dato = { ...titulo(34), color: V('titulo'), display: 'block' };
   const pie = { ...parrafo, color: V('suave') };
   return (
-    <Lienzo tema={tema} role="status" claseDentro="vl-entra" dentro={{ minHeight: 'calc(100dvh - 120px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 18 }}>
+    <Lienzo tema={tema} role="status" claseDentro="vl-entra" dentro={{ minHeight: 'calc(var(--vl-alto, 100dvh) - 120px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 18 }}>
       <span aria-hidden style={{ width: 64, height: 64, borderRadius: '50%', background: V('principal'), color: V('sobrePrincipal'), display: 'grid', placeItems: 'center' }}>
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
       </span>
@@ -187,7 +189,7 @@ function Cierre({ cierre, salirA, tema, idGuardada = null, onSeguir = null }) {
  * Si `onTerminar` devuelve { seguir: true }, la hoja no se cierra: quien la monta pone la siguiente.
  * `intermedio(seguir)`: algo que enseñar entre la hoja y el «¡Bien hecho!» (el repaso de hábitos). `salirA`: adónde lleva «Listo» y la «×».
  */
-export default function Reflexion({ pregunta, subtexto, contexto = null, paraNota = null, ficha = null, siguiente = null, onTerminar = null, intermedio = null, accion = null, salirA = '/app' }) {
+export default function Reflexion({ pregunta, subtexto, contexto = null, paraNota = null, ficha = null, siguiente = null, onTerminar = null, intermedio = null, accion = null, salirA = '/app', medir = null }) {
   const { t, lang } = useT();
   const navigate = useNavigate();
   const lp = useLocalPath();
@@ -213,6 +215,15 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
   const teclado = useTeclado();
   const [tema] = useTemaReflexion();
 
+  // Medición de la beta (eventos_app): `medir` = { flujo, virtud?, capitulo?, sesion?, ref? }. Solo ids y contadores.
+  const reflexionId = useRef(null);
+  if (reflexionId.current === null) reflexionId.current = nuevoIdReflexion();
+  const comun = () => ({ reflexion_id: reflexionId.current, ...(medir ?? {}) });
+  const profundizarN = useRef(0);
+  const palabrasAlProfundizar = useRef(null); // palabras al pedir la primera nota
+  const pasoN = useRef(0);
+  useEffect(() => { if (medir) registrar('reflexion_empezar', comun()); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   const escribir = (i, valor) => {
     if (inicio.current === null) inicio.current = Date.now();
     setAviso(null);
@@ -226,6 +237,12 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
     if (!puedeProfundizar(bloques)) { setAviso('portal.reflexion.poco'); return; }
     setPidiendo(true);
     setAviso(null);
+    if (medir) {
+      const antes = contarPalabras(textoDe(bloques));
+      profundizarN.current += 1;
+      if (palabrasAlProfundizar.current === null) palabrasAlProfundizar.current = antes;
+      registrar('reflexion_profundizar', { ...comun(), n: profundizarN.current, palabras_antes: antes });
+    }
     const i = bloques.length; // donde va la nota
     const ponNota = (cambios) => setBloques((bs) => bs.map((b, j) => (j === i ? { ...b, ...cambios } : b)));
     setBloques((bs) => [...bs, { tipo: 'nota', valor: '', origen: null, escribiendo: true }]);
@@ -276,13 +293,25 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
           setBloques((bs) => { const con = conNota(bs, { valor: r.nota, origen: null, riesgo: true }); enfocar.current = -1; return con; });
           return;
         }
-        if (r?.seguir) { guardado.current = false; return; }
-      } catch {
+        if (r?.seguir) {
+          guardado.current = false;
+          pasoN.current += 1;
+          if (medir) registrar('reflexion_siguiente', { ...comun(), paso: pasoN.current });
+          return;
+        }
+      } catch (e) {
+        if (medir) registrar('reflexion_siguiente_fallido', { ...comun(), paso: pasoN.current + 1, error: String(e?.codigo || e?.code || 'no_guardada').slice(0, 60) });
         setAviso('portal.reflexion.no_guardada');
         return;
       } finally {
         setGuardando(false);
       }
+    }
+    if (medir) {
+      registrar('reflexion_cerrar', {
+        ...comun(), palabras: c.palabras, segundos: c.segundos, profundizar_n: profundizarN.current,
+        palabras_tras_profundizar: palabrasAlProfundizar.current === null ? 0 : Math.max(0, c.palabras - palabrasAlProfundizar.current),
+      });
     }
     setCierre(c);
     setFase(intermedio ? 'intermedio' : 'cierre');
@@ -300,10 +329,10 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
     return fijados.current = mencionados(cierre.texto, { idioma: lang, personas: entorno.lista, propios: [m.nombre, m.first_name, m.name, m.full_name].filter(Boolean), descartados: leerDescartados(usuario.id) });
   }, [cierre, usuario?.id, entorno.cargando]);
 
-  if (cierre && fase === 'intermedio') return <Lienzo tema={tema} dentro={{ minHeight: 'calc(100dvh - 120px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>{intermedio(() => setFase('cierre'))}</Lienzo>;
+  if (cierre && fase === 'intermedio' && intermedio) return <Lienzo tema={tema} dentro={{ minHeight: 'calc(var(--vl-alto, 100dvh) - 120px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>{intermedio(() => setFase('cierre'))}</Lienzo>;
   if (cierre && fase === 'entorno') {
     return (
-      <Lienzo tema={tema} dentro={{ minHeight: 'calc(100dvh - 120px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <Lienzo tema={tema} dentro={{ minHeight: 'calc(var(--vl-alto, 100dvh) - 120px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <EntornoMencionado candidatos={nombrados} user={usuario} menor={entorno.menor} onDescartar={(c) => descartar(usuario.id, c)} onAnadida={entorno.recargar} onFin={() => navigate(lp(salirA))} />
       </Lienzo>
     );
@@ -329,7 +358,7 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
         <button type="button" onClick={accion.onClick} style={{ alignSelf: 'flex-start', marginTop: 12, minHeight: 44, padding: 0, background: 'none', border: 'none', cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: V('titulo'), textDecoration: 'underline', textUnderlineOffset: 4 }}>{accion.texto}</button>
       )}
 
-      <div aria-live="polite" style={{ display: 'grid', gap: 18, marginTop: 22 }}>
+      <div aria-live="polite" data-guia="hoja-escribir" style={{ display: 'grid', gap: 18, marginTop: 22 }}>
         {bloques.map((b, i) => (b.tipo === 'nota'
           ? <Nota key={i} nota={b} avisarIa={avisarIa} />
           : <Tramo key={i} valor={b.valor} onCambio={(v) => escribir(i, v)} etiqueta={pregunta} enfocar={i > 0 && enfocar.current === i}
@@ -340,16 +369,16 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
       <div style={{ position: 'fixed', left: 0, right: 0, bottom: teclado, zIndex: 30, pointerEvents: 'none', padding: `36px clamp(18px, 4vw, 56px) calc(${teclado ? 12 : 22}px + env(safe-area-inset-bottom, 0px))`, background: `linear-gradient(${V('fondo0')}, ${V('fondo')} 34px)` }}>
         <div style={{ maxWidth: 680, margin: '0 auto' }}>
           {aviso && <p role="status" style={{ ...parrafo, color: V('suave'), textAlign: 'right', marginBottom: 10 }}>{t(aviso)}</p>}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, pointerEvents: 'auto' }}>
+          <div data-guia="hoja-botones" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, pointerEvents: 'auto', width: 'fit-content', marginLeft: 'auto' }}>
 {/* Tres notas por hoja como mucho: después el botón desaparece y la hoja sigue siendo suya. */}
             {(pidiendo || quedaProfundizar(bloques)) && (
-                        <button type="button" onClick={pedirNota} disabled={pidiendo} aria-busy={pidiendo} style={{ ...botonSuave, opacity: hayTexto ? 1 : 0.6 }}>
+                        <button type="button" data-guia="hoja-profundizar" onClick={pedirNota} disabled={pidiendo} aria-busy={pidiendo} style={{ ...botonSuave, opacity: hayTexto ? 1 : 0.6 }}>
               {pidiendo
                 ? <><span style={oculto}>{t('portal.reflexion.pensando')}</span><span aria-hidden style={{ display: 'inline-flex', gap: 5 }}><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /></span></>
                 : t('portal.reflexion.profundizar')}
             </button>
             )}
-            <button type="button" onClick={cerrar} disabled={!hayTexto || guardando || pidiendo} aria-busy={guardando} aria-label={siguiente ?? t('portal.reflexion.siguiente')} title={siguiente ?? t('portal.reflexion.siguiente')} style={{ ...botonRedondo, opacity: hayTexto ? 1 : 0.35 }}>
+            <button type="button" data-guia="hoja-cerrar" onClick={cerrar} disabled={!hayTexto || guardando || pidiendo} aria-busy={guardando} aria-label={siguiente ?? t('portal.reflexion.siguiente')} title={siguiente ?? t('portal.reflexion.siguiente')} style={{ ...botonRedondo, opacity: hayTexto ? 1 : 0.35 }}>
               {guardando
                 ? <span aria-hidden style={{ display: 'inline-flex', gap: 3 }}><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /></span>
                 : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>}

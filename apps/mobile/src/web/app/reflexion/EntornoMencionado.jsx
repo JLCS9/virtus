@@ -20,10 +20,13 @@ const botones = { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', g
 const discreto = { background: 'none', border: 'none', cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 16, color: MUTED, minHeight: 44, padding: '0 12px', textDecoration: 'underline', textUnderlineOffset: 4 };
 
 /** `candidatos`: de `mencionados()`. `onDescartar(clave)`: dijo que no. `onAnadida()`: hay ficha nueva. `onFin()`: se acabó. */
-export default function EntornoMencionado({ candidatos, user, menor, onDescartar, onAnadida, onFin }) {
+/** `nueva`: nadie nombrado; se empieza preguntando quién es (la visita de Camino: «Añadir a la primera persona»). */
+const NUEVA = [{ clave: 'nueva', nombre: '', grupo: null, relacion: null }];
+export default function EntornoMencionado({ candidatos: nombrados, nueva = false, user, menor, onDescartar, onAnadida, onFin }) {
+  const candidatos = nueva ? NUEVA : nombrados;
   const { t } = useT(); const k = (x, v) => t('portal.reflexion.entorno.' + x, v);
   const [i, setI] = useState(0);
-  const [paso, setPaso] = useState('pregunta'); // 'pregunta' → 'datos' → 'temperamento' → 'test'
+  const [paso, setPaso] = useState(nueva ? 'datos' : 'pregunta'); // 'pregunta' → 'datos' → 'temperamento' → 'test'
   const cand = candidatos[i];
   const [datos, setDatos] = useState({ nombre: cand.nombre, grupo: cand.grupo });
   const [ficha, setFicha] = useState(null);
@@ -75,7 +78,8 @@ export default function EntornoMencionado({ candidatos, user, menor, onDescartar
     const valido = datos.nombre.trim().length > 0 && datos.grupo;
     return (
       <div className="vl-entra" key={`d${i}`} style={{ ...centro, justifyItems: 'stretch' }}>
-        <h1 style={titulo(30)}>{cand.nombre ? k('datos_titulo', { nombre: cand.nombre }) : k('datos_titulo_cita', { cita: cand.cita })}</h1>
+        <h1 style={titulo(30)}>{nueva ? k('nueva_titulo') : cand.nombre ? k('datos_titulo', { nombre: cand.nombre }) : k('datos_titulo_cita', { cita: cand.cita })}</h1>
+        {nueva && <p style={{ ...parrafo, fontSize: 18, margin: 0 }}>{k('nueva_nota')}</p>}
         <div style={{ textAlign: 'left' }}>
           <label htmlFor="vl-mencion-nombre" style={{ display: 'block', fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: INK, margin: '8px 0' }}>{t('portal.entorno.editar.nombre')}</label>
           <input id="vl-mencion-nombre" value={datos.nombre} maxLength={40} autoComplete="off" autoFocus={!cand.nombre} onChange={(e) => setDatos({ ...datos, nombre: e.target.value })}

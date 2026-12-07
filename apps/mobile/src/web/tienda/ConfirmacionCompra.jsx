@@ -7,10 +7,23 @@ import { C, SLAB, SANS, RADIO } from './estilo';
 // pago, en la web (/tienda/pago) y en el portal (/app/pago):
 //   · nº de pedido, importe, nombre y cuenta con la que se ha comprado;
 //   · hasta cuándo tiene el acceso (la fecha la pone la BD al entregar las llaves: mis_accesos());
-//   · un pequeño onboarding de tres pasos y el botón para empezar (el curso comprado o la formación).
-// Debajo se queda el «¡Pago completado!» con «Ir a mi panel».
+//   · «Para empezar»: cómo está organizado lo que ha comprado y por dónde seguir (Álvaro, 7-dic). Cambia según la
+//     compra: un curso suelto, la formación completa (incluye la App) o la suscripción a la App (dice cuánto y cada
+//     cuánto se cobra y que se puede dar de baja en Mi perfil).
+//   · Botones: el principal abre lo comprado (la página del curso con sus módulos, Formación con la formación completa o Hoy
+//     para la App); «Ir a mi panel» lleva a Hoy con la formación completa o la App, y a Formación con cursos sueltos.
 
-const llaveDe = (productos) => (productos.includes('formacion') ? 'cursos' : productos.find((p) => /^curso-\d+$/.test(p)));
+// Qué se ha comprado → 'curso' | 'formacion' | 'app'. La formación manda (incluye la App un año).
+export function tipoDeCompra(productos = []) {
+  if (productos.includes('formacion')) return 'formacion';
+  if (productos.some((p) => /^curso-\d+$/.test(p))) return 'curso';
+  if (productos.some((p) => /^app(-mensual|-anual)?$/.test(p))) return 'app';
+  return 'curso';
+}
+const llaveDe = (productos) => {
+  const tipo = tipoDeCompra(productos);
+  return tipo === 'formacion' ? 'cursos' : tipo === 'app' ? 'app' : productos.find((p) => /^curso-\d+$/.test(p));
+};
 
 const euros = (n, lang) => new Intl.NumberFormat({ es: 'es-ES', en: 'en-US', fr: 'fr-FR', ru: 'ru-RU' }[lang] ?? 'es-ES', { style: 'currency', currency: 'EUR' }).format(Number(n) || 0);
 
@@ -48,8 +61,14 @@ export default function ConfirmacionCompra({ compra, productos, nombre, email, o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const curso = productos.length === 1 && /^curso-\d+$/.test(productos[0]) ? productos[0] : null;
-  const destino = curso ? `/app/formacion/${curso}` : '/app/formacion';
+  const tipo = tipoDeCompra(productos);
+  const cursos = productos.filter((p) => /^curso-\d+$/.test(p));
+  const curso = cursos.length === 1 ? cursos[0] : null;
+  // Botón principal: lo comprado, con su lista de módulos. Varios cursos sueltos → Formación (los ve todos).
+  const destino = tipo === 'app' ? '/app' : tipo === 'formacion' ? '/app/formacion' : curso ? `/app/formacion/${curso}` : '/app/formacion';
+  // Formación completa: incluye la App → «Ir a mi panel» lleva a Hoy (Álvaro, 7-dic). Cursos sueltos → Formación.
+  const panel = tipo === 'app' || tipo === 'formacion' ? '/app' : '/app/formacion';
+  const anual = productos.includes('app-anual');
   const fechaHasta = hasta && hasta !== 'sin_fin'
     ? new Date(hasta).toLocaleDateString({ es: 'es-ES', en: 'en-US', fr: 'fr-FR', ru: 'ru-RU' }[lang] ?? 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
@@ -60,7 +79,12 @@ export default function ConfirmacionCompra({ compra, productos, nombre, email, o
       <span style={{ fontFamily: SANS, fontSize: 16, fontWeight: 600, color: C.blueDeep, textAlign: 'right', overflowWrap: 'anywhere' }}>{valor}</span>
     </div>
   );
-  const pasos = [c('paso_1'), curso ? c('paso_2_curso') : c('paso_2_formacion'), c('paso_3')];
+  const pasos = tipo === 'app'
+    ? [c(anual ? 'app_paso_cobro_anual' : 'app_paso_cobro_mensual', { importe: euros(compra.total, lang) }), c('app_paso_hoy'), c('app_paso_dia'), c('app_paso_camino')]
+    : tipo === 'formacion'
+      ? [c('formacion_paso_menu'), c('formacion_paso_orden'), c('paso_modulos'), c('paso_notas'), c('formacion_paso_app')]
+      : [c('paso_1'), curso ? c('paso_2_curso') : c('paso_2_cursos'), c('paso_modulos'), c('paso_notas')];
+  const boton = tipo === 'app' ? c('boton_app') : tipo === 'formacion' ? c('boton_formacion') : curso ? c('boton_curso') : c('boton_cursos');
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="vl-compra-titulo" onClick={onCerrar}
@@ -99,11 +123,11 @@ export default function ConfirmacionCompra({ compra, productos, nombre, email, o
 
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
           <LocalLink to={destino} style={{ flex: '1 1 220px', display: 'inline-flex', justifyContent: 'center', alignItems: 'center', padding: '16px 24px', borderRadius: RADIO, background: C.gold, color: '#fff', fontFamily: SANS, fontWeight: 600, fontSize: 17, textDecoration: 'none' }}>
-            {curso ? c('boton_curso') : c('boton_formacion')}
+            {boton}
           </LocalLink>
-          <LocalLink to="/app" style={{ flex: '1 1 160px', display: 'inline-flex', justifyContent: 'center', alignItems: 'center', padding: '16px 24px', borderRadius: RADIO, border: `1px solid ${C.line}`, color: C.blueDeep, fontFamily: SANS, fontWeight: 600, fontSize: 16, textDecoration: 'none' }}>
+          {destino !== panel && <LocalLink to={panel} style={{ flex: '1 1 160px', display: 'inline-flex', justifyContent: 'center', alignItems: 'center', padding: '16px 24px', borderRadius: RADIO, border: `1px solid ${C.line}`, color: C.blueDeep, fontFamily: SANS, fontWeight: 600, fontSize: 16, textDecoration: 'none' }}>
             {t('tienda.pago.ir_panel')}
-          </LocalLink>
+          </LocalLink>}
         </div>
       </div>
     </div>

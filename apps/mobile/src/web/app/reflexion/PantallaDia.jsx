@@ -4,6 +4,8 @@
 import citas from '../../app-i18n/camino-biblioteca.js';
 import retos from '../../app-i18n/biblioteca-retos.js';
 import { citaPorId, retoPorId } from '../../lib/citas.js';
+import idiomas from '../../data/retos-base-idiomas.json';
+import { retoDelDia } from '../../lib/retoBase.js';
 import { LocalLink as Link, useT } from '../../i18n';
 import { useTemaReflexion } from '../../account/temaReflexion';
 import { FONT_BODY, FONT_SLAB, LOCALES_FECHA, RADIO_PILL, parrafo, rotulo, titulo } from '../tokens';
@@ -13,6 +15,8 @@ const V = (k) => `var(--h-${k})`;
 const mayuscula = (x) => x.charAt(0).toLocaleUpperCase() + x.slice(1);
 
 /** Clave del nombre de una virtud en los textos: la biblioteca de retos llama 'dominio' a 'dominio_de_si'. */
+/** El texto del reto de un día del Camino ({ reto_id, texto } de la API): el personalizado o el de la biblioteca en ese idioma. */
+export const textoDeReto = (reto, lang) => retoDelDia({ sellado: reto, biblioteca: retos, idiomas, lang })?.texto ?? null;
 export const claveDeVirtud = (virtud) => `portal.hoy.virtudes.${virtud === 'dominio' ? 'dominio_de_si' : virtud}`;
 
 /** De qué clase es una reflexión, para su rótulo: «Reflexión diaria», «Humildad · Servir», «Misión · Historia», «Reflexión libre». */
@@ -51,7 +55,7 @@ function Reflexion({ r }) {
 }
 
 /**
- * `dia`: { fecha, reflexiones, gustan, resumen } (lib/reflexion.js: diaDelCamino). `onQuitar(k)`: quita un «me gusta».
+ * `dia`: { fecha, reflexiones, gustan, resumen, reto } (lib/reflexion.js: diaDelCamino). `onQuitar(k)`: quita un «me gusta».
  * `error`: no se pudieron cargar las reflexiones. `salirA`: adónde lleva la «×».
  */
 export default function PantallaDia({ dia, error = false, onQuitar = null, salirA = '/app/camino' }) {
@@ -59,6 +63,7 @@ export default function PantallaDia({ dia, error = false, onQuitar = null, salir
   const [tema] = useTemaReflexion();
   const fecha = new Date(`${dia.fecha}T12:00:00`).toLocaleDateString(LOCALES_FECHA[lang] || 'es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const vacio = !error && !dia.reflexiones.length && !dia.gustan.length;
+  const reto = textoDeReto(dia.reto, lang);
   const raya = { border: 'none', borderTop: `1px solid ${V('linea')}`, margin: 0 };
   return (
     <Lienzo tema={tema} dentro={{ paddingBottom: 72, display: 'grid', gap: 28 }} aria-labelledby="vl-dia">
@@ -73,6 +78,12 @@ export default function PantallaDia({ dia, error = false, onQuitar = null, salir
         <section aria-labelledby="vl-dia-resumen" style={{ display: 'grid', gap: 6, paddingBottom: 24, borderBottom: `1px solid ${V('linea')}` }}>
           <h2 id="vl-dia-resumen" style={{ ...rotulo, color: V('suave'), margin: 0 }}>{t('portal.historial.dia.resumen_ia')}</h2>
           <p style={{ fontFamily: FONT_SLAB, fontSize: 20, lineHeight: 1.5, color: V('titulo'), margin: 0 }}>{dia.resumen}</p>
+        </section>
+      )}
+      {reto && (
+        <section aria-labelledby="vl-dia-reto" style={{ display: 'grid', gap: 6, paddingBottom: 24, borderBottom: `1px solid ${V('linea')}` }}>
+          <h2 id="vl-dia-reto" style={{ ...rotulo, color: V('suave'), margin: 0 }}>{t('portal.historial.dia.reto')}</h2>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 18, lineHeight: 1.6, color: V('titulo'), margin: 0 }}>{reto}</p>
         </section>
       )}
       {error && <p role="alert" style={{ ...parrafo, color: V('suave'), fontSize: 18 }}>{t('portal.historial.error')}</p>}

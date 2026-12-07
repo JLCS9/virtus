@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { caminoAMedias } from '../lib/primerUso.js';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { LocalLink as Link, useLocalPath, useT } from '../i18n';
 import { actualizarPersona, borrarPersona, leerPersona } from '../account/personas';
@@ -341,11 +342,13 @@ function NuevaPersona() {
   const [params] = useSearchParams();
   const grupo = GRUPOS.some(([g]) => g === params.get('grupo')) ? params.get('grupo') : null;
   if (!session?.user || cargando) return <section style={tarjeta}><p style={parrafo}>{t('portal.entorno.lista.cargando')}</p></section>;
+  // Quien llega desde la visita de Camino («Añadir a la primera persona») vuelve a ella al terminar.
+  const enVisita = caminoAMedias(session.user.id);
   return (
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
       <CrearFicha user={session.user} todosLosGrupos menor={menor} corto compartir grupo={grupo}
-                  onSalir={() => navigate(lp('/app/personas'))}
-                  onHecho={(p) => navigate(lp(`/app/personas/${p.id}`), { replace: true })} />
+                  onSalir={() => navigate(lp(enVisita ? '/app/camino' : '/app/personas'))}
+                  onHecho={(p) => navigate(lp(enVisita ? '/app/camino' : `/app/personas/${p.id}`), { replace: true })} />
     </div>
   );
 }

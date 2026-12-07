@@ -29,18 +29,30 @@ export function progresoDeMision(entradas = []) {
   return ETAPAS_MISION.map((e) => ({ id: e.id, estado: hay.has(e.entrada) ? 'hecha' : e.id === toca ? 'actual' : 'pendiente' }));
 }
 
-/** Las cuatro sesiones del descubrimiento (api/magnaMisionSesiones.mjs): tres con resumen y la de escribir la frase. */
+/** Los tres capítulos del cuaderno de misión (api/magnaMisionCuaderno.mjs) y la declaración. */
 export const SESIONES_MISION = ['historia', 'talentos', 'desafio', 'mision'];
 
 /**
- * Por dónde va el descubrimiento: { n, total, etapa } (la sesión que toca), o null si ya tiene misión.
- * Igual que el servidor: toca la primera etapa sin resumen confirmado; con los tres, escribir la frase.
+ * Por dónde va el descubrimiento: { n, total, etapa } (el capítulo que toca), o null si ya tiene misión.
+ * Igual que el servidor: toca el primer capítulo sin cerrar; con los tres, escribir la frase.
  */
 export function sesionDeMision(entradas = []) {
   const hay = tiposDe(entradas);
   if (hay.has('mision')) return null;
   const i = SESIONES_MISION.findIndex((e) => !hay.has(e));
   return { n: i + 1, total: SESIONES_MISION.length, etapa: SESIONES_MISION[i] };
+}
+
+// Las sesiones opcionales del cuaderno que la persona ha saltado se recuerdan en el navegador: en otro
+// dispositivo se le vuelven a ofrecer (y puede volver a saltarlas).
+const CLAVE_SALTADAS = 'vl-mision-saltadas';
+export function sesionesSaltadas(almacen = globalThis.localStorage) {
+  try { const v = JSON.parse(almacen?.getItem(CLAVE_SALTADAS) ?? '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch { return []; }
+}
+export function saltarSesion(tema, almacen = globalThis.localStorage) {
+  const lista = [...new Set([...sesionesSaltadas(almacen), tema])];
+  try { almacen?.setItem(CLAVE_SALTADAS, JSON.stringify(lista)); } catch { /* sin almacén, vale para esta visita */ }
+  return lista;
 }
 
 /** El borrador de misión vigente (texto), o null. */

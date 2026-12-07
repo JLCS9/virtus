@@ -8,7 +8,7 @@ export default function Aviso({ titulo = null, texto, salirA, ocupado = false })
   const { t } = useT();
   const [tema] = useTemaReflexion();
   return (
-    <Lienzo tema={tema} role="status" aria-busy={ocupado} dentro={{ minHeight: 'calc(100dvh - 120px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 16 }}>
+    <Lienzo tema={tema} role="status" aria-busy={ocupado} dentro={{ minHeight: 'calc(var(--vl-alto, 100dvh) - 120px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 16 }}>
       <style>{ESTILOS}</style>
       {ocupado && <span aria-hidden className="vl-hoja-aro" style={{ marginBottom: 8 }}><span /></span>}
       {titulo && <h1 style={{ fontFamily: FONT_SLAB, fontSize: 28, lineHeight: 1.3, fontWeight: 600, color: 'var(--h-titulo)', margin: 0 }}>{titulo}</h1>}

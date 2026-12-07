@@ -1,6 +1,7 @@
 import { __tx, __txp } from '../app-i18n/frases.js';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import Recorrido from './hoy/GuiaPrimerUso';
 import { LocalLink as Link, useLocalPath, useT } from '../i18n';
 import { supabase } from '../account/supabase';
 import { fetchFirstName } from '../account/account';
@@ -22,13 +23,15 @@ import { CSS_OSCURO, useModoOscuro } from './modoOscuro';
 import { demoDe, volverAMiCuenta } from '../account/cuentasDemo';
 import { CarritoCabecera } from '../formacion/compraEnApp';
 import VentanaChatVL, { BotonAyuda } from './ChatVL';
+import { registrar } from '../account/eventos';
+import { pantallaDeRuta, segundosDeTramo } from '../lib/eventosApp.js';
 
 // Cada pestaña sale solo con su llave de acceso (lib/accesos.js): Camino y Hoy con 'app', Formación con 'formacion'.
 const PESTANAS = [
 { ruta: '/app/camino', clave: 'camino', etiqueta: __tx("Camino"), Icono: IconoCamino, parte: 'app' },
 { ruta: '/app', clave: 'hoy', etiqueta: __tx("Hoy"), Icono: IconoHoy, parte: 'app' },
 // Citas, retos y preguntas de las seis virtudes mezcladas (app/citas/Citas.jsx); se abre a pantalla completa.
-{ ruta: '/app/citas', clave: 'citas', etiqueta: 'Citas', Icono: IconoCitas, parte: 'app' },
+{ ruta: '/app/citas', clave: 'citas', etiqueta: __tx("Citas"), Icono: IconoCitas, parte: 'app' },
 { ruta: '/app/formacion', clave: 'formacion', etiqueta: __tx("Formación"), Icono: IconoFormacion, parte: 'formacion' }];
 
 
@@ -61,12 +64,44 @@ function indicePestana(pestanas, pathname, lp) {
 export const HUECO_BARRA = 96;
 
 // La racha (días seguidos con reto) ya no se enseña en la cabecera: decisión de producto del 5-12-2026, sin
-// rachas ni contadores. El cálculo sigue en lib/rachaDias.js y useCaminoDiario.js (useRacha), aparcado.
+// rachas ni contadores (su cálculo se retiró del todo en dic-2026).
 
 export default function AppShell({ user }) {
   const lp = useLocalPath();
   const { t, lang } = useT();
   const { pathname } = useLocation();
+  // Medición de la beta: una visita al día (la tabla ignora las repetidas del mismo día). `pantalla` = la parte de la
+  // ruta tras /app (hoy, camino, formacion…), sin ids.
+  useEffect(() => {
+    if (!user?.id) return;
+    const parte = pathname.split('/app')[1]?.split('/').filter(Boolean)[0] ?? 'hoy';
+    registrar('app_visita', { pantalla: /^[a-z-]{1,30}$/.test(parte) ? parte : 'otra' });
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Cada pantalla que se abre (app_pantalla), con un nombre fijo y sin ids.
+  useEffect(() => {
+    if (!user?.id) return;
+    const pantalla = pantallaDeRuta(pathname);
+    if (pantalla) registrar('app_pantalla', { pantalla });
+  }, [user?.id, pathname]);
+  // Tiempo en la App (app_sesion): un tramo de 60 s mientras está visible y el resto al ocultarse. La BD los suma.
+  useEffect(() => {
+    if (!user?.id || typeof document === 'undefined') return undefined;
+    let desde = document.visibilityState === 'visible' ? Date.now() : null;
+    const tramo = () => {
+      if (desde === null) return;
+      const ahora = Date.now();
+      const segundos = segundosDeTramo(desde, ahora);
+      desde = ahora;
+      if (segundos) registrar('app_sesion', { segundos });
+    };
+    const reloj = setInterval(() => {if (document.visibilityState === 'visible') tramo();}, 60000);
+    const cambio = () => {
+      if (document.visibilityState === 'visible') desde = Date.now();else
+      {tramo();desde = null;}
+    };
+    document.addEventListener('visibilitychange', cambio);
+    return () => {clearInterval(reloj);document.removeEventListener('visibilitychange', cambio);tramo();};
+  }, [user?.id]);
   const [nombre, setNombre] = useState('');
   // El onboarding va limpio: sin cabecera ni burbuja de navegación.
   const enBienvenida = pathname === lp('/app/bienvenida');
@@ -85,7 +120,7 @@ export default function AppShell({ user }) {
   // Se precarga el código de las demás pestañas cuando el navegador está libre: así cambiar de una a otra
   // es inmediato, sin esperar a que baje cada trozo.
   useEffect(() => {
-    const precargar = () => {import('./Hoy');import('./CaminoDiario');import('../formacion/Formacion');import('./Perfil');};
+    const precargar = () => {import('./hoy/HoyNuevo');import('./reflexion/Historial');import('../formacion/Formacion');import('./Perfil');};
     const id = window.requestIdleCallback ? window.requestIdleCallback(precargar, { timeout: 2500 }) : window.setTimeout(precargar, 1200);
     return () => {if (window.cancelIdleCallback) window.cancelIdleCallback(id);else window.clearTimeout(id);};
   }, []);
@@ -292,6 +327,8 @@ export default function AppShell({ user }) {
           </Link>
         </header>}
         <VentanaChatVL />
+        {/* Recorrido de primer uso: acompaña de una página a otra hasta la primera reflexión (hoy/GuiaPrimerUso.jsx). */}
+        <Recorrido userId={user?.id ?? null} />
 
         <main className="vl-main vl-pagina" key={pathname}
         style={{ maxWidth: 'var(--vl-max)', margin: '0 auto', padding: '28px var(--vl-pad) 0' }}>
@@ -404,7 +441,7 @@ function NavBurbuja({ pathname, lp, user }) {
 
             }
             return (
-              <Link key={ruta} to={ruta} data-tab aria-current={activa ? 'page' : undefined} style={{
+              <Link key={ruta} to={ruta} data-tab data-guia={clave === 'camino' ? 'camino' : undefined} aria-current={activa ? 'page' : undefined} style={{
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, minWidth: 72,
                 padding: '7px 12px 6px', textDecoration: 'none', borderRadius: 999,
                 fontFamily: FONT_BODY, fontSize: 12, letterSpacing: '0.01em',

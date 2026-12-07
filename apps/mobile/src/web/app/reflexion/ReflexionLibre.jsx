@@ -24,6 +24,7 @@ export default function ReflexionLibre({ salirA = '/app' }) {
   if (hoja.error) return <Aviso texto={t(claveDeError(hoja.error))} salirA={salirA} />;
   return (
     <Reflexion
+      medir={{ flujo: 'libre' }}
       ficha={t('portal.reflexion.libre.titulo')} pregunta={t('portal.reflexion.libre.pregunta')} subtexto={null} salirA={salirA}
       onTerminar={(c) => cerrarLibre({ id: hoja.id, bloques: c.bloques, segundos: c.segundos })}
     />

@@ -79,9 +79,10 @@ export function historialPorMeses(reflexiones = [], largo = 140) {
  * Cada día junta todo lo de esa fecha: las reflexiones (con su `extracto`, la diaria primero y el resto en el
  * orden en que llegan) y lo que la persona marcó con «me gusta» ese día (`guardados`: lo de account/gustan.js;
  * los que no tienen fecha no entran). `resumenes`: { fecha: texto }, el resumen de cada día que escribe la IA
- * (api/magnaDias.mjs); cada día lleva el suyo en `resumen` (null si no hay).
+ * (api/magnaDias.mjs); cada día lleva el suyo en `resumen` (null si no hay). `retos`: { fecha: { reto_id, texto } },
+ * el reto que tuvo cada día (api/magnaReto.mjs); cada día lleva el suyo en `reto` (null si no hay).
  */
-export function historialPorDias(reflexiones = [], guardados = [], resumenes = {}) {
+export function historialPorDias(reflexiones = [], guardados = [], resumenes = {}, retos = {}) {
   const dias = new Map();
   const dia = (fecha) => { if (!dias.has(fecha)) dias.set(fecha, { fecha, reflexiones: [], gustan: [] }); return dias.get(fecha); };
   for (const m of historialPorMeses(reflexiones)) for (const r of m.reflexiones) dia(r.fecha.slice(0, 10)).reflexiones.push(r);
@@ -90,6 +91,7 @@ export function historialPorDias(reflexiones = [], guardados = [], resumenes = {
   for (const d of [...dias.values()].sort((a, b) => (a.fecha < b.fecha ? 1 : -1))) {
     d.reflexiones.sort((a, b) => (b.flujo === 'diaria') - (a.flujo === 'diaria'));
     d.resumen = (d.reflexiones.length && resumenes?.[d.fecha]) || null;
+    d.reto = retos?.[d.fecha]?.reto_id ? retos[d.fecha] : null;
     const mes = d.fecha.slice(0, 7);
     if (meses[meses.length - 1]?.mes !== mes) meses.push({ mes, dias: [] });
     meses[meses.length - 1].dias.push(d);
@@ -98,7 +100,7 @@ export function historialPorDias(reflexiones = [], guardados = [], resumenes = {
 }
 
 /** Lo de un día concreto: { fecha, reflexiones, gustan } (vacío si no hay nada). */
-export function diaDelCamino(fecha, reflexiones = [], guardados = [], resumenes = {}) {
-  for (const m of historialPorDias(reflexiones, guardados, resumenes)) { const d = m.dias.find((x) => x.fecha === fecha); if (d) return d; }
-  return { fecha, reflexiones: [], gustan: [], resumen: null };
+export function diaDelCamino(fecha, reflexiones = [], guardados = [], resumenes = {}, retos = {}) {
+  for (const m of historialPorDias(reflexiones, guardados, resumenes, retos)) { const d = m.dias.find((x) => x.fecha === fecha); if (d) return d; }
+  return { fecha, reflexiones: [], gustan: [], resumen: null, reto: null };
 }

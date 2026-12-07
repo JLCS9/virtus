@@ -6,9 +6,11 @@
 // de esas pantallas del portal) se vuelven a programar.
 //
 //  · hora_reto       → cada día: el reto del día        (abre Hoy)
+//  · hora_cita       → cada día: la cita de mediodía     (abre Citas)
 //  · hora_reflexion  → cada día: el examen de la noche   (abre Hoy)
 //  · dia_formacion + hora_formacion → cada semana: la formación (abre Formación)
-//  · avisos_push = false → ninguna
+//  · avisos_push = false → ninguna; aviso_reto / aviso_cita / aviso_reflexion = false → ese no (el interruptor de
+//    cada momento que se elige en la bienvenida; apagarlo no quita la hora, solo el aviso)
 //
 // Las horas son hora local del usuario en `zona_horaria`; si el móvil está en otra zona, se convierten.
 // Son notificaciones locales (las programa el propio móvil), así que no hace falta servidor de envío.
@@ -24,41 +26,49 @@ import { idiomaActual } from './idioma';
 
 type Preferencias = {
   hora_reto: string;
+  hora_cita: string;
   hora_reflexion: string;
   dia_formacion: number;
   hora_formacion: string;
   zona_horaria: string;
   avisos_push: boolean;
+  aviso_reto: boolean;
+  aviso_cita: boolean;
+  aviso_reflexion: boolean;
 };
 
-const CAMPOS = 'hora_reto, hora_reflexion, dia_formacion, hora_formacion, zona_horaria, avisos_email, avisos_push';
 const CANAL = 'avisos';
 const CLAVE_FIRMA = 'vl-avisos-programados';
 
 // Textos de los avisos, en el idioma de la cuenta (mismo tono que «Tu día a día» en la web).
 type Aviso = { title: string; body: string; ruta: string };
-const TEXTOS: Record<string, Record<'reto' | 'reflexion' | 'formacion', { title: string; body: string }>> = {
+type Momento = 'reto' | 'cita' | 'reflexion' | 'formacion';
+const TEXTOS: Record<string, Record<Momento, { title: string; body: string }>> = {
   es: {
     reto: { title: 'Tu reto de hoy', body: 'Descubre tu reto de hoy y acepta tu compromiso.' },
+    cita: { title: 'Tu cita de hoy', body: 'Una idea para pensar a mitad del día.' },
     reflexion: { title: 'Tu examen de la noche', body: 'Unos minutos para contemplar tu día y dar gracias.' },
     formacion: { title: 'Tu formación de la semana', body: 'Entre 10 y 20 minutos para avanzar en tu formación.' },
   },
   en: {
     reto: { title: "Today's challenge", body: "Discover today's challenge and make your commitment." },
+    cita: { title: "Today's quote", body: 'A thought to carry through the middle of your day.' },
     reflexion: { title: 'Your evening examination', body: 'A few minutes to contemplate your day and give thanks.' },
     formacion: { title: "This week's training", body: '10 to 20 minutes to move forward in your training.' },
   },
   fr: {
     reto: { title: "Ton défi d'aujourd'hui", body: "Découvre ton défi d'aujourd'hui et prends ton engagement." },
+    cita: { title: "Ta citation d'aujourd'hui", body: 'Une idée à méditer au milieu de ta journée.' },
     reflexion: { title: 'Ton examen du soir', body: 'Quelques minutes pour contempler ta journée et rendre grâce.' },
     formacion: { title: 'Ta formation de la semaine', body: 'Entre 10 et 20 minutes pour avancer dans ta formation.' },
   },
 };
-function avisos(idioma: string): Record<'reto' | 'reflexion' | 'formacion', Aviso> {
+function avisos(idioma: string): Record<Momento, Aviso> {
   const t = TEXTOS[idioma] ?? TEXTOS.es;
   const base = `/${idioma}/app`;
   return {
     reto: { ...t.reto, ruta: base },
+    cita: { ...t.cita, ruta: `${base}/citas` },
     reflexion: { ...t.reflexion, ruta: base },
     formacion: { ...t.formacion, ruta: `${base}/formacion` },
   };
@@ -77,7 +87,7 @@ Notifications.setNotificationHandler({
 
 async function leerPreferencias(): Promise<Preferencias | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase.from('preferencias_notificaciones').select(CAMPOS).maybeSingle();
+  const { data, error } = await supabase.from('preferencias_notificaciones').select('*').maybeSingle();
   if (error) throw error;
   return normalizar(data, zonaDelDispositivo()) as Preferencias;
 }
@@ -110,16 +120,24 @@ async function programar() {
   const p = await leerPreferencias();
   if (!p) return;
 
-  const reto = aHoraDelMovil(p.hora_reto, p.zona_horaria);
-  const reflexion = aHoraDelMovil(p.hora_reflexion, p.zona_horaria);
+  // Los avisos que tocan: cada momento del día con su interruptor, y la formación de la semana.
   const formacion = aHoraDelMovil(p.hora_formacion, p.zona_horaria, p.dia_formacion);
+  const diarios = (
+    [
+      ['reto', p.hora_reto, p.aviso_reto],
+      ['cita', p.hora_cita, p.aviso_cita],
+      ['reflexion', p.hora_reflexion, p.aviso_reflexion],
+    ] as const
+  )
+    .filter(([, , activo]) => activo)
+    .map(([id, hora]) => ({ id, ...aHoraDelMovil(hora, p.zona_horaria) }));
 
   // Si nada ha cambiado desde la última vez y los avisos siguen ahí, no se toca nada.
   const idioma = idiomaActual();
   const AVISOS = avisos(idioma);
-  const firma = JSON.stringify({ avisos: p.avisos_push, idioma, reto, reflexion, formacion });
+  const firma = JSON.stringify({ avisos: p.avisos_push, idioma, diarios, formacion });
   const programados = await Notifications.getAllScheduledNotificationsAsync();
-  const esperados = p.avisos_push ? 3 : 0;
+  const esperados = p.avisos_push ? diarios.length + 1 : 0;
   if ((await AsyncStorage.getItem(CLAVE_FIRMA)) === firma && programados.length === esperados) return;
 
   await Notifications.cancelAllScheduledNotificationsAsync();
@@ -138,16 +156,13 @@ async function programar() {
   }
   const canal = Platform.OS === 'android' ? { channelId: CANAL } : {};
 
-  await Notifications.scheduleNotificationAsync({
-    identifier: 'vl-reto',
-    content: contenido(AVISOS.reto),
-    trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: reto.hora, minute: reto.minuto, ...canal },
-  });
-  await Notifications.scheduleNotificationAsync({
-    identifier: 'vl-reflexion',
-    content: contenido(AVISOS.reflexion),
-    trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: reflexion.hora, minute: reflexion.minuto, ...canal },
-  });
+  for (const d of diarios) {
+    await Notifications.scheduleNotificationAsync({
+      identifier: `vl-${d.id}`,
+      content: contenido(AVISOS[d.id]),
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: d.hora, minute: d.minuto, ...canal },
+    });
+  }
   await Notifications.scheduleNotificationAsync({
     identifier: 'vl-formacion',
     content: contenido(AVISOS.formacion),

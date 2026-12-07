@@ -1,5 +1,5 @@
 // Un día del Camino dentro del portal: /app/camino/dia/:fecha. Lee las reflexiones de la persona (la misma
-// petición y caché que Camino) y sus «me gusta» de este dispositivo, y enseña lo de ese día, solo para leer.
+// petición y caché que Camino) y sus «me gusta», y enseña lo de ese día, solo para leer.
 import { Navigate, useParams } from 'react-router-dom';
 import { historialReflexiones } from '../../account/magna';
 import { useGustan } from '../../account/gustan';
@@ -20,5 +20,5 @@ export default function DiaCamino({ suelta = false }) {
   const [gustan, alternar] = useGustan(session?.user?.id);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) return <Navigate to={lp(suelta ? '/camino-prueba' : '/app/camino')} replace />;
   if (!datos) return <EsqueletoPagina />;
-  return <PantallaDia dia={diaDelCamino(fecha, datos.reflexiones ?? [], gustan, datos.dias ?? {})} error={Boolean(datos.error)} onQuitar={(k) => alternar({ k })} salirA={suelta ? '/camino-prueba' : undefined} />;
+  return <PantallaDia dia={diaDelCamino(fecha, datos.reflexiones ?? [], gustan, datos.dias ?? {}, datos.retos ?? {})} error={Boolean(datos.error)} onQuitar={(k) => alternar({ k })} salirA={suelta ? '/camino-prueba' : undefined} />;
 }

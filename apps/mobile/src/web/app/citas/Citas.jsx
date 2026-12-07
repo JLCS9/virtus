@@ -23,10 +23,13 @@ import biblioteca from '../../app-i18n/camino-biblioteca.js';
 import retos from '../../app-i18n/biblioteca-retos.js';
 import { FONDOS, useFondoReel } from '../../account/fondoReel';
 import { useGustan } from '../../account/gustan';
+import { registrar } from '../../account/eventos';
+import { datosDeTarjeta } from '../../lib/eventosApp.js';
 import { ideasDeVirtud } from '../../account/magna';
 import { useSession } from '../../account/useSession';
 import { useTemaReflexion } from '../../account/temaReflexion';
-import { citasDeVirtud, claveDeTarjeta, diaDelAnio, girar, guardadoDe, inicioDe, intercalar, propiasDe, tarjetasDe, textoDeTarjeta } from '../../lib/citas.js';
+import { avisarHecho } from '../../lib/primerUso.js';
+import { citasDeVirtud, claveDeTarjeta, conDefinicion, diaDelAnio, girar, guardadoDe, inicioDe, intercalar, propiasDe, tarjetasDe, textoDeTarjeta } from '../../lib/citas.js';
 import { fechaDelCamino } from '../../lib/hoyGuiado.js';
 import { VIRTUDES_HOY, materialDeVirtud, virtudDeBiblioteca } from '../../lib/hoyNuevo.js';
 import { tipoDe } from '../../lib/metas.js';
@@ -41,7 +44,7 @@ const capa = (f, url) => `linear-gradient(rgba(0,0,0,${f.velo}), rgba(0,0,0,${f.
 const TODAS = [...VIRTUDES_HOY.corazon, ...VIRTUDES_HOY.cardinales];
 const IDEAS = 3; // cuántas preguntas personales se piden (api/magnaVirtud.mjs: IDEAS_POR_TANDA)
 const ESTILOS = `
-  .vl-reel { position: fixed; inset: 0; z-index: 40; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; }
+  .vl-reel { position: fixed; inset: 0; z-index: 40; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; overflow-anchor: none; }
   .vl-reel-fondo { position: fixed; inset: 0; z-index: 39; background-size: cover; background-position: center; background-image: var(--f-alta); opacity: 0; transition: opacity 420ms ease; }
   @media (orientation: landscape) { .vl-reel-fondo { background-image: var(--f-ancha, var(--f-alta)); } }
   .vl-reel-fondo[data-visible="true"] { opacity: 1; }
@@ -123,7 +126,9 @@ export default function Citas() {
   const caja = useRef(null);
   const [actual, setActual] = useState(0);
   const [copiado, setCopiado] = useState(false);
-  const [fondo, elegirFondo] = useFondoReel(tema);
+  const [fondo, ponerFondo] = useFondoReel(tema);
+  // (El recorrido de primer uso espera a que la persona cambie el fondo y a que deslice: se le avisa.)
+  const elegirFondo = (n) => { ponerFondo(n); avisarHecho('fondo'); };
   const [vistos, setVistos] = useState(() => new Set()); // las fotos se cargan al llegar a ellas (o a la de al lado)
   const gesto = useRef(null); // dónde empezó el dedo
   const rueda = useRef({ suma: 0, hasta: 0 });
@@ -132,7 +137,8 @@ export default function Citas() {
   const fecha = fechaDelCamino(new Date());
   const listo = fila !== undefined;
   const mezcla = !virtud; // sin virtud en la ruta: las seis
-  const temperamento = tipoDe(clave)?.dominante;
+  // (En la página de prueba, sin sesión, se toma un temperamento de ejemplo para poder ver lo personal.)
+  const temperamento = tipoDe(clave)?.dominante ?? ((process.env.NODE_ENV !== 'production') && sesion === null ? 'COL' : undefined);
   const virtudIdeas = mezcla ? TODAS[diaDelAnio(fecha) % TODAS.length] : virtud; // de qué virtud son las preguntas de la IA
   const idIdeas = virtudDeBiblioteca(virtudIdeas);
   const material = useMemo(() => (idIdeas && listo ? materialDeVirtud(retos, idIdeas, temperamento) : []), [idIdeas, listo, temperamento]);
@@ -140,6 +146,8 @@ export default function Citas() {
   const citasIdeas = useMemo(() => (lang === 'es' ? citasDeVirtud(biblioteca, virtudIdeas).map((c) => ({ ...c, virtud: virtudIdeas })) : []), [lang, virtudIdeas]);
   const propias = useIdeas(idIdeas, material, citasIdeas, fecha, Boolean(idIdeas) && listo);
   const visita = useVisita(virtud ?? 'todas', fecha);
+  // Al abrir una virtud (siempre, no solo la primera vez): antes de nada, qué es; y después, una cita elegida
+  // para la persona con su pregunta (conDefinicion). En la mezcla de las seis no hay definición.
 
   const tarjetas = useMemo(() => {
     const es = lang === 'es';
@@ -158,7 +166,8 @@ export default function Citas() {
       ideas: huecos === null ? IDEAS : huecos.length,
     });
     // Cada hueco se llena con lo suyo cuando llega; mientras, «Pensando…».
-    return base.map((tj) => (tj.tipo === 'idea' ? { tipo: 'idea', idea: null, ...(huecos?.[tj.n] ?? {}), n: tj.n, hueco: true } : tj));
+    const todas = base.map((tj) => (tj.tipo === 'idea' ? { tipo: 'idea', idea: null, ...(huecos?.[tj.n] ?? {}), n: tj.n, hueco: true } : tj));
+    return mezcla ? todas : conDefinicion(todas, virtud);
   }, [virtud, mezcla, lang, listo, temperamento, propias, citasIdeas, fecha, visita]);
 
   // Mientras está abierto, la página de detrás no se desplaza.
@@ -167,6 +176,8 @@ export default function Citas() {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = antes; };
   }, []);
+  // El teclado (flechas) funciona nada más entrar, sin tener que pulsar antes en la página.
+  useEffect(() => { if (listo) caja.current?.focus({ preventScroll: true }); }, [listo]);
   useEffect(() => { if (!copiado) return undefined; const id = setTimeout(() => setCopiado(false), 2200); return () => clearTimeout(id); }, [copiado]);
 
   useEffect(() => {
@@ -196,9 +207,10 @@ export default function Citas() {
   if (!listo) return <EsqueletoPagina />;
 
   const tj = tarjetas[Math.min(actual, tarjetas.length - 1)] ?? null;
-  const deVirtud = tj?.cita?.virtud ?? tj?.reto?.virtud ?? virtudIdeas; // la virtud de la tarjeta que se está viendo
+  const deVirtud = tj?.virtud ?? tj?.cita?.virtud ?? tj?.reto?.virtud ?? virtudIdeas; // la virtud de la tarjeta que se está viendo
   const nombre = t(`portal.hoy.virtudes.${deVirtud}`);
-  const resuelta = tj && (tj.tipo !== 'idea' || tj.idea);
+  const definicion = tj?.tipo === 'definicion'; // no se guarda ni se comparte: es la presentación de la virtud
+  const resuelta = tj && !definicion && (tj.tipo !== 'idea' || tj.idea);
   const k = resuelta ? claveDeTarjeta(tj) : null;
   const meGusta = Boolean(k) && gustan.some((g) => g.k === k);
   const F = FONDOS[fondo];
@@ -209,7 +221,12 @@ export default function Citas() {
     const quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     el.scrollTo({ top: (actual + pasos) * el.clientHeight, behavior: quieto ? 'auto' : 'smooth' });
   };
-  const alDesplazar = () => { const el = caja.current; if (el?.clientHeight) setActual(Math.round(el.scrollTop / el.clientHeight)); };
+  const alDesplazar = () => {
+    const el = caja.current;
+    if (!el?.clientHeight) return;
+    const n = Math.round(el.scrollTop / el.clientHeight);
+    if (n !== actual) { setActual(n); avisarHecho('deslizar'); }
+  };
   const alTeclear = (e) => {
     if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); mover(1); }
     if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); mover(-1); }
@@ -256,12 +273,19 @@ export default function Citas() {
           <article className="vl-reel-tarjeta"><div className="vl-reel-dentro"><p style={{ fontFamily: FONT_BODY, fontSize: 18, lineHeight: 1.6, color: V('suave'), margin: 0 }}>{t('portal.citas.vacio')}</p></div></article>
         )}
         {tarjetas.map((x, i) => (
-          <article key={x.hueco ? `hueco-${x.n}` : x.tipo === 'cita' ? x.cita.id : x.reto.id} className="vl-reel-tarjeta" aria-hidden={i !== actual}>
-            <div className="vl-reel-dentro">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, color: V('suave') }}>
+          <article key={x.tipo === 'definicion' ? 'definicion' : x.hueco ? `hueco-${x.n}` : x.tipo === 'cita' ? x.cita.id : x.reto.id} className="vl-reel-tarjeta" aria-hidden={i !== actual}>
+            <div className="vl-reel-dentro" data-guia={x.tipo === 'definicion' ? 'definicion' : i === actual ? 'cita-actual' : undefined}>
+              {x.tipo === 'definicion' && (
+                <>
+                  <span style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: V('suave') }}>{t('portal.citas.tipos.definicion')}</span>
+                  <h2 style={{ ...textoGrande, fontSize: 'clamp(34px, 8vw, 48px)', fontWeight: 700, lineHeight: 1.15 }}>{t(`portal.hoy.virtudes.${x.virtud}`)}</h2>
+                  <p style={{ ...textoGrande, fontSize: 'clamp(22px, 4.8vw, 28px)', lineHeight: 1.5 }}>{t(`portal.citas.definicion.${x.virtud}`)}</p>
+                </>
+              )}
+              {x.tipo !== 'definicion' && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, color: V('suave') }}>
                 <span role="img" aria-label={t(`portal.citas.tipos.${x.tipo}`)} style={{ display: 'inline-flex' }}>{ICONO[x.tipo]}</span>
                 {x.hueco && <span style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, letterSpacing: '0.04em' }}>{t('portal.citas.para_ti')}</span>}
-              </span>
+              </span>}
               {x.tipo === 'cita' && (
                 <blockquote style={{ margin: 0 }}>
                   <p style={textoGrande}>«{x.cita.texto}»</p>
@@ -296,8 +320,8 @@ export default function Citas() {
         <div style={{ maxWidth: 680, margin: '0 auto' }}>
           {actual === 0 && tarjetas.length > 1 && <p aria-hidden className="vl-reel-flecha" style={{ display: 'flex', justifyContent: 'center', color: V('suave'), margin: '0 0 6px' }}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></p>}
           <p role="status" style={{ fontFamily: FONT_BODY, fontSize: 16, color: V('suave'), textAlign: 'center', margin: '0 0 4px', minHeight: 22 }}>{copiado ? t('portal.citas.copiado') : ''}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 12, pointerEvents: 'auto', opacity: resuelta ? 1 : 0.35 }}>
-            <button type="button" onClick={() => alternarGusta(guardadoDe(tj, deVirtud, fecha))} disabled={!resuelta} aria-pressed={meGusta} aria-label={t('portal.citas.me_gusta')} title={t('portal.citas.me_gusta')} style={{ ...icono, justifySelf: 'start' }}>
+          <div data-guia="citas-acciones" style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 12, pointerEvents: 'auto', opacity: resuelta ? 1 : 0.35, visibility: definicion ? 'hidden' : 'visible' }}>
+            <button type="button" onClick={() => { const d = datosDeTarjeta(tj); if (d) registrar('cita_me_gusta', { ...d, virtud: deVirtud ?? null, gusta: !meGusta }); alternarGusta(guardadoDe(tj, deVirtud, fecha)); }} disabled={!resuelta} aria-pressed={meGusta} aria-label={t('portal.citas.me_gusta')} title={t('portal.citas.me_gusta')} style={{ ...icono, justifySelf: 'start' }}>
               <span key={String(meGusta)} className={meGusta ? 'vl-reel-late' : undefined} style={{ display: 'inline-flex' }}><Corazon lleno={meGusta} /></span>
             </button>
             <button type="button" onClick={escribir} disabled={!resuelta}

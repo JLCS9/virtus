@@ -3,6 +3,7 @@
 // contenido no viene de aquí: los retos están en src/data/biblioteca-retos.json y las citas y las reglas de
 // hábitos en src/data/camino-biblioteca.json. SQL: supabase-migraciones/20261118_camino_diario.sql y
 // 20261123_metas_retos.sql. camino_variables ya no alimenta los retos (se conserva para el código aparcado).
+import { VIRTUDES_HABITO, diasObjetivo } from '../lib/habitos.js';
 import { supabase } from './supabase';
 
 export class CaminoDiarioError extends Error {}
@@ -14,21 +15,6 @@ const comprobar = ({ data, error }) => {
 
 const VARIABLES = 'variable, valor, persona_id, origen';
 const DIA = 'fecha, reto_id, cita_id, temperamento, opcion, texto, elegido_en, cumplido, reflexion, nutrir_variable, nutrir_respuesta, examen_en, ofrecidas, casilla, virtud, vivido, falto, ambito_manana';
-
-/**
- * Los retos ajustados por el modelo propio para `desde` en adelante: [{ fecha, reto_id, original, texto }].
- * Los escribe el worker del VPS (worker/worker.mjs). Nunca rompe nada: sin tabla (migración
- * 20261208_ia_cola_y_reto_ajustado.sql sin aplicar), sin worker o con un error, no hay ajustes y el portal
- * enseña los retos de la biblioteca.
- */
-export async function leerRetosAjustados(desde) {
-  try {
-    const { data, error } = await supabase.from('camino_reto_ajustado').select('fecha, reto_id, original, texto').gte('fecha', desde);
-    return error ? [] : data ?? [];
-  } catch {
-    return [];
-  }
-}
 
 /** Todas las variables del usuario: [{ variable, valor, persona_id, origen }]. */
 export async function leerVariables() {
@@ -52,10 +38,6 @@ export async function guardarVariable(userId, { variable, valor = null, personaI
 // 20261207_examen_y_dimension_espiritual.sql. Igual: sin la columna, el examen termina como antes.
 const OPCIONALES = ['persona_id', 'proposito'];
 const faltan = new Set();
-/** ¿Admite la base de datos guardar con quién se vive el reto? (se sabe tras la primera lectura de días). */
-export const admitePersona = () => !faltan.has('persona_id');
-/** ¿Admite la base de datos guardar el propósito para mañana? (se sabe tras la primera lectura de días). */
-export const admiteProposito = () => !faltan.has('proposito');
 
 /** Los días con actividad, del más antiguo al más reciente. */
 export async function leerDias() {
@@ -153,7 +135,14 @@ export function pasarDeCiclo(userId, actual, nuevo, pctFin = null) {
     comprobar(await supabase.from('camino_ciclos')
       .update({ cerrado_en: new Date().toISOString(), pct_fin: pctFin })
       .eq('id', actual.id).is('cerrado_en', null).select('id'));
-    return comprobar(await supabase.from('camino_ciclos').insert({ user_id: userId, ...nuevo }).select(CICLO).single());
+    const abrir = (campos) => supabase.from('camino_ciclos').insert({ user_id: userId, ...campos }).select(CICLO).single();
+    const r = await abrir(nuevo);
+    // Hasta que Infra aplique 20261219_ciclo_elegido.sql la base de datos no admite el motivo 'elegida' (la
+    // virtud la eligió la persona): se guarda con el motivo más parecido de los que sí admite.
+    if (r.error?.code === '23514' && nuevo.motivo === 'elegida') {
+      return comprobar(await abrir({ ...nuevo, motivo: nuevo.pct_inicio == null ? 'temperamento' : 'test' }));
+    }
+    return comprobar(r);
   });
 }
 
@@ -178,6 +167,9 @@ const HABITO = 'id, texto, virtud, reto_id, estado, alta_en, estado_desde';
 
 /** Todos los hábitos del usuario, del más antiguo al más reciente. */
 export async function leerHabitos() {
+  // Hasta que Infra aplique 20261218_habitos_sin_virtud_con_dias.sql la columna `dias_objetivo` no existe.
+  const conDias = await supabase.from('habitos').select(`${HABITO}, descartado_en, dias_objetivo`).order('creado_en');
+  if (!conDias.error) return conDias.data;
   const r = await supabase.from('habitos').select(`${HABITO}, descartado_en`).order('creado_en');
   // Hasta que Infra aplique 20261120_habitos_descartado.sql la columna no existe: se lee sin ella.
   if (r.error && /descartado_en/.test(r.error.message ?? '')) {
@@ -193,13 +185,22 @@ export async function leerMarcas(desde) {
 
 /** Da de alta un hábito, que empieza «en prueba» hoy. `retoId` es null si lo escribió el usuario. */
 // Un clic, un hábito: un doble clic en «Añadir» o en «Sí, añadirlo» no lo crea dos veces.
-export function crearHabito(userId, { texto, virtud, retoId = null, hoy }) {
-  return unaVez(`habito:${userId}:${texto.trim().toLowerCase()}`, async () => comprobar(await supabase.from('habitos')
-    .insert({ user_id: userId, texto: texto.trim(), virtud, reto_id: retoId, estado: 'en_prueba', alta_en: hoy, estado_desde: hoy })
-    .select(HABITO).single()));
+/**
+ * `virtud`: solo la traen los hábitos que salen de un reto; los que escribe la persona van sin ella.
+ * `dias`: cuántos días quiere trabajarlo (null = sin fin; sin decir nada, no se guarda).
+ * Hasta que Infra aplique 20261218_habitos_sin_virtud_con_dias.sql la base de datos exige una virtud y no tiene
+ * `dias_objetivo`: si el alta nueva falla, se guarda como antes (con la primera virtud y sin los días).
+ */
+export function crearHabito(userId, { texto, virtud = null, dias, retoId = null, hoy }) {
+  return unaVez(`habito:${userId}:${texto.trim().toLowerCase()}`, async () => {
+    const base = { user_id: userId, texto: texto.trim(), reto_id: retoId, estado: 'en_prueba', alta_en: hoy, estado_desde: hoy };
+    const nuevo = await supabase.from('habitos').insert({ ...base, virtud, ...(dias === undefined ? {} : { dias_objetivo: diasObjetivo(dias) }) }).select(`${HABITO}, dias_objetivo`).single();
+    if (!nuevo.error) return nuevo.data;
+    return comprobar(await supabase.from('habitos').insert({ ...base, virtud: virtud ?? VIRTUDES_HABITO[0] }).select(HABITO).single());
+  });
 }
 
-const CAMPOS_HABITO = new Set(['texto', 'estado', 'alta_en', 'estado_desde', 'descartado_en']);
+const CAMPOS_HABITO = new Set(['texto', 'virtud', 'estado', 'alta_en', 'estado_desde', 'descartado_en', 'dias_objetivo']);
 
 /** Cambia el texto o el estado de un hábito (las decisiones salen de `decision()` en lib/habitos.js). */
 export async function actualizarHabito(id, campos) {

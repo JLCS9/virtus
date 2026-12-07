@@ -90,8 +90,31 @@ export function tarjetasDe({ citas = [], retos = [], ideas = 0, desde = 0 } = {}
   return tarjetas;
 }
 
+/**
+ * Al abrir una virtud: delante de todo, qué es esa virtud ({ tipo: 'definicion', virtud }) y, justo después, lo
+ * primero «para ti» (se adelanta; el resto sigue en su orden): una cita elegida para la persona con su pregunta
+ * si la hay; si no, el primer hueco personal (que se llena con lo primero que llegue, la cita antes que la pregunta).
+ */
+export function conDefinicion(tarjetas = [], virtud) {
+  if (!virtud) return tarjetas;
+  const conCita = tarjetas.findIndex((x) => x.tipo === 'cita' && x.paraTi);
+  const i = conCita >= 0 ? conCita : tarjetas.findIndex((x) => x.tipo === 'idea');
+  const resto = i < 0 ? tarjetas : [tarjetas[i], ...tarjetas.slice(0, i), ...tarjetas.slice(i + 1)];
+  return [{ tipo: 'definicion', virtud }, ...resto];
+}
+
+/** ¿Es la primera vez que esta persona entra en esta virtud? Se recuerda en el dispositivo. */
+const claveVista = (userId, virtud) => `vl-virtud-vista:${userId || 'anon'}:${virtud}`;
+export function virtudSinVer(userId, virtud, almacen = globalThis.localStorage) {
+  try { return Boolean(virtud) && almacen?.getItem(claveVista(userId, virtud)) !== '1'; } catch { return false; }
+}
+export function marcarVirtudVista(userId, virtud, almacen = globalThis.localStorage) {
+  try { if (virtud) almacen?.setItem(claveVista(userId, virtud), '1'); } catch { /* sin almacenamiento */ }
+}
+
 /** La clave con la que se recuerda un «me gusta» y lo que se comparte de una tarjeta ya resuelta. */
 export function claveDeTarjeta(t) {
+  if (t.tipo === 'definicion') return null;
   if (t.tipo === 'cita') return `cita:${t.cita.id}`;
   if (t.tipo === 'reto') return `reto:${t.reto.id}`;
   return t.idea ? `idea:${t.idea.pregunta}` : null;

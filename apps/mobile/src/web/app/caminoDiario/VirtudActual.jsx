@@ -85,6 +85,7 @@ function BotonLeccion({ virtud, nombre, userId, temperamento }) {
 /** Por qué toca esta virtud, con los datos del test si aclaran algo (p. ej. que no es la más baja). */
 function Motivo({ ciclo, clave, valores }) {
   const { t } = useT();
+  if (ciclo.motivo === 'elegida') return t('portal.hoy.fin_ciclo.motivo_elegida');
   if (ciclo.motivo === 'test') return t('camino.pagina.virtud.motivo.test');
   const mia = valores?.[clave];
   const [otra, pct] = Object.entries(valores ?? {}).filter(([k]) => k !== clave).sort((a, b) => a[1] - b[1])[0] ?? [];
@@ -95,7 +96,8 @@ function Motivo({ ciclo, clave, valores }) {
   return t('camino.pagina.virtud.motivo.temperamento');
 }
 
-export default function VirtudActual({ ciclo, virtud, dia, terminado, userId, temperamento, valores = null, estado = null }) {
+/** `rotulo`: otro rótulo encima del título. `sinLeccion`: sin el botón que lleva a la formación (en Camino, el ciclo solo dice qué virtud trabajan tus retos). */
+export default function VirtudActual({ ciclo, virtud, dia, terminado, userId, temperamento, valores = null, estado = null, sinLeccion = false, rotulo: rotuloTexto = null }) {
   const { t } = useT();
   const nombre = t(`camino.habitos.virtudes.${virtud}`);
   const clave = virtud === 'dominio_de_si' ? 'dominio' : virtud;
@@ -103,14 +105,14 @@ export default function VirtudActual({ ciclo, virtud, dia, terminado, userId, te
   return (
     <section style={{ ...tarjeta, background: NAVY, border: 'none', color: PAPER, padding: '18px 24px 20px', height: '100%', boxSizing: 'border-box' }} aria-labelledby="vl-virtud-actual">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '4px 16px', flexWrap: 'wrap' }}>
-        <div style={{ ...rotulo, color: SUAVE }}>{t('camino.pagina.virtud.rotulo')}</div>
+        <div style={{ ...rotulo, color: SUAVE }}>{rotuloTexto ?? t('camino.pagina.virtud.rotulo')}</div>
         {estado}
       </div>
-      <h1 id="vl-virtud-actual" style={{ ...titulo(32), color: PAPER, margin: '6px 0 8px' }}>
+      <h2 id="vl-virtud-actual" style={{ ...titulo(32), color: PAPER, margin: '6px 0 8px' }}>
         {t('camino.pagina.virtud.titulo', { virtud: nombre.toLowerCase() })}
         {/* Sin «Día n de 30» (5-dic-2026: sin contadores): el plazo lo cuenta solo la barra de abajo. */}
         {terminado && <span style={{ fontWeight: 400, color: SUAVE }}>{' · '}{t('camino.pagina.virtud.completado')}</span>}
-      </h1>
+      </h2>
 
       <p style={{ ...parrafo, lineHeight: 1.5, color: PAPER }}>{TEXTO_VIRTUD[clave]?.cultivar}</p>
       <p style={{ ...parrafo, lineHeight: 1.5, margin: '6px 0 0', color: SUAVE }}><Motivo ciclo={ciclo} clave={clave} valores={valores} /></p>
@@ -118,11 +120,11 @@ export default function VirtudActual({ ciclo, virtud, dia, terminado, userId, te
       {/* El ciclo de 30 días, solo como barra (su texto queda para lectores de pantalla). Dorado = en curso. */}
       <div role="progressbar" aria-valuemin={0} aria-valuemax={ciclo.dias} aria-valuenow={Math.min(dia, ciclo.dias)}
            aria-label={t('camino.pagina.virtud.progreso_aria', { n: dia, total: ciclo.dias })}
-           style={{ ...barraFondo, height: 8, background: 'rgba(255,255,255,0.18)', margin: '14px 0 16px' }}>
+           style={{ ...barraFondo, height: 8, background: 'rgba(255,255,255,0.18)', margin: sinLeccion ? '14px 0 4px' : '14px 0 16px' }}>
         <div style={{ width: `${Math.min(100, (dia / ciclo.dias) * 100)}%`, height: '100%', borderRadius: 999, background: GOLD_REF, transition: 'width 500ms ease' }} />
       </div>
 
-      <BotonLeccion virtud={virtud} nombre={nombre} userId={userId} temperamento={temperamento} />
+      {!sinLeccion && <BotonLeccion virtud={virtud} nombre={nombre} userId={userId} temperamento={temperamento} />}
     </section>
   );
 }

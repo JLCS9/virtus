@@ -9,6 +9,7 @@ export function useTemperamentoClave() {
   const session = useSession();
   const userId = session?.user?.id;
   const { datos, listo, error } = useDatos(userId ? `temperamento:${userId}` : null, async () => (await fetchLatestTemperament()) ?? null);
-  const fila = listo ? datos : error ? null : undefined;
+  // Sin sesión (las páginas de prueba) no hay nada que esperar: no hay resultado.
+  const fila = listo ? datos : error || session === null ? null : undefined;
   return { fila, clave: claveTemperamento(fila?.result) };
 }
