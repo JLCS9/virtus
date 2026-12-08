@@ -525,7 +525,13 @@ function deslizarEntrePestanas(): () => void {
   // Una fila de pestañas que se desliza (Mi cuenta): la que se toca queda a la vista, centrada.
   const alPulsar = (e: MouseEvent) => {
     const pestana = (e.target as Element | null)?.closest?.('.vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > *');
-    pestana?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const fila = pestana?.parentElement;
+    if (pestana instanceof HTMLElement && fila) {
+      // Solo se mueve la fila (nunca la página) y solo lo justo para dejarla centrada.
+      const a = pestana.getBoundingClientRect();
+      const b = fila.getBoundingClientRect();
+      fila.scrollTo({ left: fila.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior: 'smooth' });
+    }
     // Tocar la pestaña del menú en la que ya se está sube al principio de la página (como en las apps nativas).
     const enMenu = (e.target as Element | null)?.closest?.('#root .vl-app nav [data-tab][aria-current="page"]');
     if (enMenu && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });

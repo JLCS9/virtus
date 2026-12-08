@@ -55,21 +55,31 @@ if (typeof document !== 'undefined') {
     @media (max-width: 767px) {
       .vl-app .vl-ancho[style*="grid-template-columns: repeat(2, 1fr)"] { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
     }
-    /* · Pestañas que se deslizan (Mi cuenta: Mi perfil, Configuración, Mis resultados, Mis notas, Pagos…): sin
-         barra de scroll, con un fundido a la derecha que avisa de que hay más y sin cortar la última. */
+    /* · Pestañas de Mi cuenta (Mi perfil, Configuración, Mis resultados, Mis notas, Pagos): una fila de pastillas
+         que se desliza con el dedo, sin imanes ni saltos. Todas con la misma letra (la activa no cambia de ancho y
+         la fila no se mueve al elegirla); la activa se marca con la pastilla dorada del menú. Sin barra de scroll,
+         con un fundido a la derecha que avisa de que hay más y sin cortar la última. */
     .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] {
-      scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scroll-padding: 0 24px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x;
+      gap: 8px !important; border-bottom: none !important; padding: 2px 0 4px; margin-bottom: 16px !important;
       -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
       mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
     }
     .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"]::-webkit-scrollbar { display: none; }
+    .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > button {
+      flex-shrink: 0; margin-bottom: 0 !important; min-height: 40px; padding: 0 16px !important; border-radius: 999px !important;
+      border: 1px solid var(--vl-linea, #D8D2C2) !important; font-size: 14px !important; font-weight: 600 !important;
+      color: var(--vl-suave, #6B6B6B) !important; transition: background-color 160ms ease, color 160ms ease !important;
+    }
+    .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > button[style*="font-weight: 700"] { background: rgba(165,139,38,0.2) !important; border-color: transparent !important; color: var(--vl-navy, #1B2A4A) !important; }
+    html.vl-oscuro .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > button { border-color: rgba(255,255,255,0.16) !important; color: rgba(255,255,255,0.66) !important; }
+    html.vl-oscuro .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > button[style*="font-weight: 700"] { background: rgba(201,171,66,0.24) !important; border-color: transparent !important; color: #fff !important; }
+    .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"]::after { content: ''; flex: 0 0 28px; }
     /* · Campos de texto: nunca más anchos que la pantalla y con letra de 16 px como mínimo (con menos, iOS acerca
          la página al tocar el campo y todo queda desplazado hacia un lado). */
     @media (max-width: 767px) {
       #root .vl-app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) { font-size: max(16px, 1em) !important; max-width: 100%; min-width: 0; box-sizing: border-box; }
     }
-    .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > * { flex-shrink: 0; scroll-snap-align: start; }
-    .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"]::after { content: ''; flex: 0 0 28px; }
 
     /* ── Uso con el dedo (la web está pensada también para ratón) ──
        · Sin retardo ni zoom por doble toque, sin el menú de «copiar enlace» al mantener pulsado un botón y sin
