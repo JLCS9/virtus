@@ -233,6 +233,11 @@ if (typeof document !== 'undefined') {
     #root .vl-test .vl-vimeo-wrap { border-radius: 20px; overflow: hidden; }
     #root .vl-test :is(a, button)[style*="border-radius: 2px"], #root .vl-test :is(a, button)[style*="border-radius: 4px"] { border-radius: 999px !important; }
     #root .vl-test :is(input, textarea)[style*="border-radius: 2px"] { border-radius: 12px !important; }
+    /* Los tests y el resultado, en modo oscuro (sus colores ya son variables: ver temaApp en scripts/sync-web.mjs).
+       Quedan dos cosas escritas a mano: el resplandor blanco del fondo y las láminas pensadas para fondo blanco
+       (se funden con «multiply»), que en oscuro van sobre su propia tarjeta blanca. */
+    html.vl-oscuro .vl-test [style*="radial-gradient(1100px 520px"] { background: #0A0A0A !important; }
+    html.vl-oscuro .vl-test img[style*="mix-blend-mode: multiply"], html.vl-oscuro .vl-test img[src*="HRW-"] { mix-blend-mode: normal !important; background: #fff; border-radius: 16px; padding: 10px; box-sizing: border-box; }
     .vl-test-salir { position: fixed; top: calc(8px + var(--vl-st)); right: 12px; z-index: 60; width: 40px; height: 40px; padding: 0;
       display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--vl-linea, rgba(27,42,74,0.12));
       background: var(--vl-cristal, rgba(255,255,255,0.86)); color: var(--vl-navy, #1B2A4A); cursor: pointer;

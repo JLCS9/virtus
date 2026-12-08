@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocalPath } from '../i18n';
-import { NAVY, NAVY_SOFT, GOLD, GOLD_SOFT, PAPER, INK, MUTED, LINE, FONT_SLAB, FONT_BODY } from '../theme';
+import { NAVY, NAVY_SOFT, GOLD, GOLD_SOFT, PAPER, INK, MUTED, LINE, FONT_SLAB, FONT_BODY } from '../temaApp';
 import logoUrl from '../assets/logo-1.png';
 
 export const ERR_RED = '#A03434';

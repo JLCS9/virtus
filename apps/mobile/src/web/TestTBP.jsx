@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useT, useLocalPath, ROUTES } from './i18n';
-import { NAVY, NAVY_SOFT, BEIGE, PAPER, INK, MUTED, LINE, GOLD_REF, GOLD_REF_DK } from './theme';
+import { NAVY, NAVY_SOFT, BEIGE, PAPER, INK, MUTED, LINE, GOLD_REF, GOLD_REF_DK } from './temaApp';
 import { cargarFuentesPortal } from './app/fuentes';
 import { accountsEnabled, supabase } from './account/supabase';
 import { useSession } from './account/useSession';

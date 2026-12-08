@@ -243,6 +243,27 @@ for (const { fichero, buscar, poner } of PARCHES) {
   fs.writeFileSync(f, texto.replace(buscar, () => poner));
 }
 
+// Los tests y «Tu resultado completo» son páginas de la web pública: toman sus colores de theme.js, en hexadecimal,
+// y no tienen modo oscuro. En la app usan temaApp.js: el mismo theme.js con los colores base como variables (las
+// mismas que el portal, ver app/tokens.js), así el modo oscuro del portal las cambia también a ellas.
+{
+  const VARIABLES = { NAVY: 'navy', NAVY_SOFT: 'navy-soft', NAVY_DEEP: 'navy-deep', BEIGE: 'beige', PAPER: 'papel', INK: 'tinta', MUTED: 'suave', LINE: 'linea' };
+  let tema = fs.readFileSync(path.join(DESTINO, 'theme.js'), 'utf8');
+  for (const [nombre, variable] of Object.entries(VARIABLES)) {
+    const linea = new RegExp(`^(export const ${nombre}\\s*=\\s*)'(#[0-9A-Fa-f]{3,8})';`, 'm');
+    if (!linea.test(tema)) throw new Error(`theme.js ya no define ${nombre} como un color en hexadecimal; revisa temaApp en sync-web.mjs`);
+    tema = tema.replace(linea, (_, antes, color) => `${antes}'var(--vl-${variable}, ${color})';`);
+  }
+  fs.writeFileSync(path.join(DESTINO, 'temaApp.js'), `// Generado por scripts/sync-web.mjs a partir de theme.js: no lo edites.\n${tema}`);
+  for (const fichero of ['TestTBP.jsx', 'TestCharacter.jsx', 'TestHeart.jsx', 'pages/TestTemperamentoGracias.jsx', 'account/ui.jsx']) {
+    const f = path.join(DESTINO, fichero);
+    const texto = fs.readFileSync(f, 'utf8');
+    const importa = /from '(\.\.?\/)theme';/;
+    if (!importa.test(texto)) throw new Error(`${fichero} ya no importa de theme; revisa temaApp en sync-web.mjs`);
+    fs.writeFileSync(f, texto.replace(importa, "from '$1temaApp';"));
+  }
+}
+
 envolverFrases();
 
 // Fotos a 1600 px como máximo (en el móvil se ven igual y la app pesa menos). sips viene con macOS.

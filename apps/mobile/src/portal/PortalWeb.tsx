@@ -37,6 +37,7 @@ import { supabase } from '../web/account/supabase';
 import { recordarIdioma } from '../web/app-i18n/idioma.js';
 import PortalGuard from '../web/app/PortalGuard';
 import { Cargando } from '../web/app/AppShell';
+import { CSS_OSCURO, useModoOscuro } from '../web/app/modoOscuro';
 import PerfilFormacion from '../web/app/PerfilFormacion';
 import Colaboradores from '../web/app/colaboradores/Colaboradores';
 import Colaborar from '../web/app/colaborar/Colaborar';
@@ -457,10 +458,12 @@ function PaginaTest({ children }: { children: ReactNode }) {
   const t = useT().t as unknown as (clave: string) => string;
   const { key } = useLocation();
   const navigate = useNavigate();
+  useModoOscuro(); // mismo aspecto (claro u oscuro) que el resto de la app
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const salir = () => (key === 'default' ? navigate(`/${idiomaAlCargar}/app`, { replace: true }) : navigate(-1));
   return (
     <div className="vl-app vl-test">
+      <style>{CSS_OSCURO}</style>
       <button type="button" className="vl-test-salir" onClick={salir} aria-label={String(t('portal.reflexion.cerrar'))}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>

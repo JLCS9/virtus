@@ -23,7 +23,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { useT } from './i18n';
-import { NAVY, NAVY_SOFT, BEIGE, PAPER, INK, MUTED, LINE, GOLD_REF, GOLD_REF_DK } from './theme';
+import { NAVY, NAVY_SOFT, BEIGE, PAPER, INK, MUTED, LINE, GOLD_REF, GOLD_REF_DK } from './temaApp';
 import { cargarFuentesPortal } from './app/fuentes';
 import { scoreHeart, toBrevoAttributes, HEART_DISORDER_CODES } from './lib/heartScoring.js';
 import { supabase } from './account/supabase';

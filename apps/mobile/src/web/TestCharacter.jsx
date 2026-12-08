@@ -13,7 +13,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLocalPath, useT } from './i18n';
-import { NAVY, NAVY_SOFT, BEIGE, PAPER, INK, MUTED, LINE, GOLD_REF, GOLD_REF_DK } from './theme';
+import { NAVY, NAVY_SOFT, BEIGE, PAPER, INK, MUTED, LINE, GOLD_REF, GOLD_REF_DK } from './temaApp';
 import { cargarFuentesPortal } from './app/fuentes';
 import { scoreCharacter, toBrevoAttributes } from './lib/characterScoring.js';
 import { saveCharacterResultIfLoggedIn } from './account/account';

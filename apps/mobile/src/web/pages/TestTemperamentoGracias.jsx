@@ -12,7 +12,7 @@ import {
   PAPER, BEIGE, INK, MUTED, LINE,
   FONT_SLAB, FONT_BODY, TEMP_COLORS,
   styles,
-} from '../theme';
+} from '../temaApp';
 import { Card, Title, PrimaryButton } from '../account/ui';
 import RetosCard from '../account/RetosCard';
 import logoBlanco from '../assets/logo-blanco.png';
