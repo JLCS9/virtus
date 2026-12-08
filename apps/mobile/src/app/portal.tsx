@@ -5,7 +5,7 @@
 // abre en el navegador lo que sale del portal, comparte y copia con el móvil, y programa las
 // notificaciones según los horarios del usuario.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Keyboard, Linking, Platform, Share, View } from 'react-native';
+import { AppState, Dimensions, Keyboard, type KeyboardEvent, LayoutAnimation, Linking, Platform, Share, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { File, Paths } from 'expo-file-system';
@@ -50,15 +50,22 @@ export default function Portal() {
     return () => sub.remove();
   }, [dentro]);
 
-  // El teclado: la vista web no se encoge cuando sale; su alto se pasa al portal para que deje a la vista, justo
-  // encima, los botones de la hoja de reflexión y las ventanas con campos.
+  // El teclado (iOS): la vista web se encoge hasta su borde, al compás de su animación, como hace Android por su
+  // cuenta. Así lo que el portal fija abajo (los botones de la hoja de reflexión) queda justo encima del teclado y
+  // iOS no desplaza la página para enseñar el campo (antes lo hacía y los botones acababan a media pantalla).
   const [teclado, setTeclado] = useState(0);
   useEffect(() => {
-    // Solo en iOS: en Android la ventana ya se encoge con el teclado y el portal lo mide por su cuenta.
     if (Platform.OS !== 'ios') return undefined;
-    const sale = Keyboard.addListener('keyboardWillShow', (e) => setTeclado(Math.max(0, e.endCoordinates.height)));
-    const cambia = Keyboard.addListener('keyboardDidChangeFrame', (e) => setTeclado((antes) => (antes > 0 ? Math.max(0, e.endCoordinates.height) : antes)));
-    const seVa = Keyboard.addListener('keyboardWillHide', () => setTeclado(0));
+    const poner = (alto: number, e?: KeyboardEvent) => {
+      setTeclado((antes) => {
+        const ahora = Math.max(0, Math.round(alto));
+        if (ahora !== antes) LayoutAnimation.configureNext({ duration: e?.duration || 250, update: { type: 'keyboard' } });
+        return ahora;
+      });
+    };
+    const sale = Keyboard.addListener('keyboardWillShow', (e) => poner(e.endCoordinates.height, e));
+    const cambia = Keyboard.addListener('keyboardWillChangeFrame', (e) => poner(Dimensions.get('screen').height - e.endCoordinates.screenY, e)); // lo que tapa de verdad (cambia con el teclado de emojis, el dictado…)
+    const seVa = Keyboard.addListener('keyboardWillHide', (e) => poner(0, e));
     return () => {
       sale.remove();
       cambia.remove();
@@ -157,7 +164,7 @@ export default function Portal() {
   return (
     // De borde a borde: el portal deja sitio a la muesca y a la barra de inicio él mismo (env(safe-area-inset-*),
     // ver portal/puente.ts), como en Safari. Así los fondos (reels, hojas de reflexión) llenan la pantalla.
-    <View style={{ flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE }}>
+    <View style={{ flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE, paddingBottom: teclado }}>
       <StatusBar style={oscuro ? 'light' : 'dark'} />
       <PortalWeb
         sesion={sesion}

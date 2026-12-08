@@ -243,16 +243,16 @@ export default function PortalWeb(props: Props) {
     };
   }, []);
 
-  // El teclado: la vista web no cambia de tamaño cuando sale, así que su alto lo da el lado nativo. Queda en
-  // --vl-teclado (ventanas centradas, menú: portal/puente.ts) y en window.__vlTeclado (la hoja de reflexión deja
-  // sus botones justo encima: ver PARCHES en scripts/sync-web.mjs).
-  const teclado = Math.max(0, Math.round(props.teclado ?? 0));
+  // El teclado: el lado nativo encoge la vista web hasta su borde (app/portal.tsx), así que aquí no hay que
+  // descontar su alto (--vl-teclado y window.__vlTeclado se quedan en 0); solo se marca que está fuera, para
+  // esconder el menú (portal/puente.ts).
+  const conTeclado = (props.teclado ?? 0) > 0;
   useEffect(() => {
-    window.__vlTeclado = () => teclado;
-    document.documentElement.style.setProperty('--vl-teclado', `${teclado}px`);
-    document.documentElement.classList.toggle('vl-con-teclado', teclado > 0);
+    window.__vlTeclado = () => 0;
+    document.documentElement.style.setProperty('--vl-teclado', '0px');
+    document.documentElement.classList.toggle('vl-con-teclado', conTeclado);
     window.dispatchEvent(new Event('vl-teclado'));
-  }, [teclado]);
+  }, [conTeclado]);
 
   if (!lista) return <Cargando />;
 
@@ -394,11 +394,17 @@ function FueraDelPortal({ acciones }: { acciones: MutableRefObject<Props> }) {
   return <Cargando />;
 }
 
-// Pasar de una pestaña del menú a la de al lado deslizando el dedo en horizontal, como en una app nativa.
+// Pasar de una pestaña del menú a la de al lado arrastrando la pantalla con el dedo, como en una app nativa: la
+// pantalla sigue al dedo desde el primer momento; al soltar, si se ha arrastrado lo bastante (o con un gesto
+// rápido) sale por ese lado y la siguiente entra por el otro; si no, vuelve a su sitio. En el borde (no hay más
+// pestañas hacia ese lado) cede un poco y vuelve.
 // No se mete donde el gesto ya significa otra cosa: una fila que se desliza (pestañas de Mi cuenta, rasgos…), las
 // citas (el dedo en horizontal cambia el fondo), un campo de texto, una ventana abierta o con el teclado fuera.
 function deslizarEntrePestanas(): () => void {
-  let inicio: { x: number; y: number; t: number } | null = null;
+  type Gesto = { x: number; y: number; t: number; el: HTMLElement; fijado: boolean; dx: number; ux: number; ut: number; v: number };
+  let gesto: Gesto | null = null;
+  let ocupada = false; // hay un cambio de pestaña en marcha
+  const SUAVE = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
   const ocupado = (el: Element | null): boolean => {
     for (let e = el; e && e !== document.body; e = e.parentElement) {
       if (e.matches('input, textarea, select, [contenteditable], .vl-reel, [role="dialog"], [role="slider"], iframe, video')) return true;
@@ -406,46 +412,115 @@ function deslizarEntrePestanas(): () => void {
     }
     return false;
   };
+  const pagina = () => document.querySelector<HTMLElement>('#root .vl-app .vl-main');
   const pestanas = () => Array.from(document.querySelectorAll<HTMLElement>('#root .vl-app nav [data-tab]')).filter((p) => p.getClientRects().length > 0);
-  const alTocar = (e: TouchEvent) => {
-    inicio = null;
-    if (e.touches.length !== 1 || window.innerWidth >= 768) return;
-    if (document.documentElement.classList.contains('vl-con-teclado') || document.querySelector('[role="dialog"], .vl-dato')) return;
-    if (ocupado(e.target as Element | null)) return;
-    inicio = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
-  };
-  const alSoltar = (e: TouchEvent) => {
-    const de = inicio;
-    inicio = null;
-    const fin = e.changedTouches[0];
-    if (!de || !fin) return;
-    const dx = fin.clientX - de.x;
-    const dy = fin.clientY - de.y;
-    if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - de.t > 700) return;
+  /** La pestaña a la que lleva arrastrar hacia ese lado (dx < 0: la siguiente), o null si no hay. */
+  const destino = (dx: number): HTMLElement | null => {
     const todas = pestanas();
     const actual = todas.findIndex((p) => p.getAttribute('aria-current') === 'page');
-    if (actual < 0) return;
-    // Dedo hacia la izquierda → la pestaña siguiente; las que aún no están disponibles (botón, no enlace) se saltan.
+    if (actual < 0) return null;
     const paso = dx < 0 ? 1 : -1;
     let i = actual + paso;
-    while (todas[i] && todas[i].tagName !== 'A') i += paso;
-    if (!todas[i]) return;
-    document.documentElement.dataset.vlDesliza = paso > 0 ? 'der' : 'izq';
-    window.setTimeout(() => { delete document.documentElement.dataset.vlDesliza; }, 400);
-    todas[i].click();
+    while (todas[i] && todas[i].tagName !== 'A') i += paso; // las que aún no están disponibles se saltan
+    return todas[i] ?? null;
   };
-  const cancelar = () => { inicio = null; };
+  const soltar = (el: HTMLElement) => { el.style.transform = ''; el.style.opacity = ''; el.style.willChange = ''; };
+  const colocar = (g: Gesto) => {
+    const ancho = window.innerWidth;
+    const x = destino(g.dx) ? g.dx : g.dx * 0.22; // sin pestaña a ese lado: cede poco
+    g.el.style.transform = `translate3d(${x}px, 0, 0)`;
+    g.el.style.opacity = String(1 - Math.min(Math.abs(x) / ancho, 1) * 0.55);
+  };
+
+  const alTocar = (e: TouchEvent) => {
+    gesto = null;
+    if (ocupada || e.touches.length !== 1 || window.innerWidth >= 768) return;
+    if (document.documentElement.classList.contains('vl-con-teclado') || document.querySelector('[role="dialog"], .vl-dato')) return;
+    const el = pagina();
+    if (!el || !pestanas().length || ocupado(e.target as Element | null)) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    gesto = { x, y, t: performance.now(), el, fijado: false, dx: 0, ux: x, ut: performance.now(), v: 0 };
+  };
+  const alMover = (e: TouchEvent) => {
+    const g = gesto;
+    if (!g) return;
+    const { clientX, clientY } = e.touches[0];
+    const dx = clientX - g.x;
+    const dy = clientY - g.y;
+    if (!g.fijado) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      // Más vertical que horizontal (o la página ya se está desplazando): es un scroll, no un cambio de pestaña.
+      if (Math.abs(dx) < Math.abs(dy) * 1.2 || !e.cancelable) { gesto = null; return; }
+      g.fijado = true;
+      g.x = clientX; // el arrastre empieza aquí: la pantalla no da un salto al fijarse el gesto
+      g.el.style.willChange = 'transform, opacity';
+    }
+    if (e.cancelable) e.preventDefault(); // la página no se mueve en vertical mientras se arrastra de lado
+    const ahora = performance.now();
+    if (ahora - g.ut > 0) g.v = 0.7 * ((clientX - g.ux) / (ahora - g.ut)) + 0.3 * g.v; // px/ms, suavizada
+    g.ux = clientX;
+    g.ut = ahora;
+    g.dx = clientX - g.x;
+    colocar(g);
+  };
+  const alSoltar = () => {
+    const g = gesto;
+    gesto = null;
+    if (!g || !g.fijado) return;
+    const ancho = window.innerWidth;
+    const hacia = destino(g.dx);
+    const parado = performance.now() - g.ut > 90; // soltó tras quedarse quieto: no cuenta la velocidad
+    const rapido = !parado && Math.abs(g.v) > 0.35 && Math.sign(g.v) === Math.sign(g.dx) && Math.abs(g.dx) > 24;
+    if (!hacia || !(Math.abs(g.dx) > ancho * 0.3 || rapido)) {
+      // Vuelve a su sitio.
+      g.el.animate([{ transform: g.el.style.transform, opacity: g.el.style.opacity }, { transform: 'translate3d(0, 0, 0)', opacity: 1 }], { duration: 260, easing: SUAVE });
+      soltar(g.el);
+      return;
+    }
+    // Sale por el lado hacia el que se arrastra; la pestaña nueva entra por el contrario.
+    ocupada = true;
+    const lado = g.dx < 0 ? -1 : 1;
+    const resto = Math.max(0, ancho * 0.55 - Math.abs(g.dx));
+    const salida = g.el.animate(
+      [{ transform: g.el.style.transform, opacity: g.el.style.opacity }, { transform: `translate3d(${lado * ancho * 0.55}px, 0, 0)`, opacity: 0 }],
+      { duration: Math.max(90, Math.min(200, resto / Math.max(Math.abs(g.v), 0.9))), easing: 'ease-out', fill: 'forwards' },
+    );
+    const entrar = () => {
+      hacia.click();
+      let intentos = 0;
+      const esperar = () => {
+        const nueva = pagina();
+        if ((!nueva || nueva === g.el) && intentos++ < 30) { requestAnimationFrame(esperar); return; }
+        salida.cancel();
+        soltar(g.el);
+        ocupada = false;
+        if (!nueva) return;
+        window.scrollTo(0, 0);
+        nueva.animate([{ transform: `translate3d(${-lado * ancho * 0.32}px, 0, 0)`, opacity: 0 }, { transform: 'translate3d(0, 0, 0)', opacity: 1 }], { duration: 300, easing: SUAVE });
+      };
+      requestAnimationFrame(esperar);
+    };
+    salida.onfinish = entrar;
+    salida.oncancel = () => { ocupada = false; };
+  };
+  const cancelar = () => {
+    const g = gesto;
+    gesto = null;
+    if (g?.fijado) soltar(g.el);
+  };
   // Una fila de pestañas que se desliza (Mi cuenta): la que se toca queda a la vista, centrada.
   const alPulsar = (e: MouseEvent) => {
     const pestana = (e.target as Element | null)?.closest?.('.vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > *');
     pestana?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   };
-  document.addEventListener('click', alPulsar);
   document.addEventListener('touchstart', alTocar, { passive: true });
+  document.addEventListener('touchmove', alMover, { passive: false });
   document.addEventListener('touchend', alSoltar, { passive: true });
   document.addEventListener('touchcancel', cancelar, { passive: true });
+  document.addEventListener('click', alPulsar);
   return () => {
     document.removeEventListener('touchstart', alTocar);
+    document.removeEventListener('touchmove', alMover);
     document.removeEventListener('touchend', alSoltar);
     document.removeEventListener('touchcancel', cancelar);
     document.removeEventListener('click', alPulsar);

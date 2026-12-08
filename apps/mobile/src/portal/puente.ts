@@ -177,13 +177,9 @@ if (typeof document !== 'undefined') {
     @media (max-width: 767px) {
       #root .vl-app .vl-main { animation: vl-app-entra 200ms ease both !important; }
     }
-    /* Al pasar de pestaña deslizando el dedo, la pantalla nueva entra desde ese lado (ver deslizar en PortalWeb). */
-    @keyframes vl-app-entra-der { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
-    @keyframes vl-app-entra-izq { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
-    @media (max-width: 767px) {
-      html[data-vl-desliza="der"] #root .vl-app .vl-main { animation: vl-app-entra-der 220ms ease both !important; }
-      html[data-vl-desliza="izq"] #root .vl-app .vl-main { animation: vl-app-entra-izq 220ms ease both !important; }
-    }
+    /* Arrastrar la pantalla de lado cambia de pestaña (deslizarEntrePestanas en PortalWeb): el navegador se queda
+       con el desplazamiento vertical y deja el horizontal al gesto, que así responde desde el primer píxel. */
+    @media (max-width: 767px) { #root .vl-app .vl-main { touch-action: pan-y; } }
     @media (prefers-reduced-motion: reduce) { #root .vl-app .vl-main { animation: none !important; } }
     /* Modo oscuro: una casilla marcada (relleno azul marino, que en oscuro pasa a blanco) lleva el tic en blanco
        y no se veía; va en negro. Solo las casillas pequeñas: los paneles grandes siguen con su contenido claro. */
