@@ -95,8 +95,7 @@ function useTeclado() {
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return undefined;
-    const medir = () => setAlto(Math.max(window.__vlTeclado?.() ?? 0, Math.round(window.innerHeight - vv.height - vv.offsetTop)));
-    window.addEventListener('vl-teclado', medir);
+    const medir = () => setAlto(0);
     medir();
     vv.addEventListener('resize', medir);
     vv.addEventListener('scroll', medir);
@@ -343,7 +342,7 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
   const hayTexto = Boolean(textoDe(bloques));
   const ultimo = bloques.length - 1;
   return (
-    <Lienzo tema={tema} dentro={{ paddingBottom: ALTO_BOTON + 72 }} aria-labelledby="vl-reflexion">
+    <Lienzo tema={tema} dentro={{ paddingBottom: 28 }} aria-labelledby="vl-reflexion">
       <style>{ESTILOS}</style>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 }}>
         <span style={{ ...rotulo, color: V('suave') }}>{ficha}</span>
@@ -363,7 +362,7 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
         {bloques.map((b, i) => (b.tipo === 'nota'
           ? <Nota key={i} nota={b} avisarIa={avisarIa} />
           : <Tramo key={i} valor={b.valor} onCambio={(v) => escribir(i, v)} etiqueta={pregunta} enfocar={i > 0 && enfocar.current === i}
-                   placeholder={t(i === 0 ? 'portal.reflexion.escribe' : 'portal.reflexion.sigue')} minimo={i === ultimo ? 200 : 32} />))}
+                   placeholder={t(i === 0 ? 'portal.reflexion.escribe' : 'portal.reflexion.sigue')} minimo={i === ultimo ? 96 : 32} />))}
       </div>
 
       {/* Los dos botones: fijos abajo a la derecha y, con el teclado abierto, justo encima de él. */}

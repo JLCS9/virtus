@@ -102,6 +102,12 @@ if (typeof document !== 'undefined') {
       #root .vl-app .vl-main { padding-top: 12px !important; }
       #root .vl-app .vl-hoy-arriba > :nth-child(2) { margin-top: -8px !important; }
       html { scroll-padding-top: calc(12px + var(--vl-st)); }
+      /* · Hoja de reflexión: los botones (profundizar, enviar) van dentro de la página, justo después de lo escrito,
+           y bajan con el texto. Nunca flotan sobre él ni dependen de dónde esté el teclado. */
+      #root .vl-app div:has(> div > [data-guia="hoja-botones"]) {
+        position: static !important; padding: 14px 0 0 !important; background: none !important; pointer-events: auto !important;
+      }
+      #root .vl-app [data-guia="hoja-botones"] { scroll-margin-bottom: 16px; }
       /* · Onboarding: menos aire arriba y abajo de cada paso, para que quepa entero con su botón a la vista. */
       #root .vl-app .vl-onb-paso { padding-top: 8px !important; padding-bottom: 8px !important; }
       #root .vl-app div:has(> .vl-onb-paso) { padding-top: 0 !important; padding-bottom: 8px !important; }

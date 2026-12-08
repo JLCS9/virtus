@@ -254,6 +254,20 @@ export default function PortalWeb(props: Props) {
     window.dispatchEvent(new Event('vl-teclado'));
   }, [conTeclado]);
 
+  // Hoja de reflexión: al escribir al final del último tramo, los botones (que van justo después del texto) se
+  // mantienen a la vista por encima del teclado; la página sube con lo escrito.
+  useEffect(() => {
+    const alEscribir = (e: Event) => {
+      const campo = e.target as HTMLTextAreaElement | null;
+      if (!campo?.classList?.contains('vl-hoja')) return;
+      const tramos = document.querySelectorAll('textarea.vl-hoja');
+      if (tramos[tramos.length - 1] !== campo || campo.selectionEnd < campo.value.length) return;
+      requestAnimationFrame(() => document.querySelector('[data-guia="hoja-botones"]')?.scrollIntoView({ block: 'nearest' }));
+    };
+    document.addEventListener('input', alEscribir);
+    return () => document.removeEventListener('input', alEscribir);
+  }, []);
+
   if (!lista) return <Cargando />;
 
   // Primera pantalla: la del aviso tocado, la de antes de recargar o la portada en el idioma de la cuenta.
