@@ -1,6 +1,7 @@
 // Lo primero que se carga en el portal (antes que el código de la web): la ruta en curso que el código de la web
 // lee como si fuera la URL del navegador (`window.__vlRuta()`, ver scripts/sync-web.mjs). Así el idioma
 // (`idiomaActual()`) se sabe desde el primer momento, también en lo que se calcula al cargar.
+import './almacen'; // antes que nada: lo de abajo ya lee del almacenamiento
 import { idiomaGuardado } from '../web/app-i18n/idioma.js';
 
 const CLAVE_RUTA = 'vl-app-ruta';
@@ -173,6 +174,9 @@ if (typeof document !== 'undefined') {
       /* La web ya deja su propio hueco para el menú en la caja de fuera (HUECO_BARRA): sumado al de arriba, al
          final de cada página (bajo las virtudes de Hoy, por ejemplo) quedaba un espacio vacío de más. */
       #root div:has(> .vl-app) { padding-bottom: 0 !important; }
+      /* Android: el menú flota por encima de la barra de navegación del sistema entera (la de tres botones es
+         más alta que la raya de inicio del iPhone, donde el menú puede bajar un poco dentro de la zona segura). */
+      html.vl-android #root .vl-app { --vl-menu-abajo: calc(var(--vl-sb) + 8px); }
       html.vl-con-teclado #root .vl-app nav:has([data-tab]) { display: none !important; }
     }
 

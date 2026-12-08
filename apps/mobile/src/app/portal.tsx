@@ -30,6 +30,7 @@ function Cargando() {
   return <View style={{ flex: 1, backgroundColor: '#0A0A0A' }} />; // la app abre en oscuro: sin fogonazo claro al arrancar
 }
 
+const ARCHIVO_ALMACEN = 'portal-almacen.json';
 const NEGRO = '#0A0A0A'; // fondo del modo oscuro del portal (CSS_OSCURO en la web)
 
 
@@ -95,6 +96,26 @@ export default function Portal() {
   }, []);
 
   const rutaAnterior = useRef<string>('');
+  // El almacenamiento del portal (modo claro u oscuro, recorrido de primer uso…) cuando el de la vista web no
+  // funciona (pasa en Android: ver portal/almacen.ts): se guarda en un archivo de la app y se devuelve al abrir.
+  const [almacen] = useState(() => {
+    try {
+      const f = new File(Paths.document, ARCHIVO_ALMACEN);
+      return f.exists ? f.textSync() : null;
+    } catch {
+      return null;
+    }
+  });
+  const guardarAlmacen = useCallback(async (json: string) => {
+    try {
+      const f = new File(Paths.document, ARCHIVO_ALMACEN);
+      if (!f.exists) f.create();
+      f.write(json);
+    } catch {
+      /* sin sitio o sin permiso: valdrá mientras la app siga abierta */
+    }
+  }, []);
+
   // Android: su vista web se encoge sola con el teclado; aquí solo se anota que está fuera (el portal esconde el
   // menú). Y las zonas seguras se le dan medidas (su navegador no siempre informa de ellas con env()).
   const [tecladoAndroid, setTecladoAndroid] = useState(false);
@@ -203,6 +224,8 @@ export default function Portal() {
         ir={ir}
         teclado={Platform.OS === 'android' ? (tecladoAndroid ? 1 : 0) : teclado}
         margenes={margenes}
+        almacen={almacen}
+        guardarAlmacen={guardarAlmacen}
         atras={atras}
         abrirWeb={abrirWeb}
         api={api}

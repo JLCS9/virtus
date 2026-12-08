@@ -24,6 +24,7 @@
 //    nazcan en ese idioma, y se avisa al lado nativo (notificaciones y pantallas nativas).
 // Este import va primero: deja la ruta lista antes de que se cargue el código de la web.
 import { idiomaAlCargar, ponerRuta, recordarRuta, rutaAlCargar } from './puente';
+import { alGuardarAlmacen, cargarAlmacen } from './almacen';
 import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { MemoryRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { IS_DOM } from 'expo/dom';
@@ -79,6 +80,9 @@ type Props = {
   ir?: { ruta: string; n: number } | null;
   /** Alto del teclado del móvil en pantalla (0 si está cerrado), que mide el lado nativo. */
   teclado?: number;
+  /** Lo que el lado nativo guardó del almacenamiento del portal (JSON), por si el del navegador no funciona. */
+  almacen?: string | null;
+  guardarAlmacen?: (json: string) => Promise<void>;
   /** Zonas seguras medidas por el lado nativo (Android); sin ellas se usan las del navegador (env(), iOS). */
   margenes?: { arriba: number; abajo: number } | null;
   /** Cada vez que sube, se vuelve a la pantalla anterior (botón «atrás» de Android). */
@@ -139,9 +143,19 @@ const EXTERNO = /^(https?:|mailto:|tel:|whatsapp:|sms:)/i;
 
 export default function PortalWeb(props: Props) {
   const acciones = useRef(props);
+  // El almacenamiento del navegador, si no funciona en esta vista web: se recupera lo guardado antes de pintar
+  // nada (el modo claro u oscuro, el recorrido de primer uso…) y cada cambio vuelve al lado nativo (ver almacen.ts).
+  useState(() => {
+    cargarAlmacen(props.almacen);
+    try {
+      document.documentElement.classList.toggle('vl-oscuro', localStorage.getItem('vl-reflexion-tema') !== 'claro');
+    } catch { /* sin almacenamiento: lo pone el portal al montarse */ }
+    return null;
+  });
   useEffect(() => {
     acciones.current = props;
   });
+  useEffect(() => alGuardarAlmacen((json) => { acciones.current.guardarAlmacen?.(json); }), []);
   const [lista, setLista] = useState(false);
 
   // La sesión nativa pasa al cliente del portal (sin guardarla ni renovarla aquí: ver account/supabase.js).
@@ -278,6 +292,7 @@ export default function PortalWeb(props: Props) {
     if (arriba === undefined || abajo === undefined) return;
     document.documentElement.style.setProperty('--vl-st', arriba + 'px');
     document.documentElement.style.setProperty('--vl-sb', abajo + 'px');
+    document.documentElement.classList.add('vl-android');
   }, [arriba, abajo]);
 
   if (!lista) return <Cargando />;
