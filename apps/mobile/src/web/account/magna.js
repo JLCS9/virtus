@@ -116,6 +116,13 @@ export const etiquetar = (id, etiquetas) => pedir('POST', 'etiquetas', { id, eti
 export const empezarVirtud = ({ fecha, virtud, material = [], descartadas = [], semilla = null }) => pedir('POST', 'virtud', { fecha, virtud, material, descartadas, semilla });
 /** Varias preguntas personales sobre una virtud, para Citas por virtud: { ideas: [{ pregunta, subtexto }], citas: [{ id, pregunta }] }
  * (`citas`: de las ofrecidas, las elegidas para ella con la pregunta que las une a lo que ha vivido). No guarda nada. */
+/** La biblioteca de citas en el idioma de la cuenta: { disponible, idioma, citas: [{ id, virtud, texto, autor }] }. */
+export const citasBiblioteca = () => pedir('GET', 'citas');
+/**
+ * Las tarjetas «Para ti» vigentes: { disponible, tarjetas: [{ id, virtud, tipo, pregunta, subtexto, cita? }], cupo }.
+ * Con `generar` y `virtud`, el servidor pide antes al modelo las que quepan (2 por virtud y 12 en total cada 7 días).
+ */
+export const tarjetasParaTi = ({ virtud = null, material = [], generar = false } = {}) => pedir('POST', 'para-ti', { virtud, ...(generar ? { material, generar: true } : {}) });
 export const ideasDeVirtud = ({ virtud, material = [], citas = [] }) => pedir('POST', 'virtud/ideas', { virtud, material, citas });
 /** Guarda la hoja de esa pregunta: { guardada } o { guardada, riesgo, nota }. */
 export const cerrarVirtud = ({ id, bloques, segundos }) => pedir('POST', 'virtud/cerrar', { id, bloques, segundos });

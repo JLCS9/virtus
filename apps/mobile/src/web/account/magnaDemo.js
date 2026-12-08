@@ -29,6 +29,25 @@ export function crearDemo() {
     await espera(250);
     const [camino, consulta = ''] = ruta.split('?');
     const [recurso, id, accion] = camino.split('/');
+    if (recurso === 'citas') {
+      return { disponible: true, idioma: 'es', citas: [
+        { id: 'DEMO-1', virtud: 'humildad', texto: '(Ejemplo) La humildad no es virtud de débiles, sino de fuertes.', autor: null },
+        { id: 'DEMO-2', virtud: 'magnanimidad', texto: '(Ejemplo) La magnanimidad no teme el error: teme la inacción.', autor: null },
+        { id: 'DEMO-3', virtud: 'prudencia', texto: '(Ejemplo) La prudencia no es inacción cautelosa, sino acción sabia.', autor: null },
+        { id: 'DEMO-4', virtud: 'fortaleza', texto: '(Ejemplo) La fortaleza es audacia y es aguante.', autor: null },
+        { id: 'DEMO-5', virtud: 'dominio', texto: '(Ejemplo) El dominio de sí es señorío del corazón.', autor: null },
+        { id: 'DEMO-6', virtud: 'justicia', texto: '(Ejemplo) La justicia es dar a cada uno lo suyo.', autor: null },
+        { id: 'DEMO-7', virtud: null, texto: '(Ejemplo) Las virtudes, no las reglas, hacen grandes a las personas.', autor: null },
+      ] };
+    }
+    if (recurso === 'para-ti') {
+      if (!cuerpo?.generar) return { disponible: true, tarjetas: [], cupo: 2 };
+      await espera(2500); // lo que tarda el modelo
+      return { disponible: true, cupo: 0, tarjetas: [
+        { id: 'demo-pt-1', virtud: cuerpo.virtud, tipo: 'idea', pregunta: '(Ejemplo, para ti) ¿Qué haces cuando alguien hace mejor que tú algo que te importa?', subtexto: 'Piensa en una situación de esta semana.' },
+        { id: 'demo-pt-2', virtud: cuerpo.virtud, tipo: 'idea', pregunta: '(Ejemplo, para ti) ¿A quién te cuesta pedir ayuda, y qué temes que piense?', subtexto: '' },
+      ] };
+    }
     if (recurso === 'virtud') {
       if (id === 'ideas') {
         await espera(2500); // lo que tarda el modelo

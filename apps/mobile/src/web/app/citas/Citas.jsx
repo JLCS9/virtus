@@ -1,35 +1,37 @@
-// Citas, retos y preguntas de una virtud (/app/citas/:virtud), a las que se llega desde los iconos de Hoy,
+// Citas y tarjetas «para ti» de una virtud (/app/citas/:virtud), a las que se llega desde los iconos de Hoy,
 // o de las seis mezcladas (/app/citas, la pestaña «Citas»): ahí cada tarjeta dice arriba de qué virtud es y
 // las preguntas de la IA son de una virtud distinta cada día.
 //
-// Una tarjeta por pantalla; se pasa a la siguiente deslizando (o con las flechas del teclado). Tres tipos,
-// cada uno con su icono:
-//   · cita (comillas): una cita aprobada de la biblioteca (texto y autor);
-//   · reto (sol): un reto de la biblioteca de retos para esa virtud y el temperamento de la persona, tal cual;
-//   · idea (bombilla): una pregunta personal que escribe la IA (api/magnaVirtud.mjs → ideas). Se piden una vez
-//     al abrir y se recuerdan durante la visita; mientras llegan, la tarjeta dice «Pensando…».
+// Una tarjeta por pantalla; se pasa a la siguiente deslizando (o con las flechas del teclado). Se alternan una
+// cita y una tarjeta «para ti»:
+//   · cita (comillas): una cita de la biblioteca, que vive en la base de datos (account/citas.js), en el idioma
+//     de la cuenta. Las genéricas (sin virtud) solo salen en la mezcla de la pestaña «Citas»;
+//   · para ti (bombilla, o una cita con su pregunta): lo que la IA prepara para la persona con su misión, su
+//     historia, lo vivido y su entorno (api/magnaVirtud.mjs → paraTi). Se guardan en la base de datos y valen 7
+//     días; se piden al llegar a la segunda tarjeta, si queda cupo (2 por virtud y 12 en total cada semana).
+//     Mientras llegan, la tarjeta dice «Pensando…».
+// Los retos ya no salen aquí: la persona recibe un reto al día, en Hoy.
 // Abajo: el corazón a la izquierda (lo guardado se ve después en Camino; account/gustan.js), «Escribe» en el
 // centro (abre la hoja de reflexión al instante con esa tarjeta arriba) y compartir a la derecha (menú del
 // sistema, o copia el texto).
 // El fondo se cambia deslizando hacia los lados (o con ← →; no hay ningún indicador a la vista, por decisión de producto): negro, blanco y
 // fotos (account/fondoReel.js). Sobre una foto se escribe en claro, con un velo oscuro para que se lea.
 //
-// Citas y retos solo están en español: en los demás idiomas quedan las preguntas de la IA.
 // La lógica (qué tarjetas y en qué orden) está en lib/citas.js.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { LocalLink as Link, useLocalPath, useT } from '../../i18n';
-import biblioteca from '../../app-i18n/camino-biblioteca.js';
+import { useCitas } from '../../account/citas';
 import retos from '../../app-i18n/biblioteca-retos.js';
 import { FONDOS, useFondoReel } from '../../account/fondoReel';
 import { useGustan } from '../../account/gustan';
 import { registrar } from '../../account/eventos';
 import { datosDeTarjeta } from '../../lib/eventosApp.js';
-import { ideasDeVirtud } from '../../account/magna';
+import { tarjetasParaTi } from '../../account/magna';
 import { useSession } from '../../account/useSession';
 import { useTemaReflexion } from '../../account/temaReflexion';
 import { avisarHecho } from '../../lib/primerUso.js';
-import { citasDeVirtud, claveDeTarjeta, conDefinicion, diaDelAnio, girar, guardadoDe, inicioDe, intercalar, propiasDe, tarjetasDe, textoDeTarjeta } from '../../lib/citas.js';
+import { citasDeVirtud, citasGenericas, claveDeTarjeta, conDefinicion, diaDelAnio, girar, guardadoDe, inicioDe, intercalar, propiasDe, tarjetasDe, textoDeTarjeta } from '../../lib/citas.js';
 import { fechaDelCamino } from '../../lib/hoyGuiado.js';
 import { VIRTUDES_HOY, materialDeVirtud, virtudDeBiblioteca } from '../../lib/hoyNuevo.js';
 import { tipoDe } from '../../lib/metas.js';
@@ -42,7 +44,9 @@ const V = (k) => `var(--h-${k})`;
 // La foto con su capa oscura encima, para que el texto se lea.
 const capa = (f, url) => `linear-gradient(rgba(0,0,0,${f.velo}), rgba(0,0,0,${f.velo})), url(${url})`;
 const TODAS = [...VIRTUDES_HOY.corazon, ...VIRTUDES_HOY.cardinales];
-const IDEAS = 3; // cuántas preguntas personales se piden (api/magnaVirtud.mjs: IDEAS_POR_TANDA)
+const POR_VIRTUD = 2; // tarjetas «para ti» por virtud y semana (api/magnaVirtud.mjs: MAX_PARA_TI_VIRTUD)
+// El id de Hoy de cada virtud de la biblioteca ('dominio' → 'dominio_de_si').
+const RUTA_DE = Object.fromEntries(TODAS.map((r) => [virtudDeBiblioteca(r), r]));
 const ESTILOS = `
   .vl-reel { position: fixed; inset: 0; z-index: 40; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; overflow-anchor: none; }
   .vl-reel-fondo { position: fixed; inset: 0; z-index: 39; background-size: cover; background-position: center; background-image: var(--f-alta); opacity: 0; transition: opacity 420ms ease; }
@@ -74,27 +78,33 @@ const Compartir = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="no
 const icono = { width: 48, height: 48, display: 'grid', placeItems: 'center', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: V('titulo') };
 const textoGrande = { fontFamily: FONT_SLAB, fontSize: 'clamp(24px, 5.400vw, 34px)', lineHeight: 1.38, fontWeight: 500, color: V('titulo'), margin: 0 };
 
-// Lo personal de la visita (preguntas de la IA y citas elegidas para la persona): se pide una vez por virtud y
-// día y se recuerda en la pestaña. Devuelve null mientras llega y { ideas, citas } después.
-function useIdeas(virtud, material, citas, fecha, activo) {
-  const [propias, setPropias] = useState(null);
+// Las tarjetas «para ti» (api/magnaVirtud.mjs → paraTi). Al abrir se leen las vigentes, que ya están en la base de
+// datos (no se llama al modelo). Cuando `pedir` pasa a true (la persona ha llegado a la segunda tarjeta) y queda
+// cupo de esa virtud, se piden las nuevas. Devuelve { tarjetas, pendientes }: `tarjetas` null mientras llegan las
+// guardadas; `pendientes`: cuántos huecos «Pensando…» hay que reservar.
+function useParaTi(virtud, material, activo, pedir) {
+  const [estado, setEstado] = useState(null); // { de, tarjetas, cupo }
+  const pedido = useRef(null);
   const hayMaterial = material.length > 0;
   useEffect(() => {
     if (!activo) return undefined;
-    if (!hayMaterial) { setPropias({ ideas: [], citas: [] }); return undefined; }
-    const k = `vl-propias:${virtud}:${fecha}`;
-    try { const v = JSON.parse(sessionStorage.getItem(k) ?? 'null'); if (Array.isArray(v?.ideas) && v.ideas.length) { setPropias(v); return undefined; } } catch { /* se piden */ }
     let vivo = true;
-    setPropias(null);
-    ideasDeVirtud({ virtud, material, citas: citas.map((c) => ({ id: c.id, texto: c.texto })) }).then((r) => {
-      const v = { ideas: (r.ideas ?? []).filter((i) => i && typeof i.pregunta === 'string'), citas: (r.citas ?? []).filter((c) => c && typeof c.id === 'string' && typeof c.pregunta === 'string') };
-      if (v.ideas.length) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* solo esta vez */ } }
-      if (vivo) setPropias(v);
-    }).catch(() => { if (vivo) setPropias({ ideas: [], citas: [] }); });
+    tarjetasParaTi({ virtud })
+      .then((r) => { if (vivo) setEstado({ de: virtud, tarjetas: Array.isArray(r?.tarjetas) ? r.tarjetas : [], cupo: r?.disponible ? Number(r.cupo) || 0 : 0 }); })
+      .catch(() => { if (vivo) setEstado({ de: virtud, tarjetas: [], cupo: 0 }); });
     return () => { vivo = false; };
+  }, [virtud, activo]);
+  const actual = estado?.de === virtud ? estado : null;
+  useEffect(() => {
+    if (!pedir || !actual || actual.cupo <= 0 || !hayMaterial || pedido.current === virtud) return;
+    pedido.current = virtud;
+    // Con lo que devuelva (o si falla), no se vuelve a pedir en esta visita: el cupo queda en 0.
+    tarjetasParaTi({ virtud, material, generar: true })
+      .then((r) => setEstado((antes) => (antes?.de === virtud ? { de: virtud, tarjetas: Array.isArray(r?.tarjetas) ? r.tarjetas : antes.tarjetas, cupo: 0 } : antes)))
+      .catch(() => setEstado((antes) => (antes?.de === virtud ? { ...antes, cupo: 0 } : antes)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [virtud, fecha, activo, hayMaterial]);
-  return propias;
+  }, [pedir, actual, hayMaterial, virtud]);
+  return { tarjetas: actual?.tarjetas ?? null, pendientes: actual && hayMaterial ? Math.min(actual.cupo, POR_VIRTUD) : 0 };
 }
 
 // Cuántas veces se ha entrado hoy en este recorrido (se recuerda en el dispositivo): así cada visita empieza
@@ -115,7 +125,7 @@ function useVisita(clave, fecha) {
 }
 
 export default function Citas() {
-  const { t, lang } = useT();
+  const { t } = useT();
   const lp = useLocalPath();
   const navegar = useNavigate();
   const { virtud } = useParams();
@@ -142,33 +152,32 @@ export default function Citas() {
   const virtudIdeas = mezcla ? TODAS[diaDelAnio(fecha) % TODAS.length] : virtud; // de qué virtud son las preguntas de la IA
   const idIdeas = virtudDeBiblioteca(virtudIdeas);
   const material = useMemo(() => (idIdeas && listo ? materialDeVirtud(retos, idIdeas, temperamento) : []), [idIdeas, listo, temperamento]);
-  // Las citas entre las que la IA elige las que más le hablan a la persona (solo hay citas en español).
-  const citasIdeas = useMemo(() => (lang === 'es' ? citasDeVirtud(biblioteca, virtudIdeas).map((c) => ({ ...c, virtud: virtudIdeas })) : []), [lang, virtudIdeas]);
-  const propias = useIdeas(idIdeas, material, citasIdeas, fecha, Boolean(idIdeas) && listo);
+  // La biblioteca de citas (base de datos) y las tarjetas «para ti»: las guardadas llegan al abrir; las nuevas se
+  // piden al llegar a la segunda tarjeta (justo después de la definición de la virtud).
+  const { citas: biblioteca, listo: citasListas } = useCitas();
+  const paraTi = useParaTi(idIdeas, material, Boolean(idIdeas) && listo, actual >= 1);
   const visita = useVisita(virtud ?? 'todas', fecha);
   // Al abrir una virtud (siempre, no solo la primera vez): antes de nada, qué es; y después, una cita elegida
   // para la persona con su pregunta (conDefinicion). En la mezcla de las seis no hay definición.
 
   const tarjetas = useMemo(() => {
-    const es = lang === 'es';
     const rutas = mezcla ? TODAS : [virtud];
-    // Cada visita empieza por una tarjeta distinta. Mezclando, cada virtud gira por su cuenta y luego se
-    // reparten por turnos (girar la mezcla entera caería en la cola, donde solo queda la virtud con más material).
+    // Cada visita empieza por una cita distinta. Mezclando, cada virtud gira por su cuenta y luego se reparten
+    // por turnos, con las genéricas como un grupo más.
     const desde = inicioDe(diaDelAnio(fecha), visita);
     const deCada = (lista) => girar(lista, desde);
-    const huecos = propias ? propiasDe({ elegidas: propias.citas, citas: citasIdeas, ideas: propias.ideas }) : null;
-    // Una cita elegida para la persona sale en su hueco «para ti»: no se repite después (la primera se deja donde está).
-    const elegidas = new Set((huecos ?? []).filter((h) => h.tipo === 'cita').map((h) => h.cita.id));
-    const todasLasCitas = es ? intercalar(rutas.map((r) => deCada(citasDeVirtud(biblioteca, r).map((c) => ({ ...c, virtud: r }))))) : [];
-    const base = tarjetasDe({
-      citas: todasLasCitas.filter((c, i) => i === 0 || !elegidas.has(c.id)),
-      retos: es && listo ? intercalar(rutas.map((r) => deCada(materialDeVirtud(retos, virtudDeBiblioteca(r), temperamento).map((m) => ({ id: m.id, texto: m.texto, virtud: r }))))) : [],
-      ideas: huecos === null ? IDEAS : huecos.length,
-    });
+    // Lo «para ti»: en una virtud, lo suyo; en la mezcla, todo lo vigente. Detrás, los huecos de lo que se está pidiendo.
+    const propias = propiasDe((paraTi.tarjetas ?? []).filter((x) => mezcla || x.virtud === idVirtud), (v) => RUTA_DE[v]);
+    const huecos = paraTi.tarjetas === null ? null : [...propias, ...Array.from({ length: paraTi.pendientes }, () => null)];
+    // Una cita elegida para la persona sale en su hueco «para ti»: no se repite suelta.
+    const elegidas = new Set(propias.filter((h) => h.tipo === 'cita').map((h) => h.cita.id));
+    const grupos = rutas.map((r) => deCada(citasDeVirtud(biblioteca, r).map((c) => ({ ...c, virtud: r }))));
+    if (mezcla) grupos.push(deCada(citasGenericas(biblioteca).map((c) => ({ ...c, virtud: null }))));
+    const base = tarjetasDe({ citas: intercalar(grupos).filter((c) => !elegidas.has(c.id)), ideas: huecos === null ? 1 : huecos.length });
     // Cada hueco se llena con lo suyo cuando llega; mientras, «Pensando…».
     const todas = base.map((tj) => (tj.tipo === 'idea' ? { tipo: 'idea', idea: null, ...(huecos?.[tj.n] ?? {}), n: tj.n, hueco: true } : tj));
     return mezcla ? todas : conDefinicion(todas, virtud);
-  }, [virtud, mezcla, lang, listo, temperamento, propias, citasIdeas, fecha, visita]);
+  }, [virtud, mezcla, idVirtud, biblioteca, paraTi.tarjetas, paraTi.pendientes, fecha, visita]);
 
   // Mientras está abierto, la página de detrás no se desplaza.
   useEffect(() => {
@@ -204,11 +213,12 @@ export default function Citas() {
   });
 
   if (!mezcla && !idVirtud) return <Navigate to={lp('/app')} replace />;
-  if (!listo) return <EsqueletoPagina />;
+  if (!listo || !citasListas) return <EsqueletoPagina />;
 
   const tj = tarjetas[Math.min(actual, tarjetas.length - 1)] ?? null;
-  const deVirtud = tj?.virtud ?? tj?.cita?.virtud ?? tj?.reto?.virtud ?? virtudIdeas; // la virtud de la tarjeta que se está viendo
-  const nombre = t(`portal.hoy.virtudes.${deVirtud}`);
+  const deVirtud = tj?.virtud ?? tj?.cita?.virtud ?? virtudIdeas; // la virtud de la tarjeta que se está viendo (una cita genérica se escribe en la del día)
+  const generica = tj?.tipo === 'cita' && !tj.paraTi && !tj.cita.virtud;
+  const nombre = generica ? t('portal.marco.pestanas.citas') : t(`portal.hoy.virtudes.${deVirtud}`);
   const definicion = tj?.tipo === 'definicion'; // no se guarda ni se comparte: es la presentación de la virtud
   const resuelta = tj && !definicion && (tj.tipo !== 'idea' || tj.idea);
   const k = resuelta ? claveDeTarjeta(tj) : null;
@@ -247,7 +257,6 @@ export default function Citas() {
     if (!resuelta) return;
     const hoja = lp(`/app/reflexion/virtud/${deVirtud}`);
     if (tj.tipo === 'cita') navegar(`${hoja}?cita=${tj.cita.id}`, tj.paraTi ? { state: { pregunta: tj.paraTi } } : undefined);
-    else if (tj.tipo === 'reto') navegar(`${hoja}?reto=${tj.reto.id}`);
     else navegar(hoja, { state: { idea: tj.idea } });
   };
   const compartir = async () => {
@@ -273,7 +282,7 @@ export default function Citas() {
           <article className="vl-reel-tarjeta"><div className="vl-reel-dentro"><p style={{ fontFamily: FONT_BODY, fontSize: 18, lineHeight: 1.6, color: V('suave'), margin: 0 }}>{t('portal.citas.vacio')}</p></div></article>
         )}
         {tarjetas.map((x, i) => (
-          <article key={x.tipo === 'definicion' ? 'definicion' : x.hueco ? `hueco-${x.n}` : x.tipo === 'cita' ? x.cita.id : x.reto.id} className="vl-reel-tarjeta" aria-hidden={i !== actual}>
+          <article key={x.tipo === 'definicion' ? 'definicion' : x.hueco ? `hueco-${x.n}` : x.cita.id} className="vl-reel-tarjeta" aria-hidden={i !== actual}>
             <div className="vl-reel-dentro" data-guia={x.tipo === 'definicion' ? 'definicion' : i === actual ? 'cita-actual' : undefined}>
               {x.tipo === 'definicion' && (
                 <>
@@ -293,7 +302,6 @@ export default function Citas() {
                 </blockquote>
               )}
               {x.tipo === 'cita' && x.paraTi && <p style={{ fontFamily: FONT_SLAB, fontSize: 20, lineHeight: 1.5, color: V('titulo'), margin: 0, paddingTop: 16, borderTop: `1px solid ${V('borde')}` }}>{x.paraTi}</p>}
-              {x.tipo === 'reto' && <p style={textoGrande}>{x.reto.texto}</p>}
               {x.tipo === 'idea' && (x.idea
                 ? <><p style={textoGrande}>{x.idea.pregunta}</p>{x.idea.subtexto && <p style={{ fontFamily: FONT_BODY, fontSize: 18, lineHeight: 1.6, color: V('suave'), margin: 0 }}>{x.idea.subtexto}</p>}</>
                 : <p className="vl-hoja-brillo" style={{ ...textoGrande, display: 'inline-block' }}>{t('portal.reflexion.pensando')}</p>)}

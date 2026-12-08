@@ -65,8 +65,8 @@ export default function HoyNuevo() {
       preparandoReto={!reto && preparado.cargando}
       // La idea de con quién vivirlo: el nombre lo pone el portal con la ficha de «Tu entorno»; no pasa por la IA.
       conQuien={reto?.personaId ? personas.porId[reto.personaId]?.nombre ?? null : null}
-      // Las citas solo existen en español: en otro idioma no se enseña ninguna (mejor que una sin traducir).
-      cita={lang === 'es' ? hoy.cita : null}
+      // La cita viene de la base de datos, en el idioma de la cuenta; si en ese idioma no hay, no se enseña ninguna.
+      cita={hoy.cita}
       mision={{ disponible: mision.disponible, texto: misionDe(mision.entradas), sesion: sesionDeMision(mision.entradas) }}
       virtudActual={camino.ciclo?.virtud === 'dominio' ? 'dominio_de_si' : camino.ciclo?.virtud ?? null}
       habitos={null}

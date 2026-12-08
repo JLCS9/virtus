@@ -3,7 +3,7 @@
 import { Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useLocalPath, useT } from '../../i18n';
 import retos from '../../app-i18n/biblioteca-retos.js';
-import citas from '../../app-i18n/camino-biblioteca.js';
+import { useCitas } from '../../account/citas';
 import { citaPorId, retoPorId } from '../../lib/citas.js';
 import { fechaDelCamino } from '../../lib/hoyGuiado.js';
 import { materialDeVirtud, virtudDeBiblioteca } from '../../lib/hoyNuevo.js';
@@ -20,6 +20,7 @@ export default function ReflexionVirtud() {
   const { state } = useLocation();
   // Si se llega desde una tarjeta de Citas por virtud, la hoja la lleva arriba, se abre al instante y al
   // salir se vuelve a las citas. La cita y el reto llegan por su id; la pregunta de la IA, con su texto.
+  const { citas, listo: citasListas } = useCitas(); // la cita llega por su id: hay que tener la biblioteca
   const cita = citaPorId(citas, parametros.get('cita'));
   const reto = cita ? null : retoPorId(retos, parametros.get('reto'));
   const idea = !cita && !reto && typeof state?.idea?.pregunta === 'string' ? state.idea : null;
@@ -27,7 +28,7 @@ export default function ReflexionVirtud() {
   const { fila, clave } = useTemperamentoClave();
   const virtud = virtudDeBiblioteca(ruta);
   if (!virtud) return <Navigate to={lp('/app')} replace />;
-  if (fila === undefined) return <EsqueletoPagina />;
+  if (fila === undefined || (parametros.get('cita') && !citasListas)) return <EsqueletoPagina />;
   return (
     <FlujoVirtud
       fecha={fechaDelCamino(new Date())} virtud={virtud} nombre={t(`portal.hoy.virtudes.${ruta}`)}

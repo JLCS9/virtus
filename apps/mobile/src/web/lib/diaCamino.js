@@ -114,22 +114,18 @@ export function entornosPara({ biblioteca, ciclo, situacion, dias = [], fecha })
 
 // ───────────── Cita ─────────────
 
-// El tema de las citas (hoja de citas de la biblioteca antigua) que corresponde a cada virtud.
-const TEMA_DE_VIRTUD = {
-  prudencia: 'Prudencia', fortaleza: 'Fortaleza', dominio: 'Dominio de sí',
-  justicia: 'Justicia', magnanimidad: 'Magnanimidad', humildad: 'Humildad',
-};
+// Las citas vienen de la base de datos (account/citas.js): cada una dice de qué virtud es (`virtud`).
 
 /**
  * La cita de un día: una de la virtud de la meta. Si el día ya tiene cita guardada, es esa. Si no, entre
- * las aprobadas de la mañana con ese tema, la que lleva más tiempo sin enseñarse (o nunca); a igualdad, van
+ * las de esa virtud, la que lleva más tiempo sin enseñarse (o nunca); a igualdad, van
  * rotando con la fecha (una distinta cada día). Sin ninguna: null.
  */
 export function citaDeVirtud({ citas, virtud, dias = [], fecha }) {
   const fila = dias.find((d) => d.fecha === fecha && d.cita_id);
   const fijada = fila && citas.find((c) => c.id === fila.cita_id);
   if (fijada) return fijada;
-  const candidatas = citas.filter((c) => c.validacion === 'aprobado' && c.momento === 'manana' && c.tema === TEMA_DE_VIRTUD[virtud]);
+  const candidatas = citas.filter((c) => c && typeof c.texto === 'string' && c.virtud === virtud);
   if (!candidatas.length) return null;
   const ultima = {};
   for (const d of dias) if (d.cita_id && d.fecha !== fecha && !(ultima[d.cita_id] > d.fecha)) ultima[d.cita_id] = d.fecha;

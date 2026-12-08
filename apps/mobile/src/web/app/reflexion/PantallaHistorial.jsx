@@ -1,7 +1,7 @@
 // Camino como historial: los días de la persona, por meses, del más reciente al más antiguo. Cada día junta
 // lo que escribió y lo que marcó con «me gusta», y se abre entero para leer (/app/camino/dia/:fecha, PantallaDia).
 // Solo pinta: los datos llegan por props (Historial.jsx los pide; HistorialPrueba.jsx los inventa).
-import citas from '../../app-i18n/camino-biblioteca.js';
+import { useCitas } from '../../account/citas';
 import retos from '../../app-i18n/biblioteca-retos.js';
 import { citaPorId, retoPorId } from '../../lib/citas.js';
 import { useState } from 'react';
@@ -90,6 +90,7 @@ function Hoja({ r }) {
       ? [t(claveDeVirtud(r.virtud)), r.aspecto && t(`portal.reflexion.aspectos.${r.aspecto}`)].filter(Boolean).join(' · ')
       : t('portal.historial.diaria');
   // Si se escribió a partir de una cita (Citas por virtud), se enseña encima de la pregunta.
+  const { citas } = useCitas();
   const cita = r.flujo === 'virtud' ? citaPorId(citas, r.ref) : null;
   // Lo mismo si fue a partir de un reto de la biblioteca (tarjeta del sol). Solo esas: en una pregunta de la IA
   // `ref` es el reto que le sirvió de guía, que no se enseña; y las de misión usan `ref` para otra cosa.

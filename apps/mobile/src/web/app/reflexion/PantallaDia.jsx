@@ -1,7 +1,7 @@
 // Un día del Camino, para leer: todo lo que la persona escribió ese día (sus reflexiones, con las notas) y lo
 // que marcó con «me gusta». Tiene el aspecto de la hoja de reflexión (mismo lienzo, misma letra), pero no se
 // escribe: es solo de lectura. Solo pinta: los datos llegan por props (DiaCamino.jsx los pide).
-import citas from '../../app-i18n/camino-biblioteca.js';
+import { useCitas } from '../../account/citas';
 import retos from '../../app-i18n/biblioteca-retos.js';
 import { citaPorId, retoPorId } from '../../lib/citas.js';
 import idiomas from '../../data/retos-base-idiomas.json';
@@ -30,6 +30,7 @@ export function claseDe(r, t) {
 function Reflexion({ r }) {
   const { t } = useT();
   // Si se escribió a partir de una cita o de un reto de la biblioteca, se enseña encima de la pregunta.
+  const { citas } = useCitas();
   const cita = r.flujo === 'virtud' ? citaPorId(citas, r.ref) : null;
   const reto = !cita && r.flujo === 'virtud' && r.virtud !== 'mision' && r.virtud !== 'libre' && r.origen === 'reserva' ? retoPorId(retos, r.ref) : null;
   return (
