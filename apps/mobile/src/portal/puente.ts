@@ -81,6 +81,8 @@ if (typeof document !== 'undefined') {
     @media (hover: none) {
       .vl-app button:not(:disabled):hover { transform: none; }
       .vl-app button:not(:disabled):active { transform: scale(0.975); }
+      /* Lo que se toca y es un enlace (tarjetas, filas, virtudes) también responde al dedo. */
+      .vl-app a[href]:active { opacity: 0.72; }
     }
     /* · Sin barras de scroll (en el móvil ocupan sitio y no se usan). */
     @media (pointer: coarse) {
@@ -152,6 +154,9 @@ if (typeof document !== 'undefined') {
       html.vl-oscuro #root .vl-app nav [data-tab][aria-current="page"] { background: rgba(201,171,66,0.24) !important; color: #fff !important; }
       /* El final de cada página deja sitio al menú (su alto + lo que flota + un respiro). */
       #root .vl-app:has(nav [data-tab]) { padding-bottom: calc(78px + var(--vl-menu-abajo)) !important; }
+      /* La web ya deja su propio hueco para el menú en la caja de fuera (HUECO_BARRA): sumado al de arriba, al
+         final de cada página (bajo las virtudes de Hoy, por ejemplo) quedaba un espacio vacío de más. */
+      #root div:has(> .vl-app) { padding-bottom: 0 !important; }
       html.vl-con-teclado #root .vl-app nav:has([data-tab]) { display: none !important; }
     }
 

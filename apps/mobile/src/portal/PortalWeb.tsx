@@ -512,6 +512,9 @@ function deslizarEntrePestanas(): () => void {
   const alPulsar = (e: MouseEvent) => {
     const pestana = (e.target as Element | null)?.closest?.('.vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > *');
     pestana?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    // Tocar la pestaña del menú en la que ya se está sube al principio de la página (como en las apps nativas).
+    const enMenu = (e.target as Element | null)?.closest?.('#root .vl-app nav [data-tab][aria-current="page"]');
+    if (enMenu && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   document.addEventListener('touchstart', alTocar, { passive: true });
   document.addEventListener('touchmove', alMover, { passive: false });

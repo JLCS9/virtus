@@ -133,6 +133,9 @@ const PARCHES = [
   // «Tu resultado completo» del test de temperamento, dentro de la app: sin la cabecera de la web (logo que lleva a
   // la portada y «Cerrar sesión») y sin «Tu siguiente paso» (enlace de venta a otra web).
   { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: /\n *<CabeceraSesion \/>/, poner: '' },
+  //  · sin nombre en la cuenta, el titular empezaba por una coma («, tu temperamento es…»).
+  { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: "{t('landing.result_heading', { name: state.firstName, temperament: tempLabel })}",
+    poner: "{((s) => s.charAt(0).toUpperCase() + s.slice(1))(String(t('landing.result_heading', { name: state.firstName || '', temperament: tempLabel })).replace(/^\\s*,\\s*/, ''))}" },
   { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: /\n *<RetosCard \/>/, poner: '' }, // la tarjeta «Retos diarios · Abrir»: ya se está dentro
   { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: 'const ocultarSiguientePaso = vistaNueva && (productos === null || yaTieneFormacion);', poner: 'const ocultarSiguientePaso = true;' },
   // Hoy, en la app, sin el bloque «Mis hábitos» (decisión de producto para el móvil: siguen en Camino).

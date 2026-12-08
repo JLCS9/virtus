@@ -271,7 +271,7 @@ function ResultsLanding({ user }) {
             color: NAVY,
             margin: 0,
           }}>
-            {t('landing.result_heading', { name: state.firstName, temperament: tempLabel })}
+            {((s) => s.charAt(0).toUpperCase() + s.slice(1))(String(t('landing.result_heading', { name: state.firstName || '', temperament: tempLabel })).replace(/^\s*,\s*/, ''))}
           </h1>
 
           <div style={{
