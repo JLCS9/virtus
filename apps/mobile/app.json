@@ -17,6 +17,7 @@
     },
     "android": {
       "package": "magna.virtuousleadership",
+      "blockedPermissions": ["com.google.android.gms.permission.AD_ID"],
       "adaptiveIcon": {
         "backgroundColor": "#1A304F",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
