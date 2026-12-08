@@ -60,6 +60,7 @@ import Personas from '../web/app/Personas';
 import Perfil from '../web/app/Perfil';
 import Horarios from '../web/app/Horarios';
 import TestTemperamento from '../web/pages/TestTemperamento';
+import TestTemperamentoGracias from '../web/pages/TestTemperamentoGracias';
 import TestCaracter from '../web/pages/TestCaracter';
 import TestCorazon from '../web/pages/TestCorazon';
 
@@ -101,6 +102,7 @@ type Idioma = (typeof IDIOMAS)[number];
 // Los tests que se hacen dentro de la app, con su dirección en cada idioma (la misma que en la web).
 const TESTS = [
   { id: 'test_temperamento', Pagina: TestTemperamento },
+  { id: 'test_temperamento_gracias', Pagina: TestTemperamentoGracias }, // «Tu resultado completo»
   { id: 'test_caracter', Pagina: TestCaracter },
   { id: 'test_corazon', Pagina: TestCorazon },
 ] as const;
@@ -288,6 +290,8 @@ function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<P
     }
   }, [pathname, search, acciones]);
 
+  useEffect(() => deslizarEntrePestanas(), []);
+
   const ultima = useRef(ir?.n);
   useEffect(() => {
     if (!ir || ir.n === ultima.current) return;
@@ -387,6 +391,64 @@ function FueraDelPortal({ acciones }: { acciones: MutableRefObject<Props> }) {
     else navigate(-1);
   }, [pathname, search, hash, key, navigate, acciones, test]);
   return <Cargando />;
+}
+
+// Pasar de una pestaña del menú a la de al lado deslizando el dedo en horizontal, como en una app nativa.
+// No se mete donde el gesto ya significa otra cosa: una fila que se desliza (pestañas de Mi cuenta, rasgos…), las
+// citas (el dedo en horizontal cambia el fondo), un campo de texto, una ventana abierta o con el teclado fuera.
+function deslizarEntrePestanas(): () => void {
+  let inicio: { x: number; y: number; t: number } | null = null;
+  const ocupado = (el: Element | null): boolean => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      if (e.matches('input, textarea, select, [contenteditable], .vl-reel, [role="dialog"], [role="slider"], iframe, video')) return true;
+      if (e.scrollWidth > e.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(e).overflowX)) return true;
+    }
+    return false;
+  };
+  const pestanas = () => Array.from(document.querySelectorAll<HTMLElement>('#root .vl-app nav [data-tab]')).filter((p) => p.getClientRects().length > 0);
+  const alTocar = (e: TouchEvent) => {
+    inicio = null;
+    if (e.touches.length !== 1 || window.innerWidth >= 768) return;
+    if (document.documentElement.classList.contains('vl-con-teclado') || document.querySelector('[role="dialog"], .vl-dato')) return;
+    if (ocupado(e.target as Element | null)) return;
+    inicio = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+  };
+  const alSoltar = (e: TouchEvent) => {
+    const de = inicio;
+    inicio = null;
+    const fin = e.changedTouches[0];
+    if (!de || !fin) return;
+    const dx = fin.clientX - de.x;
+    const dy = fin.clientY - de.y;
+    if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - de.t > 700) return;
+    const todas = pestanas();
+    const actual = todas.findIndex((p) => p.getAttribute('aria-current') === 'page');
+    if (actual < 0) return;
+    // Dedo hacia la izquierda → la pestaña siguiente; las que aún no están disponibles (botón, no enlace) se saltan.
+    const paso = dx < 0 ? 1 : -1;
+    let i = actual + paso;
+    while (todas[i] && todas[i].tagName !== 'A') i += paso;
+    if (!todas[i]) return;
+    document.documentElement.dataset.vlDesliza = paso > 0 ? 'der' : 'izq';
+    window.setTimeout(() => { delete document.documentElement.dataset.vlDesliza; }, 400);
+    todas[i].click();
+  };
+  const cancelar = () => { inicio = null; };
+  // Una fila de pestañas que se desliza (Mi cuenta): la que se toca queda a la vista, centrada.
+  const alPulsar = (e: MouseEvent) => {
+    const pestana = (e.target as Element | null)?.closest?.('.vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > *');
+    pestana?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
+  document.addEventListener('click', alPulsar);
+  document.addEventListener('touchstart', alTocar, { passive: true });
+  document.addEventListener('touchend', alSoltar, { passive: true });
+  document.addEventListener('touchcancel', cancelar, { passive: true });
+  return () => {
+    document.removeEventListener('touchstart', alTocar);
+    document.removeEventListener('touchend', alSoltar);
+    document.removeEventListener('touchcancel', cancelar);
+    document.removeEventListener('click', alPulsar);
+  };
 }
 
 // Marco de un test dentro de la app: deja sitio a la barra de estado y a la de inicio, y pone arriba un botón

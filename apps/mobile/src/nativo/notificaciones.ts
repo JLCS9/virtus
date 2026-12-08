@@ -62,6 +62,12 @@ const TEXTOS: Record<string, Record<Momento, { title: string; body: string }>> =
     reflexion: { title: 'Ton examen du soir', body: 'Quelques minutes pour contempler ta journée et rendre grâce.' },
     formacion: { title: 'Ta formation de la semaine', body: 'Entre 10 et 20 minutes pour avancer dans ta formation.' },
   },
+  ru: {
+    reto: { title: 'Твой вызов на сегодня', body: 'Открой сегодняшний вызов и прими своё обязательство.' },
+    cita: { title: 'Твоя цитата на сегодня', body: 'Мысль, над которой стоит подумать в середине дня.' },
+    reflexion: { title: 'Твой вечерний экзамен', body: 'Несколько минут, чтобы осмыслить свой день и поблагодарить.' },
+    formacion: { title: 'Твоё обучение на этой неделе', body: 'От 10 до 20 минут, чтобы продвинуться в обучении.' },
+  },
 };
 function avisos(idioma: string): Record<Momento, Aviso> {
   const t = TEXTOS[idioma] ?? TEXTOS.es;
@@ -87,8 +93,20 @@ Notifications.setNotificationHandler({
 
 async function leerPreferencias(): Promise<Preferencias | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase.from('preferencias_notificaciones').select('*').maybeSingle();
+  // Siempre la fila de quien ha entrado: una cuenta que puede leer más de una (administración) recibiría varias
+  // y la consulta fallaría, dejando el móvil sin avisos. Sin sesión no se programa nada.
+  const { data: sesion } = await supabase.auth.getSession();
+  const uid = sesion.session?.user.id;
+  if (!uid) return null;
+  const { data, error } = await supabase
+    .from('preferencias_notificaciones')
+    .select('*')
+    .eq('user_id', uid)
+    .maybeSingle();
   if (error) throw error;
+  // Aún no ha elegido sus horarios (lo hace en la bienvenida): no se le pide el permiso ni se le avisa a horas
+  // que no ha escogido. Al salir de la bienvenida se vuelve a pasar por aquí, ya con su fila.
+  if (!data) return null;
   return normalizar(data, zonaDelDispositivo()) as Preferencias;
 }
 
@@ -113,6 +131,7 @@ const SIN_PERMISO: Record<string, { titulo: string; texto: string; ajustes: stri
   es: { titulo: 'Activa las notificaciones', texto: 'Has elegido recibir avisos de Magna, pero el móvil los tiene desactivados. Actívalos en Ajustes para que te lleguen a tu hora.', ajustes: 'Abrir Ajustes', ahora_no: 'Ahora no' },
   en: { titulo: 'Turn on notifications', texto: 'You chose to get reminders from Magna, but notifications are turned off on this phone. Turn them on in Settings so they reach you on time.', ajustes: 'Open Settings', ahora_no: 'Not now' },
   fr: { titulo: 'Active les notifications', texto: 'Tu as choisi de recevoir les rappels de Magna, mais les notifications sont désactivées sur ce téléphone. Active-les dans Réglages pour les recevoir à l’heure.', ajustes: 'Ouvrir Réglages', ahora_no: 'Plus tard' },
+  ru: { titulo: 'Включи уведомления', texto: 'Ты выбрал получать напоминания от Magna, но на этом телефоне уведомления отключены. Включи их в Настройках, чтобы они приходили вовремя.', ajustes: 'Открыть Настройки', ahora_no: 'Не сейчас' },
 };
 function avisarSinPermiso() {
   const t = SIN_PERMISO[idiomaActual()] ?? SIN_PERMISO.es;
@@ -151,7 +170,10 @@ export function programarAvisos({ avisar = false }: { avisar?: boolean } = {}): 
 
 async function programar(): Promise<'si' | 'no' | 'rechazado' | void> {
   const p = await leerPreferencias();
-  if (!p) return;
+  if (!p) {
+    await cancelarAvisos();
+    return;
+  }
 
   // Los avisos que tocan: cada momento del día con su interruptor, y la formación de la semana.
   const formacion = aHoraDelMovil(p.hora_formacion, p.zona_horaria, p.dia_formacion);

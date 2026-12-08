@@ -221,7 +221,7 @@ export function ResumenSesion({ paso, ficha, salirA, onHecho }) {
 export function FormularMision({ modo = 'formular', ficha, salirA, resumenes = [], formulaciones = [], lectura: leer = null, pruebas = [], actual = '', onHecho }) {
   const { t } = useT();
   const [valor, setValor] = useState(modo === 'formular' ? '' : actual ?? '');
-  const { guardar, ocupado, fallo } = useGuardar(onHecho);
+  const { guardar, ocupado, fallo, filtro } = useGuardar(onHecho);
   const vale = valor.trim().length >= 8;
   const k = `portal.mision.sesiones.${modo}`;
   const f = 'portal.mision.sesiones.formular';

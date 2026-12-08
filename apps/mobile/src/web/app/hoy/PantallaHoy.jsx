@@ -34,7 +34,7 @@ const enlaceMision = { display: 'grid', justifyItems: 'center', gap: 8, padding:
 const accionMision = { fontFamily: FONT_BODY, fontSize: 16, fontWeight: 600, color: NAVY, display: 'inline-flex', alignItems: 'center', gap: 4 };
 const Flecha = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>;
 
-function Mision({ texto, sesion = null, a }) {
+export function Mision({ texto, sesion = null, a }) {
   const { t } = useT();
   if (!texto) {
     if (!sesion) return null;

@@ -11,6 +11,7 @@ import { LocalLink as Link, useT } from '../../i18n';
 import { etiquetasDe, tieneEtiqueta } from '../../lib/etiquetas.js';
 import { historialPorDias } from '../../lib/reflexion.js';
 import { claveDeVirtud, textoDeReto } from './PantallaDia';
+import { Mision as MisionDeHoy } from '../hoy/PantallaHoy';
 import { BEIGE, FONT_BODY, FONT_SLAB, INK, LINE, LOCALES_FECHA, MUTED, NAVY, PAPER, RADIO_PILL, botonContorno, botonSobreClaro, parrafo, rotulo, tarjeta, titulo } from '../tokens';
 
 const fechaDe = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00`);
@@ -201,7 +202,7 @@ export default function PantallaHistorial({ reflexiones = [], resumenes = {}, re
       `}</style>
       {/* Sin título visible («Tu camino»): la pestaña ya lo dice y aquí el espacio es para el contenido. */}
       <h1 id="vl-historial" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{t('portal.historial.titulo')}</h1>
-      {mision?.disponible && <Mision texto={mision.texto} a={aMision} />}
+      {mision?.disponible && (mision.texto ? <MisionDeHoy texto={mision.texto} a={aMision} /> : <Mision texto={null} a={aMision} />)}
       {plan}
       <header data-guia="historial" style={{ marginTop: 10 }}>
         <h2 style={titulo(28)}>{t('portal.historial.reflexiones')}</h2>

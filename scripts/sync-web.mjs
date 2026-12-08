@@ -63,6 +63,7 @@ const ENTRADAS = [
   // Los tests, dentro de la app (PortalWeb.tsx): con la sesión iniciada guardan el resultado en la cuenta y solo
   // piden los datos que le falten al perfil (p. ej. el año de nacimiento).
   'src/pages/TestTemperamento.jsx',
+  'src/pages/TestTemperamentoGracias.jsx',
   'src/pages/TestCaracter.jsx',
   'src/pages/TestCorazon.jsx',
   'src/i18n/index.jsx',
@@ -117,6 +118,20 @@ const ALTO_UTIL = [
 // Retoques puntuales en ficheros concretos (si la web cambia esas líneas, el script avisa y para).
 // `buscar` es el texto exacto (o una expresión regular) tal como queda tras las TRANSFORMACIONES.
 const PARCHES = [
+  // Camino enseña la misión con el mismo bloque que Hoy (en la web son dos dibujos distintos).
+  { fichero: 'app/hoy/PantallaHoy.jsx', buscar: 'function Mision({ texto, sesion = null, a })', poner: 'export function Mision({ texto, sesion = null, a })' },
+  { fichero: 'app/reflexion/PantallaHistorial.jsx', buscar: "import { claveDeVirtud, textoDeReto } from './PantallaDia';", poner: "import { claveDeVirtud, textoDeReto } from './PantallaDia';\nimport { Mision as MisionDeHoy } from '../hoy/PantallaHoy';" },
+  { fichero: 'app/reflexion/PantallaHistorial.jsx', buscar: '{mision?.disponible && <Mision texto={mision.texto} a={aMision} />}', poner: '{mision?.disponible && (mision.texto ? <MisionDeHoy texto={mision.texto} a={aMision} /> : <Mision texto={null} a={aMision} />)}' },
+  // Editar la misión: en la web (58a5056) esa pantalla usa `filtro` sin haberlo pedido y se rompe al abrirse.
+  // Cuando la web lo arregle, este parche se queda sin sitio y hay que quitarlo.
+  { fichero: 'app/reflexion/SesionMision.jsx',
+    buscar: "const [valor, setValor] = useState(modo === 'formular' ? '' : actual ?? '');\n  const { guardar, ocupado, fallo } = useGuardar(onHecho);",
+    poner: "const [valor, setValor] = useState(modo === 'formular' ? '' : actual ?? '');\n  const { guardar, ocupado, fallo, filtro } = useGuardar(onHecho);" },
+  // «Tu resultado completo» del test de temperamento, dentro de la app: sin la cabecera de la web (logo que lleva a
+  // la portada y «Cerrar sesión») y sin «Tu siguiente paso» (enlace de venta a otra web).
+  { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: /\n *<CabeceraSesion \/>/, poner: '' },
+  { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: /\n *<RetosCard \/>/, poner: '' }, // la tarjeta «Retos diarios · Abrir»: ya se está dentro
+  { fichero: 'pages/TestTemperamentoGracias.jsx', buscar: 'const ocultarSiguientePaso = vistaNueva && (productos === null || yaTieneFormacion);', poner: 'const ocultarSiguientePaso = true;' },
   // Hoy, en la app, sin el bloque «Mis hábitos» (decisión de producto para el móvil: siguen en Camino).
   { fichero: 'app/hoy/HoyNuevo.jsx', buscar: /habitos=\{<HabitosHoy [^\n]*\/>\}/, poner: 'habitos={null}' },
   // La hoja de reflexión deja sus botones (profundizar, enviar) justo encima del teclado. En la web lo mide con

@@ -63,6 +63,11 @@ if (typeof document !== 'undefined') {
       mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
     }
     .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"]::-webkit-scrollbar { display: none; }
+    /* · Campos de texto: nunca más anchos que la pantalla y con letra de 16 px como mínimo (con menos, iOS acerca
+         la página al tocar el campo y todo queda desplazado hacia un lado). */
+    @media (max-width: 767px) {
+      #root .vl-app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) { font-size: max(16px, 1em) !important; max-width: 100%; min-width: 0; box-sizing: border-box; }
+    }
     .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"] > * { flex-shrink: 0; scroll-snap-align: start; }
     .vl-app [style*="overflow-x: auto"][style*="border-bottom: 2px solid"]::after { content: ''; flex: 0 0 28px; }
 
@@ -173,7 +178,21 @@ if (typeof document !== 'undefined') {
     @media (max-width: 767px) {
       #root .vl-app .vl-main { animation: vl-app-entra 200ms ease both !important; }
     }
+    /* Al pasar de pestaña deslizando el dedo, la pantalla nueva entra desde ese lado (ver deslizar en PortalWeb). */
+    @keyframes vl-app-entra-der { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes vl-app-entra-izq { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 767px) {
+      html[data-vl-desliza="der"] #root .vl-app .vl-main { animation: vl-app-entra-der 220ms ease both !important; }
+      html[data-vl-desliza="izq"] #root .vl-app .vl-main { animation: vl-app-entra-izq 220ms ease both !important; }
+    }
     @media (prefers-reduced-motion: reduce) { #root .vl-app .vl-main { animation: none !important; } }
+    /* Modo oscuro: una casilla marcada (relleno azul marino, que en oscuro pasa a blanco) lleva el tic en blanco
+       y no se veía; va en negro. Solo las casillas pequeñas: los paneles grandes siguen con su contenido claro. */
+    html.vl-oscuro .vl-app span[style*="background: var(--vl-navy"] > svg > [stroke="#fff"] { stroke: #0A0A0A; }
+    /* · el aro de «hoy» alrededor de una casilla llevaba un cerco blanco: en oscuro, del color de la tarjeta;
+       · el punto de los días que no tocan era azul marino sobre negro: en oscuro, gris claro. */
+    html.vl-oscuro .vl-app span[style*="box-shadow: rgb(255, 255, 255) 0px 0px 0px 2px"] { box-shadow: 0 0 0 2px #141414, 0 0 0 4px #C9AB42 !important; }
+    html.vl-oscuro .vl-app span[style*="background: rgba(27, 42, 74, 0.22)"] { background: rgba(255, 255, 255, 0.28) !important; }
 
     /* ── Onboarding en el móvil: cada paso, en una pantalla ── */
     @media (max-width: 767px) {
