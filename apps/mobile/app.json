@@ -11,6 +11,7 @@
       "bundleIdentifier": "com.virtuousleadership.virtus",
       "supportsTablet": true,
       "infoPlist": {
+        "CFBundleDisplayName": "Magna",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
