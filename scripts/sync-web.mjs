@@ -118,6 +118,9 @@ const ALTO_UTIL = [
 // Retoques puntuales en ficheros concretos (si la web cambia esas líneas, el script avisa y para).
 // `buscar` es el texto exacto (o una expresión regular) tal como queda tras las TRANSFORMACIONES.
 const PARCHES = [
+  // En la app, quien no ha elegido aspecto ve el modo oscuro (en la web, el claro). Elegido «claro» en Mi cuenta →
+  // Configuración, se respeta. Ver también portal/puente.ts (lo pone antes de pintar) y app/portal.tsx.
+  { fichero: 'account/temaReflexion.js', buscar: "try { return localStorage.getItem(CLAVE) === 'oscuro' ? 'oscuro' : 'claro'; } catch { return 'claro'; }", poner: "try { return localStorage.getItem(CLAVE) === 'claro' ? 'claro' : 'oscuro'; } catch { return 'oscuro'; }" },
   // Camino enseña la misión con el mismo bloque que Hoy (en la web son dos dibujos distintos).
   { fichero: 'app/hoy/PantallaHoy.jsx', buscar: 'function Mision({ texto, sesion = null, a })', poner: 'export function Mision({ texto, sesion = null, a })' },
   { fichero: 'app/reflexion/PantallaHistorial.jsx', buscar: "import { claveDeVirtud, textoDeReto } from './PantallaDia';", poner: "import { claveDeVirtud, textoDeReto } from './PantallaDia';\nimport { Mision as MisionDeHoy } from '../hoy/PantallaHoy';" },

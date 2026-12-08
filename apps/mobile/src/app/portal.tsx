@@ -36,7 +36,7 @@ export default function Portal() {
   const session = useSession();
   const acceso = useAcceso(Boolean(session));
   // Modo claro u oscuro del portal: el fondo de la vista y los iconos de la barra de estado van a juego.
-  const [oscuro, setOscuro] = useState(false);
+  const [oscuro, setOscuro] = useState(true); // la app abre en oscuro salvo que se elija «claro»
   const onTema = useCallback(async (tema: string) => setOscuro(tema === 'oscuro'), []);
 
   // Avisos: al entrar y cada vez que se vuelve a la app (los horarios pueden haberse cambiado en la web).

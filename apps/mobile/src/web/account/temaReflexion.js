@@ -8,7 +8,7 @@ export const TEMAS = ['claro', 'oscuro'];
 const oyentes = new Set();
 
 function leer() {
-  try { return localStorage.getItem(CLAVE) === 'oscuro' ? 'oscuro' : 'claro'; } catch { return 'claro'; }
+  try { return localStorage.getItem(CLAVE) === 'claro' ? 'claro' : 'oscuro'; } catch { return 'oscuro'; }
 }
 function suscribir(fn) {
   oyentes.add(fn);

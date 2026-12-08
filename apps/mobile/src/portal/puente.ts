@@ -147,10 +147,9 @@ if (typeof document !== 'undefined') {
         font-size: 11px !important; line-height: 1.2; letter-spacing: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       #root .vl-app nav [data-tab] svg { position: relative; z-index: 1; flex: none; }
-      #root .vl-app nav [data-tab][aria-current="page"]::before {
-        content: ''; position: absolute; top: 3px; left: 50%; width: 56px; height: 30px; margin-left: -28px;
-        border-radius: 999px; background: rgba(165,139,38,0.2);
-      }
+      /* La pestaña en la que se está: icono y texto destacados juntos, dentro de la misma pastilla dorada. */
+      #root .vl-app nav [data-tab][aria-current="page"] { background: rgba(165,139,38,0.2) !important; color: var(--vl-navy, #1B2A4A) !important; font-weight: 700 !important; }
+      html.vl-oscuro #root .vl-app nav [data-tab][aria-current="page"] { background: rgba(201,171,66,0.24) !important; color: #fff !important; }
       /* El final de cada página deja sitio al menú (su alto + lo que flota + un respiro). */
       #root .vl-app:has(nav [data-tab]) { padding-bottom: calc(78px + var(--vl-menu-abajo)) !important; }
       html.vl-con-teclado #root .vl-app nav:has([data-tab]) { display: none !important; }
@@ -228,12 +227,23 @@ if (typeof document !== 'undefined') {
     /* ── Los tests, dentro de la app ── */
     .vl-test { position: relative; min-height: var(--vl-alto); }
     #root .vl-test { padding-bottom: var(--vl-sb); }
+    /* Las cajas del resultado completo venían con esquinas en pico (estilo de la web pública): aquí, redondeadas
+       como las tarjetas del resto de la app. Vale para cualquier caja con borde o vídeo sin radio propio. */
+    #root .vl-test div[style*="border: 1px solid"]:not([style*="border-radius"]) { border-radius: 20px; }
+    #root .vl-test .vl-vimeo-wrap { border-radius: 20px; overflow: hidden; }
+    #root .vl-test :is(a, button)[style*="border-radius: 2px"], #root .vl-test :is(a, button)[style*="border-radius: 4px"] { border-radius: 999px !important; }
+    #root .vl-test :is(input, textarea)[style*="border-radius: 2px"] { border-radius: 12px !important; }
     .vl-test-salir { position: fixed; top: calc(8px + var(--vl-st)); right: 12px; z-index: 60; width: 40px; height: 40px; padding: 0;
       display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--vl-linea, rgba(27,42,74,0.12));
       background: var(--vl-cristal, rgba(255,255,255,0.86)); color: var(--vl-navy, #1B2A4A); cursor: pointer;
       -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   `;
   document.head.appendChild(estilo);
+  // Aspecto por defecto de la app: oscuro, salvo que se haya elegido «claro» (ver PARCHES en scripts/sync-web.mjs).
+  // Se pone ya, antes de que pinte el portal, para que no haya un destello en claro al abrir.
+  try {
+    if (localStorage.getItem('vl-reflexion-tema') !== 'claro') document.documentElement.classList.add('vl-oscuro');
+  } catch { /* sin almacenamiento: lo pone el portal al montarse */ }
 
   // La animación de carga de la app (ver el CSS de arriba): visible mientras el portal aún no ha pintado nada o
   // haya en pantalla algún hueco de carga de la web (`.vl-carga`).
