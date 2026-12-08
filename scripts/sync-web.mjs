@@ -149,6 +149,11 @@ const PARCHES = [
     poner: "const medir = () => setAlto(0);" },
   { fichero: 'app/reflexion/Reflexion.jsx', buscar: 'minimo={i === ultimo ? 200 : 32}', poner: 'minimo={i === ultimo ? 96 : 32}' },
   { fichero: 'app/reflexion/Reflexion.jsx', buscar: 'dentro={{ paddingBottom: ALTO_BOTON + 72 }} aria-labelledby="vl-reflexion"', poner: 'dentro={{ paddingBottom: 28 }} aria-labelledby="vl-reflexion"' },
+  // Crear ficha de una persona: las pastillas de «Relación» y «Avatar» llevan en la web los colores fijos del modo
+  // claro; en oscuro quedaban claras con la letra casi blanca (ilegibles). Aquí siguen el tema, como el resto.
+  { fichero: 'app/personas/CrearFicha.jsx',
+    buscar: "border: `1px solid ${activo ? '#1B2A4A' : LINE}`, background: activo ? '#1B2A4A' : '#FBF8F1', color: activo ? '#FBF8F1' : INK,",
+    poner: "border: `1px solid ${activo ? NAVY : LINE}`, background: activo ? NAVY : PAPER, color: activo ? PAPER : INK," },
   // Onboarding en el móvil:
   //  · Tu temperamento, en una sola pantalla: discos más pequeños (los rasgos se deslizan: ver portal/puente.ts).
   { fichero: 'app/bienvenida/OnboardingMagna.jsx', buscar: '<Disco temp={d.primario} lado={108} />', poner: '<Disco temp={d.primario} lado={68} />' },

@@ -44,7 +44,7 @@ function Datos({ estadoVida, todosLosGrupos, menor, inicial, onListo, onSalir })
   const valido = d.nombre.trim().length > 0 && d.grupo;
   const chipActivo = (activo) => ({
     fontFamily: FONT_BODY, fontSize: 14, borderRadius: 999, padding: '8px 13px', cursor: 'pointer',
-    border: `1px solid ${activo ? '#1B2A4A' : LINE}`, background: activo ? '#1B2A4A' : '#FBF8F1', color: activo ? '#FBF8F1' : INK,
+    border: `1px solid ${activo ? NAVY : LINE}`, background: activo ? NAVY : PAPER, color: activo ? PAPER : INK,
   });
   return (
     <Pantalla etiqueta={c('crear_ficha')} onVolver={onSalir} pie={<Continuar disabled={!valido} onClick={() => onListo({ ...d, nombre: d.nombre.trim() })} />}>
