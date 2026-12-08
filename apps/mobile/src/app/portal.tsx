@@ -26,7 +26,7 @@ const PANTALLAS_HORARIOS = /^\/(es|en|fr|ru)\/app\/(horarios|bienvenida|perfil)$
 // Mientras se comprueba la sesión: el fondo del portal, sin nada encima (la animación de carga la pone el
 // portal en cuanto se abre; así no se ven dos indicadores distintos seguidos).
 function Cargando() {
-  return <View style={{ flex: 1, backgroundColor: BEIGE }} />;
+  return <View style={{ flex: 1, backgroundColor: '#0A0A0A' }} />; // la app abre en oscuro: sin fogonazo claro al arrancar
 }
 
 const NEGRO = '#0A0A0A'; // fondo del modo oscuro del portal (CSS_OSCURO en la web)
