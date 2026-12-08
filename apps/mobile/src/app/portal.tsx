@@ -5,11 +5,12 @@
 // abre en el navegador lo que sale del portal, comparte y copia con el móvil, y programa las
 // notificaciones según los horarios del usuario.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Dimensions, Keyboard, type KeyboardEvent, LayoutAnimation, Linking, Platform, Share, View } from 'react-native';
+import { AppState, BackHandler, Dimensions, Keyboard, type KeyboardEvent, LayoutAnimation, Linking, Platform, Share, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
 
@@ -94,6 +95,35 @@ export default function Portal() {
   }, []);
 
   const rutaAnterior = useRef<string>('');
+  // Android: su vista web se encoge sola con el teclado; aquí solo se anota que está fuera (el portal esconde el
+  // menú). Y las zonas seguras se le dan medidas (su navegador no siempre informa de ellas con env()).
+  const [tecladoAndroid, setTecladoAndroid] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== 'android') return undefined;
+    const sale = Keyboard.addListener('keyboardDidShow', () => setTecladoAndroid(true));
+    const seVa = Keyboard.addListener('keyboardDidHide', () => setTecladoAndroid(false));
+    return () => {
+      sale.remove();
+      seVa.remove();
+    };
+  }, []);
+  const insets = useSafeAreaInsets();
+  const arriba = Math.round(insets.top);
+  const abajo = Math.round(insets.bottom);
+  const margenes = useMemo(() => (Platform.OS === 'android' ? { arriba, abajo } : null), [arriba, abajo]);
+
+  // Android: el botón (o gesto) de «atrás» vuelve a la pantalla anterior del portal; en Hoy, sale de la app.
+  const [atras, setAtras] = useState(0);
+  useEffect(() => {
+    if (Platform.OS !== 'android') return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (/^\/(es|en|fr|ru)\/app\/?$/.test(rutaAnterior.current.split('?')[0])) return false;
+      setAtras((n) => n + 1);
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
+
   const onRuta = useCallback(async (ruta: string) => {
     const antes = rutaAnterior.current.split('?')[0];
     rutaAnterior.current = ruta;
@@ -171,7 +201,9 @@ export default function Portal() {
         idioma={idioma}
         onIdioma={onIdioma}
         ir={ir}
-        teclado={teclado}
+        teclado={Platform.OS === 'android' ? (tecladoAndroid ? 1 : 0) : teclado}
+        margenes={margenes}
+        atras={atras}
         abrirWeb={abrirWeb}
         api={api}
         abrirExterno={abrirExterno}

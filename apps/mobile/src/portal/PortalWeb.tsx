@@ -79,6 +79,10 @@ type Props = {
   ir?: { ruta: string; n: number } | null;
   /** Alto del teclado del móvil en pantalla (0 si está cerrado), que mide el lado nativo. */
   teclado?: number;
+  /** Zonas seguras medidas por el lado nativo (Android); sin ellas se usan las del navegador (env(), iOS). */
+  margenes?: { arriba: number; abajo: number } | null;
+  /** Cada vez que sube, se vuelve a la pantalla anterior (botón «atrás» de Android). */
+  atras?: number;
   abrirWeb: (url: string) => Promise<void>;
   /** Una llamada a la API de la web hecha por el lado nativo (sin las restricciones de origen del navegador). */
   api: (peticion: PeticionApi) => Promise<{ status: number; cuerpo: string }>;
@@ -268,6 +272,14 @@ export default function PortalWeb(props: Props) {
     return () => document.removeEventListener('input', alEscribir);
   }, []);
 
+  const arriba = props.margenes?.arriba;
+  const abajo = props.margenes?.abajo;
+  useEffect(() => {
+    if (arriba === undefined || abajo === undefined) return;
+    document.documentElement.style.setProperty('--vl-st', arriba + 'px');
+    document.documentElement.style.setProperty('--vl-sb', abajo + 'px');
+  }, [arriba, abajo]);
+
   if (!lista) return <Cargando />;
 
   // Primera pantalla: la del aviso tocado, la de antes de recargar o la portada en el idioma de la cuenta.
@@ -276,16 +288,24 @@ export default function PortalWeb(props: Props) {
   return (
     <MemoryRouter initialEntries={[inicio]}>
       <I18nProvider>
-        <Rutas ir={props.ir ?? null} acciones={acciones} />
+        <Rutas ir={props.ir ?? null} atras={props.atras ?? 0} acciones={acciones} />
         <DatoQueFalta />
       </I18nProvider>
     </MemoryRouter>
   );
 }
 
-function Rutas({ ir, acciones }: { ir: Props['ir']; acciones: MutableRefObject<Props> }) {
-  const { pathname, search } = useLocation();
+function Rutas({ ir, atras, acciones }: { ir: Props['ir']; atras: number; acciones: MutableRefObject<Props> }) {
+  const { pathname, search, key } = useLocation();
   const navigate = useNavigate();
+  // «Atrás» de Android: a la pantalla anterior; si no la hay (se abrió aquí), a Hoy.
+  const dondeEstoy = useRef({ pathname, key });
+  useEffect(() => { dondeEstoy.current = { pathname, key }; }, [pathname, key]);
+  useEffect(() => {
+    if (!atras) return;
+    if (dondeEstoy.current.key !== 'default') navigate(-1);
+    else navigate('/' + dondeEstoy.current.pathname.split('/')[1] + '/app', { replace: true });
+  }, [atras, navigate]);
 
   ponerRuta(pathname, search); // antes de pintar: el código de la web lee de aquí el idioma
   useEffect(() => {
