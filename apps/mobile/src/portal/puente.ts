@@ -9,6 +9,7 @@ declare global {
   interface Window {
     __vlRuta?: () => string;
     __vlBusqueda?: () => string;
+    __vlTeclado?: () => number;
     __vlAbrirWeb?: (url: string) => void;
   }
 }
@@ -35,6 +36,12 @@ if (typeof document !== 'undefined') {
       -webkit-tap-highlight-color: transparent; }
     html.vl-oscuro, html.vl-oscuro body { background: #0A0A0A; }
     #root { min-height: 100vh; }
+    /* En el móvil la vista web coloca la raíz como una fila flexible: sin un ancho expreso, una pantalla con poco
+       contenido (una espera, «¡Bien hecho!», un paso del onboarding) se encogía al ancho de su texto y quedaba
+       pegada a la izquierda en vez de centrada. Todo el marco ocupa siempre el ancho de la pantalla. */
+    html, body, #root { width: 100%; }
+    #root > *, #root :has(> .vl-app), #root .vl-app { width: 100%; min-width: 100%; max-width: 100%; box-sizing: border-box; flex: 1 1 100%; }
+    :root { --vl-teclado: 0px; }
     /* El marco del portal (AppShell): bajo la barra de estado y por encima de la barra de inicio. */
     :root { --vl-st: env(safe-area-inset-top, 0px); --vl-sb: env(safe-area-inset-bottom, 0px);
       /* Alto útil: la pantalla sin la barra de estado ni la de inicio. Lo usan las pantallas que se ajustan al alto
@@ -94,41 +101,54 @@ if (typeof document !== 'undefined') {
       /* · Recorrido de primer uso: la tarjeta que explica cada paso respeta la barra de estado y la de inicio. */
       .vl-guia-tarjeta[style*="top: 16px"] { top: calc(12px + var(--vl-st)) !important; }
       .vl-guia-tarjeta[style*="bottom: 16px"] { bottom: calc(12px + var(--vl-sb)) !important; }
-      /* · Ventanas centradas (añadir persona, lista de hábitos…): nunca más altas que la pantalla útil; si no
+      /* · Ventanas centradas (añadir persona, lista de hábitos, hábito nuevo…): se centran en la pantalla útil (bajo
+           la barra de estado y por encima de la barra de inicio o del teclado) y nunca son más altas que ella; si no
            caben, se desliza por dentro, sin arrastrar la página de detrás. */
       .vl-app [style*="position: fixed"][style*="translate(-50%, -50%)"] {
-        max-height: calc(100dvh - var(--vl-st) - var(--vl-sb) - 24px) !important;
+        transform: none !important; left: 0 !important; right: 0 !important; margin: auto !important;
+        top: calc(var(--vl-st) + 12px) !important; bottom: calc(max(var(--vl-sb), var(--vl-teclado)) + 12px) !important;
+        height: fit-content; max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - var(--vl-st) - max(var(--vl-sb), var(--vl-teclado)) - 24px) !important;
         overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
       }
+      /* · «Nuevo hábito» abierto desde la lista de hábitos (Editar): por encima de ella, con su velo. En la web
+           las dos ventanas tienen la misma capa y la nueva quedaba detrás de la lista. */
+      .vl-app [role="dialog"][aria-labelledby="vl-habito-nuevo"] { z-index: 921 !important; }
+      .vl-app div:has(+ [role="dialog"][aria-labelledby="vl-habito-nuevo"]) { z-index: 920 !important; }
       /* · Capas a pantalla completa con scroll (certificado, ampliar una imagen…): el scroll se queda dentro. */
       .vl-app [style*="position: fixed"][style*="overflow-y: auto"] { overscroll-behavior: contain; }
       /* · Botón de cerrar de esas capas: por debajo de la barra de estado, no detrás de ella. */
       .vl-app [style*="position: fixed"][style*="top: 12px"] { top: calc(12px + var(--vl-st)) !important; }
     }
-    /* · Menú de abajo: en el móvil es una barra de pestañas de lado a lado, pegada al borde inferior (como en
-         cualquier app), no la píldora flotante de la web: las pestañas se reparten el ancho por igual, sea cual
-         sea su número y el tamaño del móvil, y la barra llega hasta debajo de la barra de inicio. La pestaña
-         en curso se marca con una pastilla dorada tras el icono (la de la web se mide en píxeles y se descuadra). */
+    /* · Menú de abajo: una píldora redondeada que flota pegada al borde inferior, sobre un fundido con el color de
+         la página (el contenido se apaga detrás y el menú se hace uno con el final de la pantalla). Las pestañas
+         se reparten el ancho por igual, sea cual sea su número y el tamaño del móvil. La pestaña en curso se marca
+         con una pastilla dorada tras el icono (la de la web se mide en píxeles y se descuadra). Con el teclado
+         abierto, el menú se quita de en medio. */
     @media (max-width: 767px) {
-      #root .vl-app nav:has([data-tab]) { bottom: 0 !important; gap: 8px !important; }
+      #root .vl-app { --vl-menu-abajo: max(10px, calc(var(--vl-sb) - 14px)); }
+      #root .vl-app nav:has([data-tab]) { bottom: var(--vl-menu-abajo) !important; gap: 8px !important; padding: 0 14px; box-sizing: border-box; }
+      #root .vl-app nav:has([data-tab])::before {
+        content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: -22px; bottom: calc(-1 * var(--vl-menu-abajo)); pointer-events: none;
+        background: linear-gradient(to bottom, rgba(244,241,234,0), var(--vl-beige, #F4F1EA) 62%);
+      }
+      html.vl-oscuro #root .vl-app nav:has([data-tab])::before { background: linear-gradient(to bottom, rgba(10,10,10,0), #0A0A0A 62%); }
       #root .vl-app nav > div:has(> [data-tab]) {
-        width: 100%; box-sizing: border-box; border-radius: 0 !important; gap: 0 !important;
-        padding: 5px max(6px, env(safe-area-inset-left, 0px)) calc(4px + var(--vl-sb)) !important;
-        border-width: 1px 0 0 !important; box-shadow: 0 -6px 24px rgba(20,32,60,0.07) !important;
-        background: var(--vl-cristal, rgba(255,255,255,0.9)) !important;
+        width: 100%; max-width: 440px; box-sizing: border-box; border-radius: 30px !important; gap: 0 !important; padding: 6px !important;
       }
       #root .vl-app nav > div:has(> [data-tab]) > span[aria-hidden] { display: none !important; }
       #root .vl-app nav [data-tab] {
-        flex: 1 1 0; min-width: 0 !important; padding: 5px 2px 3px !important; gap: 3px !important; border-radius: 12px !important;
+        flex: 1 1 0; min-width: 0 !important; padding: 6px 2px 5px !important; gap: 3px !important; border-radius: 24px !important;
         font-size: 11px !important; line-height: 1.2; letter-spacing: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       #root .vl-app nav [data-tab] svg { position: relative; z-index: 1; flex: none; }
       #root .vl-app nav [data-tab][aria-current="page"]::before {
-        content: ''; position: absolute; top: 2px; left: 50%; width: 56px; height: 30px; margin-left: -28px;
-        border-radius: 999px; background: rgba(165,139,38,0.18);
+        content: ''; position: absolute; top: 3px; left: 50%; width: 56px; height: 30px; margin-left: -28px;
+        border-radius: 999px; background: rgba(165,139,38,0.2);
       }
-      /* El final de cada página deja sitio a la barra (alto de la barra + un respiro). */
-      #root .vl-app:has(nav [data-tab]) { padding-bottom: calc(64px + var(--vl-sb)) !important; }
+      /* El final de cada página deja sitio al menú (su alto + lo que flota + un respiro). */
+      #root .vl-app:has(nav [data-tab]) { padding-bottom: calc(78px + var(--vl-menu-abajo)) !important; }
+      html.vl-con-teclado #root .vl-app nav:has([data-tab]) { display: none !important; }
     }
 
     /* ── Una sola animación de carga, siempre en el centro de la pantalla ──

@@ -119,6 +119,11 @@ const ALTO_UTIL = [
 const PARCHES = [
   // Hoy, en la app, sin el bloque «Mis hábitos» (decisión de producto para el móvil: siguen en Camino).
   { fichero: 'app/hoy/HoyNuevo.jsx', buscar: /habitos=\{<HabitosHoy [^\n]*\/>\}/, poner: 'habitos={null}' },
+  // La hoja de reflexión deja sus botones (profundizar, enviar) justo encima del teclado. En la web lo mide con
+  // visualViewport; en la app la vista web no cambia de tamaño y el alto lo da el lado nativo (window.__vlTeclado).
+  { fichero: 'app/reflexion/Reflexion.jsx',
+    buscar: "const medir = () => setAlto(Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)));",
+    poner: "const medir = () => setAlto(Math.max(window.__vlTeclado?.() ?? 0, Math.round(window.innerHeight - vv.height - vv.offsetTop)));\n    window.addEventListener('vl-teclado', medir);" },
   // Onboarding en el móvil:
   //  · Tu temperamento, en una sola pantalla: discos más pequeños (los rasgos se deslizan: ver portal/puente.ts).
   { fichero: 'app/bienvenida/OnboardingMagna.jsx', buscar: '<Disco temp={d.primario} lado={108} />', poner: '<Disco temp={d.primario} lado={68} />' },

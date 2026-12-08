@@ -5,7 +5,7 @@
 // abre en el navegador lo que sale del portal, comparte y copia con el móvil, y programa las
 // notificaciones según los horarios del usuario.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Linking, Share, View } from 'react-native';
+import { AppState, Keyboard, Linking, Platform, Share, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { File, Paths } from 'expo-file-system';
@@ -49,6 +49,22 @@ export default function Portal() {
     });
     return () => sub.remove();
   }, [dentro]);
+
+  // El teclado: la vista web no se encoge cuando sale; su alto se pasa al portal para que deje a la vista, justo
+  // encima, los botones de la hoja de reflexión y las ventanas con campos.
+  const [teclado, setTeclado] = useState(0);
+  useEffect(() => {
+    // Solo en iOS: en Android la ventana ya se encoge con el teclado y el portal lo mide por su cuenta.
+    if (Platform.OS !== 'ios') return undefined;
+    const sale = Keyboard.addListener('keyboardWillShow', (e) => setTeclado(Math.max(0, e.endCoordinates.height)));
+    const cambia = Keyboard.addListener('keyboardDidChangeFrame', (e) => setTeclado((antes) => (antes > 0 ? Math.max(0, e.endCoordinates.height) : antes)));
+    const seVa = Keyboard.addListener('keyboardWillHide', () => setTeclado(0));
+    return () => {
+      sale.remove();
+      cambia.remove();
+      seVa.remove();
+    };
+  }, []);
 
   // Notificación tocada → su pantalla del portal.
   const ir = useAvisoTocado();
@@ -148,6 +164,7 @@ export default function Portal() {
         idioma={idioma}
         onIdioma={onIdioma}
         ir={ir}
+        teclado={teclado}
         abrirWeb={abrirWeb}
         api={api}
         abrirExterno={abrirExterno}
@@ -173,6 +190,8 @@ export default function Portal() {
           mediaPlaybackRequiresUserAction: false,
           allowsFullscreenVideo: true,
           keyboardDisplayRequiresUserAction: false,
+          // Sin la barra de «anterior / siguiente / ✓» que iOS pone sobre el teclado: tapaba los botones de la hoja.
+          hideKeyboardAccessoryView: true,
         }}
       />
     </View>

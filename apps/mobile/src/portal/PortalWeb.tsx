@@ -75,6 +75,8 @@ type Props = {
   idioma?: string | null;
   /** Petición de ir a una pantalla (p. ej. al tocar una notificación); `n` distingue peticiones iguales. */
   ir?: { ruta: string; n: number } | null;
+  /** Alto del teclado del móvil en pantalla (0 si está cerrado), que mide el lado nativo. */
+  teclado?: number;
   abrirWeb: (url: string) => Promise<void>;
   /** Una llamada a la API de la web hecha por el lado nativo (sin las restricciones de origen del navegador). */
   api: (peticion: PeticionApi) => Promise<{ status: number; cuerpo: string }>;
@@ -237,6 +239,17 @@ export default function PortalWeb(props: Props) {
       window.fetch = fetchOriginal;
     };
   }, []);
+
+  // El teclado: la vista web no cambia de tamaño cuando sale, así que su alto lo da el lado nativo. Queda en
+  // --vl-teclado (ventanas centradas, menú: portal/puente.ts) y en window.__vlTeclado (la hoja de reflexión deja
+  // sus botones justo encima: ver PARCHES en scripts/sync-web.mjs).
+  const teclado = Math.max(0, Math.round(props.teclado ?? 0));
+  useEffect(() => {
+    window.__vlTeclado = () => teclado;
+    document.documentElement.style.setProperty('--vl-teclado', `${teclado}px`);
+    document.documentElement.classList.toggle('vl-con-teclado', teclado > 0);
+    window.dispatchEvent(new Event('vl-teclado'));
+  }, [teclado]);
 
   if (!lista) return <Cargando />;
 

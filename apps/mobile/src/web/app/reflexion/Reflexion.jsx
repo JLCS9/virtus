@@ -95,7 +95,8 @@ function useTeclado() {
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return undefined;
-    const medir = () => setAlto(Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)));
+    const medir = () => setAlto(Math.max(window.__vlTeclado?.() ?? 0, Math.round(window.innerHeight - vv.height - vv.offsetTop)));
+    window.addEventListener('vl-teclado', medir);
     medir();
     vv.addEventListener('resize', medir);
     vv.addEventListener('scroll', medir);
