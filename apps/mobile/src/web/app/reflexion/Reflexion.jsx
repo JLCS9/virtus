@@ -21,6 +21,7 @@ import { useTemaReflexion } from '../../account/temaReflexion';
 import { claveDeError } from '../../lib/mision.js';
 import { registrar } from '../../account/eventos';
 import { nuevoIdReflexion } from '../../lib/eventosApp.js';
+import { borrarBorrador, claveDeBorrador, guardarBorrador, leerBorrador, limpiarBorradores } from '../../lib/borrador.js';
 import { contarPalabras, cierreDe, conNota, hojaVacia, notasDe, puedeProfundizar, quedaProfundizar, textoDe } from '../../lib/reflexion.js';
 import { FONT_BODY, FONT_SLAB, RADIO_PILL, botonSobreClaro, parrafo, rotulo, titulo } from '../tokens';
 import Etiquetas from './Etiquetas';
@@ -224,9 +225,43 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
   const pasoN = useRef(0);
   useEffect(() => { if (medir) registrar('reflexion_empezar', comun()); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // El borrador: lo escrito se va guardando en el dispositivo y, si la hoja se cierra a medias (la app se
+  // cierra, se sale sin querer), al volver a esta pregunta está ahí. Se borra al guardar la hoja (lib/borrador.js).
+  const claveBorrador = claveDeBorrador(usuario?.id, pregunta);
+  const recuperado = useRef(false);
+  useEffect(() => {
+    if (!claveBorrador || recuperado.current) return;
+    recuperado.current = true;
+    let almacen = null;
+    try { almacen = localStorage; } catch { return; }
+    limpiarBorradores(almacen);
+    const previo = leerBorrador(almacen, claveBorrador);
+    // Solo si aún no se ha escrito nada: lo que se está escribiendo ahora manda.
+    if (previo) setBloques((bs) => (textoDe(bs) ? bs : previo[previo.length - 1].tipo === 'texto' ? previo : [...previo, { tipo: 'texto', valor: '' }]));
+  }, [claveBorrador]);
+  useEffect(() => {
+    if (!claveBorrador || !recuperado.current || guardado.current || huboRiesgo.current) return undefined;
+    const espera = setTimeout(() => {
+      try { guardarBorrador(localStorage, claveBorrador, bloques.filter((b) => !b.escribiendo && (b.tipo !== 'nota' || b.valor.trim()))); } catch { /* sin almacenamiento */ }
+    }, 500);
+    return () => clearTimeout(espera);
+  }, [claveBorrador, bloques]);
+  const quitarBorrador = () => { try { borrarBorrador(localStorage, claveBorrador); } catch { /* sin almacenamiento */ } };
+
+  // La flecha no cierra a la primera: guardar la hoja no tiene vuelta atrás, y estaba pegada a «Profundizar»
+  // sin decir qué hacía (beta, dic-2026: se cerraba por un toque equivocado). El primer toque la convierte en un
+  // botón con su nombre y avisa; el segundo guarda. Seguir escribiendo, o esperar unos segundos, la deja como estaba.
+  const [armado, setArmado] = useState(false);
+  useEffect(() => {
+    if (!armado) return undefined;
+    const espera = setTimeout(() => setArmado(false), 6000);
+    return () => clearTimeout(espera);
+  }, [armado]);
+
   const escribir = (i, valor) => {
     if (inicio.current === null) inicio.current = Date.now();
     setAviso(null);
+    setArmado(false);
     setBloques((bs) => bs.map((b, j) => (j === i ? { ...b, valor } : b)));
   };
 
@@ -279,6 +314,7 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
   // hoja sigue abierta con lo escrito; si devuelve { riesgo, nota }, se enseña la ayuda antes de cerrar.
   async function cerrar() {
     if (guardando) return;
+    setArmado(false);
     const c = { ...cierreDe(bloques, inicio.current === null ? 0 : (Date.now() - inicio.current) / 1000), bloques };
     if (!c.palabras) return;
     if (onTerminar && !guardado.current) {
@@ -287,6 +323,7 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
       try {
         const r = await onTerminar(c);
         guardado.current = true;
+        quitarBorrador();
         if (typeof r?.id === 'string') setIdGuardada(r.id);
         if (r?.riesgo) {
           huboRiesgo.current = true;
@@ -313,6 +350,7 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
         palabras_tras_profundizar: palabrasAlProfundizar.current === null ? 0 : Math.max(0, c.palabras - palabrasAlProfundizar.current),
       });
     }
+    quitarBorrador();
     setCierre(c);
     setFase(intermedio ? 'intermedio' : 'cierre');
     window.scrollTo?.({ top: 0 });
@@ -369,16 +407,19 @@ export default function Reflexion({ pregunta, subtexto, contexto = null, paraNot
       <div style={{ position: 'fixed', left: 0, right: 0, bottom: teclado, zIndex: 30, pointerEvents: 'none', padding: `36px clamp(18px, 4vw, 56px) calc(${teclado ? 12 : 22}px + env(safe-area-inset-bottom, 0px))`, background: `linear-gradient(${V('fondo0')}, ${V('fondo')} 34px)` }}>
         <div style={{ maxWidth: 680, margin: '0 auto' }}>
           {aviso && <p role="status" style={{ ...parrafo, color: V('suave'), textAlign: 'right', marginBottom: 10 }}>{t(aviso)}</p>}
+          {armado && !aviso && <p role="status" style={{ ...parrafo, color: V('suave'), textAlign: 'right', marginBottom: 10 }}>{t('portal.reflexion.sin_vuelta')}</p>}
           <div data-guia="hoja-botones" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, pointerEvents: 'auto', width: 'fit-content', marginLeft: 'auto' }}>
 {/* Tres notas por hoja como mucho: después el botón desaparece y la hoja sigue siendo suya. */}
-            {(pidiendo || quedaProfundizar(bloques)) && (
-                        <button type="button" data-guia="hoja-profundizar" onClick={pedirNota} disabled={pidiendo} aria-busy={pidiendo} style={{ ...botonSuave, opacity: hayTexto ? 1 : 0.6 }}>
+            {!armado && (pidiendo || quedaProfundizar(bloques)) && (
+                        <button type="button" data-guia="hoja-profundizar" data-medir="profundizar" onClick={pedirNota} disabled={pidiendo} aria-busy={pidiendo} style={{ ...botonSuave, opacity: hayTexto ? 1 : 0.6 }}>
               {pidiendo
                 ? <><span style={oculto}>{t('portal.reflexion.pensando')}</span><span aria-hidden style={{ display: 'inline-flex', gap: 5 }}><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /></span></>
                 : t('portal.reflexion.profundizar')}
             </button>
             )}
-            <button type="button" data-guia="hoja-cerrar" onClick={cerrar} disabled={!hayTexto || guardando || pidiendo} aria-busy={guardando} aria-label={siguiente ?? t('portal.reflexion.siguiente')} title={siguiente ?? t('portal.reflexion.siguiente')} style={{ ...botonRedondo, opacity: hayTexto ? 1 : 0.35 }}>
+            <button type="button" data-guia="hoja-cerrar" data-medir="cerrar" onClick={armado || guardando ? cerrar : () => setArmado(true)} disabled={!hayTexto || guardando || pidiendo} aria-busy={guardando} aria-label={siguiente ?? t('portal.reflexion.siguiente')} title={siguiente ?? t('portal.reflexion.siguiente')}
+                    style={armado && !guardando ? { ...botonRedondo, width: 'auto', borderRadius: RADIO_PILL, padding: '0 20px 0 24px', display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: FONT_BODY, fontSize: 17, fontWeight: 600 } : { ...botonRedondo, opacity: hayTexto ? 1 : 0.35 }}>
+              {armado && !guardando && <span>{siguiente ?? t('portal.reflexion.guardar_cerrar')}</span>}
               {guardando
                 ? <span aria-hidden style={{ display: 'inline-flex', gap: 3 }}><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /><span className="vl-hoja-punto" /></span>
                 : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>}

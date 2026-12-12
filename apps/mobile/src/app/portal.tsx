@@ -6,6 +6,7 @@
 // notificaciones según los horarios del usuario.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, BackHandler, Dimensions, Keyboard, type KeyboardEvent, LayoutAnimation, Linking, Platform, Share, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Redirect, router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { File, Paths } from 'expo-file-system';
@@ -14,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
 
+import { supabase } from '@/lib/supabase';
 import { olvidarAcceso, salir, useAcceso, useSession } from '@/nativo/cuenta';
 import { idiomaDeLaCuenta, olvidarIdioma, recordarIdioma } from '@/nativo/idioma';
 import { cancelarAvisos, programarAvisos, useAvisoTocado } from '@/nativo/notificaciones';
@@ -31,6 +33,18 @@ function Cargando() {
 }
 
 const ARCHIVO_ALMACEN = 'portal-almacen.json';
+// Por dónde iba, para volver ahí si el sistema cierra la app o su vista web mientras está en segundo plano (en
+// Android pasa a menudo): { ruta, cuando }. Solo vale un rato; pasado ese tiempo se abre por Hoy, como siempre.
+const CLAVE_RUTA = 'vl-portal-ruta';
+const MINUTOS_RUTA = 30;
+function leerAlmacen(): string | null {
+  try {
+    const f = new File(Paths.document, ARCHIVO_ALMACEN);
+    return f.exists ? f.textSync() : null;
+  } catch {
+    return null;
+  }
+}
 const NEGRO = '#0A0A0A'; // fondo del modo oscuro del portal (CSS_OSCURO en la web)
 
 
@@ -98,14 +112,7 @@ export default function Portal() {
   const rutaAnterior = useRef<string>('');
   // El almacenamiento del portal (modo claro u oscuro, recorrido de primer uso…) cuando el de la vista web no
   // funciona (pasa en Android: ver portal/almacen.ts): se guarda en un archivo de la app y se devuelve al abrir.
-  const [almacen] = useState(() => {
-    try {
-      const f = new File(Paths.document, ARCHIVO_ALMACEN);
-      return f.exists ? f.textSync() : null;
-    } catch {
-      return null;
-    }
-  });
+  const [almacen, setAlmacen] = useState(leerAlmacen);
   const guardarAlmacen = useCallback(async (json: string) => {
     try {
       const f = new File(Paths.document, ARCHIVO_ALMACEN);
@@ -114,6 +121,39 @@ export default function Portal() {
     } catch {
       /* sin sitio o sin permiso: valdrá mientras la app siga abierta */
     }
+  }, []);
+
+  // La pantalla en la que estaba, si la app se cerró hace poco: undefined mientras se lee, null si no hay.
+  const [rutaInicial, setRutaInicial] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    let vivo = true;
+    AsyncStorage.getItem(CLAVE_RUTA)
+      .then((json) => {
+        const v = json ? (JSON.parse(json) as { ruta?: unknown; cuando?: unknown }) : null;
+        const reciente = typeof v?.ruta === 'string' && /^\/(es|en|fr|ru)\/app(\/|\?|$)/.test(v.ruta) && typeof v.cuando === 'number' && Date.now() - v.cuando < MINUTOS_RUTA * 60000;
+        if (vivo) setRutaInicial(reciente ? (v!.ruta as string) : null);
+      })
+      .catch(() => vivo && setRutaInicial(null));
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  // Si el sistema mata la vista web (memoria), se monta otra de cero con lo último guardado y en la pantalla en
+  // la que estaba. Dejar que se recargue sola (lo que hace Expo) la devolvía a Hoy con datos de cuando se abrió.
+  const [vida, setVida] = useState(0);
+  const revivir = useCallback(() => {
+    const otra = () => {
+      setAlmacen(leerAlmacen());
+      setRutaInicial(rutaAnterior.current || null);
+      setVida((n) => n + 1);
+    };
+    if (AppState.currentState === 'active') return otra();
+    const sub = AppState.addEventListener('change', (estado) => {
+      if (estado !== 'active') return;
+      sub.remove();
+      otra();
+    });
   }, []);
 
   // Android: su vista web se encoge sola con el teclado; aquí solo se anota que está fuera (el portal esconde el
@@ -148,6 +188,7 @@ export default function Portal() {
   const onRuta = useCallback(async (ruta: string) => {
     const antes = rutaAnterior.current.split('?')[0];
     rutaAnterior.current = ruta;
+    AsyncStorage.setItem(CLAVE_RUTA, JSON.stringify({ ruta, cuando: Date.now() })).catch(() => {});
     if (PANTALLAS_HORARIOS.test(antes) && antes !== ruta.split('?')[0]) programarAvisos({ avisar: true });
   }, []);
 
@@ -155,6 +196,7 @@ export default function Portal() {
     olvidarAcceso();
     await cancelarAvisos();
     await olvidarIdioma();
+    await AsyncStorage.removeItem(CLAVE_RUTA).catch(() => {});
     await salir().catch(() => {});
     router.replace('/login');
   }, []);
@@ -172,6 +214,13 @@ export default function Portal() {
     } catch {
       return { status: 0, cuerpo: '' };
     }
+  }, []);
+  // La sesión vigente para el portal, renovada aquí si hacía falta (el portal no la renueva: ver
+  // web/account/supabase.js). null si no hay sesión.
+  const sesionNativa = useCallback(async () => {
+    if (!supabase) return null;
+    const { data } = await supabase.auth.getSession();
+    return data.session ? JSON.stringify(data.session) : null;
   }, []);
   const abrirExterno = useCallback(async (url: string) => {
     if (/^https?:/i.test(url) && !/wa\.me|whatsapp\.com/i.test(url)) await abrirWeb(url);
@@ -210,7 +259,7 @@ export default function Portal() {
   if (!session || !sesion) return <Redirect href="/login" />;
   if (acceso === undefined) return <Cargando />;
   if (!acceso) return <Redirect href="/sin-acceso" />;
-  if (idioma === undefined) return <Cargando />;
+  if (idioma === undefined || rutaInicial === undefined) return <Cargando />;
 
   return (
     // De borde a borde: el portal deja sitio a la muesca y a la barra de inicio él mismo (env(safe-area-inset-*),
@@ -218,6 +267,8 @@ export default function Portal() {
     <View style={{ flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE, paddingBottom: teclado }}>
       <StatusBar style={oscuro ? 'light' : 'dark'} />
       <PortalWeb
+        key={vida}
+        rutaInicial={rutaInicial}
         sesion={sesion}
         idioma={idioma}
         onIdioma={onIdioma}
@@ -229,6 +280,7 @@ export default function Portal() {
         atras={atras}
         abrirWeb={abrirWeb}
         api={api}
+        sesionNativa={sesionNativa}
         abrirExterno={abrirExterno}
         copiar={copiar}
         compartir={compartir}
@@ -237,6 +289,8 @@ export default function Portal() {
         onRuta={onRuta}
         onSesionCerrada={onSesionCerrada}
         dom={{
+          onRenderProcessGone: revivir,
+          onContentProcessDidTerminate: revivir,
           style: { flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE },
           containerStyle: { flex: 1, backgroundColor: oscuro ? NEGRO : BEIGE },
           contentInsetAdjustmentBehavior: 'never',

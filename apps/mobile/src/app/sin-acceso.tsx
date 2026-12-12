@@ -27,6 +27,15 @@ export default function SinAcceso() {
           <TextoEntrada style={{ marginTop: 10, marginBottom: 28 }}>{tApp('sin_acceso.texto')}</TextoEntrada>
           <View style={{ gap: 12 }}>
             <BotonEntrada onPress={() => abrirWeb(PAGINA_WEB.resultadoTemperamento)}>{tApp('sin_acceso.ver')}</BotonEntrada>
+            {/* Por si se llegó aquí sin haber podido comprobarlo (sin red al abrir): vuelve a intentarlo. */}
+            <BotonEntrada
+              secundario
+              onPress={() => {
+                olvidarAcceso();
+                router.replace('/portal');
+              }}>
+              {tApp('sin_acceso.reintentar')}
+            </BotonEntrada>
             <BotonEntrada
               secundario
               onPress={async () => {

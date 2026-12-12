@@ -23,7 +23,7 @@
 //    /<idioma>/app. Si cambia, se recarga una vez para que los datos calculados al cargar (retos, citas…)
 //    nazcan en ese idioma, y se avisa al lado nativo (notificaciones y pantallas nativas).
 // Este import va primero: deja la ruta lista antes de que se cargue el código de la web.
-import { idiomaAlCargar, ponerRuta, recordarRuta, rutaAlCargar } from './puente';
+import { idiomaAlCargar, ponerRuta, recordarRuta, rutaAlCargar, yaRecargadoPara } from './puente';
 import { alGuardarAlmacen, cargarAlmacen } from './almacen';
 import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { MemoryRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
@@ -78,6 +78,8 @@ type Props = {
   idioma?: string | null;
   /** Petición de ir a una pantalla (p. ej. al tocar una notificación); `n` distingue peticiones iguales. */
   ir?: { ruta: string; n: number } | null;
+  /** La pantalla en la que estaba si la app se cerró hace poco (la lee puente.ts al cargar). */
+  rutaInicial?: string | null;
   /** Alto del teclado del móvil en pantalla (0 si está cerrado), que mide el lado nativo. */
   teclado?: number;
   /** Lo que el lado nativo guardó del almacenamiento del portal (JSON), por si el del navegador no funciona. */
@@ -90,6 +92,8 @@ type Props = {
   abrirWeb: (url: string) => Promise<void>;
   /** Una llamada a la API de la web hecha por el lado nativo (sin las restricciones de origen del navegador). */
   api: (peticion: PeticionApi) => Promise<{ status: number; cuerpo: string }>;
+  /** La sesión vigente del lado nativo (JSON), renovada si hacía falta; null si no hay. Ver web/account/supabase.js. */
+  sesionNativa: () => Promise<string | null>;
   abrirExterno: (url: string) => Promise<void>;
   copiar: (texto: string) => Promise<void>;
   compartir: (texto: string) => Promise<void>;
@@ -146,6 +150,13 @@ export default function PortalWeb(props: Props) {
   // El almacenamiento del navegador, si no funciona en esta vista web: se recupera lo guardado antes de pintar
   // nada (el modo claro u oscuro, el recorrido de primer uso…) y cada cambio vuelve al lado nativo (ver almacen.ts).
   useState(() => {
+    // La sesión solo la renueva el lado nativo: el cliente del portal se la pide aquí (web/account/supabase.js).
+    if (IS_DOM) {
+      (window as unknown as { __vlSesionNativa?: () => Promise<unknown> }).__vlSesionNativa = async () => {
+        const json = await acciones.current.sesionNativa();
+        return json ? JSON.parse(json) : null;
+      };
+    }
     cargarAlmacen(props.almacen);
     try {
       document.documentElement.classList.toggle('vl-oscuro', localStorage.getItem('vl-reflexion-tema') !== 'claro');
@@ -155,6 +166,7 @@ export default function PortalWeb(props: Props) {
   useEffect(() => {
     acciones.current = props;
   });
+
   useEffect(() => alGuardarAlmacen((json) => { acciones.current.guardarAlmacen?.(json); }), []);
   const [lista, setLista] = useState(false);
 
@@ -162,22 +174,48 @@ export default function PortalWeb(props: Props) {
   const { access_token, refresh_token } = props.sesion;
   useEffect(() => {
     if (!supabase) return;
+    const cliente = supabase;
     let vivo = true;
-    supabase.auth.setSession({ access_token, refresh_token }).finally(() => {
-      if (vivo) setLista(true);
-    });
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    // Si no se puede poner (un corte de red justo al abrir), se reintenta antes de enseñar el portal: sin sesión,
+    // el portal mandaría a la persona a iniciar sesión teniendo la cuenta abierta.
+    const poner = (intento: number) => {
+      cliente.auth.setSession({ access_token, refresh_token }).then((r) => Boolean(r.error), () => true).then((fallo) => {
+        if (!vivo) return;
+        if (fallo && intento < 3) espera = setTimeout(() => poner(intento + 1), 1500 * (intento + 1));
+        else setLista(true);
+      });
+    };
+    poner(0);
     return () => {
       vivo = false;
+      if (espera) clearTimeout(espera);
     };
   }, [access_token, refresh_token]);
 
   // «Salir» o «Borrar cuenta» dentro del portal cierran también la sesión nativa.
   useEffect(() => {
     if (!supabase) return undefined;
+    const supabase_ = supabase;
+    // «Salir» o «Borrar cuenta» del portal llaman a signOut: se anota para distinguirlo de una sesión perdida.
+    let salidaPedida = false;
+    const salirOriginal = supabase.auth.signOut.bind(supabase.auth);
+    supabase.auth.signOut = ((...args: Parameters<typeof salirOriginal>) => {
+      salidaPedida = true;
+      return salirOriginal(...args);
+    }) as typeof supabase.auth.signOut;
     const { data } = supabase.auth.onAuthStateChange((evento) => {
-      if (evento === 'SIGNED_OUT') acciones.current.onSesionCerrada();
+      if (evento !== 'SIGNED_OUT') return;
+      // Solo es un «Salir» de verdad si el lado nativo tampoco tiene sesión o la persona lo ha pedido desde el
+      // portal (que entonces ya no la tiene aquí). Si el cliente del portal perdió la suya por un fallo al
+      // ponerla, no se echa a nadie: el lado nativo la sigue teniendo y la vuelve a pasar.
+      if (salidaPedida) return void acciones.current.onSesionCerrada();
+      acciones.current.sesionNativa().then((json) => { if (!json) acciones.current.onSesionCerrada(); }, () => {});
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      supabase_.auth.signOut = salirOriginal;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
   // Puente con el móvil: lo que en la web hace el navegador, aquí lo hace la app.
@@ -334,8 +372,10 @@ function Rutas({ ir, atras, acciones }: { ir: Props['ir']; atras: number; accion
     if (!IDIOMAS.includes(idioma as (typeof IDIOMAS)[number])) return;
     acciones.current.onIdioma(idioma);
     if (idioma !== idiomaAlCargar) {
-      // Otro idioma que el del código cargado: se recarga una vez, ya en ese idioma y en la misma pantalla.
+      // Otro idioma que el del código cargado (pasa al elegir idioma por primera vez): se recarga UNA vez, ya en
+      // ese idioma y en la misma pantalla. Si tras recargar sigue sin coincidir, es que no se conserva: no se insiste.
       recordarIdioma(idioma);
+      if (yaRecargadoPara(idioma)) return;
       window.location.reload();
     }
   }, [pathname, search, acciones]);
@@ -487,6 +527,9 @@ function deslizarEntrePestanas(): () => void {
     if (document.documentElement.classList.contains('vl-con-teclado') || document.querySelector('[role="dialog"], .vl-dato')) return;
     const el = pagina();
     if (!el || !pestanas().length || ocupado(e.target as Element | null)) return;
+    // Un toque en el menú es un toque: si el dedo se mueve un poco de lado al pulsar un icono (pasa a menudo en
+    // Android), aquí se tomaba por un arrastre y el icono no respondía (beta, dic-2026).
+    if ((e.target as Element | null)?.closest?.('nav')) return;
     const { clientX: x, clientY: y } = e.touches[0];
     gesto = { x, y, t: performance.now(), el, fijado: false, dx: 0, ux: x, ut: performance.now(), v: 0 };
   };
@@ -497,7 +540,7 @@ function deslizarEntrePestanas(): () => void {
     const dx = clientX - g.x;
     const dy = clientY - g.y;
     if (!g.fijado) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
       // Más vertical que horizontal (o la página ya se está desplazando): es un scroll, no un cambio de pestaña.
       if (Math.abs(dx) < Math.abs(dy) * 1.2 || !e.cancelable) { gesto = null; return; }
       g.fijado = true;
@@ -528,6 +571,8 @@ function deslizarEntrePestanas(): () => void {
     }
     // Sale por el lado hacia el que se arrastra; la pestaña nueva entra por el contrario.
     ocupada = true;
+    // Por si la animación no avisa de que ha terminado (vistas web antiguas): que no se quede bloqueado.
+    setTimeout(() => { if (ocupada) { ocupada = false; soltar(g.el); } }, 1500);
     const lado = g.dx < 0 ? -1 : 1;
     const resto = Math.max(0, ancho * 0.55 - Math.abs(g.dx));
     const salida = g.el.animate(

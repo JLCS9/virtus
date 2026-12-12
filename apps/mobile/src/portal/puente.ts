@@ -1,7 +1,7 @@
 // Lo primero que se carga en el portal (antes que el código de la web): la ruta en curso que el código de la web
 // lee como si fuera la URL del navegador (`window.__vlRuta()`, ver scripts/sync-web.mjs). Así el idioma
 // (`idiomaActual()`) se sabe desde el primer momento, también en lo que se calcula al cargar.
-import './almacen'; // antes que nada: lo de abajo ya lee del almacenamiento
+import { propsAlCargar } from './almacen'; // antes que nada: lo de abajo ya lee del almacenamiento
 import { idiomaGuardado } from '../web/app-i18n/idioma.js';
 
 const CLAVE_RUTA = 'vl-app-ruta';
@@ -303,7 +303,16 @@ if (typeof document !== 'undefined') {
   window.addEventListener('resize', pedirRevision, { passive: true });
 }
 
-let ruta = rutaGuardada() ?? `/${idiomaGuardado()}/app`;
+// El idioma con el que nace el código: el de la cuenta, que el lado nativo ya sabe al abrir el portal (llega
+// antes que el código). Antes se partía del recordado en el almacenamiento y, si no coincidía con el de la cuenta,
+// se recargaba; donde el almacenamiento no se conserva (Android) eso podía repetirse sin fin.
+const IDIOMAS_APP = ['es', 'en', 'fr', 'ru'];
+const deLaCuenta = propsAlCargar().idioma;
+const idiomaInicial = typeof deLaCuenta === 'string' && IDIOMAS_APP.includes(deLaCuenta) ? deLaCuenta : idiomaGuardado();
+// La pantalla en la que estaba: la de antes de recargar o, si la app se cerró hace poco, la que guardó el lado nativo.
+const deAntes = propsAlCargar().rutaInicial;
+const guardada = rutaGuardada() ?? (typeof deAntes === 'string' ? deAntes : null);
+let ruta = guardada?.startsWith(`/${idiomaInicial}/`) ? guardada : `/${idiomaInicial}/app`;
 let busqueda = '';
 if (typeof window !== 'undefined') {
   window.__vlRuta = () => ruta;
@@ -318,6 +327,23 @@ export const idiomaAlCargar = ruta.split('/')[1] || 'es';
 export function ponerRuta(nueva: string, parametros = '') {
   ruta = nueva;
   busqueda = parametros;
+}
+
+/**
+ * ¿Ya se recargó la página para ponerla en este idioma? La primera vez dice que no y lo deja anotado donde
+ * sobrevive a la recarga (el almacenamiento de la sesión y, por si no se conserva, la dirección de la página).
+ */
+export function yaRecargadoPara(idioma: string): boolean {
+  const CLAVE = 'vl-app-recarga';
+  const marca = `#vl-idioma=${idioma}`;
+  try {
+    if (sessionStorage.getItem(CLAVE) === idioma || window.location.hash === marca) return true;
+    sessionStorage.setItem(CLAVE, idioma);
+    window.history.replaceState(null, '', marca);
+    return false;
+  } catch {
+    return true; // sin dónde anotarlo no se puede saber: mejor no recargar que recargar sin fin
+  }
 }
 
 /** Antes de recargar el portal: volver a la misma pantalla. */

@@ -40,7 +40,9 @@ export async function salir() {
 /** ¿Suscripción activa (public.suscripciones_retos)? Solo decide qué enseñar: el servidor lo exige igualmente. */
 export async function tieneAccesoRetos(): Promise<boolean> {
   if (!supabase) return false;
-  const { data } = await supabase.from('suscripciones_retos').select('activa, hasta').maybeSingle();
+  const { data, error } = await supabase.from('suscripciones_retos').select('activa, hasta').maybeSingle();
+  // No haberlo podido comprobar (sin red, sesión renovándose) NO es «sin suscripción»: quien llama reintenta.
+  if (error) throw new AccountError('failed');
   return Boolean(data?.activa && (!data.hasta || new Date(data.hasta) > new Date()));
 }
 
@@ -49,9 +51,32 @@ export function useSession(): Session | null | undefined {
   const [session, setSession] = useState<Session | null | undefined>(supabase ? undefined : null);
   useEffect(() => {
     if (!supabase) return undefined;
-    supabase.auth.getSession().then(({ data }) => setSession(data.session ?? null));
+    // Si al arrancar no se puede renovar la sesión caducada (sin red en ese momento), getSession devuelve un
+    // error y ninguna sesión: eso no es «sin sesión». Se espera a que el cliente la renueve (avisa por
+    // onAuthStateChange) y se reintenta, en vez de mandar a la persona al login teniendo cuenta abierta.
+    let vivo = true;
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const leer = (intento: number) => {
+      supabase!.auth.getSession().then(
+        ({ data, error }) => {
+          if (!vivo) return;
+          if (error && !data.session && intento < 4) espera = setTimeout(() => leer(intento + 1), 1500 * (intento + 1));
+          else setSession(data.session ?? null);
+        },
+        () => {
+          if (!vivo) return;
+          if (intento < 4) espera = setTimeout(() => leer(intento + 1), 1500 * (intento + 1));
+          else setSession(null);
+        },
+      );
+    };
+    leer(0);
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s ?? null));
-    return () => data.subscription.unsubscribe();
+    return () => {
+      vivo = false;
+      if (espera) clearTimeout(espera);
+      data.subscription.unsubscribe();
+    };
   }, []);
   return session;
 }
@@ -64,16 +89,25 @@ export function useAcceso(activo = true): boolean | undefined {
   useEffect(() => {
     if (!activo) return undefined;
     let vivo = true;
-    tieneAccesoRetos()
-      .then((ok) => {
-        ultimoAcceso = ok;
-        if (vivo) setAcceso(ok);
-      })
-      .catch(() => {
-        if (vivo) setAcceso(false);
-      });
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    // Un fallo al comprobarlo (sin red, sesión renovándose) no echa a nadie: se reintenta unas veces y, si sigue
+    // sin poderse, vale lo último que se supo. Solo sin saber nada se da por «sin acceso» (esa pantalla deja reintentar).
+    const comprobar = (intento: number) => {
+      tieneAccesoRetos()
+        .then((ok) => {
+          ultimoAcceso = ok;
+          if (vivo) setAcceso(ok);
+        })
+        .catch(() => {
+          if (!vivo) return;
+          if (intento < 4) espera = setTimeout(() => comprobar(intento + 1), 1500 * (intento + 1));
+          else setAcceso(ultimoAcceso ?? false);
+        });
+    };
+    comprobar(0);
     return () => {
       vivo = false;
+      if (espera) clearTimeout(espera);
     };
   }, [activo]);
   return activo ? acceso : undefined;

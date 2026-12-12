@@ -26,6 +26,8 @@ export function enDemo() {
 let demo = null;
 const laDemo = () => (demo ??= import('./magnaDemo.js').then((m) => m.crearDemo()));
 
+const TOPE_MS = 45000;
+
 async function pedir(metodo, ruta, cuerpo) {
   // La condición va aquí, a la vista del empaquetador, para que la copia de mentira no entre en producción.
   if ((process.env.NODE_ENV !== 'production') && enDemo()) return (await laDemo())(metodo, ruta, cuerpo);
@@ -39,6 +41,9 @@ async function pedir(metodo, ruta, cuerpo) {
       method: metodo,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+      // Con tope: una conexión que se queda colgada dejaba la pantalla «preparando» para siempre (beta, dic-2026).
+      // El servidor responde siempre antes (Claude tiene 20 s de tope y hay texto de reserva).
+      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(TOPE_MS) : undefined,
     });
   } catch {
     throw new MagnaError('sin_conexion');

@@ -24,6 +24,7 @@ export default function FlujoDiario({ fecha, reto = null, candidatos = [], habit
   // Los hábitos por repasar se fijan al entrar: al marcar uno, los datos se recargan y la lista se acorta; si
   // cambiara a mitad del repaso, se saltaría hábitos o dejaría la pantalla en blanco.
   const [porRepasar] = useState(habitos);
+  const [intento, setIntento] = useState(0); // «Reintentar» si la hoja no se pudo abrir
   useEffect(() => {
     if (pendiente) return undefined;
     let vivo = true;
@@ -31,7 +32,7 @@ export default function FlujoDiario({ fecha, reto = null, candidatos = [], habit
     return () => { vivo = false; };
     // La hoja se abre una vez por día: el reto no cambia mientras se escribe.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fecha, pendiente]);
+  }, [fecha, pendiente, intento]);
 
   if (pendiente) {
     return (
@@ -43,7 +44,7 @@ export default function FlujoDiario({ fecha, reto = null, candidatos = [], habit
     );
   }
   if (!hoja) return <Aviso texto={t('portal.reflexion.preparando')} salirA={salirA} ocupado />;
-  if (hoja.error) return <Aviso texto={t('portal.reflexion.no_disponible')} salirA={salirA} />;
+  if (hoja.error) return <Aviso texto={t('portal.reflexion.no_disponible')} salirA={salirA} onReintentar={() => { setHoja(null); setIntento((n) => n + 1); }} />;
   if (hoja.hecha) return <Aviso titulo={t('portal.reflexion.ya_hecha.titulo')} texto={t('portal.reflexion.ya_hecha.texto')} salirA={salirA} />;
 
   return (

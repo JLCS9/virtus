@@ -51,7 +51,7 @@ fernando francisco gabriel gabriela gema gonzalo gloria guillermo hector hugo ig
 jose josefa juan juana julia julian julio laura leonor lorena lourdes lucas lucia luis luisa manuel manuela marcos margarita maria mariana mario marta
 martin mateo mercedes miguel monica natalia nicolas nuria olga oscar pablo paloma patricia paula pedro pilar rafael ramon raquel raul ricardo roberto
 nacho pepe paco lola maite marisa mamen chema toni quique javi dani alex sandra marina noelia miriam rebeca lidia adrian samuel jordi marc pau nerea aitor iker unai ainhoa
-rocio rodrigo rosario ruben santiago sara sergio silvia sofia susana teresa tomas valentina veronica vicente victor victoria
+rocio rodrigo rosario ruben soledad trinidad caridad esperanza piedad natividad santiago sara sergio silvia sofia susana teresa tomas valentina veronica vicente victor victoria
 james john robert michael william richard joseph thomas charles christopher matthew anthony mark steven paul andrew joshua kevin brian george edward
 mary jennifer linda elizabeth barbara susan jessica sarah karen lisa nancy betty margaret sandra ashley emily donna michelle carol amanda melissa
 deborah stephanie rebecca sharon kathleen amy anna emma olivia sophie hannah rachel kate peter henry jack oliver harry ben sam tom alex
@@ -67,7 +67,22 @@ god lord christ church christmas easter bible gospel dieu seigneur eglise noel p
 monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december
 havard virtus magna google whatsapp instagram facebook youtube tiktok linkedin twitter netflix amazon zoom teams
 españa madrid barcelona france paris london europa europe america
+lunes martes miercoles jueves viernes sabado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre
+lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre
+magnanimidad humildad prudencia fortaleza justicia templanza dominio audacia paciencia sabiduria coraje valentia caridad esperanza virtud virtudes
+magnanimity humility prudence fortitude courage justice temperance wisdom patience hope charity virtue virtues
+magnanimite humilite force temperance sagesse esperance charite vertu vertus maitrise
+senor mision vocacion proposito mission vocation purpose leadership liderazgo
 `.trim().split(/\s+/));
+
+// Palabras abstractas («la Magnanimidad», «la Vocación», «Humility»): con mayúscula en mitad de una frase no son
+// una persona, salvo que sean además un nombre de pila conocido (Soledad, Trinidad).
+const ABSTRACTA = /(dad|tad|cion|sion|eza|ncia|ismo|ite|ity|tion|ness|ment|ship)$/;
+
+// Nombres que en una reflexión suelen ser de la fe y no de alguien del entorno. «Jesús» suelto no se propone
+// nunca (sí «mi primo Jesús»); los demás, tampoco si el texto habla de fe (Dios, oración, misa…).
+const SAGRADOS = new Set(['jesus', 'maria', 'mary', 'marie', 'jose', 'joseph']);
+const DE_FE = /(?<![\p{L}])(dios|se[ñn]or|cristo|jesucristo|virgen|esp[ií]ritu santo|oraci[oó]n|orar|rez[aoóeé]\p{L}*|misa|rosario|evangelio|eucarist[ií]a|sagrario|fe|god|lord|christ|pray\p{L}*|mass|gospel|faith|dieu|seigneur|vierge|pri[èe]re|prier|messe|[ée]vangile|foi)(?![\p{L}])/iu;
 
 // Nombres de pila que en minúscula son además palabras corrientes: sin mayúscula no se proponen.
 const AMBIGUOS = new Set(['angel', 'blanca', 'clara', 'dolores', 'gloria', 'amparo', 'pilar', 'rosario', 'mercedes', 'julio', 'paloma', 'mark', 'jack', 'sam', 'ben', 'tom', 'harry', 'henry', 'jean', 'pierre', 'jules', 'claire', 'camille', 'lea']);
@@ -99,6 +114,9 @@ function buscar(texto, { idioma = 'es', personas = [], propios = [], descartados
   const hallados = new Map(); // clave → propuesta
   const usados = new Set(); // posiciones de nombres ya recogidos junto a un parentesco
   const vale = (nombre) => { const n = plano(nombre); return !yaEstan.has(n) && !NO_PERSONA.has(n); };
+  let deFe = DE_FE.test(escrito); // y, tras mirar los parentescos, si hay un «Jesús» suelto (ver más abajo)
+  // Suelto (sin parentesco delante): ni un nombre de la fe ni una palabra abstracta con mayúscula.
+  const suelto = (nombre) => { const n = plano(nombre); return !(n === 'jesus' || (deFe && SAGRADOS.has(n))) && (NOMBRES.has(n) || !ABSTRACTA.test(n)); };
   const anotar = (p) => { if (!no.has(p.clave) && !hallados.has(p.clave)) hallados.set(p.clave, p); };
 
   // 1. Parentescos: «mi hermano», «mi hermano Pablo».
@@ -107,6 +125,8 @@ function buscar(texto, { idioma = 'es', personas = [], propios = [], descartados
     const palabras = Object.keys(rel.palabras).sort((a, b) => b.length - a.length).join('|');
     const re = new RegExp(`(?<![${L}])(${rel.posesivo})\\s+(${palabras})(?![${L}-])(\\s+(\\p{Lu}${L}{2,}(?: \\p{Lu}${L}{2,})?))?`, 'giu');
     for (const m of escrito.matchAll(re)) {
+      // «mi Madre», «mon Père», «my Father» con mayúscula en mitad de la frase: no es alguien de su entorno.
+      if (['madre', 'padre'].includes(rel.palabras[m[2].toLowerCase()][1]) && m[2][0] !== m[2][0].toLowerCase() && m[2] !== m[2].toUpperCase() && m[1][0] === m[1][0].toLowerCase()) continue;
       const [grupo, relacion] = rel.palabras[m[2].toLowerCase()];
       const [uno, dos] = (m[4] ?? '').split(' ');
       const primero = uno && esNombre(uno) && !NO_PERSONA.has(plano(uno)) ? uno : '';
@@ -121,6 +141,9 @@ function buscar(texto, { idioma = 'es', personas = [], propios = [], descartados
     }
   }
 
+  // Un «Jesús» que no va con parentesco («mi primo Jesús») también dice que el texto habla de fe.
+  if (!deFe) deFe = [...escrito.matchAll(/(?<![\p{L}])J[eé]s[uú]s(?![\p{L}])/giu)].some((m) => !usados.has(m.index));
+
   // 2. Nombres propios: con mayúscula en mitad de una frase, o al principio si es un nombre de pila conocido.
   //    Dos seguidos («Juan Pablo») son una sola persona.
   const relaciones = new Set(Object.keys(rel?.palabras ?? {}).map(plano));
@@ -128,7 +151,7 @@ function buscar(texto, { idioma = 'es', personas = [], propios = [], descartados
   for (const m of escrito.matchAll(new RegExp(`(?<![${L}])\\p{Lu}${L}{2,}(?: \\p{Lu}${L}{2,})?(?![${L}])`, 'gu'))) {
     const [primera, segunda] = m[0].split(' ');
     const palabra = segunda && esNombre(segunda) && vale(segunda) && !relaciones.has(plano(segunda)) ? m[0] : primera;
-    if (m.index < fin || usados.has(m.index) || !esNombre(primera) || !vale(primera) || relaciones.has(plano(primera))) continue;
+    if (m.index < fin || usados.has(m.index) || !esNombre(primera) || !vale(primera) || !suelto(primera) || relaciones.has(plano(primera))) continue;
     fin = m.index + palabra.length;
     const antes = escrito.slice(0, m.index);
     const previo = antes.trimEnd().slice(-1);
@@ -140,7 +163,7 @@ function buscar(texto, { idioma = 'es', personas = [], propios = [], descartados
   // 3. Escrito todo en minúscula (o todo en mayúsculas): solo los nombres de pila conocidos, tras «con», «a», «de»…
   for (const m of escrito.matchAll(new RegExp(`(?<=(?<![${L}])(?:con|a|de|y|para|with|to|and|avec|et|à)\\s+)${L}{3,}(?![${L}])`, 'giu'))) {
     const palabra = m[0];
-    if (esNombre(palabra) || !NOMBRES.has(plano(palabra)) || AMBIGUOS.has(plano(palabra)) || !vale(palabra)) continue;
+    if (esNombre(palabra) || !NOMBRES.has(plano(palabra)) || AMBIGUOS.has(plano(palabra)) || !vale(palabra) || !suelto(palabra)) continue;
     const nombre = palabra[0].toUpperCase() + palabra.slice(1).toLowerCase();
     anotar({ clave: plano(palabra), nombre, cita: palabra, grupo: null, relacion: null });
   }

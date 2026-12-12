@@ -16,7 +16,9 @@ export class RetosError extends Error {
  */
 export async function tieneAccesoRetos() {
   if (!supabase) return false;
-  const { data } = await supabase.from('suscripciones_retos').select('activa, hasta').maybeSingle();
+  const { data, error } = await supabase.from('suscripciones_retos').select('activa, hasta').maybeSingle();
+  // No haberlo podido comprobar (sin red, sesión renovándose) NO es «sin suscripción»: quien llama reintenta.
+  if (error) throw error;
   return Boolean(data?.activa && (!data.hasta || new Date(data.hasta) > new Date()));
 }
 

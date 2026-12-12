@@ -27,6 +27,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
     'sin_acceso.texto': 'Mientras tanto, puedes ver tu resultado del test de temperamento en la web.',
     'sin_acceso.ver': 'Ver mi resultado',
     'sin_acceso.salir': 'Salir',
+    'sin_acceso.reintentar': 'Volver a comprobar',
   },
   en: {
     'sin_acceso.eyebrow': 'Your account',
@@ -34,6 +35,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
     'sin_acceso.texto': 'In the meantime, you can see your temperament test result on the website.',
     'sin_acceso.ver': 'See my result',
     'sin_acceso.salir': 'Sign out',
+    'sin_acceso.reintentar': 'Check again',
   },
   fr: {
     'sin_acceso.eyebrow': 'Votre compte',
@@ -41,6 +43,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
     'sin_acceso.texto': 'En attendant, vous pouvez voir le résultat de votre test de tempérament sur le site.',
     'sin_acceso.ver': 'Voir mon résultat',
     'sin_acceso.salir': 'Se déconnecter',
+    'sin_acceso.reintentar': 'Vérifier à nouveau',
   },
 };
 
